@@ -1,0 +1,37 @@
+@use './list.tokens' as *;
+
+:host {
+  display: block;
+}
+
+.iv-list {
+  display: flex;
+
+  &--vertical {
+    flex-direction: column;
+  }
+
+  &--horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  @each $gapSize in none, xs, sm, md, lg, xl {
+    &--gap-#{$gapSize} {
+      --iv-list-active-gap: var(--iv-list-gap-#{$gapSize});
+      gap: var(--iv-list-active-gap);
+    }
+  }
+
+  &--divide {
+    &.iv-list--vertical {
+      gap: 0;
+    }
+
+    &.iv-list--horizontal {
+      column-gap: 0;
+      row-gap: var(--iv-list-active-gap, 0px);
+    }
+  }
+}

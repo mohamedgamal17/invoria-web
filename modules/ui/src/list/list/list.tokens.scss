@@ -1,0 +1,12 @@
+/* List component custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to :host so every iv-list instance inherits and can override them. */
+
+:host {
+  /* List gap scale */
+  --iv-list-gap-none: 0px;
+  --iv-list-gap-xs: var(--iv-space-1);
+  --iv-list-gap-sm: var(--iv-space-2);
+  --iv-list-gap-md: var(--iv-space-3);
+  --iv-list-gap-lg: var(--iv-space-4);
+  --iv-list-gap-xl: var(--iv-space-6);
+}

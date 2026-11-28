@@ -11,6 +11,7 @@ import * as FinancialObligationOverviewCard from '../../../../modules/ui/src/ui/
 import * as FloatLabel from '../../../../modules/ui/src/forms/float-label/float-label.component.stories';
 import * as KpiCard from '../../../../modules/ui/src/ui/kpi-card/kpi-card.component.stories';
 import * as Label from '../../../../modules/ui/src/forms/label/label.component.stories';
+import * as List from '../../../../modules/ui/src/list/list/list.component.stories';
 import * as ListSkeleton from '../../../../modules/ui/src/ui/list-skeleton/list-skeleton.component.stories';
 import * as NameFilterPanel from '../../../../modules/ui/src/ui/name-filter-panel/name-filter-panel.component.stories';
 import * as NumberInput from '../../../../modules/ui/src/forms/inputs/number-input/number-input.component.stories';
@@ -79,6 +80,10 @@ Isolated view of every presentational component in the `Ui` module. Each card sh
     <Story of={Label.Default} meta={Label} />
   </div>
   <div className="sb-gallery-card">
+    <div className="sb-gallery-title">List</div>
+    <Story of={List.DefaultVertical} meta={List} />
+  </div>
+  <div className="sb-gallery-card">
     <div className="sb-gallery-title">List Skeleton</div>
     <Story of={ListSkeleton.MobileCardsVariant} meta={ListSkeleton} />
   </div>
@@ -117,4 +122,4 @@ Isolated view of every presentational component in the `Ui` module. Each card sh
 </div>
 
 
-<p className="sb-hint">Total components rendered: 21.</p>
+<p className="sb-hint">Total components rendered: 22.</p>

@@ -36,6 +36,7 @@ export { ErrorCardComponent } from './ui/error-card/error-card.component';
 export { FinancialObligationListComponent } from './ui/financial-obligation-list/financial-obligation-list.component';
 export { FinancialObligationOverviewCardComponent } from './ui/financial-obligation-overview-card/financial-obligation-overview-card.component';
 export { KpiCardComponent } from './ui/kpi-card/kpi-card.component';
+export { IvListComponent, type IvListDirection, type IvListGap } from './list';
 export {
   ListSkeletonComponent,
   DEFAULT_LIST_SKELETON_COLUMNS,
