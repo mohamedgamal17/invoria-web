@@ -1,0 +1,44 @@
+/* Card component custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to :host so every iv-card instance inherits and can override them. */
+
+:host {
+  /* Size scale (radius, typography & section gap) */
+  --iv-card-radius-xs: var(--iv-radius-sm);
+  --iv-card-radius-sm: var(--iv-radius-md);
+  --iv-card-radius-md: var(--iv-radius-lg);
+  --iv-card-radius-lg: var(--iv-radius-xl);
+  --iv-card-radius-xl: var(--iv-radius-xl);
+
+  --iv-card-font-xs: var(--iv-font-size-xs);
+  --iv-card-font-sm: var(--iv-font-size-sm);
+  --iv-card-font-md: var(--iv-font-size-md);
+  --iv-card-font-lg: var(--iv-font-size-lg);
+  --iv-card-font-xl: var(--iv-font-size-xl);
+
+  --iv-card-gap-xs: var(--iv-space-1-5);
+  --iv-card-gap-sm: var(--iv-space-2);
+  --iv-card-gap-md: var(--iv-space-3);
+  --iv-card-gap-lg: var(--iv-space-4);
+  --iv-card-gap-xl: var(--iv-space-5);
+
+  /* Padding scale */
+  --iv-card-padding-none: 0px;
+  --iv-card-padding-xs: var(--iv-space-2);
+  --iv-card-padding-sm: var(--iv-space-3);
+  --iv-card-padding-md: var(--iv-space-4);
+  --iv-card-padding-lg: var(--iv-space-5);
+  --iv-card-padding-xl: var(--iv-space-6);
+
+  /* Shared surface, border & motion */
+  --iv-card-bg: var(--iv-color-surface);
+  --iv-card-fg: var(--iv-color-foreground);
+  --iv-card-border-color: var(--iv-color-border);
+  --iv-card-border-width: var(--iv-border-width-thin);
+  --iv-card-filled-bg: var(--iv-color-secondary-subtle);
+  --iv-card-shadow-sm: 0 1px 2px 0 color-mix(in srgb, var(--iv-color-foreground) 6%, transparent);
+  --iv-card-shadow-md:
+    0 4px 12px -2px color-mix(in srgb, var(--iv-color-foreground) 10%, transparent),
+    0 2px 4px -2px color-mix(in srgb, var(--iv-color-foreground) 6%, transparent);
+  --iv-card-transition-duration: var(--iv-duration-fast);
+  --iv-card-transition-ease: var(--iv-ease-standard);
+}

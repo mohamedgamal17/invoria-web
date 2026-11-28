@@ -1,0 +1,76 @@
+@use './card.tokens' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
+.iv-card {
+  --_card-bg: var(--iv-card-bg);
+  --_card-fg: var(--iv-card-fg);
+  --_card-border-color: var(--iv-card-border-color);
+  --_card-border-width: var(--iv-card-border-width);
+  --_card-shadow: none;
+
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  background-color: var(--_card-bg);
+  color: var(--_card-fg);
+  border: var(--_card-border-width) solid var(--_card-border-color);
+  box-shadow: var(--_card-shadow);
+  transition:
+    background-color var(--iv-card-transition-duration) var(--iv-card-transition-ease),
+    border-color var(--iv-card-transition-duration) var(--iv-card-transition-ease),
+    box-shadow var(--iv-card-transition-duration) var(--iv-card-transition-ease);
+
+  /* Variants */
+  &--variant-default {
+    --_card-bg: var(--iv-card-bg);
+    --_card-border-color: var(--iv-card-border-color);
+    --_card-shadow: var(--iv-card-shadow-sm);
+  }
+
+  &--variant-outlined {
+    --_card-bg: var(--iv-card-bg);
+    --_card-border-color: var(--iv-card-border-color);
+    --_card-shadow: none;
+  }
+
+  &--variant-elevated {
+    --_card-bg: var(--iv-card-bg);
+    --_card-border-color: transparent;
+    --_card-shadow: var(--iv-card-shadow-md);
+  }
+
+  &--variant-filled {
+    --_card-bg: var(--iv-card-filled-bg);
+    --_card-border-color: transparent;
+    --_card-shadow: none;
+  }
+
+  &--variant-ghost {
+    --_card-bg: transparent;
+    --_card-border-color: transparent;
+    --_card-shadow: none;
+  }
+
+  /* Sizes */
+  @each $size in xs, sm, md, lg, xl {
+    &--size-#{$size} {
+      border-radius: var(--iv-card-radius-#{$size});
+      font-size: var(--iv-card-font-#{$size});
+      gap: var(--iv-card-gap-#{$size});
+    }
+  }
+
+  /* Paddings */
+  @each $pad in none, xs, sm, md, lg, xl {
+    &--padding-#{$pad} {
+      padding: var(--iv-card-padding-#{$pad});
+    }
+  }
+}

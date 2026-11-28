@@ -22,6 +22,7 @@ export {
   type IvButtonType,
   type IvButtonVariant,
 } from './button';
+export { IvCardComponent, type IvCardPadding, type IvCardSize, type IvCardVariant } from './card';
 export { ChartCardComponent } from './ui/chart-card/chart-card.component';
 export { ConfirmDialogComponent } from './ui/confirm-dialog/confirm-dialog.component';
 export {
