@@ -1,0 +1,17 @@
+/* Menu component custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to :host and .iv-menu-panel so tokens cascade inside the portaled overlay. */
+
+:host,
+.iv-menu-panel {
+  --iv-menu-min-width: 12rem;
+  --iv-menu-max-width: 20rem;
+  --iv-menu-padding: var(--iv-space-1-5);
+  --iv-menu-separator-my: var(--iv-space-1);
+  --iv-menu-separator-color: var(--iv-color-border);
+  --iv-menu-group-mt: var(--iv-space-1-5);
+  --iv-menu-group-header-px: var(--iv-space-3);
+  --iv-menu-group-header-py: var(--iv-space-1-5);
+  --iv-menu-group-header-font-size: var(--iv-font-size-xs);
+  --iv-menu-group-header-font-weight: var(--iv-font-weight-medium);
+  --iv-menu-group-header-color: var(--iv-color-muted-foreground);
+}

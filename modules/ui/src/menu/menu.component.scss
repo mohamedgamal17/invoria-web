@@ -1,0 +1,46 @@
+@use './menu.tokens' as *;
+
+:host {
+  display: contents;
+}
+
+.iv-menu-panel {
+  min-width: var(--iv-menu-min-width);
+  max-width: var(--iv-menu-max-width);
+  padding: var(--iv-menu-padding);
+}
+
+.iv-menu-content {
+  padding: 0;
+}
+
+.iv-menu-list {
+  width: 100%;
+}
+
+.iv-menu-separator {
+  height: var(--iv-border-width-thin);
+  margin: var(--iv-menu-separator-my) 0;
+  background-color: var(--iv-menu-separator-color);
+}
+
+.iv-menu-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  &:not(:first-child) {
+    margin-top: var(--iv-menu-group-mt);
+  }
+}
+
+.iv-menu-group-header {
+  padding: var(--iv-menu-group-header-py) var(--iv-menu-group-header-px);
+  font-size: var(--iv-menu-group-header-font-size);
+  font-weight: var(--iv-menu-group-header-font-weight);
+  color: var(--iv-menu-group-header-color);
+  line-height: var(--iv-line-height-none);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  user-select: none;
+}

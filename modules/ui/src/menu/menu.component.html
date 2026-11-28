@@ -1,0 +1,89 @@
+<iv-overlay-panel
+  #overlayPanelRef
+  [(open)]="open"
+  [anchor]="anchor()"
+  [placement]="placement()"
+  [offset]="offset()"
+  [matchAnchorWidth]="matchAnchorWidth()"
+  [closeOnOutsideClick]="closeOnOutsideClick()"
+  [closeOnEscape]="closeOnEscape()"
+  [ariaLabel]="ariaLabel()"
+  [styleClass]="computedPanelClass()"
+  contentStyleClass="iv-menu-content"
+  (opened)="opened.emit()"
+  (closed)="closed.emit($event)"
+>
+  <iv-list
+    direction="vertical"
+    gap="none"
+    [divide]="divide()"
+    [variant]="variant()"
+    [ariaLabel]="ariaLabel()"
+    styleClass="iv-menu-list"
+  >
+    @if (items().length > 0) {
+      @for (menuItem of items(); track menuItem.id ?? $index) {
+        @if (isGroupItem(menuItem)) {
+          <div
+            [class]="'iv-menu-group ' + (menuItem.styleClass ?? '')"
+            role="group"
+            [attr.aria-label]="menuItem.ariaLabel || menuItem.label || null"
+          >
+            @if (effectiveGroupTemplate(); as customGroupTemplate) {
+              <ng-container
+                [ngTemplateOutlet]="customGroupTemplate"
+                [ngTemplateOutletContext]="{ $implicit: menuItem, index: $index }"
+              />
+            } @else if (menuItem.label) {
+              <div class="iv-menu-group-header">{{ menuItem.label }}</div>
+            }
+
+            @for (childItem of menuItem.items ?? []; track childItem.id ?? $index) {
+              <ng-container
+                [ngTemplateOutlet]="menuItemRow"
+                [ngTemplateOutletContext]="{
+                  $implicit: childItem,
+                  index: $index,
+                  parentDisabled: menuItem.disabled ?? false,
+                }"
+              />
+            }
+          </div>
+        } @else {
+          <ng-container
+            [ngTemplateOutlet]="menuItemRow"
+            [ngTemplateOutletContext]="{
+              $implicit: menuItem,
+              index: $index,
+              parentDisabled: false,
+            }"
+          />
+        }
+      }
+    } @else {
+      <ng-content />
+    }
+  </iv-list>
+</iv-overlay-panel>
+
+<ng-template #menuItemRow let-rowItem let-rowIndex="index" let-parentDisabled="parentDisabled">
+  @if (rowItem.separator) {
+    <div class="iv-menu-separator" role="separator"></div>
+  } @else if (effectiveItemTemplate(); as customTemplate) {
+    <ng-container
+      [ngTemplateOutlet]="customTemplate"
+      [ngTemplateOutletContext]="{ $implicit: rowItem, index: rowIndex }"
+    />
+  } @else {
+    <iv-list-item
+      [label]="rowItem.label"
+      [icon]="rowItem.icon ?? null"
+      [badge]="rowItem.badge ?? null"
+      [active]="rowItem.active ?? false"
+      [disabled]="parentDisabled || (rowItem.disabled ?? false)"
+      [ariaLabel]="rowItem.ariaLabel ?? ''"
+      [styleClass]="rowItem.styleClass ?? ''"
+      (itemClick)="onMenuItemClick(rowItem, rowIndex, $event, parentDisabled)"
+    />
+  }
+</ng-template>

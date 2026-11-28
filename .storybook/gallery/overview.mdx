@@ -14,6 +14,7 @@ import * as Label from '../../modules/ui/src/forms/label/label.component.stories
 import * as List from '../../modules/ui/src/list/list/list.component.stories';
 import * as ListItem from '../../modules/ui/src/list/list-item/list-item.component.stories';
 import * as ListSkeleton from '../../modules/ui/src/ui/list-skeleton/list-skeleton.component.stories';
+import * as Menu from '../../modules/ui/src/menu/menu.component.stories';
 import * as NameFilterPanel from '../../modules/ui/src/ui/name-filter-panel/name-filter-panel.component.stories';
 import * as NumberInput from '../../modules/ui/src/forms/inputs/number-input/number-input.component.stories';
 import * as Overlay from '../../modules/ui/src/overlay/overlay/overlay.component.stories';
@@ -149,6 +150,10 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   <div className="sb-gallery-card">
     <div className="sb-gallery-title">List Skeleton</div>
     <Story of={ListSkeleton.MobileCardsVariant} meta={ListSkeleton} />
+  </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-title">Menu</div>
+    <Story of={Menu.Default} meta={Menu} />
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-title">Name Filter Panel</div>
@@ -439,4 +444,4 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
 </div>
 
 
-<p className="sb-hint">Total components rendered: 79.</p>
+<p className="sb-hint">Total components rendered: 80.</p>

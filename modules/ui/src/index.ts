@@ -53,6 +53,14 @@ export {
   type ListSkeletonVariant,
 } from './ui/list-skeleton/list-skeleton.component';
 export {
+  IvMenuComponent,
+  type IvMenuGroupTemplateContext,
+  type IvMenuItem,
+  type IvMenuItemSelectEvent,
+  type IvMenuItemTemplateContext,
+  type IvMenuVariant,
+} from './menu';
+export {
   NameFilterPanelComponent,
   type NameListFilters,
 } from './ui/name-filter-panel/name-filter-panel.component';
