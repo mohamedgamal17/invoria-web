@@ -1,0 +1,21 @@
+<button
+  type="button"
+  [disabled]="disabled()"
+  [attr.aria-current]="active() ? 'page' : null"
+  [attr.aria-label]="ariaLabel() || null"
+  [class]="itemClasses()"
+  (click)="onItemClick($event)"
+>
+  @if (icon(); as iconData) {
+    <lucide-icon [img]="iconData" [size]="iconSize" class="iv-list-item__icon" aria-hidden="true" />
+  }
+
+  @if (label()) {
+    <span class="iv-list-item__label">{{ label() }}</span>
+  }
+  <ng-content />
+
+  @if (hasBadge()) {
+    <span class="iv-list-item__badge">{{ badge() }}</span>
+  }
+</button>

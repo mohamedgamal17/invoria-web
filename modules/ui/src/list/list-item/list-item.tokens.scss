@@ -1,0 +1,59 @@
+/* List Item component custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to :host so every iv-list-item instance inherits and can override them. */
+
+:host {
+  /* Divider */
+  --iv-list-divider-width: var(--iv-border-width-thin);
+  --iv-list-divider-color: var(--iv-color-border);
+
+  /* Item layout & typography */
+  --iv-list-item-min-height: var(--iv-size-9-5);
+  --iv-list-item-py: var(--iv-space-2);
+  --iv-list-item-px: var(--iv-space-3);
+  --iv-list-item-gap: var(--iv-space-2-5);
+  --iv-list-item-font-size: var(--iv-font-size-md);
+  --iv-list-item-font-weight: var(--iv-font-weight-medium);
+  --iv-list-item-line-height: var(--iv-line-height-none);
+  --iv-list-item-radius-default: var(--iv-radius-md);
+  --iv-list-item-radius-pill: var(--iv-radius-pill);
+  --iv-list-item-underline-width: 2px;
+
+  /* Motion & states */
+  --iv-list-item-transition-duration: var(--iv-duration-fast);
+  --iv-list-item-transition-ease: var(--iv-ease-standard);
+  --iv-list-item-focus-ring-width: var(--iv-focus-ring-width);
+  --iv-list-item-focus-ring-color: var(--iv-color-focus-ring);
+  --iv-list-item-disabled-opacity: var(--iv-opacity-disabled);
+
+  /* Colors — inactive / hover */
+  --iv-list-item-fg: var(--iv-color-muted-foreground);
+  --iv-list-item-fg-hover: var(--iv-color-foreground);
+  --iv-list-item-bg: transparent;
+  --iv-list-item-bg-hover: var(--iv-color-secondary-subtle);
+
+  /* Colors — active (default & underline) */
+  --iv-list-item-active-fg: var(--iv-color-primary);
+  --iv-list-item-active-bg: var(--iv-color-primary-subtle);
+  --iv-list-item-active-bg-hover: var(--iv-color-primary-subtle-hover);
+
+  /* Colors — active (pill) */
+  --iv-list-item-pill-active-fg: var(--iv-color-primary-foreground);
+  --iv-list-item-pill-active-bg: var(--iv-color-primary);
+  --iv-list-item-pill-active-bg-hover: var(--iv-color-primary-hover);
+
+  /* Badge */
+  --iv-list-item-badge-py: var(--iv-space-0-5);
+  --iv-list-item-badge-px: var(--iv-space-2);
+  --iv-list-item-badge-font-size: var(--iv-font-size-xs);
+  --iv-list-item-badge-radius: var(--iv-radius-pill);
+  --iv-list-item-badge-bg: var(--iv-color-secondary-subtle);
+  --iv-list-item-badge-fg: var(--iv-color-foreground);
+  --iv-list-item-badge-active-bg: var(--iv-color-primary-subtle-hover);
+  --iv-list-item-badge-active-fg: var(--iv-color-primary);
+  --iv-list-item-badge-pill-active-bg: color-mix(
+    in srgb,
+    var(--iv-color-primary-foreground) 20%,
+    transparent
+  );
+  --iv-list-item-badge-pill-active-fg: var(--iv-color-primary-foreground);
+}
