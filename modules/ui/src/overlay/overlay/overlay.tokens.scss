@@ -1,0 +1,25 @@
+/* Overlay component custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to :host and .iv-overlay-root so tokens cascade even when portaled to document.body. */
+
+:host,
+.iv-overlay-root {
+  --iv-overlay-z-index: 1000;
+  --iv-overlay-backdrop-bg: var(
+    --p-mask-background,
+    color-mix(in srgb, var(--iv-color-foreground) 40%, transparent)
+  );
+  --iv-overlay-panel-bg: var(--iv-color-surface);
+  --iv-overlay-panel-fg: var(--iv-color-foreground);
+  --iv-overlay-panel-border: var(--iv-color-border);
+  --iv-overlay-panel-border-width: var(--iv-border-width-thin);
+  --iv-overlay-panel-radius: var(--iv-radius-lg);
+  --iv-overlay-panel-shadow: 0 12px 32px -4px
+    color-mix(in srgb, var(--iv-color-foreground) 14%, transparent);
+  --iv-overlay-panel-padding: var(--iv-space-4);
+  --iv-overlay-modal-max-width: min(36rem, calc(100vw - 2rem));
+  --iv-overlay-modal-max-height: calc(100vh - 2rem);
+  --iv-overlay-drawer-width: min(26rem, 100vw);
+  --iv-overlay-drawer-height: min(22rem, 100vh);
+  --iv-overlay-transition-duration: var(--iv-duration-fast);
+  --iv-overlay-transition-ease: var(--iv-ease-standard);
+}

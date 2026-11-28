@@ -1,0 +1,11 @@
+/* Overlay panel custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to :host and .iv-overlay-panel-wrapper so tokens cascade inside the portaled overlay. */
+
+:host,
+.iv-overlay-panel-wrapper {
+  --iv-overlay-panel-header-gap: var(--iv-space-3);
+  --iv-overlay-panel-close-size: 1.75rem;
+  --iv-overlay-panel-close-color: var(--iv-color-muted-foreground);
+  --iv-overlay-panel-close-hover-color: var(--iv-color-foreground);
+  --iv-overlay-panel-close-hover-bg: var(--iv-color-muted);
+}

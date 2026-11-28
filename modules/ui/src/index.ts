@@ -56,6 +56,22 @@ export {
   NameFilterPanelComponent,
   type NameListFilters,
 } from './ui/name-filter-panel/name-filter-panel.component';
+export {
+  IvOverlayComponent,
+  IvOverlayPanelComponent,
+  IvOverlayStackService,
+  computeAnchoredPosition,
+  type IvOverlayAnchor,
+  type IvOverlayAnchoredPlacement,
+  type IvOverlayCloseReason,
+  type IvOverlayDrawerPlacement,
+  type IvOverlayMode,
+  type IvOverlayOffset,
+  type IvOverlayPanelAnchor,
+  type IvOverlayPanelOffset,
+  type IvOverlayPanelPlacement,
+  type IvOverlayPlacement,
+} from './overlay';
 export { PageHeaderComponent } from './ui/page-header/page-header.component';
 export { ReportPeriodFilterPanelComponent } from './ui/report-period-filter-panel/report-period-filter-panel.component';
 export { SettleModalComponent } from './ui/settle-modal/settle-modal.component';

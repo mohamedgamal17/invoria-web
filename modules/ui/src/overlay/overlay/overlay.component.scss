@@ -1,0 +1,310 @@
+@use './overlay.tokens' as *;
+
+:host {
+  display: contents;
+}
+
+.iv-overlay-root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--iv-overlay-z-index);
+  pointer-events: none;
+  display: flex;
+
+  &--modal {
+    align-items: center;
+    justify-content: center;
+    padding: var(--iv-space-4);
+  }
+
+  &--drawer {
+    &--left {
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+
+    &--right {
+      justify-content: flex-end;
+      align-items: stretch;
+    }
+
+    &--top {
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+
+    &--bottom {
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: stretch;
+    }
+  }
+}
+
+.iv-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+  background-color: var(--iv-overlay-backdrop-bg);
+  animation: iv-overlay-backdrop-enter var(--iv-overlay-transition-duration)
+    var(--iv-overlay-transition-ease) both;
+}
+
+.iv-overlay-panel {
+  position: relative;
+  pointer-events: auto;
+  background-color: var(--iv-overlay-panel-bg);
+  color: var(--iv-overlay-panel-fg);
+  border: var(--iv-overlay-panel-border-width) solid var(--iv-overlay-panel-border);
+  box-shadow: var(--iv-overlay-panel-shadow);
+  outline: none;
+  overflow: auto;
+  max-width: 100vw;
+  max-height: 100vh;
+
+  &--anchored {
+    position: fixed;
+    border-radius: var(--iv-overlay-panel-radius);
+    padding: var(--iv-overlay-panel-padding);
+    animation: iv-overlay-scale-enter var(--iv-overlay-transition-duration)
+      var(--iv-overlay-transition-ease) both;
+  }
+
+  &--modal {
+    width: 100%;
+    max-width: var(--iv-overlay-modal-max-width);
+    max-height: var(--iv-overlay-modal-max-height);
+    border-radius: var(--iv-overlay-panel-radius);
+    padding: var(--iv-overlay-panel-padding);
+    animation: iv-overlay-modal-enter var(--iv-overlay-transition-duration)
+      var(--iv-overlay-transition-ease) both;
+  }
+
+  &--drawer {
+    padding: var(--iv-overlay-panel-padding);
+    border-radius: 0;
+
+    &.iv-overlay-panel--drawer-left,
+    &.iv-overlay-panel--drawer-right {
+      width: var(--iv-overlay-drawer-width);
+      height: 100%;
+    }
+
+    &.iv-overlay-panel--drawer-top,
+    &.iv-overlay-panel--drawer-bottom {
+      width: 100%;
+      height: var(--iv-overlay-drawer-height);
+    }
+
+    &.iv-overlay-panel--drawer-left {
+      animation: iv-overlay-drawer-left-enter var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+
+    &.iv-overlay-panel--drawer-right {
+      animation: iv-overlay-drawer-right-enter var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+
+    &.iv-overlay-panel--drawer-top {
+      animation: iv-overlay-drawer-top-enter var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+
+    &.iv-overlay-panel--drawer-bottom {
+      animation: iv-overlay-drawer-bottom-enter var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+  }
+}
+
+.iv-overlay-root--closing {
+  .iv-overlay-backdrop {
+    pointer-events: none;
+    animation: iv-overlay-backdrop-leave var(--iv-overlay-transition-duration)
+      var(--iv-overlay-transition-ease) both;
+  }
+
+  .iv-overlay-panel {
+    pointer-events: none;
+
+    &--anchored {
+      animation: iv-overlay-scale-leave var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+
+    &--modal {
+      animation: iv-overlay-modal-leave var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+
+    &--drawer-left {
+      animation: iv-overlay-drawer-left-leave var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+
+    &--drawer-right {
+      animation: iv-overlay-drawer-right-leave var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+
+    &--drawer-top {
+      animation: iv-overlay-drawer-top-leave var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+
+    &--drawer-bottom {
+      animation: iv-overlay-drawer-bottom-leave var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+  }
+}
+
+.iv-overlay-root--no-animation {
+  .iv-overlay-backdrop,
+  .iv-overlay-panel {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iv-overlay-backdrop,
+  .iv-overlay-panel {
+    animation: none !important;
+  }
+}
+
+@keyframes iv-overlay-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes iv-overlay-backdrop-leave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes iv-overlay-modal-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes iv-overlay-modal-leave {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.97);
+  }
+}
+
+@keyframes iv-overlay-scale-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes iv-overlay-scale-leave {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes iv-overlay-drawer-left-enter {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iv-overlay-drawer-left-leave {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes iv-overlay-drawer-right-enter {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iv-overlay-drawer-right-leave {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes iv-overlay-drawer-top-enter {
+  from {
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iv-overlay-drawer-top-leave {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+@keyframes iv-overlay-drawer-bottom-enter {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iv-overlay-drawer-bottom-leave {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 100%, 0);
+  }
+}

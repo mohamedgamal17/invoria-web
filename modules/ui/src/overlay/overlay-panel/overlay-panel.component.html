@@ -1,0 +1,49 @@
+<iv-overlay
+  [(open)]="open"
+  mode="anchored"
+  [anchor]="effectiveAnchor()"
+  [placement]="placement()"
+  [offset]="offset()"
+  [closeOnOutsideClick]="closeOnOutsideClick()"
+  [closeOnEscape]="closeOnEscape()"
+  [matchAnchorWidth]="matchAnchorWidth()"
+  [ariaLabel]="effectiveAriaLabel()"
+  [styleClass]="computedPanelClass()"
+  (opened)="opened.emit()"
+  (closed)="onOverlayClosed($event)"
+>
+  @if (header() || showCloseIcon()) {
+    <div class="iv-overlay-panel-header">
+      <div class="iv-overlay-panel-title">
+        @if (header()) {
+          <span>{{ header() }}</span>
+        }
+        <ng-content select="[header]" />
+      </div>
+      @if (showCloseIcon()) {
+        <button
+          type="button"
+          class="iv-overlay-panel-close"
+          [attr.aria-label]="closeAriaLabel()"
+          (click)="hide()"
+        >
+          <lucide-icon [img]="closeIcon" [size]="16" aria-hidden="true" />
+        </button>
+      }
+    </div>
+  } @else {
+    <div class="iv-overlay-panel-header iv-overlay-panel-header--slot-only">
+      <div class="iv-overlay-panel-title">
+        <ng-content select="[header]" />
+      </div>
+    </div>
+  }
+
+  <div [class]="computedContentClass()">
+    <ng-content />
+  </div>
+
+  <div class="iv-overlay-panel-footer">
+    <ng-content select="[footer]" />
+  </div>
+</iv-overlay>

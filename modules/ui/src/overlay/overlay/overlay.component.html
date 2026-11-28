@@ -1,0 +1,24 @@
+@if (open() || isClosing()) {
+  <div #overlayRoot [class]="rootClasses()" [attr.data-state]="isClosing() ? 'closing' : 'open'">
+    @if (effectiveBackdrop()) {
+      <div [class]="backdropClasses()" aria-hidden="true" (click)="onBackdropClick()"></div>
+    }
+
+    <div
+      #overlayPanel
+      [id]="panelId() || null"
+      [class]="panelClasses()"
+      [attr.role]="effectiveRole()"
+      [attr.aria-label]="ariaLabel() || null"
+      [attr.aria-modal]="effectiveAriaModal() ? 'true' : null"
+      [attr.data-mode]="mode()"
+      [attr.data-placement]="resolvedPlacement()"
+      [style.top.px]="mode() === 'anchored' ? anchoredTop() : null"
+      [style.left.px]="mode() === 'anchored' ? anchoredLeft() : null"
+      [style.width.px]="anchoredWidth()"
+      tabindex="-1"
+    >
+      <ng-content />
+    </div>
+  </div>
+}

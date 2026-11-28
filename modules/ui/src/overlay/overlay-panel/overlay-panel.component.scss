@@ -1,0 +1,56 @@
+@use './overlay-panel.tokens' as *;
+
+:host {
+  display: contents;
+}
+
+.iv-overlay-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--iv-overlay-panel-header-gap);
+  margin-bottom: var(--iv-space-3);
+  padding-bottom: var(--iv-space-2);
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-color-border);
+
+  &--slot-only:has(.iv-overlay-panel-title:empty) {
+    display: none;
+  }
+}
+
+.iv-overlay-panel-title {
+  font-size: var(--iv-font-size-sm);
+  font-weight: 600;
+  color: var(--iv-color-foreground);
+}
+
+.iv-overlay-panel-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--iv-overlay-panel-close-size);
+  height: var(--iv-overlay-panel-close-size);
+  border-radius: var(--iv-radius-md);
+  border: none;
+  background: transparent;
+  color: var(--iv-overlay-panel-close-color);
+  cursor: pointer;
+  transition:
+    background-color var(--iv-duration-fast) var(--iv-ease-standard),
+    color var(--iv-duration-fast) var(--iv-ease-standard);
+
+  &:hover {
+    background-color: var(--iv-overlay-panel-close-hover-bg);
+    color: var(--iv-overlay-panel-close-hover-color);
+  }
+}
+
+.iv-overlay-panel-footer {
+  margin-top: var(--iv-space-3);
+  padding-top: var(--iv-space-2);
+  border-top: var(--iv-border-width-thin) solid var(--iv-color-border);
+
+  &:empty {
+    display: none;
+  }
+}
