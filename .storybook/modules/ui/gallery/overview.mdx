@@ -13,6 +13,7 @@ import * as KpiCard from '../../../../modules/ui/src/ui/kpi-card/kpi-card.compon
 import * as Label from '../../../../modules/ui/src/forms/label/label.component.stories';
 import * as ListSkeleton from '../../../../modules/ui/src/ui/list-skeleton/list-skeleton.component.stories';
 import * as NameFilterPanel from '../../../../modules/ui/src/ui/name-filter-panel/name-filter-panel.component.stories';
+import * as NumberInput from '../../../../modules/ui/src/forms/inputs/number-input/number-input.component.stories';
 import * as PageHeader from '../../../../modules/ui/src/ui/page-header/page-header.component.stories';
 import * as ReportPeriodFilterPanel from '../../../../modules/ui/src/ui/report-period-filter-panel/report-period-filter-panel.component.stories';
 import * as SettlementsTab from '../../../../modules/ui/src/ui/settlements-tab/settlements-tab.component.stories';
@@ -86,6 +87,10 @@ Isolated view of every presentational component in the `Ui` module. Each card sh
     <Story of={NameFilterPanel.DefaultEmpty} meta={NameFilterPanel} />
   </div>
   <div className="sb-gallery-card">
+    <div className="sb-gallery-title">Number Input</div>
+    <Story of={NumberInput.Default} meta={NumberInput} />
+  </div>
+  <div className="sb-gallery-card">
     <div className="sb-gallery-title">Page Header</div>
     <Story of={PageHeader.Default} meta={PageHeader} />
   </div>
@@ -112,4 +117,4 @@ Isolated view of every presentational component in the `Ui` module. Each card sh
 </div>
 
 
-<p className="sb-hint">Total components rendered: 20.</p>
+<p className="sb-hint">Total components rendered: 21.</p>

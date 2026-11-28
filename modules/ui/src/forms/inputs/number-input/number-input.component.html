@@ -1,0 +1,84 @@
+<div [class]="containerClasses()">
+  @if (showStartIcon()) {
+    @if (icon(); as iconData) {
+      <lucide-icon [img]="iconData" [size]="iconSize()" class="iv-input__icon" aria-hidden="true" />
+    }
+  }
+  @if (showStartSpinner()) {
+    <lucide-icon
+      [img]="loaderIcon"
+      [size]="iconSize()"
+      class="iv-input__spinner"
+      aria-hidden="true"
+    />
+  }
+
+  @if (prefix()) {
+    <span class="iv-input__prefix">{{ prefix() }}</span>
+  }
+
+  <input
+    class="iv-input__field"
+    type="text"
+    role="spinbutton"
+    [attr.id]="inputId() || null"
+    [attr.name]="name() || null"
+    [attr.inputmode]="inputModeAttr()"
+    [attr.autocomplete]="autocomplete() || null"
+    [attr.placeholder]="placeholder()"
+    [attr.aria-label]="ariaLabel() || null"
+    [attr.aria-valuemin]="min()"
+    [attr.aria-valuemax]="max()"
+    [attr.aria-valuenow]="value()"
+    [attr.aria-invalid]="valid() === false ? 'true' : null"
+    [attr.aria-busy]="loading() ? 'true' : null"
+    [value]="displayText()"
+    [disabled]="isDisabled()"
+    [readOnly]="readonly()"
+    (input)="onNativeInput($event)"
+    (keydown)="onKeyDown($event)"
+    (focus)="handleFocus($event)"
+    (blur)="onNativeBlur($event)"
+  />
+
+  @if (showClearButton()) {
+    <button type="button" class="iv-input__clear" aria-label="Clear input" (click)="onClearClick()">
+      <lucide-icon [img]="clearIcon" [size]="iconSize()" aria-hidden="true" />
+    </button>
+  }
+
+  @if (suffix()) {
+    <span class="iv-input__suffix">{{ suffix() }}</span>
+  }
+
+  @if (showEndSpinner()) {
+    <lucide-icon
+      [img]="loaderIcon"
+      [size]="iconSize()"
+      class="iv-input__spinner"
+      aria-hidden="true"
+    />
+  }
+
+  @if (showValidIcon()) {
+    <lucide-icon
+      [img]="validIcon"
+      [size]="iconSize()"
+      class="iv-input__status-icon iv-input__status-icon--valid"
+      aria-hidden="true"
+    />
+  } @else if (showInvalidIcon()) {
+    <lucide-icon
+      [img]="invalidIcon"
+      [size]="iconSize()"
+      class="iv-input__status-icon iv-input__status-icon--invalid"
+      aria-hidden="true"
+    />
+  }
+
+  @if (showEndIcon()) {
+    @if (icon(); as iconData) {
+      <lucide-icon [img]="iconData" [size]="iconSize()" class="iv-input__icon" aria-hidden="true" />
+    }
+  }
+</div>

@@ -4,10 +4,12 @@ export {
   IvBaseInputDirective,
   IvFloatLabelComponent,
   IvLabelComponent,
+  IvNumberInputComponent,
   IvTextInputComponent,
   type IvFloatLabelVariant,
   type IvInputIconPosition,
   type IvInputSize,
+  type IvNumberInputMode,
   type IvTextInputType,
 } from './forms';
 export { AutosearchComponent } from './ui/autosearch/autosearch.component';
