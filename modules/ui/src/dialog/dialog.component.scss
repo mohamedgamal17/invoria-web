@@ -1,0 +1,243 @@
+@use './dialog.tokens' as *;
+
+:host {
+  display: contents;
+}
+
+.iv-overlay-panel.iv-overlay-panel--modal.iv-dialog-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--iv-dialog-max-width);
+  max-height: var(--iv-dialog-max-height);
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  border-radius: 0;
+
+  /* Size presets */
+  &.iv-dialog-panel--size-xs {
+    width: min(var(--iv-dialog-width-xs), var(--iv-dialog-max-width));
+  }
+
+  &.iv-dialog-panel--size-sm {
+    width: min(var(--iv-dialog-width-sm), var(--iv-dialog-max-width));
+  }
+
+  &.iv-dialog-panel--size-md {
+    width: min(var(--iv-dialog-width-md), var(--iv-dialog-max-width));
+  }
+
+  &.iv-dialog-panel--size-lg {
+    width: min(var(--iv-dialog-width-lg), var(--iv-dialog-max-width));
+  }
+
+  &.iv-dialog-panel--size-xl {
+    width: min(var(--iv-dialog-width-xl), var(--iv-dialog-max-width));
+  }
+
+  &.iv-dialog-panel--resized {
+    width: auto;
+    max-width: none;
+    max-height: none;
+  }
+
+  /* Position presets inside .iv-overlay-root--modal flex container */
+  &.iv-dialog-panel--pos-center {
+    align-self: center;
+  }
+
+  &.iv-dialog-panel--pos-top {
+    align-self: flex-start;
+  }
+
+  &.iv-dialog-panel--pos-bottom {
+    align-self: flex-end;
+  }
+
+  &.iv-dialog-panel--pos-left {
+    align-self: center;
+    margin-right: auto;
+  }
+
+  &.iv-dialog-panel--pos-right {
+    align-self: center;
+    margin-left: auto;
+  }
+
+  &.iv-dialog-panel--pos-top-left {
+    align-self: flex-start;
+    margin-right: auto;
+  }
+
+  &.iv-dialog-panel--pos-top-right {
+    align-self: flex-start;
+    margin-left: auto;
+  }
+
+  &.iv-dialog-panel--pos-bottom-left {
+    align-self: flex-end;
+    margin-right: auto;
+  }
+
+  &.iv-dialog-panel--pos-bottom-right {
+    align-self: flex-end;
+    margin-left: auto;
+  }
+}
+
+.iv-dialog-surface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  max-width: var(--iv-dialog-max-width);
+  max-height: var(--iv-dialog-max-height);
+  min-width: var(--iv-dialog-min-width);
+  min-height: var(--iv-dialog-min-height);
+
+  > iv-card {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+}
+
+.iv-dialog-surface .iv-card.iv-dialog-card {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-height: inherit;
+  gap: 0;
+  overflow: hidden;
+  border: var(--iv-border-width-thin) solid var(--iv-color-border);
+  box-sizing: border-box;
+}
+
+.iv-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--iv-space-3);
+  padding: var(--iv-dialog-header-padding);
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-color-border);
+  flex-shrink: 0;
+
+  &--draggable {
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+  }
+
+  &--slot-only:has(.iv-dialog-header-content:empty) {
+    display: none;
+  }
+}
+
+.iv-dialog-surface--dragging .iv-dialog-header--draggable {
+  cursor: grabbing;
+}
+
+.iv-dialog-header-content {
+  display: flex;
+  align-items: center;
+  gap: var(--iv-space-2);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.iv-dialog-title {
+  margin: 0;
+  font-size: var(--iv-font-size-lg);
+  font-weight: 600;
+  color: var(--iv-color-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iv-dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--iv-dialog-close-size);
+  height: var(--iv-dialog-close-size);
+  border-radius: var(--iv-radius-md);
+  border: none;
+  background: transparent;
+  color: var(--iv-dialog-close-color);
+  cursor: pointer;
+  transition:
+    background-color var(--iv-duration-fast) var(--iv-ease-standard),
+    color var(--iv-duration-fast) var(--iv-ease-standard);
+
+  &:hover {
+    background-color: var(--iv-dialog-close-hover-bg);
+    color: var(--iv-dialog-close-hover-color);
+  }
+
+  &:focus-visible {
+    outline: var(--iv-focus-ring-width) solid var(--iv-color-focus-ring);
+    outline-offset: 1px;
+  }
+}
+
+.iv-dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--iv-dialog-body-padding);
+}
+
+.iv-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--iv-space-2);
+  padding: var(--iv-dialog-footer-padding);
+  border-top: var(--iv-border-width-thin) solid var(--iv-color-border);
+  flex-shrink: 0;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.iv-dialog-resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--iv-dialog-resize-handle-size);
+  height: var(--iv-dialog-resize-handle-size);
+  cursor: nwse-resize;
+  touch-action: none;
+  z-index: 1;
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--iv-dialog-resize-grip-color);
+    border-bottom: 2px solid var(--iv-dialog-resize-grip-color);
+    border-bottom-right-radius: 2px;
+    opacity: 0.65;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
+}

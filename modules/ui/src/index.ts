@@ -32,6 +32,12 @@ export {
 } from './ui/confirm-dialog/confirm-dialog.service';
 export { DetailsSkeletonComponent } from './ui/details-skeleton/details-skeleton.component';
 export { DetailsToolbarComponent } from './ui/details-toolbar/details-toolbar.component';
+export {
+  IvDialogComponent,
+  type IvDialogCloseReason,
+  type IvDialogPosition,
+  type IvDialogSize,
+} from './dialog';
 export { EmptyStateComponent } from './ui/empty-state/empty-state.component';
 export { ErrorCardComponent } from './ui/error-card/error-card.component';
 export { FinancialObligationListComponent } from './ui/financial-obligation-list/financial-obligation-list.component';

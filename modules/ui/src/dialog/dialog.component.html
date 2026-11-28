@@ -1,0 +1,75 @@
+<iv-overlay
+  [(open)]="visible"
+  mode="modal"
+  [closeOnEscape]="effectiveCloseOnEscape()"
+  [closeOnOutsideClick]="effectiveCloseOnOutsideClick()"
+  [ariaLabel]="effectiveAriaLabel()"
+  [styleClass]="computedPanelClass()"
+  (opened)="opened.emit()"
+  (closed)="onOverlayClosed($event)"
+>
+  <div
+    #dialogSurface
+    class="iv-dialog-surface"
+    [class.iv-dialog-surface--dragging]="isDragging()"
+    [class.iv-dialog-surface--resizing]="isResizing()"
+    [style.transform]="surfaceTransform()"
+    [style.width.px]="resizedWidth()"
+    [style.height.px]="resizedHeight()"
+  >
+    <iv-card variant="elevated" [size]="size()" padding="none" styleClass="iv-dialog-card">
+      @if (header() || closable()) {
+        <div
+          ivCardHeader
+          class="iv-dialog-header"
+          [class.iv-dialog-header--draggable]="draggable()"
+          (pointerdown)="onDragStart($event)"
+        >
+          <div class="iv-dialog-header-content">
+            @if (header()) {
+              <h2 class="iv-dialog-title">{{ header() }}</h2>
+            }
+            <ng-content select="[ivDialogHeader]" />
+          </div>
+          @if (closable()) {
+            <button
+              type="button"
+              class="iv-dialog-close"
+              [attr.aria-label]="closeAriaLabel()"
+              (click)="close()"
+            >
+              <lucide-icon [img]="closeIcon" [size]="16" aria-hidden="true" />
+            </button>
+          }
+        </div>
+      } @else {
+        <div
+          ivCardHeader
+          class="iv-dialog-header iv-dialog-header--slot-only"
+          [class.iv-dialog-header--draggable]="draggable()"
+          (pointerdown)="onDragStart($event)"
+        >
+          <div class="iv-dialog-header-content">
+            <ng-content select="[ivDialogHeader]" />
+          </div>
+        </div>
+      }
+
+      <div class="iv-dialog-body">
+        <ng-content />
+      </div>
+
+      <div ivCardFooter class="iv-dialog-footer">
+        <ng-content select="[ivDialogFooter]" />
+      </div>
+    </iv-card>
+
+    @if (resizable()) {
+      <div
+        class="iv-dialog-resize-handle"
+        aria-hidden="true"
+        (pointerdown)="onResizeStart($event)"
+      ></div>
+    }
+  </div>
+</iv-overlay>

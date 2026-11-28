@@ -1,0 +1,27 @@
+/* Dialog component custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to :host and .iv-dialog-panel so tokens cascade when portaled to document.body. */
+
+:host,
+.iv-dialog-panel {
+  --iv-dialog-width-xs: 24rem;
+  --iv-dialog-width-sm: 30rem;
+  --iv-dialog-width-md: 36rem;
+  --iv-dialog-width-lg: 48rem;
+  --iv-dialog-width-xl: 64rem;
+
+  --iv-dialog-max-width: calc(100vw - 2rem);
+  --iv-dialog-max-height: calc(100vh - 2rem);
+  --iv-dialog-min-width: 17.5rem;
+  --iv-dialog-min-height: 10rem;
+
+  --iv-dialog-header-padding: var(--iv-space-3) var(--iv-space-4);
+  --iv-dialog-body-padding: var(--iv-space-4);
+  --iv-dialog-footer-padding: var(--iv-space-3) var(--iv-space-4);
+
+  --iv-dialog-close-size: var(--iv-size-7);
+  --iv-dialog-close-color: var(--iv-color-muted-foreground);
+  --iv-dialog-close-hover-bg: var(--iv-color-secondary-subtle);
+  --iv-dialog-close-hover-color: var(--iv-color-foreground);
+  --iv-dialog-resize-handle-size: 1rem;
+  --iv-dialog-resize-grip-color: var(--iv-color-muted-foreground);
+}
