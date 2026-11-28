@@ -18,6 +18,7 @@ import * as ReportPeriodFilterPanel from '../../../../modules/ui/src/ui/report-p
 import * as SettlementsTab from '../../../../modules/ui/src/ui/settlements-tab/settlements-tab.component.stories';
 import * as StatusSteps from '../../../../modules/ui/src/ui/status-steps/status-steps.component.stories';
 import * as SurfaceCard from '../../../../modules/ui/src/ui/surface-card/surface-card.component.stories';
+import * as TextInput from '../../../../modules/ui/src/forms/inputs/text-input/text-input.component.stories';
 
 <Meta title="Gallery/Overview" />
 
@@ -104,7 +105,11 @@ Isolated view of every presentational component in the `Ui` module. Each card sh
     <div className="sb-gallery-title">Surface Card</div>
     <Story of={SurfaceCard.Default} meta={SurfaceCard} />
   </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-title">Text Input</div>
+    <Story of={TextInput.Default} meta={TextInput} />
+  </div>
 </div>
 
 
-<p className="sb-hint">Total components rendered: 19.</p>
+<p className="sb-hint">Total components rendered: 20.</p>

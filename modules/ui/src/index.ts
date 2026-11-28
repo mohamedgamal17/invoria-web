@@ -1,5 +1,15 @@
 export { IV_ICON_SIZES, type IvIcon, type IvIconPosition, type IvSize } from './common';
-export { IvFloatLabelComponent, IvLabelComponent, type IvFloatLabelVariant } from './forms';
+export {
+  IV_INPUT_ICON_SIZES,
+  IvBaseInputDirective,
+  IvFloatLabelComponent,
+  IvLabelComponent,
+  IvTextInputComponent,
+  type IvFloatLabelVariant,
+  type IvInputIconPosition,
+  type IvInputSize,
+  type IvTextInputType,
+} from './forms';
 export { AutosearchComponent } from './ui/autosearch/autosearch.component';
 export {
   IvButtonComponent,

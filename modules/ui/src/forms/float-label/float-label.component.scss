@@ -139,6 +139,10 @@
 
   /* Variant: in — floats inside the top of the input */
   &.iv-float-label--in {
+    .iv-input {
+      height: auto;
+    }
+
     input,
     textarea,
     .p-inputtext {

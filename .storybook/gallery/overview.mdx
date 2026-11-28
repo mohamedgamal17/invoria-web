@@ -18,6 +18,7 @@ import * as ReportPeriodFilterPanel from '../../modules/ui/src/ui/report-period-
 import * as SettlementsTab from '../../modules/ui/src/ui/settlements-tab/settlements-tab.component.stories';
 import * as StatusSteps from '../../modules/ui/src/ui/status-steps/status-steps.component.stories';
 import * as SurfaceCard from '../../modules/ui/src/ui/surface-card/surface-card.component.stories';
+import * as TextInput from '../../modules/ui/src/forms/inputs/text-input/text-input.component.stories';
 import * as ProductDetailsInfoPanel from '../../modules/catalog/src/components/product-details-info-panel/product-details-info-panel.component.stories';
 import * as ProductDetailsOrdersPanel from '../../modules/catalog/src/components/product-details-orders-panel/product-details-orders-panel.component.stories';
 import * as ProductHeader from '../../modules/catalog/src/components/product-header/product-header.component.stories';
@@ -159,6 +160,10 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   <div className="sb-gallery-card">
     <div className="sb-gallery-title">Surface Card</div>
     <Story of={SurfaceCard.Default} meta={SurfaceCard} />
+  </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-title">Text Input</div>
+    <Story of={TextInput.Default} meta={TextInput} />
   </div>
 </div>
 
@@ -409,4 +414,4 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
 </div>
 
 
-<p className="sb-hint">Total components rendered: 73.</p>
+<p className="sb-hint">Total components rendered: 74.</p>

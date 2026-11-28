@@ -1,0 +1,76 @@
+/* Input component custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to :host so every iv-text-input / iv-number-input instance inherits and can override them. */
+
+:host {
+  /* Size scale */
+  --iv-input-height-xs: var(--iv-size-7);
+  --iv-input-px-xs: var(--iv-space-2-5);
+  --iv-input-font-xs: var(--iv-font-size-xs);
+  --iv-input-gap-xs: var(--iv-space-1-5);
+  --iv-input-radius-xs: var(--iv-radius-sm);
+
+  --iv-input-height-sm: var(--iv-size-8);
+  --iv-input-px-sm: var(--iv-space-3);
+  --iv-input-font-sm: var(--iv-font-size-sm);
+  --iv-input-gap-sm: var(--iv-space-1-5);
+  --iv-input-radius-sm: var(--iv-radius-sm);
+
+  --iv-input-height-md: var(--iv-size-9-5);
+  --iv-input-px-md: var(--iv-space-3);
+  --iv-input-font-md: var(--iv-font-size-md);
+  --iv-input-gap-md: var(--iv-space-2);
+  --iv-input-radius-md: var(--iv-radius-md);
+
+  --iv-input-height-lg: var(--iv-size-11);
+  --iv-input-px-lg: var(--iv-space-4);
+  --iv-input-font-lg: var(--iv-font-size-lg);
+  --iv-input-gap-lg: var(--iv-space-2);
+  --iv-input-radius-lg: var(--iv-radius-md);
+
+  --iv-input-height-xl: var(--iv-size-12-5);
+  --iv-input-px-xl: var(--iv-space-4-5);
+  --iv-input-font-xl: var(--iv-font-size-xl);
+  --iv-input-gap-xl: var(--iv-space-2-5);
+  --iv-input-radius-xl: var(--iv-radius-lg);
+
+  /* Surface, elevation, typography & borders */
+  --iv-input-bg: var(--iv-color-surface);
+  --iv-input-bg-hover: color-mix(in srgb, var(--iv-color-surface) 97%, var(--iv-color-foreground));
+  --iv-input-readonly-bg: var(--iv-color-secondary-subtle);
+  --iv-input-bg-disabled: var(--iv-color-secondary-subtle);
+  --iv-input-shadow: 0 1px 2px 0 color-mix(in srgb, var(--iv-color-foreground) 4%, transparent);
+  --iv-input-fg: var(--iv-color-foreground);
+  --iv-input-placeholder: color-mix(in srgb, var(--iv-color-muted-foreground) 70%, transparent);
+  --iv-input-border: var(--iv-color-border);
+  --iv-input-border-hover: color-mix(
+    in srgb,
+    var(--iv-color-border) 55%,
+    var(--iv-color-foreground)
+  );
+  --iv-input-border-focus: var(--iv-color-primary);
+  --iv-input-border-width: var(--iv-border-width-thin);
+
+  /* Validation & focus states */
+  --iv-input-focus-ring-width: var(--iv-focus-ring-width);
+  --iv-input-focus-ring: color-mix(in srgb, var(--iv-color-primary) 18%, transparent);
+  --iv-input-valid-border: var(--iv-color-success);
+  --iv-input-valid-focus-ring: color-mix(in srgb, var(--iv-color-success) 18%, transparent);
+  --iv-input-valid-icon-color: var(--iv-color-success);
+  --iv-input-invalid-border: var(--iv-color-danger);
+  --iv-input-invalid-focus-ring: color-mix(in srgb, var(--iv-color-danger) 18%, transparent);
+  --iv-input-invalid-icon-color: var(--iv-color-danger);
+
+  /* Adornments & controls */
+  --iv-input-icon-color: var(--iv-color-muted-foreground);
+  --iv-input-icon-focus-color: var(--iv-color-primary);
+  --iv-input-affix-color: var(--iv-color-muted-foreground);
+  --iv-input-clear-color: var(--iv-color-muted-foreground);
+  --iv-input-clear-hover-color: var(--iv-color-foreground);
+  --iv-input-clear-hover-bg: var(--iv-color-secondary-subtle);
+
+  /* Motion & state opacity */
+  --iv-input-transition-duration: var(--iv-duration-fast);
+  --iv-input-transition-ease: var(--iv-ease-standard);
+  --iv-input-disabled-opacity: var(--iv-opacity-disabled);
+  --iv-input-loading-opacity: var(--iv-opacity-loading);
+}
