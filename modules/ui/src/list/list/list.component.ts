@@ -16,7 +16,7 @@ import type { IvListDirection, IvListGap } from './list.types';
 })
 export class IvListComponent {
   direction = input<IvListDirection>('vertical');
-  gap = input<IvListGap>('none');
+  gap = input<IvListGap>('sm');
   divide = input<boolean>(false);
   variant = input<IvListItemVariant | null>(null);
   styleClass = input<string>('');

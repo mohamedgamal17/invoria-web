@@ -70,6 +70,14 @@ describe('IvListComponent', () => {
     expect(listElement?.classList.contains('iv-list--divide')).toBe(true);
   });
 
+  it('defaults to gap-sm when gap is not provided', () => {
+    const directFixture = TestBed.createComponent(IvListComponent);
+    directFixture.detectChanges();
+
+    const listElement = (directFixture.nativeElement as HTMLElement).querySelector('.iv-list');
+    expect(listElement?.classList.contains('iv-list--gap-sm')).toBe(true);
+  });
+
   it('omits aria-label when empty and ignores whitespace-only styleClass', () => {
     hostComponent.ariaLabel.set('');
     hostComponent.styleClass.set('   ');

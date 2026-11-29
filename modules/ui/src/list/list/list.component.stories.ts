@@ -26,7 +26,7 @@ const meta: Meta<IvListComponent> = {
   },
   args: {
     direction: 'vertical',
-    gap: 'xs',
+    gap: 'sm',
     divide: false,
     variant: 'default',
     ariaLabel: 'Navigation',
@@ -120,7 +120,7 @@ export const PillVariant: Story = {
 export const DividedVertical: Story = {
   args: {
     direction: 'vertical',
-    gap: 'none',
+    gap: 'sm',
     divide: true,
     variant: 'default',
   },
@@ -149,7 +149,7 @@ export const DividedVertical: Story = {
 export const DividedHorizontal: Story = {
   args: {
     direction: 'horizontal',
-    gap: 'none',
+    gap: 'sm',
     divide: true,
     variant: 'default',
   },
