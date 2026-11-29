@@ -1,9 +1,11 @@
 import { Meta, Story } from '@storybook/addon-docs/blocks';
 import * as Autosearch from '../../../../modules/ui/src/ui/autosearch/autosearch.component.stories';
 import * as Button from '../../../../modules/ui/src/button/button.component.stories';
+import * as Card from '../../../../modules/ui/src/card/card.component.stories';
 import * as ChartCard from '../../../../modules/ui/src/ui/chart-card/chart-card.component.stories';
 import * as DetailsSkeleton from '../../../../modules/ui/src/ui/details-skeleton/details-skeleton.component.stories';
 import * as DetailsToolbar from '../../../../modules/ui/src/ui/details-toolbar/details-toolbar.component.stories';
+import * as Dialog from '../../../../modules/ui/src/dialog/dialog.component.stories';
 import * as EmptyState from '../../../../modules/ui/src/ui/empty-state/empty-state.component.stories';
 import * as ErrorCard from '../../../../modules/ui/src/ui/error-card/error-card.component.stories';
 import * as FinancialObligationList from '../../../../modules/ui/src/ui/financial-obligation-list/financial-obligation-list.component.stories';
@@ -21,6 +23,7 @@ import * as Overlay from '../../../../modules/ui/src/overlay/overlay/overlay.com
 import * as OverlayPanel from '../../../../modules/ui/src/overlay/overlay-panel/overlay-panel.component.stories';
 import * as PageHeader from '../../../../modules/ui/src/ui/page-header/page-header.component.stories';
 import * as ReportPeriodFilterPanel from '../../../../modules/ui/src/ui/report-period-filter-panel/report-period-filter-panel.component.stories';
+import * as Select from '../../../../modules/ui/src/forms/select/select.component.stories';
 import * as SettlementsTab from '../../../../modules/ui/src/ui/settlements-tab/settlements-tab.component.stories';
 import * as StatusSteps from '../../../../modules/ui/src/ui/status-steps/status-steps.component.stories';
 import * as SurfaceCard from '../../../../modules/ui/src/ui/surface-card/surface-card.component.stories';
@@ -44,6 +47,10 @@ Isolated view of every presentational component in the `Ui` module. Each card sh
     <Story of={Button.Default} meta={Button} />
   </div>
   <div className="sb-gallery-card">
+    <div className="sb-gallery-title">Card</div>
+    <Story of={Card.Default} meta={Card} />
+  </div>
+  <div className="sb-gallery-card">
     <div className="sb-gallery-title">Chart Card</div>
     <Story of={ChartCard.WithData} meta={ChartCard} />
   </div>
@@ -54,6 +61,10 @@ Isolated view of every presentational component in the `Ui` module. Each card sh
   <div className="sb-gallery-card">
     <div className="sb-gallery-title">Details Toolbar</div>
     <Story of={DetailsToolbar.WithTitleAndDescription} meta={DetailsToolbar} />
+  </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-title">Dialog</div>
+    <Story of={Dialog.Default} meta={Dialog} />
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-title">Empty State</div>
@@ -124,6 +135,10 @@ Isolated view of every presentational component in the `Ui` module. Each card sh
     <Story of={ReportPeriodFilterPanel.DailyPeriod} meta={ReportPeriodFilterPanel} />
   </div>
   <div className="sb-gallery-card">
+    <div className="sb-gallery-title">Select</div>
+    <Story of={Select.Default} meta={Select} />
+  </div>
+  <div className="sb-gallery-card">
     <div className="sb-gallery-title">Settlements Tab</div>
     <Story of={SettlementsTab.WithSettlements} meta={SettlementsTab} />
   </div>
@@ -142,4 +157,4 @@ Isolated view of every presentational component in the `Ui` module. Each card sh
 </div>
 
 
-<p className="sb-hint">Total components rendered: 26.</p>
+<p className="sb-hint">Total components rendered: 29.</p>
