@@ -69,6 +69,14 @@
     padding: var(--iv-overlay-panel-padding);
     animation: iv-overlay-scale-enter var(--iv-overlay-transition-duration)
       var(--iv-overlay-transition-ease) both;
+
+    &[data-placement^='top'] {
+      transform-origin: bottom center;
+    }
+
+    &[data-placement^='bottom'] {
+      transform-origin: top center;
+    }
   }
 
   &--modal {

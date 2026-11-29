@@ -437,4 +437,48 @@ describe('IvOverlayComponent', () => {
 
     nestedFixture.destroy();
   });
+
+  it('uses untransformed offsetHeight when computing upward anchored position', () => {
+    const anchorElement = host.triggerElement()?.nativeElement;
+    expect(anchorElement).toBeTruthy();
+
+    vi.spyOn(anchorElement!, 'getBoundingClientRect').mockReturnValue({
+      top: 400,
+      left: 50,
+      right: 250,
+      bottom: 436,
+      width: 200,
+      height: 36,
+      x: 50,
+      y: 400,
+      toJSON: () => ({}),
+    });
+
+    host.mode.set('anchored');
+    host.placement.set('top-start');
+    host.isOpen.set(true);
+    fixture.detectChanges();
+
+    const panel = document.body.querySelector('.iv-overlay-panel') as HTMLElement;
+    Object.defineProperty(panel, 'offsetHeight', { configurable: true, value: 200 });
+    Object.defineProperty(panel, 'offsetWidth', { configurable: true, value: 200 });
+    vi.spyOn(panel, 'getBoundingClientRect').mockReturnValue({
+      top: 0,
+      left: 0,
+      right: 194,
+      bottom: 194,
+      width: 194,
+      height: 194,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+
+    window.dispatchEvent(new Event('resize'));
+    vi.runAllTimers();
+    fixture.detectChanges();
+
+    // anchor top (400) - offsetHeight (200) - default offset (8) = 192
+    expect(panel.style.top).toBe('192px');
+  });
 });

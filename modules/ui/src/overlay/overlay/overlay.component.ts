@@ -436,8 +436,8 @@ export class IvOverlayComponent {
     }
 
     const panelRect = panelElement.getBoundingClientRect();
-    const panelWidth = panelRect.width || panelElement.offsetWidth;
-    const panelHeight = panelRect.height || panelElement.offsetHeight;
+    const panelWidth = panelElement.offsetWidth || panelRect.width;
+    const panelHeight = panelElement.offsetHeight || panelRect.height;
     const windowRef = this.documentRef.defaultView;
     const viewportWidth = windowRef?.innerWidth ?? this.documentRef.documentElement.clientWidth;
     const viewportHeight = windowRef?.innerHeight ?? this.documentRef.documentElement.clientHeight;
