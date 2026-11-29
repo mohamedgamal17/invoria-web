@@ -1,0 +1,249 @@
+<div
+  #triggerRef
+  [class]="triggerClasses()"
+  role="combobox"
+  [attr.id]="inputId() || null"
+  [attr.tabindex]="isDisabled() ? -1 : 0"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-expanded]="open()"
+  aria-haspopup="listbox"
+  [attr.aria-controls]="open() ? listboxId : null"
+  [attr.aria-disabled]="isDisabled() ? 'true' : null"
+  [attr.aria-invalid]="valid() === false ? 'true' : null"
+  [attr.aria-busy]="loading() ? 'true' : null"
+  (click)="onTriggerClick()"
+  (keydown)="onTriggerKeyDown($event)"
+  (focus)="handleFocus($event)"
+  (blur)="handleBlur($event)"
+>
+  @if (icon(); as iconData) {
+    <lucide-icon [img]="iconData" [size]="iconSize()" class="iv-select__icon" aria-hidden="true" />
+  }
+
+  <div #valuesContainerRef class="iv-select__values">
+    @if (!hasValue() || selectedOptions().length === 0) {
+      <span class="iv-select__placeholder">{{ placeholder() }}</span>
+    } @else if (effectiveSelectedValueTemplate(); as customValueTemplate) {
+      <ng-container
+        [ngTemplateOutlet]="customValueTemplate"
+        [ngTemplateOutletContext]="{
+          $implicit: value(),
+          selectedOptions: selectedOptions(),
+        }"
+      />
+    } @else if (multiple()) {
+      @if (showCountSummary()) {
+        @if (effectiveSelectedSummaryTemplate(); as customSummaryTemplate) {
+          <ng-container
+            [ngTemplateOutlet]="customSummaryTemplate"
+            [ngTemplateOutletContext]="{
+              $implicit: selectedOptions().length,
+              selectedOptions: selectedOptions(),
+            }"
+          />
+        } @else {
+          <span class="iv-select__summary">{{ summaryText() }}</span>
+        }
+      } @else {
+        @for (selectedOption of selectedOptions(); track selectedOption.value ?? $index) {
+          @if (effectiveSelectedItemTemplate(); as customItemTemplate) {
+            <ng-container
+              [ngTemplateOutlet]="customItemTemplate"
+              [ngTemplateOutletContext]="{
+                $implicit: selectedOption,
+                index: $index,
+                remove: removeSelectedOption.bind(this, selectedOption),
+              }"
+            />
+          } @else {
+            <span class="iv-select__chip">
+              <span class="iv-select__chip-label">{{ selectedOption.label }}</span>
+              @if (!isDisabled() && !readonly() && !loading() && !selectedOption.disabled) {
+                <button
+                  type="button"
+                  class="iv-select__chip-remove"
+                  [attr.aria-label]="'Remove ' + selectedOption.label"
+                  (click)="removeSelectedOption(selectedOption, $event)"
+                >
+                  <lucide-icon [img]="clearIcon" [size]="12" aria-hidden="true" />
+                </button>
+              }
+            </span>
+          }
+        }
+      }
+    } @else {
+      <span class="iv-select__single-value">{{ selectedOptions()[0]?.label }}</span>
+    }
+  </div>
+
+  <div class="iv-select__adornments">
+    @if (showClearButton()) {
+      <button
+        type="button"
+        class="iv-select__clear"
+        aria-label="Clear selection"
+        (click)="onClearClick($event)"
+      >
+        <lucide-icon [img]="clearIcon" [size]="iconSize()" aria-hidden="true" />
+      </button>
+    }
+
+    @if (loading()) {
+      <lucide-icon
+        [img]="loaderIcon"
+        [size]="iconSize()"
+        class="iv-select__spinner"
+        aria-hidden="true"
+      />
+    }
+
+    @if (valid() === true) {
+      <lucide-icon
+        [img]="validIcon"
+        [size]="iconSize()"
+        class="iv-select__status-icon iv-select__status-icon--valid"
+        aria-hidden="true"
+      />
+    } @else if (valid() === false) {
+      <lucide-icon
+        [img]="invalidIcon"
+        [size]="iconSize()"
+        class="iv-select__status-icon iv-select__status-icon--invalid"
+        aria-hidden="true"
+      />
+    }
+
+    @if (effectiveDropdownIconTemplate(); as customDropdownIconTemplate) {
+      <span
+        class="iv-select__chevron"
+        [class.iv-select__chevron--rotatable]="shouldRotateDropdownIcon()"
+        aria-hidden="true"
+      >
+        <ng-container
+          [ngTemplateOutlet]="customDropdownIconTemplate"
+          [ngTemplateOutletContext]="{ open: open() }"
+        />
+      </span>
+    } @else {
+      <lucide-icon
+        [img]="effectiveDropdownIcon()"
+        [size]="iconSize()"
+        class="iv-select__chevron"
+        [class.iv-select__chevron--rotatable]="shouldRotateDropdownIcon()"
+        aria-hidden="true"
+      />
+    }
+  </div>
+</div>
+
+<iv-overlay-panel
+  #overlayPanelRef
+  [(open)]="open"
+  [anchor]="anchorElement()"
+  [placement]="placement()"
+  [offset]="offset()"
+  [matchAnchorWidth]="matchAnchorWidth()"
+  [ariaLabel]="ariaLabel() || placeholder()"
+  [styleClass]="computedPanelClass()"
+  contentStyleClass="iv-select-panel__content"
+  (opened)="onPanelOpened()"
+  (closed)="onPanelClosed($event)"
+>
+  <div
+    #listContainerRef
+    class="iv-select-panel__list-wrap"
+    [style.max-height]="maxPanelHeight()"
+    role="listbox"
+    [attr.id]="listboxId"
+    [attr.aria-multiselectable]="multiple() ? 'true' : null"
+  >
+    @if (options().length > 0) {
+      <iv-list direction="vertical" gap="xs" variant="default" styleClass="iv-select-panel__list">
+        @for (option of options(); track option.value ?? $index) {
+          @let selected = isSelected(option);
+          @let highlighted = highlightedIndex() === $index;
+          <div
+            data-iv-select-option
+            role="option"
+            [attr.aria-selected]="selected"
+            [attr.aria-disabled]="option.disabled ? 'true' : null"
+            [class.iv-select-panel__option--highlighted]="highlighted"
+          >
+            @if (effectiveOptionTemplate(); as customOptionTemplate) {
+              <div
+                class="iv-select-panel__custom-option"
+                [class.iv-select-panel__custom-option--disabled]="option.disabled"
+                (click)="onOptionClick(option, $index)"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="customOptionTemplate"
+                  [ngTemplateOutletContext]="{
+                    $implicit: option,
+                    index: $index,
+                    selected: selected,
+                    disabled: option.disabled ?? false,
+                    active: highlighted,
+                  }"
+                />
+              </div>
+            } @else {
+              <iv-list-item
+                [active]="!multiple() && selected"
+                [disabled]="option.disabled ?? false"
+                [ariaLabel]="option.ariaLabel ?? option.label"
+                styleClass="iv-select-panel__item"
+                (itemClick)="onOptionClick(option, $index)"
+              >
+                @if (multiple()) {
+                  <span
+                    class="iv-select__checkbox"
+                    [class.iv-select__checkbox--checked]="selected"
+                    aria-hidden="true"
+                  >
+                    @if (selected) {
+                      <lucide-icon [img]="checkIcon" [size]="12" />
+                    }
+                  </span>
+                }
+
+                @if (option.icon; as optionIcon) {
+                  <lucide-icon
+                    [img]="optionIcon"
+                    [size]="16"
+                    class="iv-select-panel__item-icon"
+                    aria-hidden="true"
+                  />
+                }
+
+                <span class="iv-select-panel__item-text">
+                  <span class="iv-select-panel__item-label">{{ option.label }}</span>
+                  @if (option.description) {
+                    <span class="iv-select-panel__item-description">{{ option.description }}</span>
+                  }
+                </span>
+
+                @if (!multiple() && selected) {
+                  <lucide-icon
+                    [img]="checkIcon"
+                    [size]="15"
+                    class="iv-select-panel__item-check"
+                    aria-hidden="true"
+                  />
+                }
+              </iv-list-item>
+            }
+          </div>
+        }
+      </iv-list>
+    } @else {
+      <div class="iv-select-panel__empty">
+        @if (effectiveEmptyTemplate(); as customEmptyTemplate) {
+          <ng-container [ngTemplateOutlet]="customEmptyTemplate" />
+        } @else {
+          <span>{{ emptyMessage() }}</span>
+        }
+      </div>
+    }
+  </div>
+</iv-overlay-panel>

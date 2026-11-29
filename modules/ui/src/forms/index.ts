@@ -10,3 +10,13 @@ export {
   type IvTextInputType,
 } from './inputs';
 export { IvLabelComponent } from './label';
+export {
+  IvSelectComponent,
+  type IvSelectChangeEvent,
+  type IvSelectOption,
+  type IvSelectOptionTemplateContext,
+  type IvSelectSelectedItemTemplateContext,
+  type IvSelectSize,
+  type IvSelectSummaryTemplateContext,
+  type IvSelectValueTemplateContext,
+} from './select';
