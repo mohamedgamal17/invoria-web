@@ -1,4 +1,15 @@
-export { IV_ICON_SIZES, type IvIcon, type IvIconPosition, type IvSize } from './common';
+export {
+  IV_ICON_SIZES,
+  IvBaseComponent,
+  IvBaseFormControl,
+  IvBaseInteractiveComponent,
+  IvBaseOverlayComponent,
+  type IvCloseReason,
+  type IvIcon,
+  type IvIconPosition,
+  type IvInteractiveEvents,
+  type IvSize,
+} from './common';
 export {
   IV_INPUT_ICON_SIZES,
   IvBaseInputDirective,
