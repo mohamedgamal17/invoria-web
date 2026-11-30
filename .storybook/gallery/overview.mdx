@@ -25,9 +25,13 @@ import * as PageHeader from '../../modules/ui/src/ui/page-header/page-header.com
 import * as ReportPeriodFilterPanel from '../../modules/ui/src/ui/report-period-filter-panel/report-period-filter-panel.component.stories';
 import * as Select from '../../modules/ui/src/forms/select/select.component.stories';
 import * as SettlementsTab from '../../modules/ui/src/ui/settlements-tab/settlements-tab.component.stories';
+import * as Sidebar from '../../modules/ui/src/sidebar/sidebar/sidebar.component.stories';
+import * as SidebarSection from '../../modules/ui/src/sidebar/sidebar-section/sidebar-section.component.stories';
 import * as StatusSteps from '../../modules/ui/src/ui/status-steps/status-steps.component.stories';
 import * as SurfaceCard from '../../modules/ui/src/ui/surface-card/surface-card.component.stories';
 import * as TextInput from '../../modules/ui/src/forms/inputs/text-input/text-input.component.stories';
+import * as Tree from '../../modules/ui/src/tree/tree/tree.component.stories';
+import * as TreeItem from '../../modules/ui/src/tree/tree-item/tree-item.component.stories';
 import * as ProductDetailsInfoPanel from '../../modules/catalog/src/components/product-details-info-panel/product-details-info-panel.component.stories';
 import * as ProductDetailsOrdersPanel from '../../modules/catalog/src/components/product-details-orders-panel/product-details-orders-panel.component.stories';
 import * as ProductHeader from '../../modules/catalog/src/components/product-header/product-header.component.stories';
@@ -199,6 +203,14 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     <Story of={SettlementsTab.WithSettlements} meta={SettlementsTab} />
   </div>
   <div className="sb-gallery-card">
+    <div className="sb-gallery-title">Sidebar</div>
+    <Story of={Sidebar.ExpandedWithListAndTree} meta={Sidebar} />
+  </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-title">Sidebar Section</div>
+    <Story of={SidebarSection.WithListContent} meta={SidebarSection} />
+  </div>
+  <div className="sb-gallery-card">
     <div className="sb-gallery-title">Status Steps</div>
     <Story of={StatusSteps.InitialStep} meta={StatusSteps} />
   </div>
@@ -209,6 +221,14 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   <div className="sb-gallery-card">
     <div className="sb-gallery-title">Text Input</div>
     <Story of={TextInput.Default} meta={TextInput} />
+  </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-title">Tree</div>
+    <Story of={Tree.DefaultTree} meta={Tree} />
+  </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-title">Tree Item</div>
+    <Story of={TreeItem.Default} meta={TreeItem} />
   </div>
 </div>
 
@@ -459,4 +479,4 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
 </div>
 
 
-<p className="sb-hint">Total components rendered: 83.</p>
+<p className="sb-hint">Total components rendered: 87.</p>
