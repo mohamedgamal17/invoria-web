@@ -107,6 +107,21 @@ export {
 } from './overlay';
 export { PageHeaderComponent } from './ui/page-header/page-header.component';
 export { ReportPeriodFilterPanelComponent } from './ui/report-period-filter-panel/report-period-filter-panel.component';
+export {
+  IvSidebarComponent,
+  IvSidebarSectionComponent,
+  type IvSidebarAppearance,
+  type IvSidebarMode,
+  type IvSidebarPosition,
+} from './sidebar';
+export {
+  IvTreeComponent,
+  IvTreeItemComponent,
+  TREE_ITEM_ICON_SIZE,
+  type IvTreeGap,
+  type IvTreeItemBadge,
+  type IvTreeItemVariant,
+} from './tree';
 export { SettleModalComponent } from './ui/settle-modal/settle-modal.component';
 export { SettlementsTabComponent } from './ui/settlements-tab/settlements-tab.component';
 export { StatusStepsComponent } from './ui/status-steps/status-steps.component';

@@ -1,0 +1,18 @@
+/* Tree component custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to :host so every iv-tree instance inherits and can override them. */
+
+:host {
+  /* Tree gap scale */
+  --iv-tree-gap-none: 0px;
+  --iv-tree-gap-xs: var(--iv-space-1);
+  --iv-tree-gap-sm: var(--iv-space-2);
+  --iv-tree-gap-md: var(--iv-space-3);
+  --iv-tree-gap-lg: var(--iv-space-4);
+  --iv-tree-gap-xl: var(--iv-space-6);
+  --iv-tree-indent: var(--iv-space-5);
+
+  /* Connector lines */
+  --iv-tree-connector-color: var(--iv-color-border);
+  --iv-tree-connector-width: 1px;
+  --iv-tree-connector-offset-x: calc(var(--iv-tree-indent) / 2);
+}

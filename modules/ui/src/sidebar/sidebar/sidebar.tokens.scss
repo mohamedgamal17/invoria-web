@@ -1,0 +1,36 @@
+/* Sidebar component custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to .iv-sidebar so every iv-sidebar instance inherits and can override them. */
+
+.iv-sidebar {
+  /* Dimensions */
+  --iv-sidebar-width: 260px;
+  --iv-sidebar-collapsed-width: 64px;
+  --iv-sidebar-transition-duration: 250ms;
+  --iv-sidebar-transition-ease: var(--iv-ease-standard);
+
+  /* Surface — default appearance */
+  --iv-sidebar-bg: var(--iv-color-surface);
+  --iv-sidebar-border-color: var(--iv-color-border);
+  --iv-sidebar-border-width: var(--iv-border-width-thin);
+
+  /* Surface — inset */
+  --iv-sidebar-inset-bg: var(--iv-color-secondary-subtle);
+
+  /* Surface — floating */
+  --iv-sidebar-floating-radius: var(--iv-radius-lg);
+  --iv-sidebar-floating-shadow:
+    0 4px 12px -2px color-mix(in srgb, var(--iv-color-foreground) 10%, transparent),
+    0 2px 4px -2px color-mix(in srgb, var(--iv-color-foreground) 6%, transparent);
+  --iv-sidebar-floating-margin: var(--iv-space-3);
+  --iv-sidebar-floating-collapsed-width: 76px;
+
+  /* Overlay / mobile */
+  --iv-sidebar-overlay-backdrop: color-mix(in srgb, var(--iv-color-foreground) 40%, transparent);
+  --iv-sidebar-overlay-shadow: 4px 0 16px
+    color-mix(in srgb, var(--iv-color-foreground) 12%, transparent);
+  --iv-sidebar-overlay-z-index: 1000;
+
+  /* Section spacing */
+  --iv-sidebar-padding: var(--iv-space-3);
+  --iv-sidebar-section-gap: var(--iv-space-4);
+}

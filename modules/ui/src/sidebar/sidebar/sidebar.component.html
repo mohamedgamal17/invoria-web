@@ -1,0 +1,11 @@
+<div class="iv-sidebar__backdrop" aria-hidden="true" (click)="onBackdropClick()"></div>
+
+<aside class="iv-sidebar__container" [attr.aria-label]="ariaLabel() || null">
+  <div class="iv-sidebar__header"><ng-content select="[ivSidebarHeader]" /></div>
+
+  <div class="iv-sidebar__body">
+    <ng-content />
+  </div>
+
+  <div class="iv-sidebar__footer"><ng-content select="[ivSidebarFooter]" /></div>
+</aside>

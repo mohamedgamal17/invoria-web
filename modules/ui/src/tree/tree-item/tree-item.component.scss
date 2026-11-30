@@ -1,0 +1,285 @@
+@use './tree-item.tokens' as *;
+
+:host {
+  position: relative;
+  display: block;
+
+  &.iv-tree-item-host--connector:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: calc(
+      var(--iv-tree-indent) * (var(--_depth, 1) - 1) +
+        var(--iv-tree-connector-offset-x, calc(var(--iv-tree-indent) / 2))
+    );
+    top: calc(var(--iv-tree-active-gap, var(--iv-space-1)) * -1);
+    bottom: 0;
+    border-inline-start: var(--iv-tree-connector-width, 1px) var(--_connector-style, solid)
+      var(--iv-tree-connector-color, var(--iv-color-border));
+    pointer-events: none;
+  }
+}
+
+.iv-tree-item {
+  position: relative;
+  --_item-bg: var(--iv-tree-item-bg);
+  --_item-bg-hover: var(--iv-tree-item-bg-hover);
+  --_item-fg: var(--iv-tree-item-fg);
+  --_item-fg-hover: var(--iv-tree-item-fg-hover);
+  --_badge-bg: var(--iv-tree-item-badge-bg);
+  --_badge-fg: var(--iv-tree-item-badge-fg);
+
+  display: flex;
+  align-items: center;
+  gap: var(--iv-space-1);
+  width: 100%;
+
+  &__connector {
+    position: absolute;
+    inset-inline-start: calc(
+      var(--iv-tree-indent) * (var(--_depth, 1) - 1) +
+        var(--iv-tree-connector-offset-x, calc(var(--iv-tree-indent) / 2))
+    );
+    top: 0;
+    bottom: 0;
+    width: 0;
+    pointer-events: none;
+
+    /* Horizontal elbow from vertical guide to the item toggle */
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      top: 50%;
+      width: calc(
+        var(--iv-tree-indent) - var(--iv-tree-connector-offset-x, calc(var(--iv-tree-indent) / 2)) -
+          2px
+      );
+      border-top: var(--iv-tree-connector-width, 1px) var(--_connector-style, solid)
+        var(--iv-tree-connector-color, var(--iv-color-border));
+    }
+  }
+
+  /* Last sibling draws only the upper half of its vertical guide down to the elbow */
+  :host(.iv-tree-item-host--connector:last-child) > & > &__connector::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: calc(var(--iv-tree-active-gap, var(--iv-space-1)) * -1);
+    bottom: 50%;
+    border-inline-start: var(--iv-tree-connector-width, 1px) var(--_connector-style, solid)
+      var(--iv-tree-connector-color, var(--iv-color-border));
+  }
+
+  &--connector-solid {
+    --_connector-style: solid;
+  }
+
+  &--connector-dashed {
+    --_connector-style: dashed;
+  }
+
+  &--connector-dotted {
+    --_connector-style: dotted;
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--iv-tree-item-toggle-size);
+    height: var(--iv-tree-item-toggle-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--iv-tree-item-radius-default);
+    background: transparent;
+    color: var(--iv-tree-item-toggle-color);
+    cursor: pointer;
+    transition:
+      transform var(--iv-tree-item-toggle-transition) var(--iv-tree-item-transition-ease),
+      background-color var(--iv-tree-item-toggle-transition) var(--iv-tree-item-transition-ease);
+
+    &:hover:not(:disabled) {
+      background-color: var(--iv-tree-item-toggle-hover-bg);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 var(--iv-tree-item-focus-ring-width) var(--iv-tree-item-focus-ring-color);
+    }
+
+    &--expanded {
+      transform: rotate(90deg);
+    }
+
+    &--hidden {
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    gap: var(--iv-tree-item-gap);
+    flex: 1;
+    min-width: 0;
+    min-height: var(--iv-tree-item-min-height);
+    padding: var(--iv-tree-item-py) var(--iv-tree-item-px);
+    border: 0;
+    border-radius: var(--iv-tree-item-radius-default);
+    background-color: var(--_item-bg);
+    color: var(--_item-fg);
+    font-family: inherit;
+    font-size: var(--iv-tree-item-font-size);
+    font-weight: var(--iv-tree-item-font-weight);
+    line-height: var(--iv-tree-item-line-height);
+    text-align: start;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    transition:
+      background-color var(--iv-tree-item-transition-duration) var(--iv-tree-item-transition-ease),
+      color var(--iv-tree-item-transition-duration) var(--iv-tree-item-transition-ease),
+      border-color var(--iv-tree-item-transition-duration) var(--iv-tree-item-transition-ease),
+      box-shadow var(--iv-tree-item-transition-duration) var(--iv-tree-item-transition-ease),
+      opacity var(--iv-tree-item-transition-duration) var(--iv-tree-item-transition-ease);
+
+    &:hover:not(:disabled) {
+      background-color: var(--_item-bg-hover);
+      color: var(--_item-fg-hover);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 var(--iv-tree-item-focus-ring-width) var(--iv-tree-item-focus-ring-color);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: var(--iv-tree-item-disabled-opacity);
+    }
+  }
+
+  &--disabled > .iv-tree-item__content {
+    cursor: not-allowed;
+    opacity: var(--iv-tree-item-disabled-opacity);
+  }
+
+  /* Variant: Default */
+  &--default.iv-tree-item--active {
+    --_item-bg: var(--iv-tree-item-active-bg);
+    --_item-bg-hover: var(--iv-tree-item-active-bg-hover);
+    --_item-fg: var(--iv-tree-item-active-fg);
+    --_item-fg-hover: var(--iv-tree-item-active-fg);
+    --_badge-bg: var(--iv-tree-item-badge-active-bg);
+    --_badge-fg: var(--iv-tree-item-badge-active-fg);
+  }
+
+  /* Variant: Pill */
+  &--pill > .iv-tree-item__content {
+    border-radius: var(--iv-tree-item-radius-pill);
+  }
+
+  &--pill.iv-tree-item--active {
+    --_item-bg: var(--iv-tree-item-pill-active-bg);
+    --_item-bg-hover: var(--iv-tree-item-pill-active-bg-hover);
+    --_item-fg: var(--iv-tree-item-pill-active-fg);
+    --_item-fg-hover: var(--iv-tree-item-pill-active-fg);
+    --_badge-bg: var(--iv-tree-item-badge-pill-active-bg);
+    --_badge-fg: var(--iv-tree-item-badge-pill-active-fg);
+  }
+
+  /* Variant: Underline */
+  &--underline {
+    --_item-bg: transparent;
+    --_item-bg-hover: var(--iv-tree-item-bg-hover);
+
+    & > .iv-tree-item__content {
+      border-radius: 0;
+      border-inline-start: var(--iv-tree-item-underline-width) solid transparent;
+    }
+
+    &.iv-tree-item--active {
+      --_item-bg: transparent;
+      --_item-bg-hover: var(--iv-tree-item-bg-hover);
+      --_item-fg: var(--iv-tree-item-active-fg);
+      --_item-fg-hover: var(--iv-tree-item-active-fg);
+      --_badge-bg: var(--iv-tree-item-badge-active-bg);
+      --_badge-fg: var(--iv-tree-item-badge-active-fg);
+
+      & > .iv-tree-item__content {
+        border-inline-start-color: var(--iv-tree-item-active-fg);
+      }
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__badge {
+    margin-inline-start: auto;
+    padding: var(--iv-tree-item-badge-py) var(--iv-tree-item-badge-px);
+    border-radius: var(--iv-tree-item-badge-radius);
+    background-color: var(--_badge-bg);
+    color: var(--_badge-fg);
+    font-size: var(--iv-tree-item-badge-font-size);
+    font-weight: var(--iv-tree-item-font-weight);
+    line-height: var(--iv-tree-item-line-height);
+    flex-shrink: 0;
+  }
+
+  &__monogram {
+    width: 1rem;
+    height: 1rem;
+    font-size: var(--iv-font-size-xs);
+    font-weight: var(--iv-font-weight-semibold);
+    line-height: 1;
+  }
+
+  &--collapsed-rail {
+    gap: 0;
+
+    > .iv-tree-item__toggle,
+    > .iv-tree-item__content > .iv-tree-item__label,
+    > .iv-tree-item__content > .iv-tree-item__badge {
+      display: none;
+    }
+
+    > .iv-tree-item__content {
+      justify-content: center;
+      padding: var(--iv-space-2);
+    }
+
+    &.iv-tree-item--active-ancestor:not(.iv-tree-item--active) {
+      --_item-bg: var(--iv-tree-item-active-bg);
+      --_item-bg-hover: var(--iv-tree-item-active-bg-hover);
+      --_item-fg: var(--iv-tree-item-active-fg);
+      --_item-fg-hover: var(--iv-tree-item-active-fg);
+    }
+  }
+}
+
+.iv-tree-item__children,
+.iv-tree-item__flyout-tree {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iv-tree-active-gap, var(--iv-space-1));
+}
+
+.iv-tree-item__children {
+  margin-top: var(--iv-tree-active-gap, var(--iv-space-1));
+}
+
+.iv-tree-item__flyout-tree {
+  min-width: 12rem;
+}

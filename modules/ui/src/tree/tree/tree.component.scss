@@ -1,0 +1,17 @@
+@use './tree.tokens' as *;
+
+:host {
+  display: block;
+}
+
+.iv-tree {
+  display: flex;
+  flex-direction: column;
+
+  @each $gapSize in none, xs, sm, md, lg, xl {
+    &--gap-#{$gapSize} {
+      --iv-tree-active-gap: var(--iv-tree-gap-#{$gapSize});
+      gap: var(--iv-tree-active-gap);
+    }
+  }
+}

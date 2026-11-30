@@ -1,0 +1,27 @@
+@use './sidebar-section.tokens' as *;
+
+:host {
+  display: block;
+}
+
+.iv-sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iv-sidebar-section-gap);
+
+  &__label {
+    padding: var(--iv-sidebar-section-label-py) var(--iv-sidebar-section-label-px);
+    font-size: var(--iv-sidebar-section-label-font-size);
+    font-weight: var(--iv-sidebar-section-label-font-weight);
+    color: var(--iv-sidebar-section-label-color);
+    line-height: var(--iv-line-height-none);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    user-select: none;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+  }
+}

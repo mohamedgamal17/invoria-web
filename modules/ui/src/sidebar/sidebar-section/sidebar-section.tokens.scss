@@ -1,0 +1,11 @@
+/* Sidebar Section component custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to :host so every iv-sidebar-section instance inherits and can override them. */
+
+:host {
+  --iv-sidebar-section-label-px: var(--iv-space-3);
+  --iv-sidebar-section-label-py: var(--iv-space-1-5);
+  --iv-sidebar-section-label-font-size: var(--iv-font-size-xs);
+  --iv-sidebar-section-label-font-weight: var(--iv-font-weight-medium);
+  --iv-sidebar-section-label-color: var(--iv-color-muted-foreground);
+  --iv-sidebar-section-gap: var(--iv-space-1);
+}

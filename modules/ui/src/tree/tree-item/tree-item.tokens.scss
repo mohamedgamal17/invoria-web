@@ -1,0 +1,62 @@
+/* Tree Item component custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to :host so every iv-tree-item instance inherits and can override them. */
+
+:host {
+  /* Item layout & typography (mirrors iv-list-item) */
+  --iv-tree-indent: var(--iv-space-5);
+  --iv-tree-item-min-height: var(--iv-size-9-5);
+  --iv-tree-item-py: var(--iv-space-2);
+  --iv-tree-item-px: var(--iv-space-3);
+  --iv-tree-item-gap: var(--iv-space-2-5);
+  --iv-tree-item-font-size: var(--iv-font-size-md);
+  --iv-tree-item-font-weight: var(--iv-font-weight-medium);
+  --iv-tree-item-line-height: var(--iv-line-height-none);
+  --iv-tree-item-radius-default: var(--iv-radius-md);
+  --iv-tree-item-radius-pill: var(--iv-radius-pill);
+  --iv-tree-item-underline-width: 2px;
+
+  /* Motion & states */
+  --iv-tree-item-transition-duration: var(--iv-duration-fast);
+  --iv-tree-item-transition-ease: var(--iv-ease-standard);
+  --iv-tree-item-focus-ring-width: var(--iv-focus-ring-width);
+  --iv-tree-item-focus-ring-color: var(--iv-color-focus-ring);
+  --iv-tree-item-disabled-opacity: var(--iv-opacity-disabled);
+
+  /* Colors — inactive / hover */
+  --iv-tree-item-fg: var(--iv-color-muted-foreground);
+  --iv-tree-item-fg-hover: var(--iv-color-foreground);
+  --iv-tree-item-bg: transparent;
+  --iv-tree-item-bg-hover: var(--iv-color-secondary-subtle);
+
+  /* Colors — active (default & underline) */
+  --iv-tree-item-active-fg: var(--iv-color-primary);
+  --iv-tree-item-active-bg: var(--iv-color-primary-subtle);
+  --iv-tree-item-active-bg-hover: var(--iv-color-primary-subtle-hover);
+
+  /* Colors — active (pill) */
+  --iv-tree-item-pill-active-fg: var(--iv-color-primary-foreground);
+  --iv-tree-item-pill-active-bg: var(--iv-color-primary);
+  --iv-tree-item-pill-active-bg-hover: var(--iv-color-primary-hover);
+
+  /* Badge */
+  --iv-tree-item-badge-py: var(--iv-space-0-5);
+  --iv-tree-item-badge-px: var(--iv-space-2);
+  --iv-tree-item-badge-font-size: var(--iv-font-size-xs);
+  --iv-tree-item-badge-radius: var(--iv-radius-pill);
+  --iv-tree-item-badge-bg: var(--iv-color-secondary-subtle);
+  --iv-tree-item-badge-fg: var(--iv-color-foreground);
+  --iv-tree-item-badge-active-bg: var(--iv-color-primary-subtle-hover);
+  --iv-tree-item-badge-active-fg: var(--iv-color-primary);
+  --iv-tree-item-badge-pill-active-bg: color-mix(
+    in srgb,
+    var(--iv-color-primary-foreground) 20%,
+    transparent
+  );
+  --iv-tree-item-badge-pill-active-fg: var(--iv-color-primary-foreground);
+
+  /* Toggle / chevron */
+  --iv-tree-item-toggle-size: var(--iv-size-7);
+  --iv-tree-item-toggle-color: var(--iv-color-muted-foreground);
+  --iv-tree-item-toggle-hover-bg: var(--iv-color-secondary-subtle);
+  --iv-tree-item-toggle-transition: var(--iv-duration-fast);
+}
