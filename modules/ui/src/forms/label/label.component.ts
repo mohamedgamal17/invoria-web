@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { LucideAngularModule } from 'lucide-angular';
 import {
   IV_ICON_SIZES,
+  IvBaseComponent,
   type IvIcon,
   type IvIconPosition,
   type IvSize,
-} from '../../common/common.types';
+} from '../../common';
 
 /**
  * Custom Invoria form label primitive (`iv-label`).
@@ -20,7 +21,7 @@ import {
   styleUrl: './label.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class IvLabelComponent {
+export class IvLabelComponent extends IvBaseComponent {
   size = input<IvSize>('md');
   icon = input<IvIcon | null>(null);
   iconPos = input<IvIconPosition>('start');
@@ -28,7 +29,6 @@ export class IvLabelComponent {
   required = input<boolean>(false);
   disabled = input<boolean>(false);
   text = input<string>('');
-  styleClass = input<string>('');
 
   protected readonly iconSize = computed(() => IV_ICON_SIZES[this.size()]);
 
@@ -41,7 +41,7 @@ export class IvLabelComponent {
     if (this.disabled()) {
       classes.push('iv-label--disabled');
     }
-    const extraClass = this.styleClass().trim();
+    const extraClass = this.extraStyleClass();
     if (extraClass) {
       classes.push(extraClass);
     }

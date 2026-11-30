@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { LucideAngularModule } from 'lucide-angular';
-import type { IvIcon } from '../../common/common.types';
+import { IvBaseInteractiveComponent, type IvIcon } from '../../common';
 import { IvListComponent } from '../list/list.component';
 import type { IvListDirection } from '../list/list.types';
 import { LIST_ITEM_ICON_SIZE, type IvListBadge, type IvListItemVariant } from './list-item.types';
@@ -24,19 +24,14 @@ import { LIST_ITEM_ICON_SIZE, type IvListBadge, type IvListItemVariant } from '.
     '[class.iv-list-item-host--vertical]': 'direction() === "vertical"',
   },
 })
-export class IvListItemComponent {
+export class IvListItemComponent extends IvBaseInteractiveComponent {
   private readonly parentList = inject(IvListComponent, { optional: true });
 
   label = input<string>('');
   icon = input<IvIcon | null>(null);
   active = input<boolean>(false);
-  disabled = input<boolean>(false);
   badge = input<IvListBadge>(null);
   variant = input<IvListItemVariant | null>(null);
-  styleClass = input<string>('');
-  ariaLabel = input<string>('');
-
-  itemClick = output<MouseEvent>();
 
   protected readonly iconSize = LIST_ITEM_ICON_SIZE;
 
@@ -79,10 +74,11 @@ export class IvListItemComponent {
   });
 
   protected onItemClick(event: MouseEvent): void {
+    event.stopPropagation();
     if (this.disabled()) {
       event.preventDefault();
       return;
     }
-    this.itemClick.emit(event);
+    this.handleClick(event);
   }
 }

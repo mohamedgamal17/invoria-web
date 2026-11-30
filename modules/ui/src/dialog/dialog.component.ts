@@ -9,12 +9,12 @@ import {
   inject,
   input,
   model,
-  output,
   signal,
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 import { LucideAngularModule, X } from 'lucide-angular';
+import { IvBaseOverlayComponent } from '../common';
 import { IvCardComponent } from '../card/card.component';
 import { IvOverlayComponent } from '../overlay/overlay/overlay.component';
 import type { IvOverlayCloseReason } from '../overlay/overlay/overlay.types';
@@ -38,7 +38,7 @@ const VIEWPORT_MARGIN = 32;
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
-export class IvDialogComponent {
+export class IvDialogComponent extends IvBaseOverlayComponent<IvDialogCloseReason> {
   visible = model<boolean>(false);
   position = input<IvDialogPosition>('center');
   size = input<IvDialogSize>('md');
@@ -46,14 +46,7 @@ export class IvDialogComponent {
   closable = input<boolean>(true);
   draggable = input<boolean>(false);
   resizable = input<boolean>(false);
-  closeOnEscape = input<boolean>(true);
-  closeOnOutsideClick = input<boolean>(true);
-  ariaLabel = input<string>('');
   closeAriaLabel = input<string>('Close dialog');
-  styleClass = input<string>('');
-
-  opened = output<void>();
-  closed = output<IvDialogCloseReason>();
 
   protected readonly closeIcon = X;
 
@@ -108,6 +101,7 @@ export class IvDialogComponent {
   });
 
   constructor() {
+    super();
     effect(() => {
       const isVisible = this.visible();
       if (isVisible && !this.wasVisible) {

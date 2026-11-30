@@ -4,11 +4,11 @@ import {
   computed,
   input,
   model,
-  output,
   signal,
   ViewEncapsulation,
 } from '@angular/core';
 import { LucideAngularModule, X } from 'lucide-angular';
+import { IvBaseOverlayComponent } from '../../common';
 import { IvOverlayComponent } from '../overlay/overlay.component';
 import type { IvOverlayCloseReason } from '../overlay/overlay.types';
 import type {
@@ -31,23 +31,16 @@ import type {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
-export class IvOverlayPanelComponent {
+export class IvOverlayPanelComponent extends IvBaseOverlayComponent<IvOverlayCloseReason> {
   open = model<boolean>(false);
   anchor = input<IvOverlayPanelAnchor | null | undefined>(null);
   placement = input<IvOverlayPanelPlacement>('bottom-start');
   offset = input<IvOverlayPanelOffset>(8);
-  closeOnOutsideClick = input<boolean>(true);
-  closeOnEscape = input<boolean>(true);
   matchAnchorWidth = input<boolean>(false);
   header = input<string>('');
   showCloseIcon = input<boolean>(false);
-  ariaLabel = input<string>('');
   closeAriaLabel = input<string>('Close panel');
-  styleClass = input<string>('');
   contentStyleClass = input<string>('');
-
-  opened = output<void>();
-  closed = output<IvOverlayCloseReason>();
 
   protected readonly closeIcon = X;
 

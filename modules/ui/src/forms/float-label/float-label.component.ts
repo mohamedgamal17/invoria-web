@@ -9,6 +9,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { IvBaseComponent } from '../../common';
 import type { IvFloatLabelVariant } from './float-label.types';
 
 /**
@@ -26,11 +27,10 @@ import type { IvFloatLabelVariant } from './float-label.types';
     '(change)': 'syncFilledState()',
   },
 })
-export class IvFloatLabelComponent implements AfterContentInit {
+export class IvFloatLabelComponent extends IvBaseComponent implements AfterContentInit {
   private readonly hostElement: ElementRef<HTMLElement> = inject(ElementRef);
 
   variant = input<IvFloatLabelVariant>('over');
-  styleClass = input<string>('');
 
   protected readonly isFilled = signal(false);
 
@@ -41,7 +41,7 @@ export class IvFloatLabelComponent implements AfterContentInit {
       classes.push('iv-float-label--filled');
     }
 
-    const extraClass = this.styleClass().trim();
+    const extraClass = this.extraStyleClass();
     if (extraClass) {
       classes.push(extraClass);
     }
@@ -50,6 +50,7 @@ export class IvFloatLabelComponent implements AfterContentInit {
   });
 
   constructor() {
+    super();
     afterEveryRender(() => {
       this.syncFilledState();
     });

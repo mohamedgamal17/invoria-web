@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { LoaderCircle, LucideAngularModule } from 'lucide-angular';
-import type { IvIcon } from '../common/common.types';
+import { IvBaseInteractiveComponent, type IvIcon } from '../common';
 import {
   ICON_SIZES,
   type IvButtonAppearance,
@@ -24,29 +24,22 @@ import {
   styleUrl: './button.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class IvButtonComponent {
+export class IvButtonComponent extends IvBaseInteractiveComponent {
   size = input<IvButtonSize>('md');
   variant = input<IvButtonVariant>('primary');
   appearance = input<IvButtonAppearance>('solid');
   shape = input<IvButtonShape>('default');
-  loading = input<boolean>(false);
   loadingText = input<string>('');
   icon = input<IvIcon | null>(null);
   iconPosition = input<IvButtonIconPosition>('start');
   text = input<string>('');
 
   type = input<IvButtonType>('button');
-  disabled = input<boolean>(false);
   fullWidth = input<boolean>(false);
-  styleClass = input<string>('');
-  ariaLabel = input<string>('');
-
-  // eslint-disable-next-line @angular-eslint/no-output-native
-  click = output<MouseEvent>();
 
   protected readonly loaderIcon = LoaderCircle;
 
-  protected readonly isDisabled = computed(() => this.disabled() || this.loading());
+  override readonly isDisabled = computed(() => this.disabled() || this.loading());
 
   protected readonly iconSize = computed(() => ICON_SIZES[this.size()]);
 
@@ -79,6 +72,6 @@ export class IvButtonComponent {
       event.preventDefault();
       return;
     }
-    this.click.emit(event);
+    this.handleClick(event);
   }
 }

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { IvBaseComponent } from '../common';
 import type { IvCardPadding, IvCardSize, IvCardVariant } from './card.types';
 
 /**
@@ -13,12 +14,10 @@ import type { IvCardPadding, IvCardSize, IvCardVariant } from './card.types';
   styleUrl: './card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class IvCardComponent {
+export class IvCardComponent extends IvBaseComponent {
   variant = input<IvCardVariant>('default');
   size = input<IvCardSize>('md');
   padding = input<IvCardPadding>('md');
-  styleClass = input<string>('');
-  ariaLabel = input<string>('');
 
   protected readonly cardClasses = computed(() => {
     const classes = [

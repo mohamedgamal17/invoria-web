@@ -5,6 +5,8 @@
   [attr.aria-label]="ariaLabel() || null"
   [class]="itemClasses()"
   (click)="onItemClick($event)"
+  (focus)="handleFocus($event)"
+  (blur)="handleBlur($event)"
 >
   @if (icon(); as iconData) {
     <lucide-icon [img]="iconData" [size]="iconSize" class="iv-list-item__icon" aria-hidden="true" />

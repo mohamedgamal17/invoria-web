@@ -11,6 +11,7 @@ import {
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
+import { IvBaseOverlayComponent } from '../common';
 import { IvListComponent, IvListItemComponent } from '../list';
 import {
   IvOverlayPanelComponent,
@@ -42,25 +43,20 @@ import type {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
-export class IvMenuComponent {
+export class IvMenuComponent extends IvBaseOverlayComponent<IvOverlayCloseReason> {
   open = model<boolean>(false);
   items = input<readonly IvMenuItem[]>([]);
   anchor = input<IvOverlayPanelAnchor | null | undefined>(null);
   placement = input<IvOverlayPanelPlacement>('bottom-start');
   offset = input<IvOverlayPanelOffset>(6);
   matchAnchorWidth = input<boolean>(false);
-  closeOnOutsideClick = input<boolean>(true);
-  closeOnEscape = input<boolean>(true);
   closeOnSelect = input<boolean>(true);
   variant = input<IvMenuVariant>('default');
   divide = input<boolean>(false);
-  ariaLabel = input<string>('Menu');
-  styleClass = input<string>('');
+  override ariaLabel = input<string>('Menu');
   itemTemplate = input<TemplateRef<IvMenuItemTemplateContext> | null>(null);
   groupTemplate = input<TemplateRef<IvMenuGroupTemplateContext> | null>(null);
 
-  opened = output<void>();
-  closed = output<IvOverlayCloseReason>();
   itemSelect = output<IvMenuItemSelectEvent>();
 
   private readonly overlayPanelRef = viewChild.required<IvOverlayPanelComponent>('overlayPanelRef');

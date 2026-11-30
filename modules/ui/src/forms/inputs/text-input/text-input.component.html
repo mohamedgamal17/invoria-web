@@ -19,7 +19,7 @@
 
   <input
     class="iv-input__field"
-    [attr.id]="inputId() || null"
+    [attr.id]="domId() || null"
     [attr.name]="name() || null"
     [attr.type]="nativeType()"
     [attr.autocomplete]="autocomplete() || null"
@@ -33,6 +33,7 @@
     [disabled]="isDisabled()"
     [readOnly]="readonly()"
     (input)="onNativeInput($event)"
+    (change)="handleNativeChange($event)"
     (focus)="handleFocus($event)"
     (blur)="handleBlur($event)"
   />

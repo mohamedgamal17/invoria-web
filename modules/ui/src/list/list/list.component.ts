@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { IvBaseComponent } from '../../common';
 import type { IvListItemVariant } from '../list-item/list-item.types';
 import type { IvListDirection, IvListGap } from './list.types';
 
@@ -14,13 +15,11 @@ import type { IvListDirection, IvListGap } from './list.types';
   styleUrl: './list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class IvListComponent {
+export class IvListComponent extends IvBaseComponent {
   direction = input<IvListDirection>('vertical');
   gap = input<IvListGap>('sm');
   divide = input<boolean>(false);
   variant = input<IvListItemVariant | null>(null);
-  styleClass = input<string>('');
-  ariaLabel = input<string>('');
 
   protected readonly listClasses = computed(() => {
     const classes = ['iv-list', `iv-list--${this.direction()}`, `iv-list--gap-${this.gap()}`];

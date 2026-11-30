@@ -2,7 +2,7 @@
   #triggerRef
   [class]="triggerClasses()"
   role="combobox"
-  [attr.id]="inputId() || null"
+  [attr.id]="domId() || null"
   [attr.tabindex]="isDisabled() ? -1 : 0"
   [attr.aria-label]="ariaLabel() || null"
   [attr.aria-expanded]="open()"
@@ -193,7 +193,7 @@
                 [disabled]="option.disabled ?? false"
                 [ariaLabel]="option.ariaLabel ?? option.label"
                 styleClass="iv-select-panel__item"
-                (itemClick)="onOptionClick(option, $index)"
+                (click)="onOptionClick(option, $index)"
               >
                 @if (multiple()) {
                   <span

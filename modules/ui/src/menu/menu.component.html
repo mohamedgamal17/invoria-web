@@ -83,7 +83,7 @@
       [disabled]="parentDisabled || (rowItem.disabled ?? false)"
       [ariaLabel]="rowItem.ariaLabel ?? ''"
       [styleClass]="rowItem.styleClass ?? ''"
-      (itemClick)="onMenuItemClick(rowItem, rowIndex, $event, parentDisabled)"
+      (click)="onMenuItemClick(rowItem, rowIndex, $event, parentDisabled)"
     />
   }
 </ng-template>

@@ -58,6 +58,7 @@ export class IvNumberInputComponent extends IvBaseInputDirective<number | null> 
   }
 
   protected onNativeInput(event: Event): void {
+    this.handleNativeInput(event);
     const inputElement = event.target as HTMLInputElement;
     const sanitized = this.sanitizeNumericText(inputElement.value);
 
@@ -82,6 +83,7 @@ export class IvNumberInputComponent extends IvBaseInputDirective<number | null> 
   }
 
   protected onNativeBlur(event: FocusEvent): void {
+    this.handleNativeChange(event);
     const currentText = this.displayText();
     if (currentText === '' || currentText === '-' || currentText === '.' || currentText === '-.') {
       this.emitValueChange(null);

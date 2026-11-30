@@ -72,6 +72,7 @@ export class IvTextInputComponent extends IvBaseInputDirective<string> {
   }
 
   protected onNativeInput(event: Event): void {
+    this.handleNativeInput(event);
     const inputElement = event.target as HTMLInputElement;
     const maskPattern = this.mask();
     if (!maskPattern) {

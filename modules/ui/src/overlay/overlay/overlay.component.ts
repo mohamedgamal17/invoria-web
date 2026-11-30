@@ -9,10 +9,10 @@ import {
   inject,
   input,
   model,
-  output,
   signal,
   viewChild,
 } from '@angular/core';
+import { IvBaseOverlayComponent } from '../../common';
 import { computeAnchoredPosition } from './overlay-position';
 import { IvOverlayStackService } from './overlay-stack.service';
 import type {
@@ -40,28 +40,21 @@ let nextOverlayInstanceId = 0;
   styleUrl: './overlay.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class IvOverlayComponent {
+export class IvOverlayComponent extends IvBaseOverlayComponent<IvOverlayCloseReason> {
   open = model<boolean>(false);
   mode = input<IvOverlayMode>('anchored');
   placement = input<IvOverlayPlacement>('bottom-start');
   offset = input<IvOverlayOffset>(8);
   anchor = input<IvOverlayAnchor | null | undefined>(null);
-  closeOnOutsideClick = input<boolean>(true);
-  closeOnEscape = input<boolean>(true);
   backdrop = input<boolean | null>(null);
   lockScroll = input<boolean | null>(null);
   matchAnchorWidth = input<boolean>(false);
   role = input<string | null>(null);
-  ariaLabel = input<string>('');
   ariaModal = input<boolean | null>(null);
-  styleClass = input<string>('');
   backdropClass = input<string>('');
   panelId = input<string>('');
   animated = input<boolean>(true);
   closeDuration = input<number>(DEFAULT_CLOSE_DURATION_MS);
-
-  opened = output<void>();
-  closed = output<IvOverlayCloseReason>();
 
   private readonly documentRef = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
@@ -169,6 +162,7 @@ export class IvOverlayComponent {
   });
 
   constructor() {
+    super();
     effect(() => {
       const isOpen = this.open();
       const rootRef = this.overlayRoot();
@@ -213,8 +207,12 @@ export class IvOverlayComponent {
     });
   }
 
-  protected onBackdropClick(): void {
-    if (!this.closeOnOutsideClick()) {
+  protected onBackdropClick(event: MouseEvent): void {
+    if (!this.closeOnBackdropClick() || !this.closeOnOutsideClick()) {
+      return;
+    }
+    this.backdropClick.emit(event);
+    if (event.defaultPrevented) {
       return;
     }
     this.requestClose('backdrop');
@@ -235,6 +233,8 @@ export class IvOverlayComponent {
     this.pendingCloseReason = null;
     this.previouslyFocused =
       this.documentRef.activeElement instanceof HTMLElement ? this.documentRef.activeElement : null;
+
+    this.beforeOpen.emit();
 
     this.portalRootElement = rootElement;
     if (this.documentRef.body && rootElement.parentNode !== this.documentRef.body) {
@@ -257,12 +257,15 @@ export class IvOverlayComponent {
     }
 
     this.opened.emit();
+    this.visibleChange.emit(true);
   }
 
   private handleCloseTransition(): void {
     const reason = this.pendingCloseReason ?? 'programmatic';
     this.pendingCloseReason = null;
     this.wasOpen = false;
+
+    this.beforeClose.emit(reason);
 
     if (this.cleanupListeners) {
       this.cleanupListeners();
@@ -275,6 +278,7 @@ export class IvOverlayComponent {
     if (durationMs <= 0) {
       this.teardownOpenState();
       this.closed.emit(reason);
+      this.visibleChange.emit(false);
       return;
     }
 
@@ -284,6 +288,7 @@ export class IvOverlayComponent {
       this.closeTimerId = null;
       this.teardownOpenState();
       this.closed.emit(reason);
+      this.visibleChange.emit(false);
     }, durationMs);
   }
 
@@ -354,6 +359,10 @@ export class IvOverlayComponent {
       if (!this.stackService.isTopmost(this.instanceId)) {
         return;
       }
+      this.escapeKeyClose.emit(event);
+      if (event.defaultPrevented) {
+        return;
+      }
       event.stopPropagation();
       this.requestClose('escape');
     };
@@ -371,6 +380,10 @@ export class IvOverlayComponent {
       }
       const anchorElement = this.resolveAnchorElement();
       if (this.mode() === 'anchored' && anchorElement?.contains(target)) {
+        return;
+      }
+      this.outsideClick.emit(event);
+      if (event.defaultPrevented) {
         return;
       }
       this.requestClose('outside-click');

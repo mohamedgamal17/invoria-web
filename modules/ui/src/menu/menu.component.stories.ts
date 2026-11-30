@@ -226,9 +226,9 @@ export const ProjectedContent: Story = {
         </button>
 
         <iv-menu #menuRef [placement]="placement" [offset]="offset">
-          <iv-list-item label="Profile" (itemClick)="menuRef.hide()" />
-          <iv-list-item label="Billing" badge="Pro" (itemClick)="menuRef.hide()" />
-          <iv-list-item label="Sign out" (itemClick)="menuRef.hide()" />
+          <iv-list-item label="Profile" (click)="menuRef.hide()" />
+          <iv-list-item label="Billing" badge="Pro" (click)="menuRef.hide()" />
+          <iv-list-item label="Sign out" (click)="menuRef.hide()" />
         </iv-menu>
       </div>
     `,

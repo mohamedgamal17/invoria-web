@@ -147,17 +147,17 @@ export const WithFloatLabel: Story = {
     template: `
       <div class="flex flex-col gap-6 pt-4 max-w-sm">
         <iv-float-label variant="over">
-          <iv-text-input inputId="text-float-over" placeholder="Enter your name" />
+          <iv-text-input domId="text-float-over" placeholder="Enter your name" />
           <label for="text-float-over">Full Name (Over)</label>
         </iv-float-label>
 
         <iv-float-label variant="on">
-          <iv-text-input inputId="text-float-on" type="email" [icon]="mailIcon" iconPos="end" [valid]="true" value="jane@invoria.app" />
+          <iv-text-input domId="text-float-on" type="email" [icon]="mailIcon" iconPos="end" [valid]="true" value="jane@invoria.app" />
           <label for="text-float-on">Email Address (On + Valid)</label>
         </iv-float-label>
 
         <iv-float-label variant="in">
-          <iv-text-input inputId="text-float-in" [valid]="false" value="invalid-value" />
+          <iv-text-input domId="text-float-in" [valid]="false" value="invalid-value" />
           <label for="text-float-in">Username (In + Invalid)</label>
         </iv-float-label>
       </div>

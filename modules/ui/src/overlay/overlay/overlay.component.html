@@ -1,7 +1,7 @@
 @if (open() || isClosing()) {
   <div #overlayRoot [class]="rootClasses()" [attr.data-state]="isClosing() ? 'closing' : 'open'">
     @if (effectiveBackdrop()) {
-      <div [class]="backdropClasses()" aria-hidden="true" (click)="onBackdropClick()"></div>
+      <div [class]="backdropClasses()" aria-hidden="true" (click)="onBackdropClick($event)"></div>
     }
 
     <div

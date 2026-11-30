@@ -17,7 +17,7 @@ const meta: Meta<IvListItemComponent> = {
     },
     styleClass: { control: 'text' },
     ariaLabel: { control: 'text' },
-    itemClick: { action: 'itemClicked' },
+    click: { action: 'clicked' },
   },
   args: {
     label: 'Dashboard',

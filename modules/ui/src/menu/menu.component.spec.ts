@@ -180,8 +180,8 @@ class CustomGroupTemplateMenuHostComponent {
     <button #anchorButton type="button">Projected</button>
 
     <iv-menu #menuRef [(open)]="isOpen" [anchor]="anchorElement()">
-      <iv-list-item label="Projected One" (itemClick)="onProjectedClick('one')" />
-      <iv-list-item label="Projected Two" (itemClick)="onProjectedClick('two')" />
+      <iv-list-item label="Projected One" (click)="onProjectedClick('one')" />
+      <iv-list-item label="Projected Two" (click)="onProjectedClick('two')" />
     </iv-menu>
   `,
 })

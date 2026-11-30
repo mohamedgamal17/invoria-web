@@ -5,6 +5,8 @@
   [attr.aria-label]="ariaLabel() || null"
   [class]="buttonClasses()"
   (click)="onButtonClick($event)"
+  (focus)="handleFocus($event)"
+  (blur)="handleBlur($event)"
 >
   @if (loading()) {
     @if (iconPosition() === 'start') {

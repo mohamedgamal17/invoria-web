@@ -15,20 +15,20 @@ import type { IvListItemVariant } from './list-item.types';
         [icon]="homeIcon"
         [active]="true"
         [badge]="badgeCount()"
-        (itemClick)="onItemSelect('overview')"
+        (click)="onItemSelect('overview')"
       />
       <iv-list-item
         label="Notifications"
         [icon]="bellIcon"
         badge="New"
         [variant]="itemVariant()"
-        (itemClick)="onItemSelect('notifications')"
+        (click)="onItemSelect('notifications')"
       />
       <iv-list-item
         label="Settings"
         [icon]="settingsIcon"
         [disabled]="true"
-        (itemClick)="onItemSelect('settings')"
+        (click)="onItemSelect('settings')"
       />
       <iv-list-item>
         <span data-testid="projected-item">Projected Content</span>
@@ -131,7 +131,7 @@ describe('IvListItemComponent', () => {
     expect(buttons[1]?.classList.contains('iv-list-item--underline')).toBe(true);
   });
 
-  it('emits itemClick when enabled and blocks click when disabled', () => {
+  it('emits click when enabled and blocks click when disabled', () => {
     const buttons = (hostFixture.nativeElement as HTMLElement).querySelectorAll('.iv-list-item');
     const activeButton = buttons[0] as HTMLButtonElement;
     const disabledButton = buttons[2] as HTMLButtonElement;

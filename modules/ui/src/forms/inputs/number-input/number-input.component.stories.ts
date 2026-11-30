@@ -123,17 +123,17 @@ export const WithFloatLabel: Story = {
     template: `
       <div class="flex flex-col gap-6 pt-4 max-w-sm">
         <iv-float-label variant="over">
-          <iv-number-input inputId="number-float-over" placeholder="0" mode="integer" />
+          <iv-number-input domId="number-float-over" placeholder="0" mode="integer" />
           <label for="number-float-over">Quantity (Over)</label>
         </iv-float-label>
 
         <iv-float-label variant="on">
-          <iv-number-input inputId="number-float-on" [icon]="percentIcon" iconPos="end" [valid]="true" [value]="14" />
+          <iv-number-input domId="number-float-on" [icon]="percentIcon" iconPos="end" [valid]="true" [value]="14" />
           <label for="number-float-on">Tax Rate (On + Valid)</label>
         </iv-float-label>
 
         <iv-float-label variant="in">
-          <iv-number-input inputId="number-float-in" [valid]="false" [value]="-10" />
+          <iv-number-input domId="number-float-in" [valid]="false" [value]="-10" />
           <label for="number-float-in">Unit Price (In + Invalid)</label>
         </iv-float-label>
       </div>

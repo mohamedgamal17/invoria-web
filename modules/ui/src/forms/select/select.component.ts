@@ -17,16 +17,8 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import {
-  Check,
-  ChevronDown,
-  CircleAlert,
-  CircleCheck,
-  LoaderCircle,
-  LucideAngularModule,
-  X,
-} from 'lucide-angular';
-import type { IvIcon } from '../../common/common.types';
+import { Check, ChevronDown, LucideAngularModule } from 'lucide-angular';
+import { IvBaseFormControl, type IvIcon } from '../../common';
 import { IvListComponent, IvListItemComponent } from '../../list';
 import {
   IvOverlayPanelComponent,
@@ -34,7 +26,6 @@ import {
   type IvOverlayPanelOffset,
   type IvOverlayPanelPlacement,
 } from '../../overlay';
-import { IV_INPUT_ICON_SIZES } from '../inputs/base/input.types';
 import type {
   IvSelectChangeEvent,
   IvSelectDropdownIconTemplateContext,
@@ -84,20 +75,18 @@ function defaultCompareValues<TValue>(left: TValue, right: TValue): boolean {
     '[attr.data-iv-filled]': 'hasValue() ? "true" : null',
   },
 })
-export class IvSelectComponent<TValue = unknown> implements ControlValueAccessor {
+export class IvSelectComponent<TValue = unknown>
+  extends IvBaseFormControl<TValue | readonly TValue[] | null>
+  implements ControlValueAccessor
+{
   value = model<TValue | readonly TValue[] | null>(null);
   open = model<boolean>(false);
 
+  override size = input<IvSelectSize>('md');
+  override placeholder = input<string>('Select...');
+
   options = input<readonly IvSelectOption<TValue>[]>([]);
   multiple = input<boolean>(false);
-  size = input<IvSelectSize>('md');
-  placeholder = input<string>('Select...');
-  disabled = input<boolean>(false);
-  readonly = input<boolean>(false);
-  valid = input<boolean | null>(null);
-  loading = input<boolean>(false);
-  clearable = input<boolean>(false);
-  icon = input<IvIcon | null>(null);
   dropdownIcon = input<IvIcon | null>(null);
   rotateDropdownIcon = input<boolean | null>(null);
   selectedItemsLabel = input<string>('{0} selected');
@@ -108,9 +97,6 @@ export class IvSelectComponent<TValue = unknown> implements ControlValueAccessor
   matchAnchorWidth = input<boolean>(true);
   closeOnSelect = input<boolean | null>(null);
   compareWith = input<(left: TValue, right: TValue) => boolean>(defaultCompareValues);
-  inputId = input<string | null>(null);
-  ariaLabel = input<string>('');
-  styleClass = input<string>('');
   panelStyleClass = input<string>('');
 
   optionTemplate = input<TemplateRef<IvSelectOptionTemplateContext<TValue>> | null>(null);
@@ -123,18 +109,11 @@ export class IvSelectComponent<TValue = unknown> implements ControlValueAccessor
   dropdownIconTemplate = input<TemplateRef<IvSelectDropdownIconTemplateContext> | null>(null);
 
   selectionChange = output<IvSelectChangeEvent<TValue>>();
-  cleared = output<void>();
   opened = output<void>();
   closed = output<IvOverlayCloseReason>();
-  focused = output<FocusEvent>();
-  blurred = output<FocusEvent>();
 
   protected readonly chevronIcon = ChevronDown;
   protected readonly checkIcon = Check;
-  protected readonly clearIcon = X;
-  protected readonly loaderIcon = LoaderCircle;
-  protected readonly validIcon = CircleCheck;
-  protected readonly invalidIcon = CircleAlert;
 
   protected readonly listboxId = `iv-select-listbox-${++nextSelectInstanceId}`;
 
@@ -155,21 +134,14 @@ export class IvSelectComponent<TValue = unknown> implements ControlValueAccessor
   private readonly projectedDropdownIconTemplate =
     contentChild<TemplateRef<IvSelectDropdownIconTemplateContext>>('dropdownIcon');
 
-  private readonly disabledFromCva = signal(false);
   protected readonly highlightedIndex = signal(-1);
   protected readonly showCountSummary = signal(false);
   private readonly containerWidth = signal(0);
 
   private overflowedAtWidth = 0;
   private overflowedAtCount = 0;
-  private onChangeCallback: (nextValue: TValue | readonly TValue[] | null) => void = () => {};
-  private onTouchedCallback: () => void = () => {};
-
-  readonly isDisabled = computed(() => this.disabled() || this.disabledFromCva());
 
   protected readonly anchorElement = computed(() => this.triggerRef()?.nativeElement ?? null);
-
-  protected readonly iconSize = computed(() => IV_INPUT_ICON_SIZES[this.size()]);
 
   protected readonly effectiveOptionTemplate = computed(
     () => this.optionTemplate() ?? this.projectedOptionTemplate() ?? null,
@@ -242,14 +214,13 @@ export class IvSelectComponent<TValue = unknown> implements ControlValueAccessor
 
   readonly hasValue = computed(() => this.selectedValuesList().length > 0);
 
-  protected readonly showClearButton = computed(
-    () =>
-      this.clearable() &&
-      !this.isDisabled() &&
-      !this.readonly() &&
-      !this.loading() &&
-      this.hasValue(),
-  );
+  protected override isFilled(): boolean {
+    return this.hasValue();
+  }
+
+  protected override emptyValue(): TValue | readonly TValue[] | null {
+    return this.multiple() ? [] : null;
+  }
 
   protected readonly summaryText = computed(() =>
     this.selectedItemsLabel().replace('{0}', String(this.selectedOptions().length)),
@@ -302,6 +273,7 @@ export class IvSelectComponent<TValue = unknown> implements ControlValueAccessor
   });
 
   constructor() {
+    super();
     effect((onCleanup) => {
       const container = this.valuesContainerRef()?.nativeElement;
       if (!container || typeof ResizeObserver === 'undefined') {
@@ -350,24 +322,12 @@ export class IvSelectComponent<TValue = unknown> implements ControlValueAccessor
     });
   }
 
-  writeValue(incomingValue: TValue | readonly TValue[] | null): void {
+  override writeValue(incomingValue: TValue | readonly TValue[] | null): void {
     if (this.multiple()) {
       this.value.set(Array.isArray(incomingValue) ? [...incomingValue] : []);
       return;
     }
     this.value.set(incomingValue ?? null);
-  }
-
-  registerOnChange(onChange: (nextValue: TValue | readonly TValue[] | null) => void): void {
-    this.onChangeCallback = onChange;
-  }
-
-  registerOnTouched(onTouched: () => void): void {
-    this.onTouchedCallback = onTouched;
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.disabledFromCva.set(isDisabled);
   }
 
   show(): void {
@@ -514,15 +474,11 @@ export class IvSelectComponent<TValue = unknown> implements ControlValueAccessor
     this.closed.emit(reason);
   }
 
-  protected handleFocus(event: FocusEvent): void {
-    this.focused.emit(event);
-  }
-
-  protected handleBlur(event: FocusEvent): void {
+  protected override handleBlur(event: FocusEvent): void {
     if (!this.open()) {
       this.onTouchedCallback();
     }
-    this.blurred.emit(event);
+    this.blur.emit(event);
   }
 
   private selectOption(option: IvSelectOption<TValue>, index: number): void {
