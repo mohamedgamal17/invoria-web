@@ -79,6 +79,34 @@ export const ExpandedWithSubtree: Story = {
   }),
 };
 
+export const ActiveExpandedParent: Story = {
+  render: (args) => ({
+    props: {
+      ...args,
+      folderIcon: Folder,
+      fileIcon: FileText,
+    },
+    moduleMetadata: {
+      imports: [IvTreeItemComponent],
+    },
+    template: `
+      <div style="max-width: 280px;">
+        <iv-tree-item
+          label="Active Folder"
+          [icon]="folderIcon"
+          [active]="true"
+          [expanded]="true"
+          [badge]="3"
+          [variant]="variant"
+        >
+          <iv-tree-item label="Child Document" [icon]="fileIcon" [variant]="variant" />
+          <iv-tree-item label="Another Document" [icon]="fileIcon" [variant]="variant" />
+        </iv-tree-item>
+      </div>
+    `,
+  }),
+};
+
 export const Disabled: Story = {
   args: {
     label: 'Restricted Settings',

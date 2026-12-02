@@ -23,6 +23,7 @@ import { IvTreeComponent } from '../tree/tree.component';
 import type { IvTreeConnectorAppearance } from '../tree/tree.types';
 import {
   TREE_ITEM_ICON_SIZE,
+  TREE_ITEM_TOGGLE_ICON_SIZE,
   type IvTreeItemBadge,
   type IvTreeItemVariant,
 } from './tree-item.types';
@@ -73,6 +74,7 @@ export class IvTreeItemComponent extends IvBaseInteractiveComponent {
   expandedChange = output<boolean>();
 
   protected readonly iconSize = TREE_ITEM_ICON_SIZE;
+  protected readonly toggleIconSize = TREE_ITEM_TOGGLE_ICON_SIZE;
   protected readonly chevronIcon = ChevronRight;
   protected readonly flyoutOpen = signal<boolean>(false);
 

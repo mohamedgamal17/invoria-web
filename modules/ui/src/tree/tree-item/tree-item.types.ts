@@ -5,3 +5,4 @@ export type IvTreeItemVariant = IvListItemVariant;
 export type IvTreeItemBadge = IvListBadge;
 
 export const TREE_ITEM_ICON_SIZE = IV_ICON_SIZES.md;
+export const TREE_ITEM_TOGGLE_ICON_SIZE = IV_ICON_SIZES.sm;

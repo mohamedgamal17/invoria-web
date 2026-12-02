@@ -27,10 +27,11 @@
   --_item-fg-hover: var(--iv-tree-item-fg-hover);
   --_badge-bg: var(--iv-tree-item-badge-bg);
   --_badge-fg: var(--iv-tree-item-badge-fg);
+  --_toggle-hover-bg: var(--iv-tree-item-toggle-hover-bg);
 
   display: flex;
   align-items: center;
-  gap: var(--iv-space-1);
+  gap: 0;
   width: 100%;
 
   &__connector {
@@ -82,6 +83,37 @@
     --_connector-style: dotted;
   }
 
+  &__row {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    min-height: var(--iv-tree-item-min-height);
+    padding-inline-start: var(--iv-tree-item-row-px-start);
+    border-radius: var(--iv-tree-item-radius-default);
+    background-color: var(--_item-bg);
+    color: var(--_item-fg);
+    transition:
+      background-color var(--iv-tree-item-transition-duration) var(--iv-tree-item-transition-ease),
+      color var(--iv-tree-item-transition-duration) var(--iv-tree-item-transition-ease),
+      border-color var(--iv-tree-item-transition-duration) var(--iv-tree-item-transition-ease),
+      box-shadow var(--iv-tree-item-transition-duration) var(--iv-tree-item-transition-ease),
+      opacity var(--iv-tree-item-transition-duration) var(--iv-tree-item-transition-ease);
+
+    &:has(> .iv-tree-item__content:focus-visible) {
+      box-shadow: 0 0 0 var(--iv-tree-item-focus-ring-width) var(--iv-tree-item-focus-ring-color);
+    }
+  }
+
+  &:not(&--disabled) > &__row:hover {
+    background-color: var(--_item-bg-hover);
+    color: var(--_item-fg-hover);
+
+    > .iv-tree-item__toggle:not(:disabled) {
+      color: var(--_item-fg-hover);
+    }
+  }
+
   &__toggle {
     display: inline-flex;
     align-items: center;
@@ -91,16 +123,28 @@
     height: var(--iv-tree-item-toggle-size);
     padding: 0;
     border: 0;
-    border-radius: var(--iv-tree-item-radius-default);
+    border-radius: var(--iv-tree-item-toggle-radius);
     background: transparent;
     color: var(--iv-tree-item-toggle-color);
     cursor: pointer;
     transition:
-      transform var(--iv-tree-item-toggle-transition) var(--iv-tree-item-transition-ease),
+      color var(--iv-tree-item-toggle-transition) var(--iv-tree-item-transition-ease),
       background-color var(--iv-tree-item-toggle-transition) var(--iv-tree-item-transition-ease);
 
+    &-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--iv-tree-item-toggle-transition)
+        var(--iv-tree-item-transition-ease);
+    }
+
     &:hover:not(:disabled) {
-      background-color: var(--iv-tree-item-toggle-hover-bg);
+      background-color: var(--_toggle-hover-bg);
+
+      > .iv-tree-item__toggle-icon {
+        transform: scale(1.08);
+      }
     }
 
     &:focus-visible {
@@ -108,8 +152,18 @@
       box-shadow: 0 0 0 var(--iv-tree-item-focus-ring-width) var(--iv-tree-item-focus-ring-color);
     }
 
+    &:disabled {
+      cursor: not-allowed;
+    }
+
     &--expanded {
-      transform: rotate(90deg);
+      > .iv-tree-item__toggle-icon {
+        transform: rotate(90deg);
+      }
+
+      &:hover:not(:disabled) > .iv-tree-item__toggle-icon {
+        transform: rotate(90deg) scale(1.08);
+      }
     }
 
     &--hidden {
@@ -125,11 +179,12 @@
     flex: 1;
     min-width: 0;
     min-height: var(--iv-tree-item-min-height);
-    padding: var(--iv-tree-item-py) var(--iv-tree-item-px);
+    padding: var(--iv-tree-item-py) var(--iv-tree-item-px) var(--iv-tree-item-py)
+      var(--iv-tree-item-content-px-start);
     border: 0;
-    border-radius: var(--iv-tree-item-radius-default);
-    background-color: var(--_item-bg);
-    color: var(--_item-fg);
+    border-radius: inherit;
+    background: transparent;
+    color: inherit;
     font-family: inherit;
     font-size: var(--iv-tree-item-font-size);
     font-weight: var(--iv-tree-item-font-weight);
@@ -138,30 +193,17 @@
     white-space: nowrap;
     user-select: none;
     cursor: pointer;
-    transition:
-      background-color var(--iv-tree-item-transition-duration) var(--iv-tree-item-transition-ease),
-      color var(--iv-tree-item-transition-duration) var(--iv-tree-item-transition-ease),
-      border-color var(--iv-tree-item-transition-duration) var(--iv-tree-item-transition-ease),
-      box-shadow var(--iv-tree-item-transition-duration) var(--iv-tree-item-transition-ease),
-      opacity var(--iv-tree-item-transition-duration) var(--iv-tree-item-transition-ease);
-
-    &:hover:not(:disabled) {
-      background-color: var(--_item-bg-hover);
-      color: var(--_item-fg-hover);
-    }
 
     &:focus-visible {
       outline: none;
-      box-shadow: 0 0 0 var(--iv-tree-item-focus-ring-width) var(--iv-tree-item-focus-ring-color);
     }
 
     &:disabled {
       cursor: not-allowed;
-      opacity: var(--iv-tree-item-disabled-opacity);
     }
   }
 
-  &--disabled > .iv-tree-item__content {
+  &--disabled > &__row {
     cursor: not-allowed;
     opacity: var(--iv-tree-item-disabled-opacity);
   }
@@ -174,10 +216,15 @@
     --_item-fg-hover: var(--iv-tree-item-active-fg);
     --_badge-bg: var(--iv-tree-item-badge-active-bg);
     --_badge-fg: var(--iv-tree-item-badge-active-fg);
+    --_toggle-hover-bg: var(--iv-tree-item-toggle-active-hover-bg);
+
+    > .iv-tree-item__row > .iv-tree-item__toggle {
+      color: inherit;
+    }
   }
 
   /* Variant: Pill */
-  &--pill > .iv-tree-item__content {
+  &--pill > &__row {
     border-radius: var(--iv-tree-item-radius-pill);
   }
 
@@ -188,6 +235,11 @@
     --_item-fg-hover: var(--iv-tree-item-pill-active-fg);
     --_badge-bg: var(--iv-tree-item-badge-pill-active-bg);
     --_badge-fg: var(--iv-tree-item-badge-pill-active-fg);
+    --_toggle-hover-bg: var(--iv-tree-item-toggle-active-hover-bg);
+
+    > .iv-tree-item__row > .iv-tree-item__toggle {
+      color: inherit;
+    }
   }
 
   /* Variant: Underline */
@@ -195,7 +247,7 @@
     --_item-bg: transparent;
     --_item-bg-hover: var(--iv-tree-item-bg-hover);
 
-    & > .iv-tree-item__content {
+    & > .iv-tree-item__row {
       border-radius: 0;
       border-inline-start: var(--iv-tree-item-underline-width) solid transparent;
     }
@@ -207,9 +259,14 @@
       --_item-fg-hover: var(--iv-tree-item-active-fg);
       --_badge-bg: var(--iv-tree-item-badge-active-bg);
       --_badge-fg: var(--iv-tree-item-badge-active-fg);
+      --_toggle-hover-bg: var(--iv-tree-item-toggle-active-hover-bg);
 
-      & > .iv-tree-item__content {
+      & > .iv-tree-item__row {
         border-inline-start-color: var(--iv-tree-item-active-fg);
+
+        > .iv-tree-item__toggle {
+          color: inherit;
+        }
       }
     }
   }
@@ -247,15 +304,25 @@
   }
 
   &--collapsed-rail {
+    justify-content: center;
     gap: 0;
 
-    > .iv-tree-item__toggle,
-    > .iv-tree-item__content > .iv-tree-item__label,
-    > .iv-tree-item__content > .iv-tree-item__badge {
+    > .iv-tree-item__row {
+      flex: 0 0 auto;
+      width: auto;
+      min-height: unset;
+      padding-inline-start: 0;
+      border-radius: var(--iv-radius-md);
+    }
+
+    > .iv-tree-item__row > .iv-tree-item__toggle,
+    > .iv-tree-item__row > .iv-tree-item__content > .iv-tree-item__label,
+    > .iv-tree-item__row > .iv-tree-item__content > .iv-tree-item__badge {
       display: none;
     }
 
-    > .iv-tree-item__content {
+    > .iv-tree-item__row > .iv-tree-item__content {
+      min-height: unset;
       justify-content: center;
       padding: var(--iv-space-2);
     }

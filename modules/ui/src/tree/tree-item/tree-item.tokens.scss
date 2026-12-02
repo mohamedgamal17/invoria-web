@@ -7,6 +7,8 @@
   --iv-tree-item-min-height: var(--iv-size-9-5);
   --iv-tree-item-py: var(--iv-space-2);
   --iv-tree-item-px: var(--iv-space-3);
+  --iv-tree-item-row-px-start: var(--iv-space-1-5);
+  --iv-tree-item-content-px-start: var(--iv-space-1-5);
   --iv-tree-item-gap: var(--iv-space-2-5);
   --iv-tree-item-font-size: var(--iv-font-size-md);
   --iv-tree-item-font-weight: var(--iv-font-weight-medium);
@@ -55,8 +57,10 @@
   --iv-tree-item-badge-pill-active-fg: var(--iv-color-primary-foreground);
 
   /* Toggle / chevron */
-  --iv-tree-item-toggle-size: var(--iv-size-7);
+  --iv-tree-item-toggle-size: var(--iv-space-6);
+  --iv-tree-item-toggle-radius: var(--iv-radius-sm);
   --iv-tree-item-toggle-color: var(--iv-color-muted-foreground);
-  --iv-tree-item-toggle-hover-bg: var(--iv-color-secondary-subtle);
+  --iv-tree-item-toggle-hover-bg: color-mix(in srgb, currentColor 10%, transparent);
+  --iv-tree-item-toggle-active-hover-bg: color-mix(in srgb, currentColor 16%, transparent);
   --iv-tree-item-toggle-transition: var(--iv-duration-fast);
 }

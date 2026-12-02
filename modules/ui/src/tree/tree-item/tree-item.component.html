@@ -6,58 +6,65 @@
     <span class="iv-tree-item__connector" aria-hidden="true"></span>
   }
 
-  <button
-    type="button"
-    class="iv-tree-item__toggle"
-    [class.iv-tree-item__toggle--expanded]="expanded()"
-    [class.iv-tree-item__toggle--hidden]="!hasChildren()"
-    [disabled]="disabled() || !hasChildren()"
-    [attr.aria-label]="expanded() ? 'Collapse' : 'Expand'"
-    [attr.tabindex]="hasChildren() && !disabled() ? 0 : -1"
-    (click)="onToggle($event)"
-  >
-    <lucide-icon [img]="chevronIcon" [size]="iconSize" aria-hidden="true" />
-  </button>
-
-  <button
-    #itemContentButton
-    type="button"
-    class="iv-tree-item__content"
-    [disabled]="disabled()"
-    [attr.aria-current]="active() ? 'page' : null"
-    [attr.aria-label]="ariaLabel() || (isCollapsedRailItem() ? label() : null) || null"
-    [attr.aria-haspopup]="isCollapsedRailItem() && hasChildren() ? 'menu' : null"
-    [attr.aria-expanded]="isCollapsedRailItem() && hasChildren() ? flyoutOpen() : null"
-    [pTooltip]="isCollapsedRailItem() && !flyoutOpen() ? label() : ''"
-    [tooltipPosition]="tooltipPosition()"
-    (click)="onItemClick($event)"
-    (focus)="handleFocus($event)"
-    (blur)="handleBlur($event)"
-  >
-    @if (icon(); as iconData) {
+  <div class="iv-tree-item__row">
+    <button
+      type="button"
+      class="iv-tree-item__toggle"
+      [class.iv-tree-item__toggle--expanded]="expanded()"
+      [class.iv-tree-item__toggle--hidden]="!hasChildren()"
+      [disabled]="disabled() || !hasChildren()"
+      [attr.aria-label]="expanded() ? 'Collapse' : 'Expand'"
+      [attr.tabindex]="hasChildren() && !disabled() ? 0 : -1"
+      (click)="onToggle($event)"
+    >
       <lucide-icon
-        [img]="iconData"
-        [size]="iconSize"
-        class="iv-tree-item__icon"
+        [img]="chevronIcon"
+        [size]="toggleIconSize"
+        class="iv-tree-item__toggle-icon"
         aria-hidden="true"
       />
-    } @else if (isCollapsedRailItem() && monogram()) {
-      <span class="iv-tree-item__icon iv-tree-item__monogram" aria-hidden="true">
-        {{ monogram() }}
-      </span>
-    }
+    </button>
 
-    <span class="iv-tree-item__label">
-      @if (label()) {
-        {{ label() }}
+    <button
+      #itemContentButton
+      type="button"
+      class="iv-tree-item__content"
+      [disabled]="disabled()"
+      [attr.aria-current]="active() ? 'page' : null"
+      [attr.aria-label]="ariaLabel() || (isCollapsedRailItem() ? label() : null) || null"
+      [attr.aria-haspopup]="isCollapsedRailItem() && hasChildren() ? 'menu' : null"
+      [attr.aria-expanded]="isCollapsedRailItem() && hasChildren() ? flyoutOpen() : null"
+      [pTooltip]="isCollapsedRailItem() && !flyoutOpen() ? label() : ''"
+      [tooltipPosition]="tooltipPosition()"
+      (click)="onItemClick($event)"
+      (focus)="handleFocus($event)"
+      (blur)="handleBlur($event)"
+    >
+      @if (icon(); as iconData) {
+        <lucide-icon
+          [img]="iconData"
+          [size]="iconSize"
+          class="iv-tree-item__icon"
+          aria-hidden="true"
+        />
+      } @else if (isCollapsedRailItem() && monogram()) {
+        <span class="iv-tree-item__icon iv-tree-item__monogram" aria-hidden="true">
+          {{ monogram() }}
+        </span>
       }
-      <ng-content select="[ivTreeItemLabel]" />
-    </span>
 
-    @if (hasBadge()) {
-      <span class="iv-tree-item__badge">{{ badge() }}</span>
-    }
-  </button>
+      <span class="iv-tree-item__label">
+        @if (label()) {
+          {{ label() }}
+        }
+        <ng-content select="[ivTreeItemLabel]" />
+      </span>
+
+      @if (hasBadge()) {
+        <span class="iv-tree-item__badge">{{ badge() }}</span>
+      }
+    </button>
+  </div>
 </div>
 
 <ng-template #childrenContent>

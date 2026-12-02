@@ -163,4 +163,24 @@ describe('IvTreeItemComponent', () => {
     expect(items[1]?.querySelector('.iv-tree-item__connector')).not.toBeNull();
     expect(items[2]?.querySelector('.iv-tree-item__connector')).not.toBeNull();
   });
+
+  it('wraps toggle caret and content button inside a unified row container', () => {
+    const items = (hostFixture.nativeElement as HTMLElement).querySelectorAll('.iv-tree-item');
+    const rootItem = items[0] as HTMLElement;
+    const rowElement = rootItem.querySelector(':scope > .iv-tree-item__row') as HTMLElement | null;
+    const toggleButton = rowElement?.querySelector(
+      ':scope > .iv-tree-item__toggle',
+    ) as HTMLButtonElement | null;
+    const toggleIcon = toggleButton?.querySelector('.iv-tree-item__toggle-icon');
+    const contentButton = rowElement?.querySelector(
+      ':scope > .iv-tree-item__content',
+    ) as HTMLButtonElement | null;
+
+    expect(rowElement).not.toBeNull();
+    expect(toggleButton).not.toBeNull();
+    expect(toggleButton?.classList.contains('iv-tree-item__toggle--expanded')).toBe(true);
+    expect(toggleIcon).not.toBeNull();
+    expect(contentButton).not.toBeNull();
+    expect(contentButton?.textContent).toContain('Workspace');
+  });
 });
