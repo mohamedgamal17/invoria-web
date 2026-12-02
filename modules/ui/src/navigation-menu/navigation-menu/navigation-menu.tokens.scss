@@ -1,0 +1,36 @@
+/* Navigation Menu component custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to .iv-navigation-menu and its portaled mobile overlays. */
+
+.iv-navigation-menu,
+.iv-navigation-menu__mobile-popover,
+.iv-navigation-menu__mobile-drawer {
+  /* Gap scale */
+  --iv-nav-menu-gap-none: 0px;
+  --iv-nav-menu-gap-xs: var(--iv-space-1);
+  --iv-nav-menu-gap-sm: var(--iv-space-2);
+  --iv-nav-menu-gap-md: var(--iv-space-3);
+  --iv-nav-menu-gap-lg: var(--iv-space-4);
+  --iv-nav-menu-gap-xl: var(--iv-space-6);
+
+  /* Group headers & separators */
+  --iv-nav-menu-group-mt: var(--iv-space-2);
+  --iv-nav-menu-group-header-px: var(--iv-space-3);
+  --iv-nav-menu-group-header-py: var(--iv-space-1-5);
+  --iv-nav-menu-group-header-font-size: var(--iv-font-size-xs);
+  --iv-nav-menu-group-header-font-weight: 600;
+  --iv-nav-menu-group-header-color: var(--iv-color-muted-foreground);
+  --iv-nav-menu-separator-my: var(--iv-space-1-5);
+  --iv-nav-menu-separator-color: var(--iv-color-border);
+
+  /* Mobile trigger & overlay sizing */
+  --iv-nav-menu-mobile-trigger-py: var(--iv-space-2);
+  --iv-nav-menu-mobile-trigger-px: var(--iv-space-3);
+  --iv-nav-menu-mobile-trigger-gap: var(--iv-space-2);
+  --iv-nav-menu-mobile-trigger-radius: var(--iv-radius-md);
+  --iv-nav-menu-mobile-trigger-border: var(--iv-color-border);
+  --iv-nav-menu-mobile-trigger-bg: var(--iv-color-surface);
+  --iv-nav-menu-mobile-trigger-fg: var(--iv-color-foreground);
+  --iv-nav-menu-mobile-trigger-hover-bg: var(--iv-color-secondary-subtle);
+  --iv-nav-menu-mobile-popover-min-width: 15rem;
+  --iv-nav-menu-mobile-popover-max-width: 22rem;
+}

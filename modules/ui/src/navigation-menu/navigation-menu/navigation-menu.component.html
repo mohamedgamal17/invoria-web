@@ -1,0 +1,170 @@
+@if (usesCompactOverlay()) {
+  @if (effectiveMobileTriggerTemplate(); as customTrigger) {
+    <div #mobileTriggerAnchor class="iv-navigation-menu__mobile-trigger-slot">
+      <ng-container
+        [ngTemplateOutlet]="customTrigger"
+        [ngTemplateOutletContext]="{ $implicit: mobileOpen(), toggle: toggleMobileBound }"
+      />
+    </div>
+  } @else {
+    <button
+      #mobileTriggerAnchor
+      type="button"
+      class="iv-navigation-menu__mobile-trigger"
+      aria-haspopup="menu"
+      [attr.aria-expanded]="mobileOpen()"
+      [attr.aria-label]="mobileMenuAriaLabel()"
+      (click)="toggleMobile()"
+    >
+      <lucide-icon [img]="mobileOpen() ? closeIcon : menuIcon" [size]="18" aria-hidden="true" />
+      @if (mobileTriggerLabel()) {
+        <span>{{ mobileTriggerLabel() }}</span>
+      }
+    </button>
+  }
+
+  @if (responsiveMode() === 'popover') {
+    <iv-overlay-panel
+      [open]="mobileOpen()"
+      (openChange)="onMobileOpenChange($event)"
+      [anchor]="mobileTriggerAnchor()"
+      placement="bottom-start"
+      [offset]="8"
+      [ariaLabel]="ariaLabel()"
+      styleClass="iv-navigation-menu__mobile-popover"
+    >
+      <nav [class]="menuClasses()" [attr.aria-label]="ariaLabel() || null">
+        <ng-container [ngTemplateOutlet]="menuBody" />
+      </nav>
+    </iv-overlay-panel>
+  } @else {
+    <iv-overlay
+      [open]="mobileOpen()"
+      (openChange)="onMobileOpenChange($event)"
+      mode="drawer"
+      [placement]="mobileDrawerPosition()"
+      [ariaLabel]="ariaLabel()"
+      styleClass="iv-navigation-menu__mobile-drawer"
+    >
+      <div class="iv-navigation-menu__drawer-header">
+        <span class="iv-navigation-menu__drawer-title">{{ ariaLabel() || 'Navigation' }}</span>
+        <button
+          type="button"
+          class="iv-navigation-menu__drawer-close"
+          aria-label="Close navigation menu"
+          (click)="closeMobile()"
+        >
+          <lucide-icon [img]="closeIcon" [size]="16" aria-hidden="true" />
+        </button>
+      </div>
+      <nav [class]="menuClasses()" [attr.aria-label]="ariaLabel() || null">
+        <ng-container [ngTemplateOutlet]="menuBody" />
+      </nav>
+    </iv-overlay>
+  }
+} @else {
+  <nav [class]="menuClasses()" [attr.aria-label]="ariaLabel() || null">
+    <ng-container [ngTemplateOutlet]="menuBody" />
+  </nav>
+}
+
+<ng-template #menuBody>
+  @if (items().length > 0) {
+    @for (navEntry of items(); track navEntry.id ?? $index) {
+      @if (navEntry.separator) {
+        <div class="iv-navigation-menu__separator" role="separator"></div>
+      } @else if (navEntry.isGroup) {
+        <div
+          [class]="'iv-navigation-menu__group ' + (navEntry.styleClass ?? '')"
+          role="group"
+          [attr.aria-label]="navEntry.ariaLabel || navEntry.label || null"
+        >
+          @if (effectiveGroupTemplate(); as customGroupTemplate) {
+            <ng-container
+              [ngTemplateOutlet]="customGroupTemplate"
+              [ngTemplateOutletContext]="{ $implicit: navEntry, index: $index }"
+            />
+          } @else if (navEntry.label) {
+            <div class="iv-navigation-menu__group-header">{{ navEntry.label }}</div>
+          }
+
+          @for (childEntry of navEntry.items ?? []; track childEntry.id ?? $index) {
+            <ng-container
+              [ngTemplateOutlet]="navItemNode"
+              [ngTemplateOutletContext]="{
+                $implicit: childEntry,
+                index: $index,
+                depth: 0,
+                parentDisabled: navEntry.disabled ?? false,
+              }"
+            />
+          }
+        </div>
+      } @else {
+        <ng-container
+          [ngTemplateOutlet]="navItemNode"
+          [ngTemplateOutletContext]="{
+            $implicit: navEntry,
+            index: $index,
+            depth: 0,
+            parentDisabled: false,
+          }"
+        />
+      }
+    }
+  } @else {
+    <ng-content />
+  }
+</ng-template>
+
+<ng-template
+  #navItemNode
+  let-navItem
+  let-itemIndex="index"
+  let-depth="depth"
+  let-parentDisabled="parentDisabled"
+>
+  @if (navItem.separator) {
+    <div class="iv-navigation-menu__separator" role="separator"></div>
+  } @else if (effectiveItemTemplate(); as customItemTemplate) {
+    <ng-container
+      [ngTemplateOutlet]="customItemTemplate"
+      [ngTemplateOutletContext]="{ $implicit: navItem, index: itemIndex, depth: depth }"
+    />
+  } @else {
+    <iv-navigation-item
+      [id]="navItem.id ?? ''"
+      [depth]="depth"
+      [label]="navItem.label"
+      [icon]="navItem.icon ?? null"
+      [badge]="navItem.badge ?? null"
+      [active]="navItem.active ?? false"
+      [disabled]="parentDisabled || (navItem.disabled ?? false)"
+      [expanded]="navItem.expanded ?? false"
+      [expandable]="(navItem.items?.length ?? 0) > 0"
+      [activeAncestor]="hasActiveDescendantItem(navItem)"
+      [routerLink]="navItem.routerLink ?? null"
+      [routerLinkActiveOptions]="navItem.routerLinkActiveOptions ?? defaultRouterActiveOptions"
+      [queryParams]="navItem.queryParams ?? null"
+      [fragment]="navItem.fragment"
+      [href]="navItem.href ?? null"
+      [target]="navItem.target ?? null"
+      [rel]="navItem.rel ?? null"
+      [ariaLabel]="navItem.ariaLabel ?? ''"
+      [styleClass]="navItem.styleClass ?? ''"
+      (itemSelect)="onDataItemSelect(navItem, itemIndex, $event, parentDisabled)"
+    >
+      @for (nestedItem of navItem.items ?? []; track nestedItem.id ?? $index) {
+        <ng-container
+          [ngTemplateOutlet]="navItemNode"
+          [ngTemplateOutletContext]="{
+            $implicit: nestedItem,
+            index: $index,
+            depth: depth + 1,
+            parentDisabled: parentDisabled || (navItem.disabled ?? false),
+          }"
+        />
+      }
+    </iv-navigation-item>
+  }
+</ng-template>

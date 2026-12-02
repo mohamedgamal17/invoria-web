@@ -86,6 +86,25 @@ export {
   type IvMenuVariant,
 } from './menu';
 export {
+  IV_NAVIGATION_MENU_CONTEXT,
+  IvNavigationItemComponent,
+  IvNavigationMenuComponent,
+  NAVIGATION_ITEM_ICON_SIZE,
+  type IvNavigationBadge,
+  type IvNavigationDrawerPosition,
+  type IvNavigationGap,
+  type IvNavigationGroupTemplateContext,
+  type IvNavigationItem,
+  type IvNavigationItemSelectEvent,
+  type IvNavigationItemTemplateContext,
+  type IvNavigationItemVariant,
+  type IvNavigationMenuContext,
+  type IvNavigationMobileTriggerTemplateContext,
+  type IvNavigationOrientation,
+  type IvNavigationResponsiveMode,
+  type IvNavigationSubmenuTrigger,
+} from './navigation-menu';
+export {
   NameFilterPanelComponent,
   type NameListFilters,
 } from './ui/name-filter-panel/name-filter-panel.component';

@@ -18,6 +18,8 @@ import * as ListItem from '../../../../modules/ui/src/list/list-item/list-item.c
 import * as ListSkeleton from '../../../../modules/ui/src/ui/list-skeleton/list-skeleton.component.stories';
 import * as Menu from '../../../../modules/ui/src/menu/menu.component.stories';
 import * as NameFilterPanel from '../../../../modules/ui/src/ui/name-filter-panel/name-filter-panel.component.stories';
+import * as NavigationItem from '../../../../modules/ui/src/navigation-menu/navigation-item/navigation-item.component.stories';
+import * as NavigationMenu from '../../../../modules/ui/src/navigation-menu/navigation-menu/navigation-menu.component.stories';
 import * as NumberInput from '../../../../modules/ui/src/forms/inputs/number-input/number-input.component.stories';
 import * as Overlay from '../../../../modules/ui/src/overlay/overlay/overlay.component.stories';
 import * as OverlayPanel from '../../../../modules/ui/src/overlay/overlay-panel/overlay-panel.component.stories';
@@ -119,6 +121,14 @@ Isolated view of every presentational component in the `Ui` module. Each card sh
     <Story of={NameFilterPanel.DefaultEmpty} meta={NameFilterPanel} />
   </div>
   <div className="sb-gallery-card">
+    <div className="sb-gallery-title">Navigation Item</div>
+    <Story of={NavigationItem.Default} meta={NavigationItem} />
+  </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-title">Navigation Menu</div>
+    <Story of={NavigationMenu.HorizontalNavbar} meta={NavigationMenu} />
+  </div>
+  <div className="sb-gallery-card">
     <div className="sb-gallery-title">Number Input</div>
     <Story of={NumberInput.Default} meta={NumberInput} />
   </div>
@@ -177,4 +187,4 @@ Isolated view of every presentational component in the `Ui` module. Each card sh
 </div>
 
 
-<p className="sb-hint">Total components rendered: 33.</p>
+<p className="sb-hint">Total components rendered: 35.</p>

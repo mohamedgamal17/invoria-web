@@ -1,0 +1,63 @@
+/* Navigation Item component custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to .iv-navigation-item-host and .iv-navigation-item__dropdown-panel so tokens
+   cascade both inline and inside portaled overlay panels. */
+
+.iv-navigation-item-host,
+.iv-navigation-item__dropdown-panel {
+  /* Layout & typography */
+  --iv-nav-item-indent: var(--iv-space-4);
+  --iv-nav-item-min-height: var(--iv-size-9-5);
+  --iv-nav-item-py: var(--iv-space-2);
+  --iv-nav-item-px: var(--iv-space-3);
+  --iv-nav-item-gap: var(--iv-space-2-5);
+  --iv-nav-item-font-size: var(--iv-font-size-md);
+  --iv-nav-item-font-weight: var(--iv-font-weight-medium);
+  --iv-nav-item-line-height: var(--iv-line-height-none);
+  --iv-nav-item-radius-default: var(--iv-radius-md);
+  --iv-nav-item-radius-pill: var(--iv-radius-pill);
+  --iv-nav-item-underline-width: 2px;
+
+  /* Motion & states */
+  --iv-nav-item-transition-duration: var(--iv-duration-fast);
+  --iv-nav-item-transition-ease: var(--iv-ease-standard);
+  --iv-nav-item-focus-ring-width: var(--iv-focus-ring-width);
+  --iv-nav-item-focus-ring-color: var(--iv-color-focus-ring);
+  --iv-nav-item-disabled-opacity: var(--iv-opacity-disabled);
+
+  /* Colors — inactive / hover */
+  --iv-nav-item-fg: var(--iv-color-muted-foreground);
+  --iv-nav-item-fg-hover: var(--iv-color-foreground);
+  --iv-nav-item-bg: transparent;
+  --iv-nav-item-bg-hover: var(--iv-color-secondary-subtle);
+
+  /* Colors — active (default & underline) */
+  --iv-nav-item-active-fg: var(--iv-color-primary);
+  --iv-nav-item-active-bg: var(--iv-color-primary-subtle);
+  --iv-nav-item-active-bg-hover: var(--iv-color-primary-subtle-hover);
+
+  /* Colors — active (pill) */
+  --iv-nav-item-pill-active-fg: var(--iv-color-primary-foreground);
+  --iv-nav-item-pill-active-bg: var(--iv-color-primary);
+  --iv-nav-item-pill-active-bg-hover: var(--iv-color-primary-hover);
+
+  /* Badge */
+  --iv-nav-item-badge-py: var(--iv-space-0-5);
+  --iv-nav-item-badge-px: var(--iv-space-2);
+  --iv-nav-item-badge-font-size: var(--iv-font-size-xs);
+  --iv-nav-item-badge-radius: var(--iv-radius-pill);
+  --iv-nav-item-badge-bg: var(--iv-color-secondary-subtle);
+  --iv-nav-item-badge-fg: var(--iv-color-foreground);
+  --iv-nav-item-badge-active-bg: var(--iv-color-primary-subtle-hover);
+  --iv-nav-item-badge-active-fg: var(--iv-color-primary);
+  --iv-nav-item-badge-pill-active-bg: color-mix(
+    in srgb,
+    var(--iv-color-primary-foreground) 20%,
+    transparent
+  );
+  --iv-nav-item-badge-pill-active-fg: var(--iv-color-primary-foreground);
+
+  /* Submenu dropdown / flyout */
+  --iv-nav-item-dropdown-min-width: 12.5rem;
+  --iv-nav-item-dropdown-padding: var(--iv-space-1-5);
+  --iv-nav-item-submenu-gap: var(--iv-space-1);
+}

@@ -1,0 +1,163 @@
+@use './navigation-menu.tokens' as *;
+
+.iv-navigation-menu-host {
+  display: block;
+
+  &--horizontal:not(&--compact) {
+    display: inline-block;
+  }
+}
+
+.iv-navigation-menu {
+  display: flex;
+
+  &--vertical {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  &--horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  @each $gapSize in none, xs, sm, md, lg, xl {
+    &--gap-#{$gapSize} {
+      --iv-nav-menu-active-gap: var(--iv-nav-menu-gap-#{$gapSize});
+      gap: var(--iv-nav-menu-active-gap);
+    }
+  }
+
+  &--collapsed.iv-navigation-menu--vertical {
+    align-items: center;
+
+    .iv-navigation-menu__group-header {
+      display: none;
+    }
+
+    .iv-navigation-menu__group {
+      align-items: center;
+    }
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: var(--iv-nav-menu-active-gap, var(--iv-space-1));
+
+    &:not(:first-child) {
+      margin-top: var(--iv-nav-menu-group-mt);
+    }
+  }
+
+  &__group-header {
+    padding: var(--iv-nav-menu-group-header-py) var(--iv-nav-menu-group-header-px);
+    font-size: var(--iv-nav-menu-group-header-font-size);
+    font-weight: var(--iv-nav-menu-group-header-font-weight);
+    color: var(--iv-nav-menu-group-header-color);
+    line-height: var(--iv-line-height-none);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    user-select: none;
+  }
+
+  &__separator {
+    height: var(--iv-border-width-thin);
+    width: 100%;
+    margin-block: var(--iv-nav-menu-separator-my);
+    background-color: var(--iv-nav-menu-separator-color);
+
+    .iv-navigation-menu--horizontal > & {
+      width: var(--iv-border-width-thin);
+      height: var(--iv-size-6, 1.5rem);
+      margin-block: 0;
+      margin-inline: var(--iv-space-1);
+    }
+  }
+
+  &__mobile-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--iv-nav-menu-mobile-trigger-gap);
+    padding: var(--iv-nav-menu-mobile-trigger-py) var(--iv-nav-menu-mobile-trigger-px);
+    border: var(--iv-border-width-thin) solid var(--iv-nav-menu-mobile-trigger-border);
+    border-radius: var(--iv-nav-menu-mobile-trigger-radius);
+    background-color: var(--iv-nav-menu-mobile-trigger-bg);
+    color: var(--iv-nav-menu-mobile-trigger-fg);
+    font-family: inherit;
+    font-size: var(--iv-font-size-md);
+    font-weight: var(--iv-font-weight-medium);
+    line-height: var(--iv-line-height-none);
+    cursor: pointer;
+    transition:
+      background-color var(--iv-duration-fast) var(--iv-ease-standard),
+      border-color var(--iv-duration-fast) var(--iv-ease-standard);
+
+    &:hover {
+      background-color: var(--iv-nav-menu-mobile-trigger-hover-bg);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 var(--iv-focus-ring-width) var(--iv-color-focus-ring);
+    }
+  }
+
+  &__mobile-popover {
+    min-width: var(--iv-nav-menu-mobile-popover-min-width);
+    max-width: var(--iv-nav-menu-mobile-popover-max-width);
+
+    .iv-overlay-panel-content {
+      padding: 0;
+    }
+  }
+
+  &__mobile-drawer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--iv-space-3);
+  }
+
+  &__drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--iv-space-2);
+    border-bottom: var(--iv-border-width-thin) solid var(--iv-color-border);
+  }
+
+  &__drawer-title {
+    font-size: var(--iv-font-size-md);
+    font-weight: 600;
+    color: var(--iv-color-foreground);
+  }
+
+  &__drawer-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--iv-size-8);
+    height: var(--iv-size-8);
+    border: 0;
+    border-radius: var(--iv-radius-md);
+    background: transparent;
+    color: var(--iv-color-muted-foreground);
+    cursor: pointer;
+    transition:
+      background-color var(--iv-duration-fast) var(--iv-ease-standard),
+      color var(--iv-duration-fast) var(--iv-ease-standard);
+
+    &:hover {
+      background-color: var(--iv-color-secondary-subtle);
+      color: var(--iv-color-foreground);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 var(--iv-focus-ring-width) var(--iv-color-focus-ring);
+    }
+  }
+}

@@ -1,0 +1,198 @@
+<div
+  [class]="itemClasses()"
+  [style.padding-inline-start]="
+    inlineIndentDepth() > 0 ? 'calc(var(--iv-nav-item-indent) * ' + inlineIndentDepth() + ')' : null
+  "
+  (mouseenter)="onHoverContainerEnter()"
+  (mouseleave)="onHoverContainerLeave()"
+>
+  @if (hasRouterLink()) {
+    <a
+      #interactiveControl
+      [routerLink]="routerLink()"
+      [queryParams]="queryParams()"
+      [fragment]="fragment()"
+      routerLinkActive="iv-navigation-item--active"
+      [routerLinkActiveOptions]="routerLinkActiveOptions()"
+      (isActiveChange)="onRouterActiveChange($event)"
+      class="iv-navigation-item__control"
+      [class.iv-navigation-item--active]="effectiveActive()"
+      [attr.aria-current]="effectiveActive() ? 'page' : null"
+      [attr.aria-disabled]="isDisabled() ? 'true' : null"
+      [attr.tabindex]="isDisabled() ? -1 : null"
+      [attr.aria-label]="effectiveAriaLabel()"
+      [attr.aria-haspopup]="usesOverlaySubmenu() ? 'menu' : null"
+      [attr.aria-expanded]="
+        !hasChildren() ? null : usesOverlaySubmenu() ? dropdownOpen() : expanded()
+      "
+      [pTooltip]="tooltipText()"
+      [tooltipPosition]="tooltipPosition()"
+      (click)="onControlClick($event)"
+      (focus)="handleFocus($event)"
+      (blur)="handleBlur($event)"
+      (keydown)="handleKeydown($event)"
+    >
+      <ng-container [ngTemplateOutlet]="controlBody" />
+    </a>
+
+    @if (hasChildren() && !isCollapsedRailItem()) {
+      <button
+        type="button"
+        class="iv-navigation-item__submenu-toggle"
+        [disabled]="isDisabled()"
+        [attr.aria-label]="
+          (usesOverlaySubmenu() ? dropdownOpen() : expanded())
+            ? 'Collapse submenu'
+            : 'Expand submenu'
+        "
+        [attr.aria-expanded]="usesOverlaySubmenu() ? dropdownOpen() : expanded()"
+        (click)="onSubmenuToggleClick($event)"
+      >
+        <lucide-icon
+          [img]="chevronDownIcon"
+          [size]="chevronSize"
+          class="iv-navigation-item__chevron"
+          [class.iv-navigation-item__chevron--rotated]="
+            usesOverlaySubmenu() ? dropdownOpen() : expanded()
+          "
+          aria-hidden="true"
+        />
+      </button>
+    }
+  } @else if (href()) {
+    <a
+      #interactiveControl
+      [href]="isDisabled() ? null : href()"
+      [target]="target()"
+      [rel]="effectiveRel()"
+      class="iv-navigation-item__control"
+      [class.iv-navigation-item--active]="effectiveActive()"
+      [attr.aria-current]="effectiveActive() ? 'page' : null"
+      [attr.aria-disabled]="isDisabled() ? 'true' : null"
+      [attr.tabindex]="isDisabled() ? -1 : null"
+      [attr.aria-label]="effectiveAriaLabel()"
+      [pTooltip]="tooltipText()"
+      [tooltipPosition]="tooltipPosition()"
+      (click)="onControlClick($event)"
+      (focus)="handleFocus($event)"
+      (blur)="handleBlur($event)"
+      (keydown)="handleKeydown($event)"
+    >
+      <ng-container [ngTemplateOutlet]="controlBody" />
+    </a>
+
+    @if (hasChildren() && !isCollapsedRailItem()) {
+      <button
+        type="button"
+        class="iv-navigation-item__submenu-toggle"
+        [disabled]="isDisabled()"
+        [attr.aria-label]="
+          (usesOverlaySubmenu() ? dropdownOpen() : expanded())
+            ? 'Collapse submenu'
+            : 'Expand submenu'
+        "
+        [attr.aria-expanded]="usesOverlaySubmenu() ? dropdownOpen() : expanded()"
+        (click)="onSubmenuToggleClick($event)"
+      >
+        <lucide-icon
+          [img]="chevronDownIcon"
+          [size]="chevronSize"
+          class="iv-navigation-item__chevron"
+          [class.iv-navigation-item__chevron--rotated]="
+            usesOverlaySubmenu() ? dropdownOpen() : expanded()
+          "
+          aria-hidden="true"
+        />
+      </button>
+    }
+  } @else {
+    <button
+      #interactiveControl
+      type="button"
+      class="iv-navigation-item__control"
+      [class.iv-navigation-item--active]="effectiveActive()"
+      [disabled]="isDisabled()"
+      [attr.aria-current]="effectiveActive() ? 'page' : null"
+      [attr.aria-label]="effectiveAriaLabel()"
+      [attr.aria-haspopup]="usesOverlaySubmenu() ? 'menu' : null"
+      [attr.aria-expanded]="
+        !hasChildren() ? null : usesOverlaySubmenu() ? dropdownOpen() : expanded()
+      "
+      [pTooltip]="tooltipText()"
+      [tooltipPosition]="tooltipPosition()"
+      (click)="onControlClick($event)"
+      (focus)="handleFocus($event)"
+      (blur)="handleBlur($event)"
+      (keydown)="handleKeydown($event)"
+    >
+      <ng-container [ngTemplateOutlet]="controlBody" />
+    </button>
+  }
+</div>
+
+<ng-template #controlBody>
+  @if (icon(); as iconData) {
+    <lucide-icon
+      [img]="iconData"
+      [size]="iconSize"
+      class="iv-navigation-item__icon"
+      aria-hidden="true"
+    />
+  } @else if (isCollapsedRailItem() && monogram()) {
+    <span class="iv-navigation-item__icon iv-navigation-item__monogram" aria-hidden="true">
+      {{ monogram() }}
+    </span>
+  }
+
+  @if (label()) {
+    <span class="iv-navigation-item__label">{{ label() }}</span>
+  }
+  <ng-content select="[ivNavigationItemLabel]" />
+
+  @if (hasBadge()) {
+    <span class="iv-navigation-item__badge">{{ badge() }}</span>
+  }
+
+  @if (hasChildren() && !hasLink() && !isCollapsedRailItem()) {
+    <lucide-icon
+      [img]="chevronDownIcon"
+      [size]="chevronSize"
+      class="iv-navigation-item__chevron"
+      [class.iv-navigation-item__chevron--badge-present]="hasBadge()"
+      [class.iv-navigation-item__chevron--rotated]="
+        usesOverlaySubmenu() ? dropdownOpen() : expanded()
+      "
+      aria-hidden="true"
+    />
+  }
+</ng-template>
+
+<ng-template #childrenContent>
+  <ng-content />
+</ng-template>
+
+@if (hasChildren() && usesOverlaySubmenu()) {
+  <iv-overlay-panel
+    [open]="dropdownOpen()"
+    (openChange)="onDropdownOpenChange($event)"
+    [anchor]="interactiveControl()"
+    [placement]="effectiveDropdownPlacement()"
+    [offset]="8"
+    [header]="isCollapsedRailItem() ? label() : ''"
+    [ariaLabel]="ariaLabel() || label() || 'Submenu'"
+    styleClass="iv-navigation-item__dropdown-panel"
+  >
+    <div
+      class="iv-navigation-item__dropdown-list"
+      role="menu"
+      (mouseenter)="onHoverContainerEnter()"
+      (mouseleave)="onHoverContainerLeave()"
+    >
+      <ng-container [ngTemplateOutlet]="childrenContent" />
+    </div>
+  </iv-overlay-panel>
+} @else if (hasChildren() && expanded()) {
+  <div class="iv-navigation-item__children" role="group">
+    <ng-container [ngTemplateOutlet]="childrenContent" />
+  </div>
+}
