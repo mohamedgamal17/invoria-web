@@ -122,6 +122,7 @@ Navigate docs through one chain: [docs/README.md](../docs/README.md) -> per-fold
 | orders-testing        | Writing/changing specs under features/orders/                             |
 | products-list-layout  | Working on the products list page/filter panel                            |
 | component-stories     | Authoring, maintaining, or verifying Storybook UI stories                 |
+| using-invoria-ui      | Discovering and using `@invoria/ui` primitives and shared components      |
 | maintaining-docs      | Introducing cross-cutting patterns or touching docs/skills                |
 | implement-feature     | Implementing a new feature or page                                        |
 | refactor-code         | Refactoring existing code                                                 |

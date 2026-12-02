@@ -1,0 +1,64 @@
+# Primitives (`<iv-*>`) — Index
+
+Low-level, token-driven UI building blocks exported from `@invoria/ui`. All primitives inherit common inputs/outputs from [Shared API](../shared-api.md) and theme via [Design Tokens](../design-tokens.md).
+
+---
+
+## Catalog by Category
+
+### Actions
+
+| Component           | Selector      | Import        | Summary                                                                      | Doc                    |
+| ------------------- | ------------- | ------------- | ---------------------------------------------------------------------------- | ---------------------- |
+| `IvButtonComponent` | `<iv-button>` | `@invoria/ui` | Button with variants, appearances, shapes, Lucide icons, and loading spinner | [button.md](button.md) |
+
+### Layout & Surfaces
+
+| Component         | Selector    | Import        | Summary                                                                  | Doc                |
+| ----------------- | ----------- | ------------- | ------------------------------------------------------------------------ | ------------------ |
+| `IvCardComponent` | `<iv-card>` | `@invoria/ui` | Surface container with variants, sizes, padding, and header/footer slots | [card.md](card.md) |
+
+### Forms & Inputs
+
+| Component                | Selector            | Import        | Summary                                                                              | Doc                                |
+| ------------------------ | ------------------- | ------------- | ------------------------------------------------------------------------------------ | ---------------------------------- |
+| `IvLabelComponent`       | `<iv-label>`        | `@invoria/ui` | Form field label with `htmlFor`, required marker, disabled state, and icon           | [label.md](label.md)               |
+| `IvFloatLabelComponent`  | `<iv-float-label>`  | `@invoria/ui` | Floating label wrapper (`in`, `on`, `over`) for inputs and selects                   | [float-label.md](float-label.md)   |
+| `IvTextInputComponent`   | `<iv-text-input>`   | `@invoria/ui` | Text/email/phone/url input with CVA, masks, prefix/suffix, clearable, and validation | [text-input.md](text-input.md)     |
+| `IvNumberInputComponent` | `<iv-number-input>` | `@invoria/ui` | Decimal/integer numeric input with CVA, min/max/step, and arrow-key stepping         | [number-input.md](number-input.md) |
+| `IvSelectComponent`      | `<iv-select>`       | `@invoria/ui` | Single/multi select dropdown with CVA, chips, overflow summary, and custom templates | [select.md](select.md)             |
+
+### Lists & Trees
+
+| Component             | Selector         | Import        | Summary                                                                           | Doc                          |
+| --------------------- | ---------------- | ------------- | --------------------------------------------------------------------------------- | ---------------------------- |
+| `IvListComponent`     | `<iv-list>`      | `@invoria/ui` | Horizontal or vertical list container with gap, dividers, and shared item variant | [list.md](list.md)           |
+| `IvListItemComponent` | `<iv-list-item>` | `@invoria/ui` | Interactive list row with icon, label/content, badge, active, and disabled states | [list-item.md](list-item.md) |
+| `IvTreeComponent`     | `<iv-tree>`      | `@invoria/ui` | Hierarchical tree container with gap, item variant, and connector lines           | [tree.md](tree.md)           |
+| `IvTreeItemComponent` | `<iv-tree-item>` | `@invoria/ui` | Recursive expandable tree node with sidebar collapsed-rail flyouts                | [tree-item.md](tree-item.md) |
+
+### Navigation & Menus
+
+| Component                   | Selector               | Import        | Summary                                                                                      | Doc                                      |
+| --------------------------- | ---------------------- | ------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `IvMenuComponent`           | `<iv-menu>`            | `@invoria/ui` | Anchored popup menu supporting `IvMenuItem[]` data or projected items                        | [menu.md](menu.md)                       |
+| `IvNavigationMenuComponent` | `<iv-navigation-menu>` | `@invoria/ui` | Horizontal/vertical nav container with accordion, sidebar sync, and mobile drawer/popover    | [navigation-menu.md](navigation-menu.md) |
+| `IvNavigationItemComponent` | `<iv-navigation-item>` | `@invoria/ui` | RouterLink, external link, or action nav item with inline/overlay submenus                   | [navigation-item.md](navigation-item.md) |
+| `IvSidebarComponent`        | `<iv-sidebar>`         | `@invoria/ui` | Responsive app sidebar (`expanded`, `collapsed`, `overlay`, `auto`) with header/footer slots | [sidebar.md](sidebar.md)                 |
+| `IvSidebarSectionComponent` | `<iv-sidebar-section>` | `@invoria/ui` | Titled navigation section that auto-hides its heading when sidebar collapses                 | [sidebar-section.md](sidebar-section.md) |
+
+### Overlays & Dialogs
+
+| Component                 | Selector             | Import        | Summary                                                                                      | Doc                                  |
+| ------------------------- | -------------------- | ------------- | -------------------------------------------------------------------------------------------- | ------------------------------------ |
+| `IvOverlayComponent`      | `<iv-overlay>`       | `@invoria/ui` | Low-level portal primitive for `anchored`, `drawer`, and `modal` overlays                    | [overlay.md](overlay.md)             |
+| `IvOverlayPanelComponent` | `<iv-overlay-panel>` | `@invoria/ui` | Anchored popover card with optional header, close button, footer, and `show`/`hide`/`toggle` | [overlay-panel.md](overlay-panel.md) |
+| `IvDialogComponent`       | `<iv-dialog>`        | `@invoria/ui` | Modal dialog with header/footer slots, close button, and optional drag/resize                | [dialog.md](dialog.md)               |
+
+---
+
+## Navigation
+
+- Back to [Docs Hub](../README.md)
+- See [Shared API](../shared-api.md) for inherited inputs, outputs, and types
+- See [Composite Components (`<app-*>`)](../composite/README.md)

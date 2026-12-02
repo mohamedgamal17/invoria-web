@@ -1,66 +1,81 @@
-# @invoria/ui
+# `@invoria/ui` — Documentation Hub
 
-Shared presentational UI library for Invoria Web, implementing the AuraInvoria design system and PrimeNG components with Tailwind CSS v4 semantic tokens.
+Navigation entry point for humans and AI tools using or maintaining `@invoria/ui`.
 
-## Components Catalog
+---
 
-1. **`AutosearchComponent` (`<app-autosearch>`)**
-   - Reusable typeahead autocomplete input implementing `ControlValueAccessor`.
-   - Used for selecting referenced entities like customers, products, and suppliers.
+## Core Guides
 
-2. **`ChartCardComponent` (`<app-chart-card>`)**
-   - Standard chart container wrapping `ngx-echarts` with title, period selector, and empty state placeholder.
+| Doc                                      | Read when                                                                  | Key topics                                                                                                                           |
+| ---------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| [../README.md](../README.md)             | Onboarding or understanding how the library works                          | Architecture overview, base hierarchy, token layers, quick start                                                                     |
+| [getting-started.md](getting-started.md) | Importing components, setting up styles, forms, or running tests/Storybook | Barrel imports, `tokens.css`, Lucide icons, `ControlValueAccessor`, commands                                                         |
+| [shared-api.md](shared-api.md)           | Checking inherited inputs, outputs, models, or common types                | `IvBaseComponent`, `IvBaseInteractiveComponent`, `IvBaseFormControl`, `IvBaseInputDirective`, `IvBaseOverlayComponent`, shared types |
+| [design-tokens.md](design-tokens.md)     | Customizing colors, sizing, spacing, or dark mode                          | Global `--iv-*` tokens, `.dark` theme, per-component `*.tokens.scss` overrides                                                       |
 
-3. **`ConfirmDialogComponent` (`<app-confirm-dialog>`) & `ConfirmDialogService`**
-   - Centralized confirmation dialog wrapper over PrimeNG's `p-confirmDialog`.
-   - Components inject `ConfirmDialogService` and subscribe to `confirm()` which returns an `Observable<boolean>`.
+---
 
-4. **`DetailsSkeletonComponent` (`<app-details-skeleton>`)**
-   - Loading placeholder for detail and edit views.
+## Component Category Indexes
 
-5. **`DetailsToolbarComponent` (`<app-details-toolbar>`)**
-   - Top action toolbar for detail pages with back navigation, edit/delete actions, and status badges.
+| Folder Index                                 | Layer                                    | Contents                                                                                                                  |
+| -------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| [primitives/README.md](primitives/README.md) | Design-system primitives (`<iv-*>`)      | 19 token-driven UI primitives (actions, cards, forms, lists, trees, menus, navigation, sidebar, overlays, dialog)         |
+| [composite/README.md](composite/README.md)   | Feature composite components (`<app-*>`) | 18 Invoria Web UI patterns (filters, page headers, skeletons, KPIs, charts, confirm dialog, financial obligation widgets) |
 
-6. **`EmptyStateComponent` (`<app-empty-state>`)**
-   - Zero-data UI with customizable icon, title, description, and action button.
+---
 
-7. **`ErrorCardComponent` (`<app-error-card>`)**
-   - Visual card displaying error state with retry action.
+## Fast Component Lookup (Humans & AI)
 
-8. **`FinancialObligationListComponent` (`<app-financial-obligation-list>`)**
-   - Tabular presentation of payables and receivables.
+### `<iv-*>` Design-System Primitives
 
-9. **`FinancialObligationOverviewCardComponent` (`<app-financial-obligation-overview-card>`)**
-   - Financial obligation summary KPIs.
+| Selector               | Exported Class                                                           | Category           | Doc                                                            |
+| ---------------------- | ------------------------------------------------------------------------ | ------------------ | -------------------------------------------------------------- |
+| `<iv-button>`          | `IvButtonComponent`                                                      | Actions            | [primitives/button.md](primitives/button.md)                   |
+| `<iv-card>`            | `IvCardComponent`                                                        | Layout & Surfaces  | [primitives/card.md](primitives/card.md)                       |
+| `<iv-label>`           | `IvLabelComponent`                                                       | Forms & Inputs     | [primitives/label.md](primitives/label.md)                     |
+| `<iv-float-label>`     | `IvFloatLabelComponent`                                                  | Forms & Inputs     | [primitives/float-label.md](primitives/float-label.md)         |
+| `<iv-text-input>`      | `IvTextInputComponent`                                                   | Forms & Inputs     | [primitives/text-input.md](primitives/text-input.md)           |
+| `<iv-number-input>`    | `IvNumberInputComponent`                                                 | Forms & Inputs     | [primitives/number-input.md](primitives/number-input.md)       |
+| `<iv-select>`          | `IvSelectComponent`                                                      | Forms & Inputs     | [primitives/select.md](primitives/select.md)                   |
+| `<iv-list>`            | `IvListComponent`                                                        | Lists & Trees      | [primitives/list.md](primitives/list.md)                       |
+| `<iv-list-item>`       | `IvListItemComponent`                                                    | Lists & Trees      | [primitives/list-item.md](primitives/list-item.md)             |
+| `<iv-tree>`            | `IvTreeComponent`                                                        | Lists & Trees      | [primitives/tree.md](primitives/tree.md)                       |
+| `<iv-tree-item>`       | `IvTreeItemComponent`                                                    | Lists & Trees      | [primitives/tree-item.md](primitives/tree-item.md)             |
+| `<iv-menu>`            | `IvMenuComponent`                                                        | Navigation & Menus | [primitives/menu.md](primitives/menu.md)                       |
+| `<iv-navigation-menu>` | `IvNavigationMenuComponent`                                              | Navigation & Menus | [primitives/navigation-menu.md](primitives/navigation-menu.md) |
+| `<iv-navigation-item>` | `IvNavigationItemComponent`                                              | Navigation & Menus | [primitives/navigation-item.md](primitives/navigation-item.md) |
+| `<iv-sidebar>`         | `IvSidebarComponent`                                                     | Navigation & Menus | [primitives/sidebar.md](primitives/sidebar.md)                 |
+| `<iv-sidebar-section>` | `IvSidebarSectionComponent`                                              | Navigation & Menus | [primitives/sidebar-section.md](primitives/sidebar-section.md) |
+| `<iv-overlay>`         | `IvOverlayComponent`, `IvOverlayStackService`, `computeAnchoredPosition` | Overlays & Dialogs | [primitives/overlay.md](primitives/overlay.md)                 |
+| `<iv-overlay-panel>`   | `IvOverlayPanelComponent`                                                | Overlays & Dialogs | [primitives/overlay-panel.md](primitives/overlay-panel.md)     |
+| `<iv-dialog>`          | `IvDialogComponent`                                                      | Overlays & Dialogs | [primitives/dialog.md](primitives/dialog.md)                   |
 
-10. **`KpiCardComponent` (`<app-kpi-card>`)**
-    - Metric summary card showing numeric values, trends, and change percentages.
+### `<app-*>` Feature Composite Components
 
-11. **`ListSkeletonComponent` (`<app-list-skeleton>`)**
-    - Loading skeleton placeholder for list tables.
+| Selector                                   | Exported Class / Service                         | Role               | Doc                                                                                                |
+| ------------------------------------------ | ------------------------------------------------ | ------------------ | -------------------------------------------------------------------------------------------------- |
+| `<app-autosearch>`                         | `AutosearchComponent`                            | Filters & Search   | [composite/autosearch.md](composite/autosearch.md)                                                 |
+| `<app-name-filter-panel>`                  | `NameFilterPanelComponent`                       | Filters & Search   | [composite/name-filter-panel.md](composite/name-filter-panel.md)                                   |
+| `<app-report-period-filter-panel>`         | `ReportPeriodFilterPanelComponent`               | Filters & Search   | [composite/report-period-filter-panel.md](composite/report-period-filter-panel.md)                 |
+| `<app-page-header>`                        | `PageHeaderComponent`                            | Layout & Chrome    | [composite/page-header.md](composite/page-header.md)                                               |
+| `<app-details-toolbar>`                    | `DetailsToolbarComponent`                        | Layout & Chrome    | [composite/details-toolbar.md](composite/details-toolbar.md)                                       |
+| `<app-surface-card>`                       | `SurfaceCardComponent`                           | Layout & Chrome    | [composite/surface-card.md](composite/surface-card.md)                                             |
+| `<app-status-steps>`                       | `StatusStepsComponent`                           | Layout & Chrome    | [composite/status-steps.md](composite/status-steps.md)                                             |
+| `<app-list-skeleton>`                      | `ListSkeletonComponent`                          | Loading & Feedback | [composite/list-skeleton.md](composite/list-skeleton.md)                                           |
+| `<app-details-skeleton>`                   | `DetailsSkeletonComponent`                       | Loading & Feedback | [composite/details-skeleton.md](composite/details-skeleton.md)                                     |
+| `<app-empty-state>`                        | `EmptyStateComponent`                            | Loading & Feedback | [composite/empty-state.md](composite/empty-state.md)                                               |
+| `<app-error-card>`                         | `ErrorCardComponent`                             | Loading & Feedback | [composite/error-card.md](composite/error-card.md)                                                 |
+| `<app-confirm-dialog>`                     | `ConfirmDialogComponent`, `ConfirmDialogService` | Loading & Feedback | [composite/confirm-dialog.md](composite/confirm-dialog.md)                                         |
+| `<app-kpi-card>`                           | `KpiCardComponent`                               | Metrics & Data Viz | [composite/kpi-card.md](composite/kpi-card.md)                                                     |
+| `<app-chart-card>`                         | `ChartCardComponent`                             | Metrics & Data Viz | [composite/chart-card.md](composite/chart-card.md)                                                 |
+| `<app-financial-obligation-list>`          | `FinancialObligationListComponent`               | Financial          | [composite/financial-obligation-list.md](composite/financial-obligation-list.md)                   |
+| `<app-financial-obligation-overview-card>` | `FinancialObligationOverviewCardComponent`       | Financial          | [composite/financial-obligation-overview-card.md](composite/financial-obligation-overview-card.md) |
+| `<app-settle-modal>`                       | `SettleModalComponent`                           | Financial          | [composite/settle-modal.md](composite/settle-modal.md)                                             |
+| `<app-settlements-tab>`                    | `SettlementsTabComponent`                        | Financial          | [composite/settlements-tab.md](composite/settlements-tab.md)                                       |
 
-12. **`NameFilterPanelComponent` (`<app-name-filter-panel>`)**
-    - Standard search and filter panel with query input and debounce.
+---
 
-13. **`PageHeaderComponent` (`<app-page-header>`)**
-    - Top breadcrumb and page title banner.
+## Interactive Previews & Design Rules
 
-14. **`ReportPeriodFilterPanelComponent` (`<app-report-period-filter-panel>`)**
-    - Period selector (Daily, Weekly, Monthly, Yearly) for analytics views.
-
-15. **`SettleModalComponent` (`<app-settle-modal>`)**
-    - Modal dialog for settling financial obligations.
-
-16. **`SettlementsTabComponent` (`<app-settlements-tab>`)**
-    - Embedded settlement history tab.
-
-17. **`StatusStepsComponent` (`<app-status-steps>`)**
-    - Multi-step status progression component for orders and purchase orders.
-
-18. **`SurfaceCardComponent` (`<app-surface-card>`)**
-    - Elevated container card with standard border and background styling.
-
-## Design Rules
-- Never use hardcoded hex/rgb colors. Always use semantic Tailwind classes (`bg-surface`, `text-foreground`, `border-border`, etc.).
-- All components use `ChangeDetectionStrategy.OnPush`.
-- Never inject feature services or `Router` directly inside these presentational components.
+- **Storybook:** Run `npm run storybook:workspace -- @invoria/ui` to browse interactive stories on `http://localhost:6101`.
+- **Rules:** All components use `ChangeDetectionStrategy.OnPush`, Signal I/O, external templates, semantic tokens (no hardcoded hex/rgb colors), and never inject feature services or `Router`. See [`../.agents/GEMINI.md`](../.agents/GEMINI.md).
