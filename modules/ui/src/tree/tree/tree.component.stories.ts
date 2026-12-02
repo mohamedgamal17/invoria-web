@@ -127,8 +127,8 @@ export const PillVariant: Story = {
     template: `
       <div style="max-width: 300px;">
         <iv-tree [gap]="gap" [variant]="variant">
-          <iv-tree-item label="Reports" [icon]="folderIcon" [expanded]="true">
-            <iv-tree-item label="Sales Summary" [icon]="fileIcon" [active]="true" [badge]="24" />
+          <iv-tree-item label="Reports" [icon]="folderIcon" [active]="true" [expanded]="true">
+            <iv-tree-item label="Sales Summary" [icon]="fileIcon" [badge]="24" />
             <iv-tree-item label="Profit Margins" [icon]="fileIcon" />
           </iv-tree-item>
           <iv-tree-item label="Preferences" [icon]="settingsIcon" />
@@ -155,8 +155,8 @@ export const UnderlineVariant: Story = {
     template: `
       <div style="max-width: 300px;">
         <iv-tree [gap]="gap" [variant]="variant">
-          <iv-tree-item label="Documentation" [icon]="folderIcon" [expanded]="true">
-            <iv-tree-item label="Getting Started" [icon]="fileIcon" [active]="true" />
+          <iv-tree-item label="Documentation" [icon]="folderIcon" [active]="true" [expanded]="true">
+            <iv-tree-item label="Getting Started" [icon]="fileIcon" />
             <iv-tree-item label="Components" [icon]="fileIcon" />
           </iv-tree-item>
         </iv-tree>
