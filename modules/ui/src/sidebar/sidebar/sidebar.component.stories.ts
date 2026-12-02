@@ -11,6 +11,7 @@ import {
   Users,
 } from 'lucide-angular';
 import { IvListComponent, IvListItemComponent } from '../../list';
+import { IvNavigationItemComponent, IvNavigationMenuComponent } from '../../navigation-menu';
 import { IvTreeComponent, IvTreeItemComponent } from '../../tree';
 import { IvSidebarSectionComponent } from '../sidebar-section';
 import { IvSidebarComponent } from './index';
@@ -330,6 +331,66 @@ export const EmptySidebar: Story = {
       <div style="height: 300px; display: flex; border: 1px solid var(--iv-color-border);">
         <iv-sidebar [mode]="mode" [appearance]="appearance" [collapsed]="collapsed" />
         <main style="flex: 1; padding: 1.5rem;">Empty sidebar</main>
+      </div>
+    `,
+  }),
+};
+
+export const WithNavigationMenu: Story = {
+  render: (args) => ({
+    props: {
+      ...args,
+      dashboardIcon: LayoutDashboard,
+      usersIcon: Users,
+      folderIcon: Folder,
+      packageIcon: Package,
+      fileIcon: FileText,
+      settingsIcon: Settings,
+      logoutIcon: LogOut,
+    },
+    moduleMetadata: {
+      imports: [
+        IvSidebarComponent,
+        IvSidebarSectionComponent,
+        IvNavigationMenuComponent,
+        IvNavigationItemComponent,
+      ],
+    },
+    template: `
+      <div style="height: 520px; display: flex; border: 1px solid var(--iv-color-border);">
+        <iv-sidebar
+          [mode]="mode"
+          [appearance]="appearance"
+          [position]="position"
+          [collapsed]="collapsed"
+          [width]="width"
+          [collapsedWidth]="collapsedWidth"
+          [ariaLabel]="ariaLabel"
+        >
+          <div ivSidebarHeader style="font-weight: 600; font-size: 1rem;">Invoria</div>
+
+          <iv-sidebar-section label="Main">
+            <iv-navigation-menu orientation="vertical" gap="xs">
+              <iv-navigation-item label="Dashboard" [icon]="dashboardIcon" [active]="true" />
+              <iv-navigation-item label="Customers" [icon]="usersIcon" [badge]="24" />
+              <iv-navigation-item label="Catalog" [icon]="folderIcon" [expanded]="true">
+                <iv-navigation-item label="Products" [icon]="packageIcon" [badge]="12" />
+                <iv-navigation-item label="Categories" [icon]="fileIcon" />
+              </iv-navigation-item>
+            </iv-navigation-menu>
+          </iv-sidebar-section>
+
+          <div ivSidebarFooter>
+            <iv-navigation-menu orientation="vertical" gap="xs">
+              <iv-navigation-item label="Settings" [icon]="settingsIcon" />
+              <iv-navigation-item label="Sign Out" [icon]="logoutIcon" />
+            </iv-navigation-menu>
+          </div>
+        </iv-sidebar>
+
+        <main style="flex: 1; padding: 1.5rem;">
+          Navigation menu inside IvSidebar (toggle collapsed in Controls to test rail flyouts).
+        </main>
       </div>
     `,
   }),

@@ -130,7 +130,8 @@
     }
 
     .iv-sidebar-section-host,
-    .iv-tree {
+    .iv-tree,
+    .iv-navigation-menu-host {
       width: 100%;
     }
 
@@ -140,12 +141,31 @@
     .iv-tree-item__label,
     .iv-tree-item__badge,
     .iv-tree-item__toggle,
-    .iv-tree-item__children {
+    .iv-tree-item__children,
+    .iv-navigation-menu__group-header,
+    .iv-navigation-item__label,
+    .iv-navigation-item__badge,
+    .iv-navigation-item__chevron,
+    .iv-navigation-item__submenu-toggle,
+    .iv-navigation-item__children {
       display: none;
     }
 
+    .iv-tree-item {
+      justify-content: center;
+    }
+
+    .iv-tree-item__row {
+      flex: 0 0 auto;
+      width: auto;
+      min-height: unset;
+      padding-inline-start: 0;
+      border-radius: var(--iv-radius-md);
+    }
+
     .iv-list-item,
-    .iv-tree-item__content {
+    .iv-tree-item__content,
+    .iv-navigation-item__control {
       justify-content: center;
       padding: var(--iv-space-2);
       aspect-ratio: 1;
@@ -153,7 +173,9 @@
       border-radius: var(--iv-radius-md);
     }
 
-    .iv-list-item {
+    .iv-list-item,
+    .iv-tree-item__content,
+    .iv-navigation-item__control {
       min-height: unset;
     }
   }
@@ -227,7 +249,8 @@
     }
 
     .iv-sidebar-section-host,
-    .iv-tree {
+    .iv-tree,
+    .iv-navigation-menu-host {
       width: 100%;
     }
 
@@ -237,12 +260,31 @@
     .iv-tree-item__label,
     .iv-tree-item__badge,
     .iv-tree-item__toggle,
-    .iv-tree-item__children {
+    .iv-tree-item__children,
+    .iv-navigation-menu__group-header,
+    .iv-navigation-item__label,
+    .iv-navigation-item__badge,
+    .iv-navigation-item__chevron,
+    .iv-navigation-item__submenu-toggle,
+    .iv-navigation-item__children {
       display: none;
     }
 
+    .iv-tree-item {
+      justify-content: center;
+    }
+
+    .iv-tree-item__row {
+      flex: 0 0 auto;
+      width: auto;
+      min-height: unset;
+      padding-inline-start: 0;
+      border-radius: var(--iv-radius-md);
+    }
+
     .iv-list-item,
-    .iv-tree-item__content {
+    .iv-tree-item__content,
+    .iv-navigation-item__control {
       justify-content: center;
       padding: var(--iv-space-2);
       aspect-ratio: 1;
@@ -250,7 +292,9 @@
       border-radius: var(--iv-radius-md);
     }
 
-    .iv-list-item {
+    .iv-list-item,
+    .iv-tree-item__content,
+    .iv-navigation-item__control {
       min-height: unset;
     }
   }
