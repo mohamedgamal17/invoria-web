@@ -1,3 +1,10 @@
+export { IvAlertComponent, type IvAlertSeverity, type IvAlertVariant } from './alert';
+export {
+  IvBreadcrumbComponent,
+  type IvBreadcrumbItem,
+  type IvBreadcrumbItemTemplateContext,
+  type IvBreadcrumbSeparator,
+} from './breadcrumb';
 export {
   IV_ICON_SIZES,
   IvBaseComponent,
@@ -11,13 +18,25 @@ export {
   type IvSize,
 } from './common';
 export {
+  IvDividerComponent,
+  type IvDividerAlign,
+  type IvDividerOrientation,
+  type IvDividerVariant,
+} from './divider';
+export {
   IV_INPUT_ICON_SIZES,
+  IvAutocompleteComponent,
   IvBaseInputDirective,
   IvFloatLabelComponent,
   IvLabelComponent,
   IvNumberInputComponent,
   IvSelectComponent,
   IvTextInputComponent,
+  type IvAutocompleteFilterMode,
+  type IvAutocompleteItemTemplateContext,
+  type IvAutocompleteSearchEvent,
+  type IvAutocompleteSelectedItemTemplateContext,
+  type IvAutocompleteSelectionChangeEvent,
   type IvFloatLabelVariant,
   type IvInputIconPosition,
   type IvInputSize,
@@ -114,6 +133,7 @@ export {
   IvOverlayStackService,
   computeAnchoredPosition,
   type IvOverlayAnchor,
+  type IvOverlayAnchorWidthMode,
   type IvOverlayAnchoredPlacement,
   type IvOverlayCloseReason,
   type IvOverlayDrawerPlacement,
@@ -124,6 +144,76 @@ export {
   type IvOverlayPanelPlacement,
   type IvOverlayPlacement,
 } from './overlay';
+export {
+  IvPaginatorComponent,
+  type IvPaginatorPageEvent,
+  type IvPaginatorSummaryTemplateContext,
+} from './paginator';
+export {
+  IvProgressBarComponent,
+  type IvProgressBarSize,
+  type IvProgressBarTone,
+} from './progress-bar';
+export {
+  IV_STEPPER_CONTEXT,
+  IvStepBarComponent,
+  IvStepComponent,
+  IvStepPanelComponent,
+  IvStepperComponent,
+  type IvStepBarClickEvent,
+  type IvStepBarItem,
+  type IvStepPanelTemplateContext,
+  type IvStepState,
+  type IvStepValue,
+  type IvStepperContext,
+  type IvStepperOrientation,
+} from './stepper';
+export {
+  IV_TAG_ICON_SIZES,
+  IvTagComponent,
+  type IvTagRounded,
+  type IvTagSize,
+  type IvTagTone,
+  type IvTagVariant,
+} from './tag';
+export {
+  IvTableComponent,
+  type IvTableAlign,
+  type IvTableCellTemplateContext,
+  type IvTableColumn,
+  type IvTableDensity,
+  type IvTableRowTemplateContext,
+  type IvTableSelectionMode,
+  type IvTableSortEvent,
+  type IvTableSortOrder,
+} from './table';
+export {
+  IV_TABS_CONTEXT,
+  IvTabComponent,
+  IvTabListComponent,
+  IvTabPanelComponent,
+  IvTabsComponent,
+  type IvTabValue,
+  type IvTabsContext,
+  type IvTabsSize,
+  type IvTabsVariant,
+} from './tabs';
+export {
+  IvTimelineComponent,
+  IvTimelineItemComponent,
+  type IvTimelineAlign,
+  type IvTimelineLayout,
+  type IvTimelineTemplateContext,
+} from './timeline';
+export {
+  IvToastComponent,
+  IvToastService,
+  type IvToastItem,
+  type IvToastOptions,
+  type IvToastPosition,
+  type IvToastSeverity,
+} from './toast';
+export { IvTooltipComponent, IvTooltipDirective, type IvTooltipPosition } from './tooltip';
 export { PageHeaderComponent } from './ui/page-header/page-header.component';
 export { ReportPeriodFilterPanelComponent } from './ui/report-period-filter-panel/report-period-filter-panel.component';
 export {
