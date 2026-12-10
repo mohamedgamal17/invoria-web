@@ -40,10 +40,22 @@
   --iv-color-foreground: var(--c-foreground, #0f172a);
   --iv-color-muted-foreground: var(--c-muted-foreground, #64748b);
   --iv-color-surface: var(--c-surface, #ffffff);
+  --iv-color-surface-subtle: var(
+    --c-surface-2,
+    color-mix(in srgb, var(--iv-color-foreground) 3%, var(--iv-color-surface))
+  );
   --iv-color-success: var(--c-success, #10b981);
+  --iv-color-success-subtle: color-mix(in srgb, var(--iv-color-success) 12%, transparent);
   --iv-color-success-focus-ring: color-mix(in srgb, var(--iv-color-success) 35%, transparent);
+  --iv-color-warning: var(--c-warning, #f59e0b);
+  --iv-color-warning-subtle: color-mix(in srgb, var(--iv-color-warning) 14%, transparent);
   --iv-color-danger: var(--c-danger, #ef4444);
+  --iv-color-danger-hover: color-mix(in srgb, var(--iv-color-danger) 88%, #000000);
+  --iv-color-danger-active: color-mix(in srgb, var(--iv-color-danger) 78%, #000000);
+  --iv-color-danger-subtle: color-mix(in srgb, var(--iv-color-danger) 12%, transparent);
   --iv-color-danger-focus-ring: color-mix(in srgb, var(--iv-color-danger) 35%, transparent);
+  --iv-color-info: var(--c-accent-2, #0284c7);
+  --iv-color-info-subtle: color-mix(in srgb, var(--iv-color-info) 12%, transparent);
   --iv-color-focus-ring: color-mix(in srgb, var(--c-focus, #0ea5e9) 45%, transparent);
 
   /* Radii & motion */
@@ -117,9 +129,21 @@
   --iv-color-foreground: var(--c-foreground, #f4f4f5);
   --iv-color-muted-foreground: var(--c-muted-foreground, #a1a1aa);
   --iv-color-surface: var(--c-surface, #18181b);
+  --iv-color-surface-subtle: var(
+    --c-surface-2,
+    color-mix(in srgb, var(--iv-color-foreground) 5%, var(--iv-color-surface))
+  );
   --iv-color-success: var(--c-success, #34d399);
+  --iv-color-success-subtle: color-mix(in srgb, var(--iv-color-success) 16%, transparent);
   --iv-color-success-focus-ring: color-mix(in srgb, var(--iv-color-success) 35%, transparent);
+  --iv-color-warning: var(--c-warning, #fbbf24);
+  --iv-color-warning-subtle: color-mix(in srgb, var(--iv-color-warning) 16%, transparent);
   --iv-color-danger: var(--c-danger, #f87171);
+  --iv-color-danger-hover: color-mix(in srgb, var(--iv-color-danger) 84%, #ffffff);
+  --iv-color-danger-active: color-mix(in srgb, var(--iv-color-danger) 72%, #ffffff);
+  --iv-color-danger-subtle: color-mix(in srgb, var(--iv-color-danger) 16%, transparent);
   --iv-color-danger-focus-ring: color-mix(in srgb, var(--iv-color-danger) 35%, transparent);
+  --iv-color-info: var(--c-accent-2, #38bdf8);
+  --iv-color-info-subtle: color-mix(in srgb, var(--iv-color-info) 16%, transparent);
   --iv-color-focus-ring: color-mix(in srgb, var(--c-focus, #38bdf8) 45%, transparent);
 }
