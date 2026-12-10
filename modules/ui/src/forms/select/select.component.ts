@@ -22,6 +22,7 @@ import { IvBaseFormControl, type IvIcon } from '../../common';
 import { IvListComponent, IvListItemComponent } from '../../list';
 import {
   IvOverlayPanelComponent,
+  type IvOverlayAnchorWidthMode,
   type IvOverlayCloseReason,
   type IvOverlayPanelOffset,
   type IvOverlayPanelPlacement,
@@ -95,6 +96,7 @@ export class IvSelectComponent<TValue = unknown>
   placement = input<IvOverlayPanelPlacement>('bottom-start');
   offset = input<IvOverlayPanelOffset>(6);
   matchAnchorWidth = input<boolean>(true);
+  anchorWidthMode = input<IvOverlayAnchorWidthMode>('exact');
   closeOnSelect = input<boolean | null>(null);
   compareWith = input<(left: TValue, right: TValue) => boolean>(defaultCompareValues);
   panelStyleClass = input<string>('');
@@ -264,7 +266,7 @@ export class IvSelectComponent<TValue = unknown>
   });
 
   protected readonly computedPanelClass = computed(() => {
-    const classes = ['iv-select-panel'];
+    const classes = ['iv-select-panel', `iv-select-panel--${this.size()}`];
     const extraClass = this.panelStyleClass().trim();
     if (extraClass) {
       classes.push(extraClass);

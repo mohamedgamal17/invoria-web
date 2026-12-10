@@ -378,4 +378,21 @@ describe('IvSelectComponent', () => {
     expect(host.querySelector('.custom-dropdown-icon')?.getAttribute('data-open')).toBe('true');
     hostFixture.destroy();
   });
+
+  it('keeps active state on the selected option when highlighted on open', () => {
+    fixture.componentRef.setInput('value', 'alex');
+    fixture.detectChanges();
+
+    const trigger = (fixture.nativeElement as HTMLElement).querySelector(
+      '.iv-select',
+    ) as HTMLElement;
+    trigger.click();
+    fixture.detectChanges();
+
+    const optionWrappers = document.body.querySelectorAll('[data-iv-select-option]');
+    const selectedWrapper = optionWrappers[1];
+    expect(selectedWrapper.classList.contains('iv-select-panel__option--highlighted')).toBe(true);
+    const activeItem = selectedWrapper.querySelector('button.iv-list-item');
+    expect(activeItem?.classList.contains('iv-list-item--active')).toBe(true);
+  });
 });

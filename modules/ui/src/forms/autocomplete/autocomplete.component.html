@@ -1,0 +1,195 @@
+<div #anchorRef class="iv-autocomplete">
+  @if (!multiple() && hasSelectedValue()) {
+    <div
+      [class]="'iv-autocomplete__selected-box iv-autocomplete__selected-box--' + size()"
+      [class.iv-autocomplete__selected-box--disabled]="isDisabled()"
+      [attr.aria-disabled]="isDisabled() ? 'true' : null"
+    >
+      <div class="iv-autocomplete__selected-content">
+        @if (effectiveSelectedItemTemplate(); as customSelectedTemplate) {
+          <ng-container
+            [ngTemplateOutlet]="customSelectedTemplate"
+            [ngTemplateOutletContext]="{
+              $implicit: selectedEntries()[0]?.value ?? null,
+              item: selectedEntries()[0]?.item ?? null,
+              label: resolvedSelectedLabel(),
+              index: 0,
+              clear: clearSelectionBound,
+              remove: clearSelectionBound,
+            }"
+          />
+        } @else {
+          <span class="iv-autocomplete__selected-label">{{ resolvedSelectedLabel() }}</span>
+        }
+      </div>
+      @if (clearable() && !isDisabled() && !readonly()) {
+        <iv-button
+          variant="secondary"
+          appearance="ghost"
+          size="xs"
+          [icon]="clearIcon"
+          ariaLabel="Clear selection"
+          (click)="clearSelection()"
+        />
+      }
+    </div>
+  } @else {
+    <div class="iv-autocomplete__control">
+      <div class="iv-autocomplete__input-wrap">
+        <iv-text-input
+          [domId]="domId()"
+          [ariaLabel]="resolvedAriaLabel()"
+          [styleClass]="styleClass()"
+          [size]="size()"
+          [placeholder]="placeholder()"
+          [disabled]="isDisabled()"
+          [readonly]="readonly()"
+          [loading]="loading()"
+          [valid]="valid()"
+          [icon]="icon()"
+          [iconPos]="iconPos()"
+          [clearable]="clearable()"
+          [value]="queryText()"
+          (valueChange)="onQueryInput($event)"
+          (cleared)="clearSelection()"
+          (focus)="onInputFocus($event)"
+          (blur)="onInputBlur($event)"
+          (keydown)="onInputKeydown($event)"
+        />
+      </div>
+    </div>
+
+    @if (multiple() && selectedEntries().length > 0) {
+      <div class="iv-autocomplete__chips" role="list" aria-label="Selected items">
+        @for (entry of selectedEntries(); track entry.value ?? $index) {
+          @if (effectiveSelectedItemTemplate(); as customSelectedTemplate) {
+            <div class="iv-autocomplete__selected-chip-slot" role="listitem">
+              <ng-container
+                [ngTemplateOutlet]="customSelectedTemplate"
+                [ngTemplateOutletContext]="{
+                  $implicit: entry.value,
+                  item: entry.item,
+                  label: entry.label,
+                  index: $index,
+                  clear: createRemoveHandler(entry),
+                  remove: createRemoveHandler(entry),
+                }"
+              />
+            </div>
+          } @else {
+            <span class="iv-autocomplete__chip" role="listitem">
+              <span class="iv-autocomplete__chip-label">{{ entry.label }}</span>
+              @if (!isDisabled() && !readonly()) {
+                <button
+                  type="button"
+                  class="iv-autocomplete__chip-remove"
+                  [attr.aria-label]="'Remove ' + entry.label"
+                  (click)="removeSelectedEntry(entry.value, entry.item, $event)"
+                >
+                  <lucide-icon [img]="clearIcon" [size]="12" aria-hidden="true" />
+                </button>
+              }
+            </span>
+          }
+        }
+      </div>
+    }
+  }
+</div>
+
+<iv-overlay-panel
+  [open]="panelOpen()"
+  [anchor]="anchorRef"
+  [placement]="placement()"
+  [offset]="offset()"
+  [matchAnchorWidth]="matchAnchorWidth()"
+  [closeOnEscape]="true"
+  [closeOnOutsideClick]="true"
+  [styleClass]="panelStyleClass()"
+  (closed)="onPanelClosed()"
+>
+  <div
+    class="iv-autocomplete-panel__scroll"
+    role="listbox"
+    [attr.id]="listboxId"
+    [attr.aria-multiselectable]="multiple() ? 'true' : null"
+    [style.max-height]="maxPanelHeight()"
+  >
+    @if (filteredSuggestions().length > 0) {
+      <iv-list gap="none">
+        @for (item of filteredSuggestions(); track resolveTrackKey($index, item)) {
+          @let selected = isItemSelected(item);
+          @let highlighted = highlightedIndex() === $index;
+
+          <div
+            [attr.id]="optionDomId($index)"
+            role="option"
+            [attr.aria-selected]="selected"
+            class="iv-autocomplete-panel__option"
+            [class.iv-autocomplete-panel__option--active]="highlighted"
+            (mouseenter)="highlightedIndex.set($index)"
+          >
+            @if (effectiveItemTemplate(); as customItemTemplate) {
+              <div
+                class="iv-autocomplete-panel__custom-option"
+                (mousedown)="$event.preventDefault()"
+                (click)="selectSuggestion(item)"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="customItemTemplate"
+                  [ngTemplateOutletContext]="{
+                    $implicit: item,
+                    index: $index,
+                    selected: selected,
+                    active: highlighted,
+                  }"
+                />
+              </div>
+            } @else {
+              <iv-list-item
+                [active]="!multiple() && selected"
+                (mousedown)="$event.preventDefault()"
+                (click)="selectSuggestion(item)"
+              >
+                <div class="iv-autocomplete-panel__item-row">
+                  <span class="iv-autocomplete-panel__item-main">
+                    @if (multiple()) {
+                      <span
+                        class="iv-autocomplete-panel__checkbox"
+                        [class.iv-autocomplete-panel__checkbox--checked]="selected"
+                        aria-hidden="true"
+                      >
+                        @if (selected) {
+                          <lucide-icon [img]="checkIcon" [size]="12" />
+                        }
+                      </span>
+                    }
+                    <span class="iv-autocomplete-panel__item-label">{{
+                      resolveItemLabel(item)
+                    }}</span>
+                  </span>
+                  @if (!multiple() && selected) {
+                    <lucide-icon
+                      [img]="checkIcon"
+                      [size]="15"
+                      class="iv-autocomplete-panel__item-check"
+                      aria-hidden="true"
+                    />
+                  }
+                </div>
+              </iv-list-item>
+            }
+          </div>
+        }
+      </iv-list>
+    } @else {
+      <div class="iv-autocomplete-panel__empty">
+        @if (effectiveEmptyTemplate(); as customEmptyTemplate) {
+          <ng-container [ngTemplateOutlet]="customEmptyTemplate" />
+        } @else {
+          <span>{{ loading() ? loadingMessage() : emptyMessage() }}</span>
+        }
+      </div>
+    }
+  </div>
+</iv-overlay-panel>

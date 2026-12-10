@@ -144,6 +144,7 @@
   [placement]="placement()"
   [offset]="offset()"
   [matchAnchorWidth]="matchAnchorWidth()"
+  [anchorWidthMode]="anchorWidthMode()"
   [ariaLabel]="ariaLabel() || placeholder()"
   [styleClass]="computedPanelClass()"
   contentStyleClass="iv-select-panel__content"
@@ -168,6 +169,7 @@
             role="option"
             [attr.aria-selected]="selected"
             [attr.aria-disabled]="option.disabled ? 'true' : null"
+            [class.iv-select-panel__option--selected]="!multiple() && selected"
             [class.iv-select-panel__option--highlighted]="highlighted"
           >
             @if (effectiveOptionTemplate(); as customOptionTemplate) {

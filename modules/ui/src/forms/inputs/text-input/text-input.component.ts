@@ -2,9 +2,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  ElementRef,
   forwardRef,
   input,
   model,
+  viewChild,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LucideAngularModule } from 'lucide-angular';
@@ -41,6 +43,8 @@ export class IvTextInputComponent extends IvBaseInputDirective<string> {
   mask = input<string | null>(null);
   unmask = input<boolean>(false);
 
+  private readonly inputRef = viewChild<ElementRef<HTMLInputElement>>('inputRef');
+
   protected readonly nativeType = computed(() => (this.type() === 'phone' ? 'tel' : this.type()));
 
   protected readonly displayValue = computed(() => {
@@ -69,6 +73,20 @@ export class IvTextInputComponent extends IvBaseInputDirective<string> {
 
   protected override emptyValue(): string {
     return '';
+  }
+
+  protected onContainerClick(event: MouseEvent): void {
+    if (this.isDisabled()) {
+      return;
+    }
+    const targetElement = event.target as HTMLElement | null;
+    if (targetElement?.closest('button')) {
+      return;
+    }
+    const nativeInput = this.inputRef()?.nativeElement;
+    if (nativeInput && targetElement !== nativeInput) {
+      nativeInput.focus();
+    }
   }
 
   protected onNativeInput(event: Event): void {

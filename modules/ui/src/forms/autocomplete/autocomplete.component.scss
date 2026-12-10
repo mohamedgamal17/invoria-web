@@ -1,0 +1,228 @@
+@use './autocomplete.tokens';
+
+.iv-autocomplete-host {
+  display: block;
+  width: 100%;
+}
+
+.iv-autocomplete {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--iv-space-2);
+  width: 100%;
+}
+
+.iv-autocomplete__control {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.iv-autocomplete__input-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.iv-autocomplete__selected-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--iv-space-2);
+  width: 100%;
+  min-height: var(--iv-size-9-5);
+  padding: var(--iv-space-1-5) var(--iv-space-3);
+  border: var(--iv-border-width-thin) solid var(--iv-color-border);
+  border-radius: var(--iv-radius-md);
+  background-color: var(--iv-color-surface);
+  color: var(--iv-color-foreground);
+  font-size: var(--iv-font-size-md);
+
+  &--xs {
+    min-height: var(--iv-size-7);
+    padding: var(--iv-space-1) var(--iv-space-2);
+    font-size: var(--iv-font-size-xs);
+  }
+
+  &--sm {
+    min-height: var(--iv-size-8);
+    padding: var(--iv-space-1) var(--iv-space-2-5);
+    font-size: var(--iv-font-size-sm);
+  }
+
+  &--md {
+    min-height: var(--iv-size-9-5);
+    padding: var(--iv-space-1-5) var(--iv-space-3);
+    font-size: var(--iv-font-size-md);
+  }
+
+  &--lg {
+    min-height: var(--iv-size-11);
+    padding: var(--iv-space-2) var(--iv-space-3);
+    font-size: var(--iv-font-size-lg);
+  }
+
+  &--xl {
+    min-height: var(--iv-size-12-5);
+    padding: var(--iv-space-2-5) var(--iv-space-4);
+    font-size: var(--iv-font-size-xl);
+  }
+
+  &--disabled {
+    opacity: var(--iv-autocomplete-disabled-opacity);
+    cursor: not-allowed;
+  }
+}
+
+.iv-autocomplete__selected-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.iv-autocomplete__selected-label {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iv-autocomplete__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--iv-space-1-5);
+  width: 100%;
+}
+
+.iv-autocomplete__selected-chip-slot {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.iv-autocomplete__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iv-space-1);
+  max-width: 100%;
+  padding: 0.125rem var(--iv-space-2);
+  font-size: var(--iv-font-size-xs);
+  font-weight: var(--iv-font-weight-medium);
+  line-height: 1.35;
+  color: var(--iv-autocomplete-chip-fg);
+  background-color: var(--iv-autocomplete-chip-bg);
+  border: var(--iv-border-width-thin) solid var(--iv-autocomplete-chip-border);
+  border-radius: var(--iv-autocomplete-chip-radius);
+}
+
+.iv-autocomplete__chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iv-autocomplete__chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.0625rem;
+  border: 0;
+  border-radius: var(--iv-radius-sm);
+  background: transparent;
+  color: var(--iv-autocomplete-chip-remove-color);
+  cursor: pointer;
+  transition:
+    background-color var(--iv-autocomplete-transition-duration)
+      var(--iv-autocomplete-transition-ease),
+    color var(--iv-autocomplete-transition-duration) var(--iv-autocomplete-transition-ease);
+
+  &:hover {
+    background-color: var(--iv-autocomplete-chip-remove-hover-bg);
+    color: var(--iv-autocomplete-chip-remove-hover-color);
+  }
+}
+
+.iv-autocomplete-panel__scroll {
+  overflow-y: auto;
+  padding: var(--iv-space-1);
+}
+
+.iv-autocomplete-panel__option {
+  border-radius: var(--iv-radius-sm);
+}
+
+.iv-autocomplete-panel__option--active {
+  background-color: var(--iv-autocomplete-highlight-bg);
+}
+
+.iv-autocomplete-panel__custom-option {
+  padding: var(--iv-space-2) var(--iv-space-2-5);
+  cursor: pointer;
+  border-radius: var(--iv-radius-sm);
+
+  &:hover {
+    background-color: var(--iv-color-surface-subtle);
+  }
+}
+
+.iv-autocomplete-panel__item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--iv-space-2);
+  width: 100%;
+  min-width: 0;
+}
+
+.iv-autocomplete-panel__item-main {
+  display: flex;
+  align-items: center;
+  gap: var(--iv-space-2);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.iv-autocomplete-panel__checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--iv-autocomplete-checkbox-size);
+  height: var(--iv-autocomplete-checkbox-size);
+  border: var(--iv-border-width-thin) solid var(--iv-autocomplete-checkbox-border);
+  border-radius: var(--iv-autocomplete-checkbox-radius);
+  background-color: var(--iv-autocomplete-checkbox-bg);
+  color: var(--iv-autocomplete-checkbox-checked-fg);
+  transition:
+    background-color var(--iv-autocomplete-transition-duration)
+      var(--iv-autocomplete-transition-ease),
+    border-color var(--iv-autocomplete-transition-duration) var(--iv-autocomplete-transition-ease);
+
+  &--checked {
+    background-color: var(--iv-autocomplete-checkbox-checked-bg);
+    border-color: var(--iv-autocomplete-checkbox-checked-border);
+  }
+}
+
+.iv-autocomplete-panel__item-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iv-autocomplete-panel__item-check {
+  color: var(--iv-color-primary);
+  flex-shrink: 0;
+}
+
+.iv-autocomplete-panel__empty {
+  padding: var(--iv-space-4) var(--iv-space-3);
+  text-align: center;
+  font-size: var(--iv-font-size-sm);
+  color: var(--iv-autocomplete-empty-color);
+}

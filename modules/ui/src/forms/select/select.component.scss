@@ -270,7 +270,48 @@
 }
 
 .iv-select-panel {
+  --iv-overlay-panel-padding: var(--iv-select-panel-padding);
   padding: var(--iv-select-panel-padding);
+
+  &--xs {
+    --iv-list-item-min-height: var(--iv-select-height-xs);
+    --iv-list-item-py: var(--iv-space-1);
+    --iv-list-item-px: var(--iv-space-2);
+    --iv-list-item-gap: var(--iv-space-1-5);
+    --iv-list-item-font-size: var(--iv-select-font-xs);
+  }
+
+  &--sm {
+    --iv-list-item-min-height: var(--iv-select-height-sm);
+    --iv-list-item-py: var(--iv-space-1-5);
+    --iv-list-item-px: var(--iv-space-2-5);
+    --iv-list-item-gap: var(--iv-space-1-5);
+    --iv-list-item-font-size: var(--iv-select-font-sm);
+  }
+
+  &--md {
+    --iv-list-item-min-height: var(--iv-select-height-md);
+    --iv-list-item-py: var(--iv-space-2);
+    --iv-list-item-px: var(--iv-space-3);
+    --iv-list-item-gap: var(--iv-space-2);
+    --iv-list-item-font-size: var(--iv-select-font-md);
+  }
+
+  &--lg {
+    --iv-list-item-min-height: var(--iv-select-height-lg);
+    --iv-list-item-py: var(--iv-space-2-5);
+    --iv-list-item-px: var(--iv-space-3-5, var(--iv-space-3));
+    --iv-list-item-gap: var(--iv-space-2);
+    --iv-list-item-font-size: var(--iv-select-font-lg);
+  }
+
+  &--xl {
+    --iv-list-item-min-height: var(--iv-select-height-xl);
+    --iv-list-item-py: var(--iv-space-3);
+    --iv-list-item-px: var(--iv-space-4);
+    --iv-list-item-gap: var(--iv-space-2-5);
+    --iv-list-item-font-size: var(--iv-select-font-xl);
+  }
 
   &__content {
     padding: 0;
@@ -285,12 +326,21 @@
     width: 100%;
   }
 
-  &__option--highlighted .iv-list-item:not(:disabled) {
+  &__option--selected .iv-select-panel__item-label {
+    font-weight: 600;
+  }
+
+  &__option--highlighted .iv-list-item:not(:disabled):not(.iv-list-item--active) {
     background-color: var(--iv-select-option-highlight-bg);
+  }
+
+  &__option--highlighted .iv-list-item--active:not(:disabled) {
+    background-color: var(--iv-list-item-active-bg-hover);
   }
 
   &__item {
     width: 100%;
+    min-width: 0;
   }
 
   &__item-icon {

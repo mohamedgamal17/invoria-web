@@ -1,3 +1,11 @@
+export {
+  IvAutocompleteComponent,
+  type IvAutocompleteFilterMode,
+  type IvAutocompleteItemTemplateContext,
+  type IvAutocompleteSearchEvent,
+  type IvAutocompleteSelectedItemTemplateContext,
+  type IvAutocompleteSelectionChangeEvent,
+} from './autocomplete';
 export { IvFloatLabelComponent, type IvFloatLabelVariant } from './float-label';
 export {
   IV_INPUT_ICON_SIZES,
