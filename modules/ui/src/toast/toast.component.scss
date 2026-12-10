@@ -1,0 +1,62 @@
+@use './toast.tokens';
+
+.iv-toast-container {
+  position: fixed;
+  z-index: var(--iv-toast-z-index);
+  display: flex;
+  flex-direction: column;
+  gap: var(--iv-toast-gap);
+  width: min(var(--iv-toast-width), calc(100vw - 2 * var(--iv-toast-offset)));
+  pointer-events: none;
+}
+
+.iv-toast-container--top-right {
+  top: var(--iv-toast-offset);
+  right: var(--iv-toast-offset);
+}
+
+.iv-toast-container--top-left {
+  top: var(--iv-toast-offset);
+  left: var(--iv-toast-offset);
+}
+
+.iv-toast-container--bottom-right {
+  bottom: var(--iv-toast-offset);
+  right: var(--iv-toast-offset);
+}
+
+.iv-toast-container--bottom-left {
+  bottom: var(--iv-toast-offset);
+  left: var(--iv-toast-offset);
+}
+
+.iv-toast-container--top-center {
+  top: var(--iv-toast-offset);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.iv-toast-container--bottom-center {
+  bottom: var(--iv-toast-offset);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.iv-toast-item {
+  pointer-events: auto;
+  border-radius: var(--iv-radius-md);
+  background-color: var(--iv-color-surface);
+  box-shadow: var(--iv-toast-shadow);
+  animation: iv-toast-slide-in var(--iv-duration-fast) var(--iv-ease-standard);
+}
+
+@keyframes iv-toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

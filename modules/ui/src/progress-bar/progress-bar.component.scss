@@ -1,0 +1,77 @@
+@use './progress-bar.tokens';
+
+:host {
+  display: block;
+}
+
+.iv-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--iv-space-2-5);
+  width: 100%;
+}
+
+.iv-progress__track {
+  position: relative;
+  flex: 1 1 auto;
+  overflow: hidden;
+  border-radius: var(--iv-progress-radius);
+  background-color: var(--iv-progress-track-bg);
+}
+
+.iv-progress--xs .iv-progress__track {
+  height: var(--iv-progress-height-xs);
+}
+
+.iv-progress--sm .iv-progress__track {
+  height: var(--iv-progress-height-sm);
+}
+
+.iv-progress--md .iv-progress__track {
+  height: var(--iv-progress-height-md);
+}
+
+.iv-progress__fill {
+  height: 100%;
+  border-radius: var(--iv-progress-radius);
+  transition: width var(--iv-progress-transition);
+}
+
+.iv-progress--tone-primary .iv-progress__fill {
+  background-color: var(--iv-color-primary);
+}
+
+.iv-progress--tone-success .iv-progress__fill {
+  background-color: var(--iv-color-success);
+}
+
+.iv-progress--tone-warning .iv-progress__fill {
+  background-color: var(--iv-color-warning);
+}
+
+.iv-progress--tone-danger .iv-progress__fill {
+  background-color: var(--iv-color-danger);
+}
+
+.iv-progress--indeterminate .iv-progress__fill {
+  width: 40%;
+  position: relative;
+  animation: iv-progress-indeterminate 1.4s ease-in-out infinite;
+}
+
+.iv-progress__value {
+  font-size: var(--iv-font-size-xs);
+  font-weight: var(--iv-font-weight-medium);
+  color: var(--iv-color-muted-foreground);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@keyframes iv-progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}

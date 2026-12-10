@@ -1,0 +1,115 @@
+@use './divider.tokens';
+
+:host {
+  display: block;
+}
+
+:host(.iv-divider-host--vertical) {
+  display: inline-flex;
+  align-self: stretch;
+  height: auto;
+}
+
+.iv-divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  color: var(--iv-divider-label-color);
+  font-size: var(--iv-divider-label-font-size);
+}
+
+.iv-divider--horizontal {
+  flex-direction: row;
+  gap: var(--iv-divider-gap);
+
+  &::before,
+  &::after {
+    content: '';
+    border-top: var(--iv-divider-thickness) solid var(--iv-divider-color);
+  }
+}
+
+.iv-divider--dashed.iv-divider--horizontal {
+  &::before,
+  &::after {
+    border-top-style: dashed;
+  }
+}
+
+.iv-divider--horizontal.iv-divider--no-label {
+  gap: 0;
+
+  &::before {
+    flex: 1 1 auto;
+  }
+
+  &::after {
+    display: none;
+  }
+}
+
+.iv-divider--horizontal.iv-divider--has-label.iv-divider--align-start {
+  &::before {
+    flex: 0 0 1.25rem;
+  }
+
+  &::after {
+    flex: 1 1 auto;
+  }
+}
+
+.iv-divider--horizontal.iv-divider--has-label.iv-divider--align-center {
+  &::before,
+  &::after {
+    flex: 1 1 0%;
+  }
+}
+
+.iv-divider--horizontal.iv-divider--has-label.iv-divider--align-end {
+  &::before {
+    flex: 1 1 auto;
+  }
+
+  &::after {
+    flex: 0 0 1.25rem;
+  }
+}
+
+.iv-divider--vertical {
+  flex-direction: column;
+  width: auto;
+  height: 100%;
+  min-height: 1rem;
+  gap: var(--iv-divider-gap);
+
+  &::before,
+  &::after {
+    content: '';
+    border-inline-start: var(--iv-divider-thickness) solid var(--iv-divider-color);
+    flex: 1 1 0%;
+  }
+
+  &.iv-divider--no-label {
+    gap: 0;
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+.iv-divider--dashed.iv-divider--vertical {
+  &::before,
+  &::after {
+    border-inline-start-style: dashed;
+  }
+}
+
+.iv-divider__label {
+  white-space: nowrap;
+  font-weight: var(--iv-font-weight-medium);
+
+  &:empty {
+    display: none;
+  }
+}

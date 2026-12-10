@@ -1,0 +1,41 @@
+<div
+  [attr.id]="domId() || null"
+  [class]="alertClasses()"
+  [attr.role]="alertRole()"
+  [attr.aria-label]="ariaLabel() || null"
+>
+  @if (showIcon()) {
+    <span class="iv-alert__icon" aria-hidden="true">
+      <lucide-icon [img]="resolvedIcon()" [size]="18" />
+    </span>
+  }
+
+  <div class="iv-alert__content">
+    @if (title()) {
+      <div class="iv-alert__title">{{ title() }}</div>
+    }
+
+    <div class="iv-alert__message">
+      @if (message()) {
+        {{ message() }}
+      } @else {
+        <ng-content />
+      }
+    </div>
+
+    <div class="iv-alert__actions">
+      <ng-content select="[ivAlertActions]" />
+    </div>
+  </div>
+
+  @if (closable()) {
+    <button
+      type="button"
+      class="iv-alert__close"
+      [attr.aria-label]="closeAriaLabel()"
+      (click)="closed.emit()"
+    >
+      <lucide-icon [img]="closeIcon" [size]="16" aria-hidden="true" />
+    </button>
+  }
+</div>

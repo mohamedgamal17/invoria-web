@@ -1,0 +1,14 @@
+/* Tooltip component tokens — derived from global @invoria/ui design tokens. */
+
+:host {
+  --iv-tooltip-bg: var(--iv-color-secondary);
+  --iv-tooltip-fg: var(--iv-color-secondary-foreground);
+  --iv-tooltip-radius: var(--iv-radius-sm);
+  --iv-tooltip-px: var(--iv-space-2-5);
+  --iv-tooltip-py: var(--iv-space-1-5);
+  --iv-tooltip-font-size: var(--iv-font-size-xs);
+  --iv-tooltip-font-weight: var(--iv-font-weight-medium);
+  --iv-tooltip-max-width: 18rem;
+  --iv-tooltip-z-index: 1200;
+  --iv-tooltip-transition: var(--iv-duration-fast) var(--iv-ease-standard);
+}

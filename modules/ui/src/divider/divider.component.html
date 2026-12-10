@@ -1,0 +1,13 @@
+<div
+  [attr.id]="domId() || null"
+  [class]="dividerClasses()"
+  role="separator"
+  [attr.aria-orientation]="orientation()"
+  [attr.aria-label]="ariaLabel() || null"
+>
+  @if (label()) {
+    <span class="iv-divider__label">{{ label() }}</span>
+  } @else {
+    <span class="iv-divider__label"><ng-content /></span>
+  }
+</div>

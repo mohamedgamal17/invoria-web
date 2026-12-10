@@ -1,0 +1,174 @@
+@use './tag.tokens';
+
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.iv-tag {
+  --iv-tag-accent: var(--iv-color-muted-foreground);
+  --iv-tag-accent-subtle: var(--iv-color-surface-subtle);
+  --iv-tag-accent-fg: var(--iv-color-foreground);
+  --iv-tag-solid-bg: var(--iv-color-secondary);
+  --iv-tag-solid-fg: var(--iv-color-secondary-foreground);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  font-weight: var(--iv-tag-font-weight);
+  line-height: 1;
+  white-space: nowrap;
+  border: var(--iv-tag-border-width) solid transparent;
+  transition:
+    background-color var(--iv-tag-transition),
+    border-color var(--iv-tag-transition),
+    color var(--iv-tag-transition);
+}
+
+.iv-tag--xs {
+  min-height: var(--iv-tag-height-xs);
+  padding: 0 var(--iv-tag-px-xs);
+  font-size: var(--iv-tag-font-xs);
+  gap: var(--iv-tag-gap-xs);
+}
+
+.iv-tag--sm {
+  min-height: var(--iv-tag-height-sm);
+  padding: 0 var(--iv-tag-px-sm);
+  font-size: var(--iv-tag-font-sm);
+  gap: var(--iv-tag-gap-sm);
+}
+
+.iv-tag--md {
+  min-height: var(--iv-tag-height-md);
+  padding: 0 var(--iv-tag-px-md);
+  font-size: var(--iv-tag-font-md);
+  gap: var(--iv-tag-gap-md);
+}
+
+.iv-tag--rounded-md {
+  border-radius: var(--iv-tag-radius-md);
+}
+
+.iv-tag--rounded-pill {
+  border-radius: var(--iv-tag-radius-pill);
+}
+
+.iv-tag--tone-neutral {
+  --iv-tag-accent: var(--iv-color-muted-foreground);
+  --iv-tag-accent-subtle: var(--iv-color-surface-subtle);
+  --iv-tag-accent-fg: var(--iv-color-foreground);
+  --iv-tag-solid-bg: var(--iv-color-secondary);
+  --iv-tag-solid-fg: var(--iv-color-secondary-foreground);
+}
+
+.iv-tag--tone-primary {
+  --iv-tag-accent: var(--iv-color-primary);
+  --iv-tag-accent-subtle: var(--iv-color-primary-subtle);
+  --iv-tag-accent-fg: var(--iv-color-primary);
+  --iv-tag-solid-bg: var(--iv-color-primary);
+  --iv-tag-solid-fg: var(--iv-color-primary-foreground);
+}
+
+.iv-tag--tone-success {
+  --iv-tag-accent: var(--iv-color-success);
+  --iv-tag-accent-subtle: var(--iv-color-success-subtle);
+  --iv-tag-accent-fg: var(--iv-color-success);
+  --iv-tag-solid-bg: var(--iv-color-success);
+  --iv-tag-solid-fg: var(--iv-color-primary-foreground);
+}
+
+.iv-tag--tone-warning {
+  --iv-tag-accent: var(--iv-color-warning);
+  --iv-tag-accent-subtle: var(--iv-color-warning-subtle);
+  --iv-tag-accent-fg: var(--iv-color-warning);
+  --iv-tag-solid-bg: var(--iv-color-warning);
+  --iv-tag-solid-fg: var(--iv-color-secondary);
+}
+
+.iv-tag--tone-danger {
+  --iv-tag-accent: var(--iv-color-danger);
+  --iv-tag-accent-subtle: var(--iv-color-danger-subtle);
+  --iv-tag-accent-fg: var(--iv-color-danger);
+  --iv-tag-solid-bg: var(--iv-color-danger);
+  --iv-tag-solid-fg: var(--iv-color-primary-foreground);
+}
+
+.iv-tag--tone-info {
+  --iv-tag-accent: var(--iv-color-info);
+  --iv-tag-accent-subtle: var(--iv-color-info-subtle);
+  --iv-tag-accent-fg: var(--iv-color-info);
+  --iv-tag-solid-bg: var(--iv-color-info);
+  --iv-tag-solid-fg: var(--iv-color-primary-foreground);
+}
+
+.iv-tag--variant-subtle {
+  background-color: var(--iv-tag-accent-subtle);
+  color: var(--iv-tag-accent-fg);
+  border-color: color-mix(in srgb, var(--iv-tag-accent) 22%, transparent);
+}
+
+.iv-tag--tone-neutral.iv-tag--variant-subtle {
+  border-color: var(--iv-color-border);
+}
+
+.iv-tag--variant-solid {
+  background-color: var(--iv-tag-solid-bg);
+  color: var(--iv-tag-solid-fg);
+  border-color: transparent;
+}
+
+.iv-tag--variant-outline {
+  background-color: transparent;
+  color: var(--iv-tag-accent-fg);
+  border-color: color-mix(in srgb, var(--iv-tag-accent) 45%, transparent);
+}
+
+.iv-tag--tone-neutral.iv-tag--variant-outline {
+  border-color: var(--iv-color-border);
+}
+
+.iv-tag__dot {
+  width: var(--iv-tag-dot-size);
+  height: var(--iv-tag-dot-size);
+  border-radius: var(--iv-radius-pill);
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.iv-tag__icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.iv-tag__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iv-tag__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin-inline-start: 0.125rem;
+  border: 0;
+  background: transparent;
+  color: currentColor;
+  border-radius: var(--iv-radius-pill);
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity var(--iv-tag-transition);
+
+  &:hover {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iv-color-focus-ring);
+    outline-offset: 1px;
+  }
+}

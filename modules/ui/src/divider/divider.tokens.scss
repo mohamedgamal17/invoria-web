@@ -1,0 +1,9 @@
+/* Divider component tokens — derived from global @invoria/ui design tokens. */
+
+:host {
+  --iv-divider-color: var(--iv-color-border);
+  --iv-divider-thickness: var(--iv-border-width-thin);
+  --iv-divider-gap: var(--iv-space-3);
+  --iv-divider-label-color: var(--iv-color-muted-foreground);
+  --iv-divider-label-font-size: var(--iv-font-size-xs);
+}

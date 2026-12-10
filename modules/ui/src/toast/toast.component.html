@@ -1,0 +1,26 @@
+@if (visibleItems().length > 0) {
+  <div
+    [attr.id]="domId() || null"
+    [class]="containerClasses()"
+    aria-live="polite"
+    [attr.aria-label]="ariaLabel() || 'Notifications'"
+  >
+    @for (item of visibleItems(); track item.id) {
+      <div
+        class="iv-toast-item"
+        (mouseenter)="onMouseEnter(item.id)"
+        (mouseleave)="onMouseLeave(item.id)"
+      >
+        <iv-alert
+          [severity]="item.severity"
+          [title]="item.summary"
+          [message]="item.detail"
+          [icon]="item.icon"
+          [closable]="item.closable"
+          variant="outlined"
+          (closed)="onDismiss(item.id)"
+        />
+      </div>
+    }
+  </div>
+}

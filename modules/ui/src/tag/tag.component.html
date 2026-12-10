@@ -1,0 +1,34 @@
+<span
+  [attr.id]="domId() || null"
+  [class]="tagClasses()"
+  [attr.aria-label]="ariaLabel() || null"
+>
+  @if (dot()) {
+    <span class="iv-tag__dot" aria-hidden="true"></span>
+  }
+
+  @if (icon(); as tagIcon) {
+    <span class="iv-tag__icon" aria-hidden="true">
+      <lucide-icon [img]="tagIcon" [size]="iconSize()" />
+    </span>
+  }
+
+  <span class="iv-tag__label">
+    @if (value()) {
+      {{ value() }}
+    } @else {
+      <ng-content />
+    }
+  </span>
+
+  @if (removable()) {
+    <button
+      type="button"
+      class="iv-tag__remove"
+      [attr.aria-label]="removeAriaLabel()"
+      (click)="onRemoveClick($event)"
+    >
+      <lucide-icon [img]="removeIcon" [size]="iconSize()" aria-hidden="true" />
+    </button>
+  }
+</span>

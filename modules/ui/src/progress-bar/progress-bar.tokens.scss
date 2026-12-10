@@ -1,0 +1,10 @@
+/* ProgressBar component tokens — derived from global @invoria/ui design tokens. */
+
+:host {
+  --iv-progress-track-bg: color-mix(in srgb, var(--iv-color-border) 55%, transparent);
+  --iv-progress-radius: var(--iv-radius-pill);
+  --iv-progress-height-xs: 0.25rem;
+  --iv-progress-height-sm: 0.5rem;
+  --iv-progress-height-md: 0.75rem;
+  --iv-progress-transition: 350ms var(--iv-ease-standard);
+}

@@ -1,0 +1,9 @@
+/* Toast container tokens — derived from global @invoria/ui design tokens. */
+
+:host {
+  --iv-toast-z-index: 1300;
+  --iv-toast-width: 24rem;
+  --iv-toast-gap: var(--iv-space-2-5);
+  --iv-toast-offset: var(--iv-space-4);
+  --iv-toast-shadow: 0 12px 28px -6px rgb(0 0 0 / 0.22);
+}

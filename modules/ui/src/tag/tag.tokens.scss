@@ -1,0 +1,27 @@
+/* Tag component tokens — derived from global @invoria/ui design tokens.
+   Scoped to :host so individual <iv-tag> instances can override them locally. */
+
+:host {
+  --iv-tag-font-weight: var(--iv-font-weight-medium);
+  --iv-tag-border-width: var(--iv-border-width-thin);
+  --iv-tag-transition: var(--iv-duration-fast) var(--iv-ease-standard);
+
+  --iv-tag-height-xs: 1.25rem;
+  --iv-tag-px-xs: var(--iv-space-1-5);
+  --iv-tag-font-xs: 0.6875rem;
+  --iv-tag-gap-xs: var(--iv-space-1);
+
+  --iv-tag-height-sm: 1.5rem;
+  --iv-tag-px-sm: var(--iv-space-2);
+  --iv-tag-font-sm: var(--iv-font-size-xs);
+  --iv-tag-gap-sm: var(--iv-space-1);
+
+  --iv-tag-height-md: 1.75rem;
+  --iv-tag-px-md: var(--iv-space-2-5);
+  --iv-tag-font-md: var(--iv-font-size-sm);
+  --iv-tag-gap-md: var(--iv-space-1-5);
+
+  --iv-tag-radius-md: var(--iv-radius-sm);
+  --iv-tag-radius-pill: var(--iv-radius-pill);
+  --iv-tag-dot-size: 0.4375rem;
+}

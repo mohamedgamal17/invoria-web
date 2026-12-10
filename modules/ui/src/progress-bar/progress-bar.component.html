@@ -1,0 +1,20 @@
+<div
+  [attr.id]="domId() || null"
+  [class]="progressClasses()"
+  role="progressbar"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-valuemin]="indeterminate() ? null : 0"
+  [attr.aria-valuemax]="indeterminate() ? null : normalizedMax()"
+  [attr.aria-valuenow]="indeterminate() ? null : clampedValue()"
+>
+  <div class="iv-progress__track">
+    <div
+      class="iv-progress__fill"
+      [style.width.%]="indeterminate() ? null : percentage()"
+    ></div>
+  </div>
+
+  @if (showValue() && !indeterminate()) {
+    <span class="iv-progress__value">{{ roundedPercentage() }}%</span>
+  }
+</div>

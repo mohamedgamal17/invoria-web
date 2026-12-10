@@ -1,0 +1,12 @@
+/* Alert component tokens — derived from global @invoria/ui design tokens. */
+
+:host {
+  --iv-alert-radius: var(--iv-radius-md);
+  --iv-alert-px: var(--iv-space-3-5, 0.875rem);
+  --iv-alert-py: var(--iv-space-3);
+  --iv-alert-gap: var(--iv-space-2-5);
+  --iv-alert-border-width: var(--iv-border-width-thin);
+  --iv-alert-title-font-size: var(--iv-font-size-md);
+  --iv-alert-body-font-size: var(--iv-font-size-sm);
+  --iv-alert-transition: var(--iv-duration-fast) var(--iv-ease-standard);
+}
