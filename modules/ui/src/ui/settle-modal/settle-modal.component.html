@@ -1,76 +1,105 @@
-<p-dialog
-  header="Record Settlement"
+<iv-dialog
   [(visible)]="visible"
-  [modal]="true"
-  [dismissableMask]="true"
+  header="Record Settlement"
+  size="sm"
   [draggable]="false"
-  [style]="{ width: '100%', maxWidth: '450px' }"
-  [breakpoints]="{ '960px': '75vw', '641px': '90vw' }"
-  styleClass="modern-dialog"
+  [closeOnBackdropClick]="!settling()"
+  [closeOnEscape]="!settling()"
+  [closable]="!settling()"
 >
-  <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-6 pt-2">
-    <div class="space-y-5">
-      <div class="rounded-xl border border-border/60 bg-surface-2 px-4 py-3 flex items-center justify-between">
-        <span class="text-xs font-bold text-muted-foreground uppercase tracking-wider">Outstanding</span>
-        <span class="text-sm font-bold tabular-nums text-foreground">
+  <form id="settle-modal-form" [formGroup]="form" (ngSubmit)="submit()" class="space-y-5">
+    <iv-card
+      variant="filled"
+      padding="sm"
+      [style.--iv-card-filled-bg]="'var(--iv-color-surface-subtle)'"
+    >
+      <div class="flex items-center justify-between gap-4">
+        <span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          Outstanding
+        </span>
+        <span class="text-base font-bold tabular-nums text-foreground">
           {{ currencyCode() }} {{ maxAmount() | number: '1.2-2' }}
         </span>
       </div>
+    </iv-card>
 
-      <div class="flex flex-col gap-1.5">
-        <label class="text-xs font-bold text-muted-foreground uppercase tracking-wider" for="settlementAmount">
-          Amount ({{ currencyCode() }})
-        </label>
-        <p-inputNumber
-          id="settlementAmount"
-          name="settlementAmount"
-          formControlName="amount"
-          mode="decimal"
-          [minFractionDigits]="2"
-          [maxFractionDigits]="2"
-          [min]="0.01"
-          inputId="settlementAmount"
-          styleClass="w-full"
-          inputStyleClass="w-full rounded-lg border-border bg-surface-2 focus:ring-2 focus:ring-focus transition-all tabular-nums"
-          placeholder="Enter settlement amount"
-        />
-        @if (form.controls.amount.invalid && form.controls.amount.touched) {
-          <p-message severity="error" text="Settlement amount must be greater than zero." />
-        } @else if (form.controls.amount.touched && exceedsOutstanding()) {
-          <p-message severity="error" text="Amount cannot exceed the outstanding balance." />
-        }
-        <div class="flex items-center justify-between">
-          <p class="text-xs text-muted-foreground">Validated against the outstanding balance.</p>
-          <button
-            type="button"
-            pButton
-            [disabled]="settling() || maxAmount() <= 0"
-            class="p-button-text p-button-sm text-accent"
-            label="Fill full amount"
-            (click)="fillOutstanding()"
-          ></button>
+    <div class="flex flex-col gap-2">
+      <iv-label
+        htmlFor="settlementAmount"
+        [text]="'Amount (' + currencyCode() + ')'"
+        [required]="true"
+        size="sm"
+      />
+      <iv-number-input
+        domId="settlementAmount"
+        name="settlementAmount"
+        formControlName="amount"
+        mode="decimal"
+        [min]="0.01"
+        [prefix]="currencyCode()"
+        [valid]="amountValidState()"
+        placeholder="0.00"
+      />
+
+      @if (form.controls.amount.invalid && form.controls.amount.touched) {
+        <div
+          role="alert"
+          class="flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium text-danger"
+          [style.backgroundColor]="'var(--iv-color-danger-subtle)'"
+          [style.borderColor]="'color-mix(in srgb, var(--iv-color-danger) 30%, transparent)'"
+        >
+          <lucide-icon [img]="alertIcon" [size]="14" aria-hidden="true"></lucide-icon>
+          <span>Settlement amount must be greater than zero.</span>
         </div>
+      } @else if (form.controls.amount.touched && exceedsOutstanding()) {
+        <div
+          role="alert"
+          class="flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium text-danger"
+          [style.backgroundColor]="'var(--iv-color-danger-subtle)'"
+          [style.borderColor]="'color-mix(in srgb, var(--iv-color-danger) 30%, transparent)'"
+        >
+          <lucide-icon [img]="alertIcon" [size]="14" aria-hidden="true"></lucide-icon>
+          <span>Amount cannot exceed the outstanding balance.</span>
+        </div>
+      }
+
+      <div class="flex items-center justify-between gap-2 pt-0.5">
+        <p class="m-0 text-xs text-muted-foreground">Validated against the outstanding balance.</p>
+        <iv-button
+          variant="primary"
+          appearance="link"
+          size="xs"
+          text="Fill full amount"
+          [disabled]="settling() || maxAmount() <= 0"
+          (click)="fillOutstanding()"
+        />
       </div>
     </div>
-
-    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-5 border-t border-border mt-8">
-      <p-button
-        label="Cancel"
-        type="button"
-        [text]="true"
-        styleClass="w-full sm:w-auto px-4 py-2.5 text-sm font-semibold text-muted-foreground hover:bg-muted rounded-xl transition-all"
-        [disabled]="settling()"
-        (onClick)="cancel.emit()"
-      />
-
-      <p-button
-        label="Settle"
-        type="submit"
-        [disabled]="settling()"
-        [loading]="settling()"
-        icon="pi pi-check-circle"
-        styleClass="w-full sm:w-auto px-6 py-3 bg-primary text-primary-foreground text-sm font-bold rounded-xl shadow-md hover:opacity-90 transition-all focus:ring-2 focus:ring-focus active:scale-[0.98]"
-      />
-    </div>
   </form>
-</p-dialog>
+
+  <div
+    ivDialogFooter
+    class="flex w-full flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end"
+  >
+    <iv-button
+      variant="secondary"
+      appearance="outline"
+      size="md"
+      text="Cancel"
+      [disabled]="settling()"
+      (click)="onCancel()"
+    />
+    <iv-button
+      type="submit"
+      variant="primary"
+      appearance="solid"
+      size="md"
+      [icon]="checkIcon"
+      text="Settle"
+      loadingText="Settling..."
+      [disabled]="settling()"
+      [loading]="settling()"
+      (click)="submit()"
+    />
+  </div>
+</iv-dialog>

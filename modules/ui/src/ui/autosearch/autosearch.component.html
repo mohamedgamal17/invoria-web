@@ -1,32 +1,121 @@
-<div class="flex gap-2">
-  <p-autocomplete
-    [ngModel]="selected()"
-    (ngModelChange)="onSelectedChange($event)"
-    [suggestions]="suggestions()"
-    (completeMethod)="search.emit($event)"
-    (onSelect)="onSelect($event)"
-    [optionLabel]="field()"
-    [dataKey]="dataKey()"
-    [forceSelection]="true"
-    [placeholder]="placeholder()"
-    [minLength]="0"
-    [dropdown]="true"
-    [name]="controlName()"
-    styleClass="flex-1 min-w-0"
-    [inputStyleClass]="inputStyleClass()"
-    appendTo="body"
-    [disabled]="isControlDisabled()"
-  />
-  @if (selected()) {
-    <p-button
-      type="button"
-      [icon]="removeIcon()"
-      [text]="true"
-      [rounded]="true"
-      [severity]="removeSeverity()"
-      [disabled]="isControlDisabled()"
-      aria-label="Remove selected item"
-      (onClick)="onClear()"
-    />
+<div class="flex flex-col gap-2">
+  <div class="flex items-center gap-2">
+    <div #anchorWrapper class="relative flex min-w-0 flex-1 items-center gap-1.5">
+      <iv-text-input
+        class="min-w-0 flex-1"
+        [name]="controlName()"
+        [value]="queryText()"
+        (valueChange)="onQueryChange($event)"
+        [placeholder]="placeholder()"
+        [disabled]="isControlDisabled()"
+        [icon]="searchIcon"
+        [styleClass]="inputStyleClass()"
+        autocomplete="off"
+        (focus)="onInputFocus()"
+        (keydown)="onInputKeyDown($event)"
+      />
+      <iv-button
+        variant="secondary"
+        appearance="outline"
+        size="md"
+        [icon]="chevronIcon"
+        [disabled]="isControlDisabled()"
+        ariaLabel="Toggle suggestions"
+        (click)="onToggleDropdown()"
+      />
+    </div>
+
+    @if (hasSelection()) {
+      <iv-button
+        type="button"
+        variant="primary"
+        appearance="ghost"
+        shape="pill"
+        size="sm"
+        [icon]="resolvedRemoveIcon().icon"
+        [styleClass]="removeButtonStyleClass()"
+        [disabled]="isControlDisabled()"
+        ariaLabel="Remove selected item"
+        (click)="onClear()"
+      />
+    }
+  </div>
+
+  @if (multiple() && selectedItems().length > 0) {
+    <div class="flex flex-wrap items-center gap-1.5" role="list" aria-label="Selected items">
+      @for (selectedItem of selectedItems(); track resolveKey(selectedItem, $index)) {
+        <span
+          role="listitem"
+          class="inline-flex max-w-full items-center gap-1 rounded-md border border-border bg-secondary-subtle px-2 py-0.5 text-xs font-medium text-foreground"
+        >
+          <span class="truncate">{{ resolveLabel(selectedItem) }}</span>
+          @if (!isControlDisabled()) {
+            <button
+              type="button"
+              class="inline-flex items-center justify-center rounded p-0.5 text-muted-foreground transition-colors hover:bg-secondary-subtle-hover hover:text-foreground"
+              [attr.aria-label]="'Remove ' + resolveLabel(selectedItem)"
+              (click)="removeSelectedItem(selectedItem, $event)"
+            >
+              <lucide-icon [img]="chipRemoveIcon" [size]="12" aria-hidden="true" />
+            </button>
+          }
+        </span>
+      }
+    </div>
   }
 </div>
+
+<iv-overlay-panel
+  [(open)]="panelOpen"
+  [anchor]="anchorElement()"
+  [matchAnchorWidth]="true"
+  [offset]="6"
+  (closed)="onPanelClosed()"
+>
+  <div class="max-h-60 overflow-y-auto py-1">
+    @if (filteredSuggestions().length > 0) {
+      <iv-list direction="vertical" gap="xs" variant="default">
+        @for (
+          item of filteredSuggestions();
+          track resolveKey(item, $index);
+          let itemIndex = $index
+        ) {
+          @let itemSelected = isItemSelected(item);
+          <iv-list-item
+            [active]="(!multiple() && itemSelected) || highlightedIndex() === itemIndex"
+            (click)="selectSuggestion(item)"
+          >
+            @if (multiple()) {
+              <span
+                class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors"
+                [class.border-primary]="itemSelected"
+                [class.bg-primary]="itemSelected"
+                [class.text-primary-foreground]="itemSelected"
+                [class.border-border]="!itemSelected"
+                [class.bg-surface]="!itemSelected"
+                aria-hidden="true"
+              >
+                @if (itemSelected) {
+                  <lucide-icon [img]="checkIcon" [size]="12" />
+                }
+              </span>
+            }
+
+            <span class="min-w-0 flex-1 truncate">{{ resolveLabel(item) }}</span>
+
+            @if (!multiple() && itemSelected) {
+              <lucide-icon
+                [img]="checkIcon"
+                [size]="15"
+                class="ms-auto shrink-0"
+                aria-hidden="true"
+              />
+            }
+          </iv-list-item>
+        }
+      </iv-list>
+    } @else {
+      <div class="px-3 py-4 text-center text-sm text-muted-foreground">No matching results</div>
+    }
+  </div>
+</iv-overlay-panel>

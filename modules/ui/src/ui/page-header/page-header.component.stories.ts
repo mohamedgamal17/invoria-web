@@ -1,10 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/angular';
+import { moduleMetadata } from '@storybook/angular';
+import { Download, Plus, ShoppingCart, Users } from 'lucide-angular';
+import { IvButtonComponent } from '../../button';
 import { PageHeaderComponent } from './page-header.component';
 
 const meta: Meta<PageHeaderComponent> = {
   title: 'UI/PageHeader',
   component: PageHeaderComponent,
   tags: ['autodocs'],
+  decorators: [
+    moduleMetadata({
+      imports: [IvButtonComponent],
+    }),
+  ],
 };
 
 export default meta;
@@ -15,7 +23,7 @@ export const Default: Story = {
     title: 'Customer Directory',
     description: 'Manage registered clients, credit lines, and contact info',
     eyebrow: 'Operations',
-    eyebrowIcon: 'pi pi-users',
+    eyebrowIcon: Users,
   },
 };
 
@@ -24,10 +32,14 @@ export const WithActions: Story = {
     title: 'Orders Management',
     description: 'Track, fulfill, and review customer purchase orders',
     eyebrow: 'Sales',
-    eyebrowIcon: 'pi pi-shopping-cart',
+    eyebrowIcon: ShoppingCart,
   },
   render: (args) => ({
-    props: args,
+    props: {
+      ...args,
+      downloadIcon: Download,
+      plusIcon: Plus,
+    },
     template: `
       <app-page-header
         [title]="title"
@@ -35,12 +47,8 @@ export const WithActions: Story = {
         [eyebrow]="eyebrow"
         [eyebrowIcon]="eyebrowIcon"
       >
-        <button class="px-4 py-2 text-sm font-medium rounded-lg bg-surface border border-border text-foreground hover:bg-surface-2 transition">
-          <i class="pi pi-download mr-1.5"></i> Export
-        </button>
-        <button class="px-4 py-2 text-sm font-medium rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition">
-          <i class="pi pi-plus mr-1.5"></i> New Order
-        </button>
+        <iv-button variant="secondary" appearance="outline" [icon]="downloadIcon" text="Export" />
+        <iv-button variant="primary" appearance="solid" [icon]="plusIcon" text="New Order" />
       </app-page-header>
     `,
   }),

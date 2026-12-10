@@ -14,16 +14,28 @@ describe('DetailsToolbarComponent', () => {
     component = fixture.componentInstance;
   });
 
-  it('renders title, description and back label', () => {
+  it('renders title, description and back label inside iv-card', () => {
     fixture.componentRef.setInput('title', 'Item Details');
     fixture.componentRef.setInput('description', 'View item info');
     fixture.componentRef.setInput('backLabel', 'Back to Items');
     fixture.detectChanges();
 
     const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('iv-card')).not.toBeNull();
     expect(element.textContent).toContain('Item Details');
     expect(element.textContent).toContain('View item info');
     expect(element.textContent).toContain('Back to Items');
+  });
+
+  it('renders back button only when title is omitted', () => {
+    fixture.componentRef.setInput('title', '');
+    fixture.componentRef.setInput('backLabel', 'Return');
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('iv-card')).toBeNull();
+    expect(element.querySelector('iv-button')).not.toBeNull();
+    expect(element.textContent).toContain('Return');
   });
 
   it('emits back event on button click', () => {

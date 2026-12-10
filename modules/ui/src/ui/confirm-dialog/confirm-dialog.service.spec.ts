@@ -1,102 +1,96 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { TestBed } from '@angular/core/testing';
-import { ConfirmationService, type Confirmation } from 'primeng/api';
-
 import { ConfirmDialogService } from './confirm-dialog.service';
 
 describe('ConfirmDialogService', () => {
   let service: ConfirmDialogService;
-  let confirmationService: ConfirmationService;
-  let capturedConfirmation: Confirmation | undefined;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [ConfirmationService] });
+    TestBed.configureTestingModule({ providers: [ConfirmDialogService] });
     service = TestBed.inject(ConfirmDialogService);
-    confirmationService = TestBed.inject(ConfirmationService);
-
-    capturedConfirmation = undefined;
-    vi.spyOn(confirmationService, 'confirm').mockImplementation((confirmation) => {
-      capturedConfirmation = confirmation;
-      return confirmationService;
-    });
   });
 
-  it('applies app defaults and resolves true when accepted', () => {
+  it('activates a request with default labels and resolves true when accepted', () => {
     const results: boolean[] = [];
     service
-      .confirm({ header: 'Delete Product', message: 'Sure?', severity: 'danger', acceptLabel: 'Delete' })
-      .subscribe((accepted) => results.push(accepted));
-
-    expect(confirmationService.confirm).toHaveBeenCalledWith(
-      expect.objectContaining({
+      .confirm({
         header: 'Delete Product',
         message: 'Sure?',
-        icon: 'pi pi-exclamation-triangle',
-        acceptButtonProps: { label: 'Delete', severity: 'danger' },
-        rejectButtonProps: { label: 'Cancel', severity: 'secondary', outlined: true },
-      }),
-    );
+        severity: 'danger',
+        acceptLabel: 'Delete',
+      })
+      .subscribe((accepted) => results.push(accepted));
 
-    capturedConfirmation?.accept?.();
+    const active = service.activeRequest();
+    expect(active).not.toBeNull();
+    expect(active?.options.header).toBe('Delete Product');
+    expect(active?.options.severity).toBe('danger');
+    expect(active?.acceptLabel).toBe('Delete');
+    expect(active?.rejectLabel).toBe('Cancel');
+
+    service.accept();
     expect(results).toEqual([true]);
+    expect(service.activeRequest()).toBeNull();
   });
 
-  it('falls back to Confirm label and primary accept when severity omitted', () => {
+  it('falls back to Confirm and Cancel labels when omitted', () => {
     service.confirm({ header: 'Reopen', message: 'Reopen for changes?' }).subscribe();
 
-    expect(confirmationService.confirm).toHaveBeenCalledWith(
-      expect.objectContaining({
-        acceptButtonProps: { label: 'Confirm' },
-      }),
-    );
+    expect(service.activeRequest()?.acceptLabel).toBe('Confirm');
+    expect(service.activeRequest()?.rejectLabel).toBe('Cancel');
   });
 
-  it('allows overriding the reject label', () => {
+  it('allows overriding rejectLabel', () => {
     service.confirm({ header: 'Reject', message: 'Reject this?', rejectLabel: 'Keep' }).subscribe();
 
-    expect(confirmationService.confirm).toHaveBeenCalledWith(
-      expect.objectContaining({
-        rejectButtonProps: { label: 'Keep', severity: 'secondary', outlined: true },
-      }),
-    );
+    expect(service.activeRequest()?.rejectLabel).toBe('Keep');
   });
 
   it('resolves false when rejected', () => {
     const results: boolean[] = [];
-    service.confirm({ header: 'Cancel order', message: 'Cancel?' }).subscribe((accepted) => results.push(accepted));
+    service
+      .confirm({ header: 'Cancel order', message: 'Cancel?' })
+      .subscribe((accepted) => results.push(accepted));
 
-    capturedConfirmation?.reject?.();
+    service.reject();
     expect(results).toEqual([false]);
+    expect(service.activeRequest()).toBeNull();
   });
 
-  it('resolves false once when the dialog hides without a callback', () => {
+  it('resolves false once when handleDialogHidden is called', () => {
     const results: boolean[] = [];
-    service.confirm({ header: 'Cancel order', message: 'Cancel?' }).subscribe((accepted) => results.push(accepted));
+    service
+      .confirm({ header: 'Cancel order', message: 'Cancel?' })
+      .subscribe((accepted) => results.push(accepted));
 
     service.handleDialogHidden();
     service.handleDialogHidden();
-    capturedConfirmation?.reject?.();
     expect(results).toEqual([false]);
   });
 
-  it('clears the pending confirmation when the subscription is torn down', () => {
+  it('clears the pending confirmation when unsubscribed', () => {
     const results: boolean[] = [];
     const subscription = service
       .confirm({ header: 'Cancel order', message: 'Cancel?' })
       .subscribe((accepted) => results.push(accepted));
     subscription.unsubscribe();
 
+    expect(service.activeRequest()).toBeNull();
     service.handleDialogHidden();
     expect(results).toEqual([]);
   });
 
   it('supports sequential confirmations', () => {
     const results: boolean[] = [];
-    service.confirm({ header: 'First', message: 'First?' }).subscribe((accepted) => results.push(accepted));
-    capturedConfirmation?.accept?.();
+    service
+      .confirm({ header: 'First', message: 'First?' })
+      .subscribe((accepted) => results.push(accepted));
+    service.accept();
 
-    service.confirm({ header: 'Second', message: 'Second?' }).subscribe((accepted) => results.push(accepted));
-    capturedConfirmation?.reject?.();
+    service
+      .confirm({ header: 'Second', message: 'Second?' })
+      .subscribe((accepted) => results.push(accepted));
+    service.reject();
 
     expect(results).toEqual([true, false]);
   });

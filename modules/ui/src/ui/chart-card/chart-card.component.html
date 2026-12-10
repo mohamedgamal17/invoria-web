@@ -1,33 +1,40 @@
-<section class="rounded-xl border border-border bg-surface p-4 shadow-sm">
+<iv-card variant="outlined" padding="md">
   <header class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
     <div class="min-w-0">
-      <h3 class="text-sm font-semibold tracking-tight">{{ title() }}</h3>
+      <h3 class="text-sm font-semibold tracking-tight text-foreground">{{ title() }}</h3>
       @if (subtitle()) {
         <p class="mt-0.5 text-xs text-muted-foreground">{{ subtitle() }}</p>
       }
     </div>
     <div class="flex flex-wrap items-center gap-2 sm:gap-3">
       @if (showPeriodSelector()) {
-        <p-selectButton
-          [options]="periodOptions()"
-          [ngModel]="selectedPeriod()"
-          (ngModelChange)="onPeriodChange($event)"
-          optionLabel="label"
-          optionValue="value"
-          [allowEmpty]="false"
-          styleClass="text-sm"
-        />
+        <div
+          class="inline-flex items-center gap-1 rounded-lg border border-border p-1"
+          [style.backgroundColor]="'var(--iv-color-surface-subtle)'"
+          role="group"
+          aria-label="Chart aggregation period"
+        >
+          @for (option of periodOptions(); track option.value) {
+            <iv-button
+              size="xs"
+              [variant]="selectedPeriod() === option.value ? 'primary' : 'secondary'"
+              [appearance]="selectedPeriod() === option.value ? 'solid' : 'ghost'"
+              [text]="option.label"
+              (click)="onPeriodChange(option.value)"
+            />
+          }
+        </div>
       }
       <ng-content />
       @if (loading()) {
-        <span class="h-2 w-2 animate-pulse rounded-full bg-primary/60"></span>
+        <span class="h-2 w-2 animate-pulse rounded-full bg-primary/70"></span>
       }
     </div>
   </header>
 
   @if (loading()) {
     <div [class]="'w-full rounded-lg ' + heightClass()">
-      <p-skeleton width="100%" height="100%" styleClass="h-full rounded-lg" />
+      <span class="iv-skeleton-block h-full w-full rounded-lg"></span>
     </div>
   } @else {
     <div
@@ -37,4 +44,4 @@
       [class]="'w-full ' + heightClass()"
     ></div>
   }
-</section>
+</iv-card>

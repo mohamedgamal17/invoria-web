@@ -1,7 +1,5 @@
 ﻿import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { TestBed, ComponentFixture } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-
 import { AutosearchComponent } from './autosearch.component';
 
 interface TestEntity {
@@ -14,6 +12,7 @@ describe('AutosearchComponent', () => {
   let component: AutosearchComponent<TestEntity>;
 
   const testEntity: TestEntity = { id: 'ent_1', name: 'Entity one' };
+  const secondEntity: TestEntity = { id: 'ent_2', name: 'Entity two' };
 
   beforeEach(async () => {
     vi.stubGlobal(
@@ -22,11 +21,11 @@ describe('AutosearchComponent', () => {
         observe(): void {}
         unobserve(): void {}
         disconnect(): void {}
-      }
+      },
     );
 
     await TestBed.configureTestingModule({
-      imports: [AutosearchComponent, NoopAnimationsModule]
+      imports: [AutosearchComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent<AutosearchComponent<TestEntity>>(AutosearchComponent);
@@ -35,92 +34,168 @@ describe('AutosearchComponent', () => {
     fixture.detectChanges();
   });
 
-  it('emits search with the query through the completeMethod delegation', () => {
-    const searchSpy = vi.fn();
-    component.search.subscribe(searchSpy);
-
-    component.search.emit({ query: 'tea' });
-    expect(searchSpy).toHaveBeenCalledWith({ query: 'tea' });
+  it('renders iv-text-input and toggle iv-button without PrimeNG', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('iv-text-input')).not.toBeNull();
+    expect(element.querySelector('iv-button')).not.toBeNull();
+    expect(element.querySelector('p-autocomplete')).toBeNull();
   });
 
-  it('onSelect stores the entity and emits select', () => {
-    const selectSpy = vi.fn();
-    component.select.subscribe(selectSpy);
-    const selectedChangeSpy = vi.fn();
-    component.selected.subscribe(selectedChangeSpy);
+  it('emits search with query and opens overlay suggestions when typing', () => {
+    const searchSpy = vi.fn();
+    component.search.subscribe(searchSpy);
+    fixture.componentRef.setInput('suggestions', [testEntity, secondEntity]);
+    fixture.detectChanges();
 
-    component.onSelect({ originalEvent: new Event('select'), value: testEntity });
+    component.onQueryChange('tea');
+    fixture.detectChanges();
+
+    expect(searchSpy).toHaveBeenCalledWith({ query: 'tea' });
+    const listItems = document.body.querySelectorAll('iv-list-item');
+    expect(listItems.length).toBe(2);
+  });
+
+  it('selectSuggestion updates model, emits select, notifies CVA, and closes overlay', () => {
+    const selectSpy = vi.fn();
+    const selectedChangeSpy = vi.fn();
+    const onChangeSpy = vi.fn();
+    const onTouchedSpy = vi.fn();
+
+    component.select.subscribe(selectSpy);
+    component.selected.subscribe(selectedChangeSpy);
+    component.registerOnChange(onChangeSpy);
+    component.registerOnTouched(onTouchedSpy);
+
+    component.selectSuggestion(testEntity);
+    fixture.detectChanges();
 
     expect(component.selected()).toEqual(testEntity);
     expect(selectSpy).toHaveBeenCalledWith(testEntity);
     expect(selectedChangeSpy).toHaveBeenCalledWith(testEntity);
-  });
-
-  it('clear emits without changing the selected value itself', () => {
-    component.selected.set(testEntity);
-    const clearSpy = vi.fn();
-    component.clear.subscribe(clearSpy);
-
-    component.clear.emit();
-
-    expect(clearSpy).toHaveBeenCalledTimes(1);
-    expect(component.selected()).toEqual(testEntity);
-  });
-
-  it('hides the remove button when nothing is selected and shows it once selected', () => {
-    fixture.componentRef.setInput('suggestions', [testEntity]);
-    fixture.detectChanges();
-    let removeButton = fixture.nativeElement.querySelector('p-button');
-    expect(removeButton).toBeNull();
-
-    component.selected.set(testEntity);
-    fixture.detectChanges();
-    removeButton = fixture.nativeElement.querySelector('p-button');
-    expect(removeButton).not.toBeNull();
-  });
-
-  it('defaults the remove button to times icon with secondary severity', () => {
-    component.selected.set(testEntity);
-    fixture.detectChanges();
-    const timesIcon = fixture.nativeElement.querySelector('.pi-times');
-    expect(timesIcon).not.toBeNull();
-  });
-
-  it('writeValue updates the selected model for reactive forms', () => {
-    component.writeValue(testEntity);
-    expect(component.selected()).toEqual(testEntity);
-  });
-
-  it('onSelect notifies the registered reactive forms callbacks', () => {
-    const onChangeSpy = vi.fn();
-    const onTouchedSpy = vi.fn();
-    component.registerOnChange(onChangeSpy);
-    component.registerOnTouched(onTouchedSpy);
-
-    component.onSelect({ originalEvent: new Event('select'), value: testEntity });
-
     expect(onChangeSpy).toHaveBeenCalledWith(testEntity);
     expect(onTouchedSpy).toHaveBeenCalled();
   });
 
-  it('onClear resets the value through reactive forms and emits clear', () => {
+  it('shows the remove iv-button only when an entity is selected', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('[aria-label="Remove selected item"]')).toBeNull();
+
+    component.selected.set(testEntity);
+    fixture.detectChanges();
+    expect(element.querySelector('[aria-label="Remove selected item"]')).not.toBeNull();
+  });
+
+  it('applies danger styleClass on remove button when removeSeverity is danger', () => {
+    fixture.componentRef.setInput('removeSeverity', 'danger');
+    fixture.componentRef.setInput('removeIcon', 'pi pi-user-minus');
+    component.selected.set(testEntity);
+    fixture.detectChanges();
+
+    const removeButton = (fixture.nativeElement as HTMLElement).querySelector(
+      'iv-button .iv-danger-btn',
+    );
+    expect(removeButton).not.toBeNull();
+  });
+
+  it('writeValue updates the selected model for reactive forms', () => {
+    component.writeValue(testEntity);
+    fixture.detectChanges();
+    expect(component.selected()).toEqual(testEntity);
+  });
+
+  it('onClear resets value through reactive forms and emits clear', () => {
     const onChangeSpy = vi.fn();
     const clearSpy = vi.fn();
     component.registerOnChange(onChangeSpy);
     component.clear.subscribe(clearSpy);
     component.selected.set(testEntity);
+    fixture.detectChanges();
 
     component.onClear();
 
     expect(component.selected()).toBeNull();
     expect(onChangeSpy).toHaveBeenCalledWith(null);
-    expect(clearSpy).toHaveBeenCalled();
+    expect(clearSpy).toHaveBeenCalledTimes(1);
   });
 
-  it('combines the disabled input with the reactive forms disabled state', () => {
+  it('combines disabled input with reactive forms disabled state', () => {
     fixture.componentRef.setInput('disabled', false);
     component.setDisabledState(true);
 
     expect(component.isControlDisabled()).toBe(true);
+  });
+
+  it('filters suggestions locally by field and searchFields when localFilter is true', () => {
+    const skuEntity: TestEntity & { sku: string } = {
+      id: 'ent_3',
+      name: 'Mechanical Keyboard',
+      sku: 'KEY-099',
+    };
+    fixture.componentRef.setInput('localFilter', true);
+    fixture.componentRef.setInput('searchFields', ['name', 'sku']);
+    fixture.componentRef.setInput('suggestions', [
+      { ...testEntity, sku: 'ONE-001' },
+      { ...secondEntity, sku: 'TWO-002' },
+      skuEntity,
+    ]);
+    fixture.detectChanges();
+
+    component.onQueryChange('KEY-099');
+    fixture.detectChanges();
+
+    const listItems = document.body.querySelectorAll('iv-list-item');
+    expect(listItems.length).toBe(1);
+    expect(listItems[0].textContent).toContain('Mechanical Keyboard');
+  });
+
+  it('supports optional multiple selection with toggling, chip removal, CVA, and clear', () => {
+    const selectionChangeSpy = vi.fn();
+    const removeSpy = vi.fn();
+    const onChangeSpy = vi.fn();
+    const clearSpy = vi.fn();
+
+    fixture.componentRef.setInput('multiple', true);
+    fixture.componentRef.setInput('suggestions', [testEntity, secondEntity]);
+    component.selectionChange.subscribe(selectionChangeSpy);
+    component.remove.subscribe(removeSpy);
+    component.registerOnChange(onChangeSpy);
+    component.clear.subscribe(clearSpy);
+    fixture.detectChanges();
+
+    component.onToggleDropdown();
+    fixture.detectChanges();
+
+    component.selectSuggestion(testEntity);
+    component.selectSuggestion(secondEntity);
+    fixture.detectChanges();
+
+    expect(component.selectedItems()).toEqual([testEntity, secondEntity]);
+    expect(onChangeSpy).toHaveBeenLastCalledWith([testEntity, secondEntity]);
+    expect(selectionChangeSpy).toHaveBeenLastCalledWith([testEntity, secondEntity]);
+
+    const chips = (fixture.nativeElement as HTMLElement).querySelectorAll('[role="listitem"]');
+    expect(chips.length).toBe(2);
+
+    component.removeSelectedItem(testEntity);
+    fixture.detectChanges();
+
+    expect(component.selectedItems()).toEqual([secondEntity]);
+    expect(removeSpy).toHaveBeenCalledWith(testEntity);
+    expect(onChangeSpy).toHaveBeenLastCalledWith([secondEntity]);
+
+    component.onClear();
+    fixture.detectChanges();
+
+    expect(component.selectedItems()).toEqual([]);
+    expect(onChangeSpy).toHaveBeenLastCalledWith([]);
+    expect(clearSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('writeValue populates selectedItems array when multiple is true', () => {
+    fixture.componentRef.setInput('multiple', true);
+    component.writeValue([testEntity, secondEntity]);
+    fixture.detectChanges();
+
+    expect(component.selectedItems()).toEqual([testEntity, secondEntity]);
   });
 });

@@ -1,6 +1,6 @@
-import { Injectable, inject } from '@angular/core';
-import { ConfirmationService } from 'primeng/api';
+import { Injectable, signal } from '@angular/core';
 import { Observable } from 'rxjs';
+import type { CompositeIconInput } from '../_shared/icon-resolver';
 
 export type ConfirmDialogSeverity =
   | 'success'
@@ -24,71 +24,79 @@ export interface ConfirmDialogOptions {
   acceptLabel?: string;
   /** Reject button label; defaults to 'Cancel'. */
   rejectLabel?: string;
-  /** Warning icon; defaults to `pi pi-exclamation-triangle`. */
-  icon?: string;
+  /** Optional Lucide `IvIcon` or legacy `'pi pi-*'` icon string. */
+  icon?: CompositeIconInput;
 }
 
-const DEFAULT_CONFIRM_ICON = 'pi pi-exclamation-triangle';
+export interface ActiveConfirmDialogState {
+  options: ConfirmDialogOptions;
+  acceptLabel: string;
+  rejectLabel: string;
+  settle: (accepted: boolean) => void;
+}
+
 const DEFAULT_ACCEPT_LABEL = 'Confirm';
 const DEFAULT_REJECT_LABEL = 'Cancel';
 
 /**
- * App-wide confirmation dialog facade. Features confirm destructive or
- * state-changing actions through this service instead of each wiring
- * PrimeNG's `ConfirmationService`, `<p-confirmDialog>` markup and accept/
- * reject button styling themselves — one root-provided service plus the
- * single `<app-confirm-dialog>` host in `app.html` serve every route.
+ * App-wide confirmation dialog facade powered by Angular Signals and `<iv-dialog>`.
+ * Features confirm destructive or state-changing actions through this service
+ * without relying on PrimeNG's `ConfirmationService`.
  *
  * `confirm()` resolves `true` when the user accepts and `false` when the
- * dialog is rejected or dismissed (Cancel button, close icon, Escape).
+ * dialog is rejected or dismissed.
+ *
+ * @deprecated Composite UI components in `src/ui/` are deprecated and will be
+ * removed in a future release.
  */
 @Injectable({ providedIn: 'root' })
 export class ConfirmDialogService {
-  private readonly confirmationService = inject(ConfirmationService);
-  private settlePendingResult?: (accepted: boolean) => void;
+  readonly activeRequest = signal<ActiveConfirmDialogState | null>(null);
 
   confirm(options: ConfirmDialogOptions): Observable<boolean> {
     return new Observable<boolean>((observer) => {
       let settled = false;
+      let requestState: ActiveConfirmDialogState;
+
       const settleResult = (accepted: boolean): void => {
         if (settled) {
           return;
         }
         settled = true;
-        this.settlePendingResult = undefined;
+        if (this.activeRequest() === requestState) {
+          this.activeRequest.set(null);
+        }
         observer.next(accepted);
         observer.complete();
       };
 
-      this.settlePendingResult = settleResult;
+      requestState = {
+        options,
+        acceptLabel: options.acceptLabel ?? DEFAULT_ACCEPT_LABEL,
+        rejectLabel: options.rejectLabel ?? DEFAULT_REJECT_LABEL,
+        settle: settleResult,
+      };
 
-      this.confirmationService.confirm({
-        header: options.header,
-        message: options.message,
-        icon: options.icon ?? DEFAULT_CONFIRM_ICON,
-        acceptButtonProps: {
-          label: options.acceptLabel ?? DEFAULT_ACCEPT_LABEL,
-          ...(options.severity ? { severity: options.severity } : {}),
-        },
-        rejectButtonProps: {
-          label: options.rejectLabel ?? DEFAULT_REJECT_LABEL,
-          severity: 'secondary',
-          outlined: true,
-        },
-        accept: () => settleResult(true),
-        reject: () => settleResult(false),
-      });
+      this.activeRequest.set(requestState);
 
       return () => {
-        if (this.settlePendingResult === settleResult) {
-          this.settlePendingResult = undefined;
+        if (this.activeRequest() === requestState) {
+          this.activeRequest.set(null);
         }
       };
     });
   }
 
-  /** Called by `ConfirmDialogComponent` when the dialog hides without accept/reject (Escape, close icon). */
+  accept(): void {
+    this.activeRequest()?.settle(true);
+  }
+
+  reject(): void {
+    this.activeRequest()?.settle(false);
+  }
+
+  /** Settles any pending confirmation as rejected when the dialog closes unexpectedly. */
   handleDialogHidden(): void {
-    this.settlePendingResult?.(false);
+    this.activeRequest()?.settle(false);
   }
 }

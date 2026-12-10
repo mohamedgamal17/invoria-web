@@ -1,24 +1,39 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
-import { TagModule } from 'primeng/tag';
-import { TooltipModule } from 'primeng/tooltip';
-
-import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
 import {
+  Check,
+  CheckCircle2,
+  Copy,
+  ExternalLink,
+  History,
+  Info,
+  LucideAngularModule,
+  Wallet,
+} from 'lucide-angular';
+import {
+  DEFAULT_CURRENCY_CODE,
+  type FinancialObligation,
   type FinancialObligationStatus,
   financialObligationStatusLabel,
   financialObligationStatusSeverity,
+  createClipboardNotifier,
 } from '@invoria/utils';
-import type { FinancialObligation } from '@invoria/utils';
+import { IvButtonComponent } from '../../button';
 import { SurfaceCardComponent } from '../surface-card/surface-card.component';
-import { createClipboardNotifier } from '@invoria/utils';
 
+/**
+ * Obligation details summary with party/source links, copy buttons, and audit trail
+ * built with `@invoria/ui` primitives and Lucide icons.
+ *
+ * @deprecated Composite UI components in `src/ui/` are deprecated and will be
+ * removed in a future release.
+ */
 @Component({
   selector: 'app-financial-obligation-overview-card',
   standalone: true,
-  imports: [CommonModule, RouterLink, ButtonModule, TagModule, TooltipModule, SurfaceCardComponent],
+  imports: [CommonModule, RouterLink, LucideAngularModule, IvButtonComponent, SurfaceCardComponent],
+  styleUrl: '../_shared/composite-patterns.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './financial-obligation-overview-card.component.html',
 })
@@ -33,6 +48,14 @@ export class FinancialObligationOverviewCardComponent {
   currencyCode = input<string>(DEFAULT_CURRENCY_CODE);
 
   settleRequest = output<void>();
+
+  protected readonly infoIcon = Info;
+  protected readonly walletIcon = Wallet;
+  protected readonly historyIcon = History;
+  protected readonly copyIcon = Copy;
+  protected readonly copiedIcon = Check;
+  protected readonly externalLinkIcon = ExternalLink;
+  protected readonly checkCircleIcon = CheckCircle2;
 
   private readonly clipboard = createClipboardNotifier();
   readonly copiedKey = this.clipboard.copiedKey;
@@ -54,9 +77,8 @@ export class FinancialObligationOverviewCardComponent {
     return financialObligationStatusLabel(status);
   }
 
-  statusSeverity(
-    status: FinancialObligationStatus,
-  ): 'success' | 'secondary' | 'info' | 'warn' | 'danger' | 'contrast' | undefined {
-    return financialObligationStatusSeverity(status);
+  statusPillClass(status: FinancialObligationStatus): string {
+    const severity = financialObligationStatusSeverity(status) ?? 'secondary';
+    return `iv-status-pill iv-status-pill--${severity}`;
   }
 }

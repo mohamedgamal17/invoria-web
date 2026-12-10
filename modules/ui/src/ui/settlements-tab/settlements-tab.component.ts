@@ -1,16 +1,28 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TableModule } from 'primeng/table';
-import { ButtonModule } from 'primeng/button';
-
-import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
-import type { FinancialSettlement } from '@invoria/utils';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { CheckCircle2, Inbox, ListChecks, LucideAngularModule } from 'lucide-angular';
+import { DEFAULT_CURRENCY_CODE, type FinancialSettlement } from '@invoria/utils';
+import { IvButtonComponent } from '../../button';
+import { EmptyStateComponent } from '../empty-state/empty-state.component';
 import { SurfaceCardComponent } from '../surface-card/surface-card.component';
 
+/**
+ * Settlement history table with totals and empty state built on `@invoria/ui` primitives.
+ *
+ * @deprecated Composite UI components in `src/ui/` are deprecated and will be
+ * removed in a future release.
+ */
 @Component({
   selector: 'app-settlements-tab',
   standalone: true,
-  imports: [CommonModule, TableModule, ButtonModule, SurfaceCardComponent],
+  imports: [
+    CommonModule,
+    LucideAngularModule,
+    IvButtonComponent,
+    SurfaceCardComponent,
+    EmptyStateComponent,
+  ],
+  styleUrl: '../_shared/composite-patterns.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './settlements-tab.component.html',
 })
@@ -24,6 +36,10 @@ export class SettlementsTabComponent {
 
   /** Emitted when the user wants to open the settle modal. */
   settleRequest = output<void>();
+
+  protected readonly listIcon = ListChecks;
+  protected readonly checkIcon = CheckCircle2;
+  protected readonly emptyIcon = Inbox;
 
   /** Newest first, so freshly recorded settlements appear at the top. */
   readonly safeSettlements = computed(() =>

@@ -1,41 +1,34 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { NgxEchartsDirective } from 'ngx-echarts';
 import type { EChartsCoreOption } from 'echarts/core';
-import { SkeletonModule } from 'primeng/skeleton';
-import { SelectButtonModule } from 'primeng/selectbutton';
 import {
   REPORT_SERIES_PERIOD_OPTIONS,
   ReportPeriod,
   type ReportPeriodOption,
-} from '@invoria/utils';
-import {
+  echartsAxisColor,
+  echartsGridColor,
+  echartsLabelColor,
   generatePlaceholderCategoryLabels,
   resolvePlaceholderYInterval,
   resolvePlaceholderYMax,
   type PlaceholderYKind,
 } from '@invoria/utils';
-import {
-  chartToken,
-  echartsAxisColor,
-  echartsGridColor,
-  echartsLabelColor,
-} from '@invoria/utils';
 import { ThemeService } from '@invoria/core';
+import { IvButtonComponent } from '../../button';
+import { IvCardComponent } from '../../card';
 
 /**
- * Canonical ECharts wrapper for the app.
- * Prefer this over raw <div echarts> or PrimeNG Chart.
- * Smart pages compute `EChartsCoreOption` via `computed()` and pass via [options].
- * See `.agents/skills/charts/SKILL.md` for the full convention.
+ * Canonical ECharts wrapper for the app built on `<iv-card>` and `<iv-button>`.
+ * Smart pages compute `EChartsCoreOption` via `computed()` and pass via `[options]`.
  *
- * Period selector is encapsulated here for reuse across reports (Daily/Monthly/Yearly).
- * Use [showPeriodSelector]="true" + [selectedPeriod]/ (periodChange) for one-line integration.
+ * @deprecated Composite UI components in `src/ui/` are deprecated and will be
+ * removed in a future release.
  */
 @Component({
   selector: 'app-chart-card',
   standalone: true,
-  imports: [NgxEchartsDirective, SkeletonModule, FormsModule, SelectButtonModule],
+  imports: [IvCardComponent, IvButtonComponent, NgxEchartsDirective],
+  styleUrl: '../_shared/composite-patterns.scss',
   templateUrl: './chart-card.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block w-full' },
@@ -49,24 +42,18 @@ export class ChartCardComponent {
   loading = input(false);
   heightClass = input('h-72');
 
-  // Period aggregation — optional, reusable across reports
   showPeriodSelector = input(false);
   selectedPeriod = input<ReportPeriod | null>(null);
   periodOptions = input<ReportPeriodOption[]>(REPORT_SERIES_PERIOD_OPTIONS);
   periodChange = output<ReportPeriod>();
 
   readonly emptyText = input<string>('');
-  /** How many placeholder ticks to render when data is empty (mirrors metrics Length). */
   readonly placeholderCount = input<number>(14);
-  /** Optional explicit Y max; otherwise derived from kind. */
   readonly placeholderYMax = input<number | null>(null);
-  /** Semantic hint for Y scale: currency→100, count→10. */
   readonly placeholderYKind = input<PlaceholderYKind | null>(null);
-  /** Override X labels; if not provided they are derived from selectedPeriod. */
   readonly placeholderXLabels = input<string[] | null>(null);
 
   readonly emptyOptions = computed<EChartsCoreOption>(() => {
-    // Read theme signal so placeholder chrome recomputes on PrimeNG dark toggle.
     this.themeService.isDark();
     const axisColor = echartsAxisColor();
     const labelColor = echartsLabelColor();
@@ -99,7 +86,6 @@ export class ChartCardComponent {
         boundaryGap: true,
         axisLine: { lineStyle: { color: axisColor } },
         axisTick: { show: false },
-        // Daily uses two-line labels (weekday\nmonth day) so keep multiline readable.
         axisLabel: {
           fontSize: 10,
           color: labelColor,

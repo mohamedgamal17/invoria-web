@@ -1,12 +1,8 @@
-﻿import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
-
+﻿import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { LucideAngularModule, Search, SlidersHorizontal, X } from 'lucide-angular';
 import { createDebouncedInput } from '@invoria/utils';
+import { IvButtonComponent } from '../../button';
+import { IvLabelComponent, IvTextInputComponent } from '../../forms';
 import { SurfaceCardComponent } from '../surface-card/surface-card.component';
 
 export type NameListFilters = {
@@ -17,17 +13,18 @@ export type NameListFilters = {
  * Name-only filter panel shared by the customers, suppliers and products lists.
  * The draft value is debounced before being emitted; clearing is delegated to
  * the parent so URL ownership stays with the page.
+ *
+ * @deprecated Composite UI components in `src/ui/` are deprecated and will be
+ * removed in a future release. Prefer `<iv-card>`, `<iv-label>`, and `<iv-text-input>` directly.
  */
 @Component({
   selector: 'app-name-filter-panel',
   standalone: true,
   imports: [
-    CommonModule,
-    FormsModule,
-    ButtonModule,
-    IconFieldModule,
-    InputIconModule,
-    InputTextModule,
+    LucideAngularModule,
+    IvButtonComponent,
+    IvLabelComponent,
+    IvTextInputComponent,
     SurfaceCardComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,6 +38,10 @@ export class NameFilterPanelComponent {
 
   filtersChange = output<NameListFilters>();
   clearFilters = output<void>();
+
+  protected readonly filterIcon = SlidersHorizontal;
+  protected readonly searchIcon = Search;
+  protected readonly clearIcon = X;
 
   private readonly debouncedName = createDebouncedInput(this.name, (nameValue: string) =>
     this.filtersChange.emit({ name: nameValue }),

@@ -1,22 +1,28 @@
-<div
-  class="invoria-gradient-surface rounded-2xl border border-border/80 bg-surface px-5 py-6 shadow-sm sm:px-6 sm:py-7"
+<iv-card
+  variant="elevated"
+  padding="lg"
+  styleClass="relative overflow-hidden"
+  [style.--iv-card-border-color]="'color-mix(in srgb, var(--iv-color-primary) 22%, var(--iv-color-border))'"
 >
   <ng-content select="[slot=headerTop]" />
   <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-    <div class="space-y-1.5">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent/90">
-        @if (eyebrowIcon(); as icon) {
-          <i [class]="icon" class="mr-1.5"></i>
+    <div class="min-w-0 space-y-2">
+      <div
+        class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary"
+        [style.backgroundColor]="'var(--iv-color-primary-subtle)'"
+      >
+        @if (resolvedEyebrowIcon().icon; as iconData) {
+          <lucide-icon [img]="iconData" [size]="12" aria-hidden="true"></lucide-icon>
         }
-        {{ eyebrow() }}
-      </p>
+        <span>{{ eyebrow() }}</span>
+      </div>
       <h1 class="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
         {{ title() }}
       </h1>
-      <p class="text-sm text-muted-foreground">{{ description() }}</p>
+      <p class="max-w-2xl text-sm leading-relaxed text-muted-foreground">{{ description() }}</p>
     </div>
-    <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+    <div class="flex w-full flex-wrap items-center gap-2.5 sm:w-auto sm:shrink-0">
       <ng-content />
     </div>
   </div>
-</div>
+</iv-card>

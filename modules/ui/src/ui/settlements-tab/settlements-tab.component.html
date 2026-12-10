@@ -1,93 +1,98 @@
 <app-surface-card tone="neutral">
   @if (hasSettlements()) {
-    <p-table
-      [value]="safeSettlements()"
-      dataKey="id"
-      [rowHover]="true"
-      [stripedRows]="true"
-      styleClass="p-datatable-sm"
-    >
-      <ng-template pTemplate="caption">
-        <div class="flex items-center justify-between gap-2 px-2 py-3">
-          <div class="flex items-center gap-2">
-            <i class="pi pi-list text-accent text-xs"></i>
-            <span class="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              Settlements ({{ safeSettlements().length }})
-            </span>
-          </div>
-          @if (outstandingAmount() > 0) {
-            <p-button
-              label="Record Settlement"
-              icon="pi pi-check-circle"
-              size="small"
-              styleClass="rounded-lg px-3 py-1.5 text-xs font-bold"
-              (onClick)="settleRequest.emit()"
-            />
-          }
+    <div class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <lucide-icon
+            [img]="listIcon"
+            [size]="16"
+            class="text-primary"
+            aria-hidden="true"
+          ></lucide-icon>
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Settlements ({{ safeSettlements().length }})
+          </span>
         </div>
-      </ng-template>
+        @if (outstandingAmount() > 0) {
+          <iv-button
+            variant="primary"
+            appearance="solid"
+            size="sm"
+            [icon]="checkIcon"
+            text="Record Settlement"
+            (click)="settleRequest.emit()"
+          />
+        }
+      </div>
 
-      <ng-template pTemplate="header">
-        <tr>
-          <th class="px-4 py-5 font-bold uppercase tracking-wider">Settlement ID</th>
-          <th class="px-4 py-5 font-bold uppercase tracking-wider text-right">Amount</th>
-          <th class="px-4 py-5 font-bold uppercase tracking-wider">Settled At</th>
-        </tr>
-      </ng-template>
+      <div class="iv-table-container rounded-lg border border-border">
+        <table class="iv-data-table">
+          <thead>
+            <tr>
+              <th>Settlement ID</th>
+              <th class="text-right">Amount</th>
+              <th>Settled At</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (settlement of safeSettlements(); track settlement.id) {
+              <tr>
+                <td>
+                  <span class="font-mono text-sm text-foreground">{{ settlement.id }}</span>
+                </td>
+                <td class="text-right">
+                  <span class="text-sm font-semibold tabular-nums text-foreground">
+                    {{ currencyCode() }} {{ settlement.amount | number: '1.2-2' }}
+                  </span>
+                </td>
+                <td>
+                  <span class="text-sm text-muted-foreground">
+                    {{ settlement.settledAt | date: 'medium' }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
 
-      <ng-template pTemplate="body" let-settlement>
-        <tr>
-          <td class="px-4 py-5">
-            <span class="text-sm font-mono text-foreground">{{ settlement.id }}</span>
-          </td>
-          <td class="px-4 py-5 text-right">
-            <span class="text-sm font-semibold tabular-nums"
-              >{{ currencyCode() }} {{ settlement.amount | number: '1.2-2' }}</span
-            >
-          </td>
-          <td class="px-4 py-5">
-            <span class="text-sm text-muted-foreground">{{
-              settlement.settledAt | date: 'medium'
-            }}</span>
-          </td>
-        </tr>
-      </ng-template>
-
-      <ng-template pTemplate="summary">
-        <div class="flex items-center justify-end gap-8 px-2 py-3 border-t border-border/40">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider"
-              >Total Settlements</span
-            >
-            <span class="text-sm font-bold tabular-nums text-foreground">{{
-              safeSettlements().length
-            }}</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider"
-              >Total Settled</span
-            >
-            <span class="text-sm font-bold tabular-nums text-accent"
-              >{{ currencyCode() }} {{ totalSettled() | number: '1.2-2' }}</span
-            >
-          </div>
+      <div
+        class="flex flex-wrap items-center justify-end gap-6 border-t border-border/60 pt-3 text-sm"
+      >
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            Total Settlements
+          </span>
+          <span class="font-bold tabular-nums text-foreground">
+            {{ safeSettlements().length }}
+          </span>
         </div>
-      </ng-template>
-    </p-table>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            Total Settled
+          </span>
+          <span class="font-bold tabular-nums text-primary">
+            {{ currencyCode() }} {{ totalSettled() | number: '1.2-2' }}
+          </span>
+        </div>
+      </div>
+    </div>
   } @else {
-    <div class="flex flex-col items-center gap-3 py-12">
-      <i class="pi pi-inbox text-4xl text-muted-foreground opacity-20"></i>
-      <div class="text-base font-medium text-foreground">No settlements</div>
-      <p class="text-sm text-muted-foreground">This {{ entityName() }} has no settlements yet.</p>
+    <app-empty-state
+      [icon]="emptyIcon"
+      title="No settlements"
+      [description]="'This ' + entityName() + ' has no settlements yet.'"
+    >
       @if (outstandingAmount() > 0) {
-        <p-button
-          label="Record Settlement"
-          icon="pi pi-check-circle"
-          size="small"
-          styleClass="rounded-lg px-3 py-1.5 text-xs font-bold"
-          (onClick)="settleRequest.emit()"
+        <iv-button
+          variant="primary"
+          appearance="solid"
+          size="sm"
+          [icon]="checkIcon"
+          text="Record Settlement"
+          (click)="settleRequest.emit()"
         />
       }
-    </div>
+    </app-empty-state>
   }
 </app-surface-card>

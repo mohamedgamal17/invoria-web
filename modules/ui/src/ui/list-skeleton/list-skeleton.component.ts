@@ -1,5 +1,5 @@
 ﻿import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { SkeletonModule } from 'primeng/skeleton';
+import { IvCardComponent } from '../../card';
 
 export type ListSkeletonVariant = 'mobile' | 'table';
 
@@ -22,19 +22,25 @@ export const DEFAULT_LIST_SKELETON_COLUMNS: ListSkeletonColumn[] = [
   { width: '40%' },
   { width: '40%' },
   { width: '40%' },
-  { width: '', actions: 1 }
+  { width: '', actions: 1 },
 ];
 
-/** Card/table loading placeholder shared by the paged list screens. */
+/**
+ * Card/table loading placeholder shared by the paged list screens.
+ *
+ * @deprecated Composite UI components in `src/ui/` are deprecated and will be
+ * removed in a future release.
+ */
 @Component({
   selector: 'app-list-skeleton',
   standalone: true,
-  imports: [SkeletonModule],
+  imports: [IvCardComponent],
+  styleUrl: '../_shared/composite-patterns.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './list-skeleton.component.html',
   host: {
-    style: 'display: contents;'
-  }
+    style: 'display: contents;',
+  },
 })
 export class ListSkeletonComponent {
   variant = input<ListSkeletonVariant>('mobile');
@@ -46,7 +52,7 @@ export class ListSkeletonComponent {
   protected cellClasses(column: ListSkeletonColumn): string {
     const alignClass =
       column.align === 'right' ? 'text-right' : column.align === 'center' ? 'text-center' : '';
-    return ['px-4 py-5', alignClass].filter(Boolean).join(' ');
+    return ['px-4 py-4', alignClass].filter(Boolean).join(' ');
   }
 
   protected lineIndices(column: ListSkeletonColumn): number[] {

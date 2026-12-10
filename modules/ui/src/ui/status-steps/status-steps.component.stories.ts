@@ -1,17 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/angular';
+import { Check, Clock, Cog, FileText, Search, Truck, X } from 'lucide-angular';
 import { StatusStepsComponent, type StatusStep } from './status-steps.component';
 
 const standardOrderSteps: StatusStep[] = [
-  { label: 'Pending', icon: 'pi pi-clock' },
-  { label: 'Processing', icon: 'pi pi-cog' },
-  { label: 'Dispatched', icon: 'pi pi-truck' },
-  { label: 'Completed', icon: 'pi pi-check' },
+  { label: 'Pending', icon: Clock },
+  { label: 'Processing', icon: Cog },
+  { label: 'Dispatched', icon: Truck },
+  { label: 'Completed', icon: Check },
 ];
 
 const returnStepsWithDanger: StatusStep[] = [
-  { label: 'Requested', icon: 'pi pi-file' },
-  { label: 'Inspection', icon: 'pi pi-search' },
-  { label: 'Rejected', icon: 'pi pi-times', severity: 'danger' },
+  { label: 'Requested', icon: FileText },
+  { label: 'Inspection', icon: Search },
+  { label: 'Rejected', icon: X, severity: 'danger' },
 ];
 
 const meta: Meta<StatusStepsComponent> = {

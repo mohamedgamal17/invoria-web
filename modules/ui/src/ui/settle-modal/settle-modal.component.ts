@@ -1,16 +1,29 @@
 ﻿import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, model, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  model,
+  output,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { InputNumberModule } from 'primeng/inputnumber';
-import { MessageModule } from 'primeng/message';
-
+import { AlertCircle, CheckCircle2, LucideAngularModule } from 'lucide-angular';
 import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
+import { IvButtonComponent } from '../../button';
+import { IvCardComponent } from '../../card';
+import { IvDialogComponent } from '../../dialog';
+import { IvLabelComponent, IvNumberInputComponent } from '../../forms';
 
 /**
- * Settlement dialog shared by payables and receivables: validates an amount
- * against the outstanding balance and emits it only when valid.
+ * Settlement dialog shared by payables and receivables built on `<iv-dialog>`,
+ * `<iv-card>`, `<iv-label>`, `<iv-number-input>`, and `<iv-button>`.
+ * Validates an amount against the outstanding balance and emits it only when valid.
+ *
+ * @deprecated Composite UI components in `src/ui/` are deprecated and will be
+ * removed in a future release.
  */
 @Component({
   selector: 'app-settle-modal',
@@ -18,13 +31,15 @@ import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    DialogModule,
-    ButtonModule,
-    InputNumberModule,
-    MessageModule
+    LucideAngularModule,
+    IvDialogComponent,
+    IvCardComponent,
+    IvLabelComponent,
+    IvNumberInputComponent,
+    IvButtonComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './settle-modal.component.html'
+  templateUrl: './settle-modal.component.html',
 })
 export class SettleModalComponent {
   visible = model<boolean>(false);
@@ -35,10 +50,13 @@ export class SettleModalComponent {
   settle = output<number>();
   cancel = output<void>();
 
+  protected readonly alertIcon = AlertCircle;
+  protected readonly checkIcon = CheckCircle2;
+
   private readonly formBuilder = inject(FormBuilder);
 
   readonly form = this.formBuilder.group({
-    amount: this.formBuilder.nonNullable.control(0, [Validators.required, Validators.min(0.01)])
+    amount: this.formBuilder.control<number | null>(0, [Validators.required, Validators.min(0.01)]),
   });
 
   readonly maxAmount = computed(() => this.outstandingAmount());
@@ -65,19 +83,33 @@ export class SettleModalComponent {
     return amount !== null && amount > this.maxAmount();
   }
 
+  amountValidState(): boolean | null {
+    const control = this.form.controls.amount;
+    if (!control.touched) {
+      return null;
+    }
+    return control.valid && !this.exceedsOutstanding();
+  }
+
   fillOutstanding(): void {
     const max = this.maxAmount();
     if (max > 0) {
       this.form.controls.amount.setValue(max);
       this.form.controls.amount.markAsDirty();
+      this.form.controls.amount.markAsTouched();
     }
+  }
+
+  onCancel(): void {
+    this.cancel.emit();
   }
 
   submit(): void {
     this.form.markAllAsTouched();
-    if (this.form.invalid || this.exceedsOutstanding()) {
+    const amount = this.form.controls.amount.value;
+    if (this.form.invalid || amount === null || this.exceedsOutstanding()) {
       return;
     }
-    this.settle.emit(this.form.controls.amount.value);
+    this.settle.emit(amount);
   }
 }

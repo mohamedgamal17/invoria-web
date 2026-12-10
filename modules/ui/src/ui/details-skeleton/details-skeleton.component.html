@@ -1,11 +1,14 @@
-<p-card styleClass="border border-border/60 rounded-2xl shadow-sm">
-  <div class="space-y-5 p-1">
-    <p-skeleton height="2rem" width="45%"></p-skeleton>
-    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      <p-skeleton height="5.5rem"></p-skeleton>
-      <p-skeleton height="5.5rem"></p-skeleton>
-      <p-skeleton height="5.5rem"></p-skeleton>
+<iv-card variant="outlined" padding="lg">
+  <div class="space-y-5">
+    <div class="space-y-2">
+      <span class="iv-skeleton-block h-4 w-24"></span>
+      <span class="iv-skeleton-block h-8 w-2/5"></span>
     </div>
-    <p-skeleton height="1rem" width="80%"></p-skeleton>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <span class="iv-skeleton-block h-22 rounded-xl"></span>
+      <span class="iv-skeleton-block h-22 rounded-xl"></span>
+      <span class="iv-skeleton-block h-22 rounded-xl"></span>
+    </div>
+    <span class="iv-skeleton-block h-4 w-4/5"></span>
   </div>
-</p-card>
+</iv-card>

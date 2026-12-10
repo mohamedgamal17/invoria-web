@@ -14,17 +14,22 @@ describe('ErrorCardComponent', () => {
     component = fixture.componentInstance;
   });
 
-  it('renders title and message correctly', () => {
+  it('renders title, message, alert icon, and retry button inside iv-card', () => {
     fixture.componentRef.setInput('title', 'Unable to load resource');
     fixture.componentRef.setInput('message', 'Server error');
+    fixture.componentRef.setInput('retryLabel', 'Try again');
     fixture.detectChanges();
 
     const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('iv-card')).not.toBeNull();
+    expect(element.querySelector('iv-button')).not.toBeNull();
+    expect(element.querySelector('lucide-icon svg')).not.toBeNull();
     expect(element.textContent).toContain('Unable to load resource');
     expect(element.textContent).toContain('Server error');
+    expect(element.textContent).toContain('Try again');
   });
 
-  it('emits retry when button is clicked', () => {
+  it('emits retry when iv-button is clicked', () => {
     fixture.componentRef.setInput('title', 'Error');
     fixture.componentRef.setInput('message', 'Failed');
     fixture.detectChanges();

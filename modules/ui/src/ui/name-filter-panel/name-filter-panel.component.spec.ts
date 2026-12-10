@@ -1,8 +1,6 @@
 ﻿import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { outputToObservable } from '@angular/core/rxjs-interop';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-
 import { NameFilterPanelComponent } from './name-filter-panel.component';
 
 describe('NameFilterPanelComponent', () => {
@@ -10,7 +8,7 @@ describe('NameFilterPanelComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NameFilterPanelComponent, NoopAnimationsModule]
+      imports: [NameFilterPanelComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(NameFilterPanelComponent);
@@ -21,16 +19,19 @@ describe('NameFilterPanelComponent', () => {
     vi.useRealTimers();
   });
 
-  it('should create', () => {
-    expect(fixture.componentInstance).toBeTruthy();
+  it('renders iv-label, iv-text-input, and clear iv-button', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('iv-label')).not.toBeNull();
+    expect(element.querySelector('iv-text-input')).not.toBeNull();
+    expect(element.querySelector('iv-button')).not.toBeNull();
   });
 
   it('debounces filtersChange for name input', async () => {
     vi.useFakeTimers();
 
     const emissions: Array<{ name: string }> = [];
-    const sub = outputToObservable(fixture.componentInstance.filtersChange).subscribe((filter) =>
-      emissions.push(filter)
+    const subscription = outputToObservable(fixture.componentInstance.filtersChange).subscribe(
+      (filter) => emissions.push(filter),
     );
 
     fixture.componentInstance.onNameInput('x');
@@ -41,6 +42,20 @@ describe('NameFilterPanelComponent', () => {
     expect(emissions.length).toBe(1);
     expect(emissions[0]?.name).toBe('xy');
 
-    sub.unsubscribe();
+    subscription.unsubscribe();
+  });
+
+  it('emits clearFilters when the clear button is clicked', () => {
+    let clearCount = 0;
+    fixture.componentInstance.clearFilters.subscribe(() => {
+      clearCount += 1;
+    });
+
+    const clearButton = (fixture.nativeElement as HTMLElement).querySelector('iv-button button') as
+      | HTMLButtonElement
+      | undefined;
+    clearButton?.click();
+
+    expect(clearCount).toBe(1);
   });
 });
