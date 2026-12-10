@@ -5,7 +5,7 @@
 - **Import:** `import { ConfirmDialogComponent, ConfirmDialogService, type ConfirmDialogOptions } from '@invoria/ui';`
 - **Source:** [`confirm-dialog.component.ts`](../../src/ui/confirm-dialog/confirm-dialog.component.ts) · [`confirm-dialog.service.ts`](../../src/ui/confirm-dialog/confirm-dialog.service.ts)
 
-App-wide confirmation dialog facade. A single `<app-confirm-dialog />` host lives in the shell (`app.html`), while feature pages inject `ConfirmDialogService` and subscribe to `confirm()` — never rendering `<p-confirmDialog>` or injecting PrimeNG `ConfirmationService` directly.
+App-wide confirmation dialog facade built with `<iv-dialog>` and `<iv-button>`. A single `<app-confirm-dialog />` host lives in the shell (`app.html`), while feature pages inject `ConfirmDialogService` and subscribe to `confirm()`.
 
 ---
 
@@ -54,20 +54,20 @@ export class ProductActionsComponent {
 
 ## Service & Component API
 
-> Standalone PrimeNG-backed composite component (does not inherit from `IvBase*` directives).
+> Standalone `<iv-dialog>`-backed composite component (deprecated; does not inherit from `IvBase*` directives).
 
 ### `ConfirmDialogService.confirm(options: ConfirmDialogOptions): Observable<boolean>`
 
-Emits `true` when accepted and `false` when rejected or dismissed (Cancel, close, or Escape), then completes.
+Emits `true` when accepted and `false` when rejected or dismissed, then completes.
 
-| Option        | Type                    | Default                        | Description                                                                                                               |
-| ------------- | ----------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| `header`      | `string` **(required)** | —                              | Dialog title.                                                                                                             |
-| `message`     | `string` **(required)** | —                              | Confirmation question/body.                                                                                               |
-| `severity`    | `ConfirmDialogSeverity` | `undefined` (primary)          | Accept button severity (`'success' \| 'info' \| 'warn' \| 'danger' \| 'help' \| 'primary' \| 'secondary' \| 'contrast'`). |
-| `acceptLabel` | `string`                | `'Confirm'`                    | Accept button label.                                                                                                      |
-| `rejectLabel` | `string`                | `'Cancel'`                     | Reject button label (always outlined secondary).                                                                          |
-| `icon`        | `string`                | `'pi pi-exclamation-triangle'` | PrimeIcons class for the warning icon.                                                                                    |
+| Option        | Type                       | Default               | Description                                                                                                               |
+| ------------- | -------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `header`      | `string` **(required)**    | —                     | Dialog title.                                                                                                             |
+| `message`     | `string` **(required)**    | —                     | Confirmation question/body.                                                                                               |
+| `severity`    | `ConfirmDialogSeverity`    | `undefined` (primary) | Accept button severity (`'success' \| 'info' \| 'warn' \| 'danger' \| 'help' \| 'primary' \| 'secondary' \| 'contrast'`). |
+| `acceptLabel` | `string`                   | `'Confirm'`           | Accept button label.                                                                                                      |
+| `rejectLabel` | `string`                   | `'Cancel'`            | Reject button label (always outlined secondary).                                                                          |
+| `icon`        | `IvIcon \| string \| null` | `AlertTriangle`       | Lucide icon (or legacy `'pi pi-*'` string) for the confirmation badge.                                                    |
 
 ### `ConfirmDialogComponent`
 

@@ -42,17 +42,17 @@ export class OrderTimelineComponent {
 
 ## Component API
 
-> Standalone composite component (does not inherit from `IvBase*` directives).
+> Standalone composite component using Lucide icons (deprecated; does not inherit from `IvBase*` directives).
 
 ### Inputs
 
-| Name          | Type                          | Default | Description                                                                            |
-| ------------- | ----------------------------- | ------- | -------------------------------------------------------------------------------------- |
-| `steps`       | `StatusStep[]` **(required)** | —       | Ordered step definitions (`label`, PrimeIcons `icon`, optional `severity?: 'danger'`). |
-| `activeIndex` | `number` **(required)**       | —       | Zero-based index of the current step (earlier steps show a check icon).                |
-| `caption`     | `string`                      | `''`    | Optional descriptive status text centered below the timeline.                          |
-| `pulse`       | `boolean`                     | `false` | Animates the active step ring while an action is in progress.                          |
+| Name          | Type                          | Default | Description                                                                                                       |
+| ------------- | ----------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------- |
+| `steps`       | `StatusStep[]` **(required)** | —       | Ordered step definitions (`label`, Lucide `IvIcon` or legacy `'pi pi-*'` `icon`, optional `severity?: 'danger'`). |
+| `activeIndex` | `number` **(required)**       | —       | Zero-based index of the current step (earlier steps show a check icon).                                           |
+| `caption`     | `string`                      | `''`    | Optional descriptive status text centered below the timeline.                                                     |
+| `pulse`       | `boolean`                     | `false` | Animates the active step ring while an action is in progress.                                                     |
 
 ### Exported Types
 
-`StatusStep` (`{ label: string; icon: string; severity?: 'danger' }`).
+`StatusStep` (`{ label: string; icon: IvIcon | string; severity?: 'danger' }`).

@@ -24,7 +24,7 @@ An embedded tab panel displaying settlement history sorted newest-first, a summa
 
 ## Component API
 
-> Standalone PrimeNG-backed composite component (does not inherit from `IvBase*` directives).
+> Standalone `<app-surface-card>`, `<app-empty-state>`, and `<iv-button>` composite component (deprecated; does not inherit from `IvBase*` directives).
 
 ### Inputs
 

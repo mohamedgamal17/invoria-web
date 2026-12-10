@@ -23,6 +23,6 @@ A 3-tile loading skeleton placeholder shared across entity details and edit page
 
 ## Component API
 
-> Standalone PrimeNG-backed composite component (does not inherit from `IvBase*` directives).
+> Standalone token-driven composite component using `<iv-card>` (deprecated; does not inherit from `IvBase*` directives).
 
 `DetailsSkeletonComponent` takes **no inputs or outputs**.

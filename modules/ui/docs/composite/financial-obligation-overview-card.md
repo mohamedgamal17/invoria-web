@@ -28,7 +28,7 @@ A 3-card overview grid shared by Payable and Receivable detail pages, showing en
 
 ## Component API
 
-> Standalone PrimeNG-backed composite component (does not inherit from `IvBase*` directives).
+> Standalone `<iv-card>` + `<iv-button>` composite component (deprecated; does not inherit from `IvBase*` directives).
 
 ### Inputs
 

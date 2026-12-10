@@ -25,7 +25,8 @@ Presentational component library and design system building blocks (`<iv-*>` pri
 - **Shared inherited I/O & types:** [../docs/shared-api.md](../docs/shared-api.md) (`IvBaseComponent`, `IvBaseInteractiveComponent`, `IvBaseFormControl`, `IvBaseInputDirective`, `IvBaseOverlayComponent`)
 - **Design tokens guide:** [../docs/design-tokens.md](../docs/design-tokens.md)
 - **Primitives (`<iv-*>`):** [../docs/primitives/README.md](../docs/primitives/README.md)
-- **Composite widgets (`<app-*>`):** [../docs/composite/README.md](../docs/composite/README.md)
+- **Molecules & Organisms (`<iv-*>`):** [../docs/components/README.md](../docs/components/README.md)
+- **Legacy composite widgets (`<app-*>`):** [../docs/composite/README.md](../docs/composite/README.md)
 
 ### Authoring & Docs Maintenance Practice
 

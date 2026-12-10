@@ -26,7 +26,7 @@ A standard inline error card with a retry button shared across details and conta
 
 ## Component API
 
-> Standalone PrimeNG-backed composite component (does not inherit from `IvBase*` directives).
+> Standalone `<iv-card>` + `<iv-button>` composite component (deprecated; does not inherit from `IvBase*` directives).
 
 ### Inputs
 

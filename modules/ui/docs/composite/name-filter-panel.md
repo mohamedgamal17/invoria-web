@@ -26,7 +26,7 @@ A standard search filter card shared by list pages (customers, suppliers, produc
 
 ## Component API
 
-> Standalone PrimeNG-backed composite component (does not inherit from `IvBase*` directives).
+> Standalone `<iv-label>`, `<iv-text-input>`, `<iv-button>`, and `<app-surface-card>` composite component (deprecated; does not inherit from `IvBase*` directives).
 
 ### Inputs
 

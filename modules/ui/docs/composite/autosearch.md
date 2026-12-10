@@ -5,13 +5,13 @@
 - **Import:** `import { AutosearchComponent } from '@invoria/ui';`
 - **Source:** [`autosearch.component.ts`](../../src/ui/autosearch/autosearch.component.ts)
 
-A dumb entity typeahead search control wrapping PrimeNG `p-autocomplete` plus a clear/remove button. It implements `ControlValueAccessor` for Reactive Forms and delegates search requests to the smart parent page (which owns debounce, API calls, and caching).
+A dumb entity search control composing `<iv-text-input>`, `<iv-overlay-panel>`, `<iv-list>`, `<iv-list-item>`, and `<iv-button>`. It implements `ControlValueAccessor` for Reactive Forms, supports both remote `(search)` delegation and client-side row filtering (`localFilter` / `searchFields`), and supports single (default) or optional multi-select (`multiple`).
 
 ---
 
 ## Examples
 
-### Reactive Form Usage
+### Reactive Form Usage (Single Select)
 
 ```html
 <app-autosearch
@@ -29,15 +29,18 @@ A dumb entity typeahead search control wrapping PrimeNG `p-autocomplete` plus a 
 />
 ```
 
-### Two-Way Signal Binding
+### Multi-Select & Local Row Search
 
 ```html
 <app-autosearch
-  controlName="product"
-  [(selected)]="selectedProduct"
-  [suggestions]="productSuggestions()"
-  placeholder="Pick a product"
-  (search)="fetchProducts($event.query)"
+  controlName="rowFilter"
+  [(selectedItems)]="selectedRows"
+  [suggestions]="rows()"
+  [multiple]="true"
+  [localFilter]="true"
+  [searchFields]="['name', 'sku']"
+  placeholder="Search rows by name or SKU..."
+  (selectionChange)="onRowsSelected($event)"
 />
 ```
 
@@ -45,32 +48,39 @@ A dumb entity typeahead search control wrapping PrimeNG `p-autocomplete` plus a 
 
 ## Component API
 
-> Standalone PrimeNG-backed composite component (does not inherit from `IvBase*` directives).
+> Standalone composite component built on `<iv-*>` primitives (deprecated; does not inherit from `IvBase*` directives).
 
 ### Models (Two-Way Bindable)
 
-| Name       | Type        | Default | Description                       |
-| ---------- | ----------- | ------- | --------------------------------- |
-| `selected` | `T \| null` | `null`  | Currently selected entity object. |
+| Name            | Type           | Default | Description                                            |
+| --------------- | -------------- | ------- | ------------------------------------------------------ |
+| `selected`      | `T \| null`    | `null`  | Currently selected entity object (single-select mode). |
+| `selectedItems` | `readonly T[]` | `[]`    | Currently selected entity objects (multi-select mode). |
 
 ### Inputs
 
-| Name              | Type                      | Default                                                               | Description                                                          |
-| ----------------- | ------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `controlName`     | `string` **(required)**   | —                                                                     | Unique `name` attribute passed to `p-autocomplete`.                  |
-| `suggestions`     | `T[]`                     | `[]`                                                                  | Suggestion items supplied by the parent component.                   |
-| `placeholder`     | `string`                  | `''`                                                                  | Input placeholder text.                                              |
-| `disabled`        | `boolean`                 | `false`                                                               | Disables the autocomplete and remove button (merged with CVA state). |
-| `field`           | `string`                  | `'name'`                                                              | Property name displayed as option/input label.                       |
-| `dataKey`         | `string`                  | `'id'`                                                                | Unique identity property used by PrimeNG autocomplete.               |
-| `removeIcon`      | `string`                  | `'pi pi-times'`                                                       | PrimeIcons class for the clear button shown when selected.           |
-| `removeSeverity`  | `'secondary' \| 'danger'` | `'secondary'`                                                         | PrimeNG severity of the clear button.                                |
-| `inputStyleClass` | `string`                  | `'w-full rounded-lg border-border bg-surface transition-all text-sm'` | CSS classes applied to the inner input element.                      |
+| Name              | Type                       | Default       | Description                                                                       |
+| ----------------- | -------------------------- | ------------- | --------------------------------------------------------------------------------- |
+| `controlName`     | `string` **(required)**    | —             | Unique `name` attribute passed to `<iv-text-input>`.                              |
+| `suggestions`     | `T[]`                      | `[]`          | Suggestion items (or local row dataset when `localFilter` is `true`).             |
+| `placeholder`     | `string`                   | `''`          | Input placeholder text.                                                           |
+| `disabled`        | `boolean`                  | `false`       | Disables the search input and remove button (merged with CVA state).              |
+| `multiple`        | `boolean`                  | `false`       | Enables selecting one or more items from the dropdown menu with checkboxes/chips. |
+| `localFilter`     | `boolean`                  | `false`       | Enables client-side case-insensitive filtering of `suggestions`.                  |
+| `searchFields`    | `readonly string[]`        | `[]`          | Property names searched when `localFilter` is `true` (defaults to `[field]`).     |
+| `closeOnSelect`   | `boolean \| null`          | `null`        | Overrides auto-close on selection; defaults to `!multiple()`.                     |
+| `field`           | `string`                   | `'name'`      | Property name displayed as option/input label.                                    |
+| `dataKey`         | `string`                   | `'id'`        | Unique identity property used to track suggestion items.                          |
+| `removeIcon`      | `IvIcon \| string \| null` | `X` (Lucide)  | Lucide icon (or legacy `'pi pi-*'` string) for the clear button.                  |
+| `removeSeverity`  | `'secondary' \| 'danger'`  | `'secondary'` | Visual severity of the clear button (`danger` applies danger tokens).             |
+| `inputStyleClass` | `string`                   | `''`          | Extra CSS classes applied to the inner `<iv-text-input>`.                         |
 
 ### Outputs
 
-| Name     | Payload             | Description                                                 |
-| -------- | ------------------- | ----------------------------------------------------------- |
-| `search` | `{ query: string }` | Emits when the user types or opens the suggestion dropdown. |
-| `select` | `T`                 | Emits the chosen entity when an option is selected.         |
-| `clear`  | `void`              | Emits when the user clicks the remove/clear button.         |
+| Name              | Payload             | Description                                                   |
+| ----------------- | ------------------- | ------------------------------------------------------------- |
+| `search`          | `{ query: string }` | Emits when the user types or opens the suggestion dropdown.   |
+| `select`          | `T`                 | Emits the chosen entity when an option is selected.           |
+| `selectionChange` | `readonly T[]`      | Emits the updated selected array in multi-select mode.        |
+| `remove`          | `T`                 | Emits the removed entity when a chip or option is deselected. |
+| `clear`           | `void`              | Emits when the user clicks the remove/clear button.           |

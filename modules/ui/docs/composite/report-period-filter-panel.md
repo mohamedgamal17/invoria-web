@@ -24,15 +24,15 @@ A filter card with a period aggregation dropdown (`REPORT_SERIES_PERIOD_OPTIONS`
 
 ## Component API
 
-> Standalone PrimeNG-backed composite component (does not inherit from `IvBase*` directives).
+> Standalone `<iv-label>`, `<iv-select>`, `<iv-button>`, and `<app-surface-card>` composite component (deprecated; does not inherit from `IvBase*` directives).
 
 ### Inputs
 
-| Name      | Type           | Default                  | Description                                               |
-| --------- | -------------- | ------------------------ | --------------------------------------------------------- |
-| `period`  | `ReportPeriod` | `ReportPeriod.Daily`     | Active aggregation period (`Daily`, `Monthly`, `Yearly`). |
-| `loading` | `boolean`      | `false`                  | Disables the dropdown and clear button while loading.     |
-| `inputId` | `string`       | `'report-period-filter'` | `id` / `for` attribute linking label and `p-select`.      |
+| Name      | Type           | Default                  | Description                                                    |
+| --------- | -------------- | ------------------------ | -------------------------------------------------------------- |
+| `period`  | `ReportPeriod` | `ReportPeriod.Daily`     | Active aggregation period (`Daily`, `Monthly`, `Yearly`).      |
+| `loading` | `boolean`      | `false`                  | Disables the dropdown and clear button while loading.          |
+| `inputId` | `string`       | `'report-period-filter'` | `id` / `for` attribute linking `<iv-label>` and `<iv-select>`. |
 
 ### Outputs
 

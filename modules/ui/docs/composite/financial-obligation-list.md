@@ -5,7 +5,7 @@
 - **Import:** `import { FinancialObligationListComponent } from '@invoria/ui';`
 - **Source:** [`financial-obligation-list.component.ts`](../../src/ui/financial-obligation-list/financial-obligation-list.component.ts)
 
-A responsive paged list shared by **Payables** and **Receivables**. Renders mobile cards (`< md`) and a PrimeNG lazy `p-table` (`>= md`) with status tags, party/source labels, currency formatting, skeletons, and empty states.
+A responsive paged list shared by **Payables** and **Receivables**. Renders `<iv-card>` mobile cards (`< md`) and a semantic token-driven data table (`>= md`) with status pills, `<iv-button>` actions, `<iv-select>` page-size selector, skeletons, and empty states.
 
 ---
 

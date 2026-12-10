@@ -31,7 +31,7 @@ The canonical `ngx-echarts` container across Invoria Web. Renders a card header 
 
 ## Component API
 
-> Standalone PrimeNG + ECharts composite component (does not inherit from `IvBase*` directives).
+> Standalone `<iv-card>` + ECharts composite component (deprecated; does not inherit from `IvBase*` directives).
 
 ### Inputs
 
@@ -40,9 +40,9 @@ The canonical `ngx-echarts` container across Invoria Web. Renders a card header 
 | `title`              | `string` **(required)**     | —                              | Card heading.                                                      |
 | `subtitle`           | `string`                    | `''`                           | Optional muted subtitle below `title`.                             |
 | `options`            | `EChartsCoreOption \| null` | `null`                         | Computed ECharts option; falls back to `emptyOptions` when `null`. |
-| `loading`            | `boolean`                   | `false`                        | Renders a PrimeNG skeleton and pulsing dot while fetching.         |
+| `loading`            | `boolean`                   | `false`                        | Renders a token-driven shimmer skeleton and pulsing dot.           |
 | `heightClass`        | `string`                    | `'h-72'`                       | Tailwind height class applied to the chart container.              |
-| `showPeriodSelector` | `boolean`                   | `false`                        | Displays the `p-selectButton` period switcher in the header.       |
+| `showPeriodSelector` | `boolean`                   | `false`                        | Displays the `<iv-button>` segmented period switcher in header.    |
 | `selectedPeriod`     | `ReportPeriod \| null`      | `null`                         | Active period for the selector and placeholder X-axis labels.      |
 | `periodOptions`      | `ReportPeriodOption[]`      | `REPORT_SERIES_PERIOD_OPTIONS` | Options rendered in the period switcher.                           |
 | `emptyText`          | `string`                    | `''`                           | Centered overlay text inside the empty placeholder chart.          |

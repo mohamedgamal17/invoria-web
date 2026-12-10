@@ -4,11 +4,17 @@ All `<iv-*>` primitives in `@invoria/ui` inherit from a clean hierarchy of abstr
 
 ```text
 IvBaseComponent
-├── IvCardComponent, IvFloatLabelComponent, IvLabelComponent, IvListComponent,
-│   IvNavigationMenuComponent, IvSidebarComponent, IvSidebarSectionComponent, IvTreeComponent
+├── IvAlertComponent, IvBreadcrumbComponent, IvCardComponent, IvDividerComponent,
+│   IvFloatLabelComponent, IvLabelComponent, IvListComponent, IvNavigationMenuComponent,
+│   IvPaginatorComponent, IvProgressBarComponent, IvSidebarComponent, IvSidebarSectionComponent,
+│   IvStepBarComponent, IvStepPanelComponent, IvStepperComponent, IvTabPanelComponent,
+│   IvTabListComponent, IvTabsComponent, IvTableComponent, IvTagComponent,
+│   IvTimelineComponent, IvTimelineItemComponent, IvToastComponent, IvTreeComponent
 └── IvBaseInteractiveComponent
-    ├── IvButtonComponent, IvListItemComponent, IvNavigationItemComponent, IvTreeItemComponent
+    ├── IvButtonComponent, IvListItemComponent, IvNavigationItemComponent,
+    │   IvStepComponent, IvTabComponent, IvTreeItemComponent
     ├── IvBaseFormControl<TValue>
+    │   ├── IvAutocompleteComponent
     │   ├── IvSelectComponent
     │   └── IvBaseInputDirective<TValue>
     │       ├── IvTextInputComponent

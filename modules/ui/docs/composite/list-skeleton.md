@@ -5,7 +5,7 @@
 - **Import:** `import { ListSkeletonComponent, DEFAULT_LIST_SKELETON_COLUMNS, type ListSkeletonColumn } from '@invoria/ui';`
 - **Source:** [`list-skeleton.component.ts`](../../src/ui/list-skeleton/list-skeleton.component.ts)
 
-A loading skeleton shared by paged list screens, supporting both stacked mobile cards (`variant="mobile"`) and desktop PrimeNG table rows (`variant="table"` inside `<ng-template pTemplate="loadingbody">`).
+A loading skeleton shared by paged list screens, supporting both stacked `<iv-card>` mobile cards (`variant="mobile"`) and desktop table rows (`variant="table"`).
 
 ---
 
@@ -19,10 +19,10 @@ A loading skeleton shared by paged list screens, supporting both stacked mobile 
 <app-list-skeleton variant="mobile" [count]="pageSize()" [columns]="columns" />
 }
 
-<!-- Desktop PrimeNG p-table loadingbody -->
-<ng-template pTemplate="loadingbody">
-  <app-list-skeleton variant="table" [count]="pageSize()" [columns]="columns" />
-</ng-template>
+<!-- Desktop table loading rows -->
+@if (isLoading()) {
+<app-list-skeleton variant="table" [count]="pageSize()" [columns]="columns" />
+}
 ```
 
 ```typescript
@@ -38,7 +38,7 @@ const columns: ListSkeletonColumn[] = [
 
 ## Component API
 
-> Standalone PrimeNG-backed composite component (does not inherit from `IvBase*` directives).
+> Standalone `<iv-card>` + token-driven composite component (deprecated; does not inherit from `IvBase*` directives).
 
 ### Inputs
 

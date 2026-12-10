@@ -5,7 +5,7 @@
 - **Import:** `import { SurfaceCardComponent } from '@invoria/ui';`
 - **Source:** [`surface-card.component.ts`](../../src/ui/surface-card/surface-card.component.ts)
 
-A lightweight bordered container section (`rounded-xl border border-border bg-surface p-4 shadow-sm`) used to wrap filter panels, tables, and detail sections consistently across feature pages.
+A lightweight surface container built on `<iv-card>` (`variant="outlined"` for `'neutral'`, `variant="elevated"` with primary border accent for `'accent'`) used to wrap filter panels, tables, and detail sections consistently across feature pages.
 
 ---
 

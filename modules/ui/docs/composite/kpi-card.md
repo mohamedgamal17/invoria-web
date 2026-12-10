@@ -5,7 +5,7 @@
 - **Import:** `import { KpiCardComponent } from '@invoria/ui';`
 - **Source:** [`kpi-card.component.ts`](../../src/ui/kpi-card/kpi-card.component.ts)
 
-A headline metric tile used on the dashboard and report pages. Automatically formats numeric values with `formatNumber`, displays an optional Lucide icon with semantic tone colors, and switches to a PrimeNG skeleton while `loading` is `true`.
+A headline metric tile used on the dashboard and report pages. Automatically formats numeric values with `formatNumber`, displays an optional Lucide icon with semantic tone colors, and switches to a shimmer skeleton while `loading` is `true`.
 
 ---
 

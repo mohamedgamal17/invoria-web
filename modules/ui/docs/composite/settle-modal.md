@@ -25,7 +25,7 @@ A modal dialog shared by Payables and Receivables for recording a settlement pay
 
 ## Component API
 
-> Standalone PrimeNG-backed composite component (does not inherit from `IvBase*` directives).
+> Standalone `<iv-dialog>`, `<iv-card>`, `<iv-label>`, `<iv-number-input>`, and `<iv-button>` composite component (deprecated; does not inherit from `IvBase*` directives).
 
 ### Models (Two-Way Bindable)
 

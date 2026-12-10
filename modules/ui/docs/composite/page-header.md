@@ -39,16 +39,16 @@ A standardized top banner for list, detail, and report pages featuring an option
 
 ## Component API
 
-> Standalone composite component (does not inherit from `IvBase*` directives).
+> Standalone `<iv-card>` composite component (deprecated; does not inherit from `IvBase*` directives).
 
 ### Inputs
 
-| Name          | Type                    | Default        | Description                                          |
-| ------------- | ----------------------- | -------------- | ---------------------------------------------------- |
-| `title`       | `string` **(required)** | —              | Main `<h1>` heading.                                 |
-| `description` | `string` **(required)** | —              | Subtitle below the heading.                          |
-| `eyebrow`     | `string`                | `'Operations'` | Uppercase category eyebrow above the heading.        |
-| `eyebrowIcon` | `string`                | `''`           | Optional PrimeIcons class rendered before `eyebrow`. |
+| Name          | Type                       | Default        | Description                                                           |
+| ------------- | -------------------------- | -------------- | --------------------------------------------------------------------- |
+| `title`       | `string` **(required)**    | —              | Main `<h1>` heading.                                                  |
+| `description` | `string` **(required)**    | —              | Subtitle below the heading.                                           |
+| `eyebrow`     | `string`                   | `'Operations'` | Uppercase category eyebrow above the heading.                         |
+| `eyebrowIcon` | `IvIcon \| string \| null` | `''`           | Optional Lucide icon (or legacy `'pi pi-*'` string) before `eyebrow`. |
 
 ### Content Projection Slots
 

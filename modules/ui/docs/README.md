@@ -17,10 +17,11 @@ Navigation entry point for humans and AI tools using or maintaining `@invoria/ui
 
 ## Component Category Indexes
 
-| Folder Index                                 | Layer                                    | Contents                                                                                                                  |
-| -------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| [primitives/README.md](primitives/README.md) | Design-system primitives (`<iv-*>`)      | 19 token-driven UI primitives (actions, cards, forms, lists, trees, menus, navigation, sidebar, overlays, dialog)         |
-| [composite/README.md](composite/README.md)   | Feature composite components (`<app-*>`) | 18 Invoria Web UI patterns (filters, page headers, skeletons, KPIs, charts, confirm dialog, financial obligation widgets) |
+| Folder Index                                 | Layer                                     | Contents                                                                                                                     |
+| -------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| [primitives/README.md](primitives/README.md) | Design-system primitives (`<iv-*>`)       | 25 token-driven UI primitives (actions, surfaces, feedback, forms, lists, trees, menus, navigation, sidebar, overlays)       |
+| [components/README.md](components/README.md) | Atomic molecules & organisms (`<iv-*>`)   | 9 generic layout-agnostic components (search, autocomplete, breadcrumb, tabs, stepper, step-bar, timeline, paginator, table) |
+| [composite/README.md](composite/README.md)   | Legacy composites (`<app-*>`, deprecated) | Deprecated Invoria Web screen widgets (kept isolated until removed)                                                          |
 
 ---
 
@@ -32,6 +33,11 @@ Navigation entry point for humans and AI tools using or maintaining `@invoria/ui
 | ---------------------- | ------------------------------------------------------------------------ | ------------------ | -------------------------------------------------------------- |
 | `<iv-button>`          | `IvButtonComponent`                                                      | Actions            | [primitives/button.md](primitives/button.md)                   |
 | `<iv-card>`            | `IvCardComponent`                                                        | Layout & Surfaces  | [primitives/card.md](primitives/card.md)                       |
+| `<iv-divider>`         | `IvDividerComponent`                                                     | Layout & Surfaces  | [primitives/divider.md](primitives/divider.md)                 |
+| `<iv-tag>`             | `IvTagComponent`                                                         | Feedback & Status  | [primitives/tag.md](primitives/tag.md)                         |
+| `<iv-alert>`           | `IvAlertComponent`                                                       | Feedback & Status  | [primitives/alert.md](primitives/alert.md)                     |
+| `<iv-progress-bar>`    | `IvProgressBarComponent`                                                 | Feedback & Status  | [primitives/progress-bar.md](primitives/progress-bar.md)       |
+| `<iv-toast>`           | `IvToastComponent`, `IvToastService`                                     | Feedback & Status  | [primitives/toast.md](primitives/toast.md)                     |
 | `<iv-label>`           | `IvLabelComponent`                                                       | Forms & Inputs     | [primitives/label.md](primitives/label.md)                     |
 | `<iv-float-label>`     | `IvFloatLabelComponent`                                                  | Forms & Inputs     | [primitives/float-label.md](primitives/float-label.md)         |
 | `<iv-text-input>`      | `IvTextInputComponent`                                                   | Forms & Inputs     | [primitives/text-input.md](primitives/text-input.md)           |
@@ -49,6 +55,20 @@ Navigation entry point for humans and AI tools using or maintaining `@invoria/ui
 | `<iv-overlay>`         | `IvOverlayComponent`, `IvOverlayStackService`, `computeAnchoredPosition` | Overlays & Dialogs | [primitives/overlay.md](primitives/overlay.md)                 |
 | `<iv-overlay-panel>`   | `IvOverlayPanelComponent`                                                | Overlays & Dialogs | [primitives/overlay-panel.md](primitives/overlay-panel.md)     |
 | `<iv-dialog>`          | `IvDialogComponent`                                                      | Overlays & Dialogs | [primitives/dialog.md](primitives/dialog.md)                   |
+| `[ivTooltip]`          | `IvTooltipDirective`, `IvTooltipComponent`                               | Overlays & Dialogs | [primitives/tooltip.md](primitives/tooltip.md)                 |
+
+### `<iv-*>` Molecules & Organisms
+
+| Selector            | Exported Class                                                                   | Category           | Doc                                                      |
+| ------------------- | -------------------------------------------------------------------------------- | ------------------ | -------------------------------------------------------- |
+| `<iv-autocomplete>` | `IvAutocompleteComponent`                                                        | Forms & Search     | [components/autocomplete.md](components/autocomplete.md) |
+| `<iv-breadcrumb>`   | `IvBreadcrumbComponent`                                                          | Navigation & Flows | [components/breadcrumb.md](components/breadcrumb.md)     |
+| `<iv-tabs>`         | `IvTabsComponent`, `IvTabListComponent`, `IvTabComponent`, `IvTabPanelComponent` | Navigation & Flows | [components/tabs.md](components/tabs.md)                 |
+| `<iv-stepper>`      | `IvStepperComponent`, `IvStepComponent`, `IvStepPanelComponent`                  | Navigation & Flows | [components/stepper.md](components/stepper.md)           |
+| `<iv-step-bar>`     | `IvStepBarComponent`                                                             | Navigation & Flows | [components/step-bar.md](components/step-bar.md)         |
+| `<iv-timeline>`     | `IvTimelineComponent`, `IvTimelineItemComponent`                                 | Navigation & Flows | [components/timeline.md](components/timeline.md)         |
+| `<iv-paginator>`    | `IvPaginatorComponent`                                                           | Data & Pagination  | [components/paginator.md](components/paginator.md)       |
+| `<iv-table>`        | `IvTableComponent`                                                               | Data & Pagination  | [components/table.md](components/table.md)               |
 
 ### `<app-*>` Feature Composite Components
 

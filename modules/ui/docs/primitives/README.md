@@ -14,9 +14,19 @@ Low-level, token-driven UI building blocks exported from `@invoria/ui`. All prim
 
 ### Layout & Surfaces
 
-| Component         | Selector    | Import        | Summary                                                                  | Doc                |
-| ----------------- | ----------- | ------------- | ------------------------------------------------------------------------ | ------------------ |
-| `IvCardComponent` | `<iv-card>` | `@invoria/ui` | Surface container with variants, sizes, padding, and header/footer slots | [card.md](card.md) |
+| Component            | Selector       | Import        | Summary                                                                  | Doc                      |
+| -------------------- | -------------- | ------------- | ------------------------------------------------------------------------ | ------------------------ |
+| `IvCardComponent`    | `<iv-card>`    | `@invoria/ui` | Surface container with variants, sizes, padding, and header/footer slots | [card.md](card.md)       |
+| `IvDividerComponent` | `<iv-divider>` | `@invoria/ui` | Horizontal or vertical separator with solid/dashed strokes and labels    | [divider.md](divider.md) |
+
+### Feedback & Status
+
+| Component                | Selector           | Import        | Summary                                                                    | Doc                                |
+| ------------------------ | ------------------ | ------------- | -------------------------------------------------------------------------- | ---------------------------------- |
+| `IvTagComponent`         | `<iv-tag>`         | `@invoria/ui` | Semantic tag/badge with tones, variants, dot, icon, and removable action   | [tag.md](tag.md)                   |
+| `IvAlertComponent`       | `<iv-alert>`       | `@invoria/ui` | Inline alert banner with severities, variants, title, actions, and close   | [alert.md](alert.md)               |
+| `IvProgressBarComponent` | `<iv-progress-bar>`| `@invoria/ui` | Accessible determinate and indeterminate progress indicator                | [progress-bar.md](progress-bar.md) |
+| `IvToastComponent`       | `<iv-toast>`       | `@invoria/ui` | Signal-backed global toast host powered by `IvToastService`                | [toast.md](toast.md)               |
 
 ### Forms & Inputs
 
@@ -54,6 +64,7 @@ Low-level, token-driven UI building blocks exported from `@invoria/ui`. All prim
 | `IvOverlayComponent`      | `<iv-overlay>`       | `@invoria/ui` | Low-level portal primitive for `anchored`, `drawer`, and `modal` overlays                    | [overlay.md](overlay.md)             |
 | `IvOverlayPanelComponent` | `<iv-overlay-panel>` | `@invoria/ui` | Anchored popover card with optional header, close button, footer, and `show`/`hide`/`toggle` | [overlay-panel.md](overlay-panel.md) |
 | `IvDialogComponent`       | `<iv-dialog>`        | `@invoria/ui` | Modal dialog with header/footer slots, close button, and optional drag/resize                | [dialog.md](dialog.md)               |
+| `IvTooltipDirective`      | `[ivTooltip]`        | `@invoria/ui` | Anchored portal tooltip triggered on hover and keyboard focus                                | [tooltip.md](tooltip.md)             |
 
 ---
 
