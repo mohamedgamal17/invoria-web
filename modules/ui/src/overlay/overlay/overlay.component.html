@@ -15,7 +15,12 @@
       [attr.data-placement]="resolvedPlacement()"
       [style.top.px]="mode() === 'anchored' ? anchoredTop() : null"
       [style.left.px]="mode() === 'anchored' ? anchoredLeft() : null"
-      [style.width.px]="anchoredWidth()"
+      [style.width.px]="
+        mode() === 'anchored' && anchorWidthMode() === 'exact' ? anchoredWidth() : null
+      "
+      [style.min-width.px]="
+        mode() === 'anchored' && anchorWidthMode() === 'min' ? anchoredWidth() : null
+      "
       tabindex="-1"
     >
       <ng-content />

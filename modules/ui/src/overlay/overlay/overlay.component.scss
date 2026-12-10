@@ -66,7 +66,6 @@
   &--anchored {
     position: fixed;
     border-radius: var(--iv-overlay-panel-radius);
-    padding: var(--iv-overlay-panel-padding);
     animation: iv-overlay-scale-enter var(--iv-overlay-transition-duration)
       var(--iv-overlay-transition-ease) both;
 
@@ -77,6 +76,10 @@
     &[data-placement^='bottom'] {
       transform-origin: top center;
     }
+  }
+
+  &:where(.iv-overlay-panel--anchored) {
+    padding: var(--iv-overlay-panel-padding);
   }
 
   &--modal {

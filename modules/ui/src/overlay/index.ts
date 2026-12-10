@@ -3,6 +3,7 @@ export {
   IvOverlayStackService,
   computeAnchoredPosition,
   type IvOverlayAnchor,
+  type IvOverlayAnchorWidthMode,
   type IvOverlayAnchoredPlacement,
   type IvOverlayCloseReason,
   type IvOverlayDrawerPlacement,

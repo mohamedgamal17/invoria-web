@@ -10,7 +10,7 @@ import {
 import { LucideAngularModule, X } from 'lucide-angular';
 import { IvBaseOverlayComponent } from '../../common';
 import { IvOverlayComponent } from '../overlay/overlay.component';
-import type { IvOverlayCloseReason } from '../overlay/overlay.types';
+import type { IvOverlayAnchorWidthMode, IvOverlayCloseReason } from '../overlay/overlay.types';
 import type {
   IvOverlayPanelAnchor,
   IvOverlayPanelOffset,
@@ -37,6 +37,7 @@ export class IvOverlayPanelComponent extends IvBaseOverlayComponent<IvOverlayClo
   placement = input<IvOverlayPanelPlacement>('bottom-start');
   offset = input<IvOverlayPanelOffset>(8);
   matchAnchorWidth = input<boolean>(false);
+  anchorWidthMode = input<IvOverlayAnchorWidthMode>('exact');
   header = input<string>('');
   showCloseIcon = input<boolean>(false);
   closeAriaLabel = input<string>('Close panel');

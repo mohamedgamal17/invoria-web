@@ -17,6 +17,7 @@ import { computeAnchoredPosition } from './overlay-position';
 import { IvOverlayStackService } from './overlay-stack.service';
 import type {
   IvOverlayAnchor,
+  IvOverlayAnchorWidthMode,
   IvOverlayCloseReason,
   IvOverlayDrawerPlacement,
   IvOverlayMode,
@@ -49,6 +50,7 @@ export class IvOverlayComponent extends IvBaseOverlayComponent<IvOverlayCloseRea
   backdrop = input<boolean | null>(null);
   lockScroll = input<boolean | null>(null);
   matchAnchorWidth = input<boolean>(false);
+  anchorWidthMode = input<IvOverlayAnchorWidthMode>('exact');
   role = input<string | null>(null);
   ariaModal = input<boolean | null>(null);
   backdropClass = input<string>('');
@@ -187,6 +189,7 @@ export class IvOverlayComponent extends IvBaseOverlayComponent<IvOverlayCloseRea
       this.offset();
       this.anchor();
       this.matchAnchorWidth();
+      this.anchorWidthMode();
 
       if (currentMode === 'anchored') {
         this.scheduleAnchoredReposition();

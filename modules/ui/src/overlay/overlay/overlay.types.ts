@@ -24,4 +24,6 @@ export type IvOverlayCloseReason = 'outside-click' | 'escape' | 'backdrop' | 'pr
 
 export type IvOverlayAnchor = HTMLElement | ElementRef<HTMLElement>;
 
+export type IvOverlayAnchorWidthMode = 'exact' | 'min';
+
 export type IvOverlayOffset = number | { mainAxis?: number; crossAxis?: number };
