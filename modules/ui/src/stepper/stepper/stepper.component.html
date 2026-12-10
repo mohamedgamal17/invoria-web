@@ -1,0 +1,13 @@
+<div
+  [attr.id]="domId() || null"
+  [class]="stepperClasses()"
+  [attr.aria-label]="ariaLabel() || null"
+>
+  <div class="iv-stepper__headers" role="list">
+    <ng-content select="iv-step" />
+  </div>
+
+  <div class="iv-stepper__panels">
+    <ng-content select="iv-step-panel" />
+  </div>
+</div>

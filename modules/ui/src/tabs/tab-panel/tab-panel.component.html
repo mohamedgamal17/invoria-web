@@ -1,0 +1,15 @@
+@if (shouldRender()) {
+  <div
+    [attr.id]="resolvedPanelId()"
+    [class]="panelClasses()"
+    role="tabpanel"
+    [attr.aria-labelledby]="resolvedTabId()"
+    [hidden]="!isActive()"
+  >
+    @if (effectiveContentTemplate(); as lazyTemplate) {
+      <ng-container [ngTemplateOutlet]="lazyTemplate" />
+    } @else {
+      <ng-content />
+    }
+  </div>
+}

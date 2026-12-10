@@ -1,0 +1,10 @@
+<div
+  #listRef
+  [attr.id]="domId() || null"
+  [class]="tabListClasses()"
+  role="tablist"
+  [attr.aria-label]="ariaLabel() || null"
+  (keydown)="onListKeydown($event)"
+>
+  <ng-content />
+</div>

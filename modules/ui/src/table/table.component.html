@@ -1,0 +1,180 @@
+<div [attr.id]="domId() || null" [class]="shellClasses()" [attr.aria-label]="ariaLabel() || null">
+  @if (effectiveCaptionTemplate(); as captionTpl) {
+    <div class="iv-table-shell__caption">
+      <ng-container [ngTemplateOutlet]="captionTpl" />
+    </div>
+  }
+
+  <div class="iv-table-shell__scroll">
+    <table [class]="tableClasses()" [style.min-width]="minWidth() || null">
+      <thead>
+        @if (effectiveHeaderTemplate(); as headerTpl) {
+          <ng-container [ngTemplateOutlet]="headerTpl" />
+        } @else if (columns().length > 0) {
+          <tr>
+            @if (selectionMode() !== 'none') {
+              <th class="iv-table__selection-col" scope="col">
+                @if (selectionMode() === 'multiple') {
+                  <input
+                    type="checkbox"
+                    class="iv-table__checkbox"
+                    aria-label="Select all rows"
+                    [checked]="allDisplayedSelected()"
+                    [indeterminate]="someDisplayedSelected()"
+                    (change)="toggleSelectAll()"
+                  />
+                }
+              </th>
+            }
+
+            @for (column of columns(); track column.key) {
+              <th
+                scope="col"
+                [style.width]="column.width || null"
+                [class]="headerCellClasses(column)"
+                [attr.aria-sort]="resolveAriaSort(column)"
+              >
+                @if (column.sortable) {
+                  <button
+                    type="button"
+                    class="iv-table__sort-btn"
+                    (click)="onSortColumn(column)"
+                  >
+                    <span>{{ column.header }}</span>
+                    @if (sortField() === column.key && sortOrder() === 'asc') {
+                      <lucide-icon
+                        [img]="sortAscIcon"
+                        [size]="14"
+                        class="iv-table__sort-icon iv-table__sort-icon--active"
+                        aria-hidden="true"
+                      />
+                    } @else if (sortField() === column.key && sortOrder() === 'desc') {
+                      <lucide-icon
+                        [img]="sortDescIcon"
+                        [size]="14"
+                        class="iv-table__sort-icon iv-table__sort-icon--active"
+                        aria-hidden="true"
+                      />
+                    } @else {
+                      <lucide-icon
+                        [img]="sortNeutralIcon"
+                        [size]="14"
+                        class="iv-table__sort-icon"
+                        aria-hidden="true"
+                      />
+                    }
+                  </button>
+                } @else {
+                  <span>{{ column.header }}</span>
+                }
+              </th>
+            }
+          </tr>
+        }
+      </thead>
+
+      <tbody>
+        @if (loading()) {
+          @if (effectiveLoadingTemplate(); as loadingTpl) {
+            <ng-container [ngTemplateOutlet]="loadingTpl" />
+          } @else {
+            @for (placeholderIndex of loadingRowIndices(); track placeholderIndex) {
+              <tr aria-hidden="true">
+                @if (selectionMode() !== 'none') {
+                  <td class="iv-table__selection-col">
+                    <span class="iv-table__shimmer"></span>
+                  </td>
+                }
+                @for (colIndex of loadingColumnIndices(); track colIndex) {
+                  <td>
+                    <span class="iv-table__shimmer"></span>
+                  </td>
+                }
+              </tr>
+            }
+          }
+        } @else if (displayedRows().length > 0) {
+          @for (row of displayedRows(); track resolveTrackKey($index, row)) {
+            @let rowSelected = isRowSelected(row);
+
+            @if (effectiveRowTemplate(); as rowTpl) {
+              <ng-container
+                [ngTemplateOutlet]="rowTpl"
+                [ngTemplateOutletContext]="{
+                  $implicit: row,
+                  index: $index,
+                  selected: rowSelected,
+                }"
+              />
+            } @else {
+              <tr
+                [class.iv-table__row--clickable]="clickableRows() || selectionMode() !== 'none'"
+                [class.iv-table__row--selected]="rowSelected"
+                (click)="onRowClick(row)"
+              >
+                @if (selectionMode() !== 'none') {
+                  <td class="iv-table__selection-col" (click)="$event.stopPropagation()">
+                    <input
+                      [type]="selectionMode() === 'single' ? 'radio' : 'checkbox'"
+                      class="iv-table__checkbox"
+                      [attr.aria-label]="'Select row ' + ($index + 1)"
+                      [checked]="rowSelected"
+                      (change)="toggleRowSelection(row)"
+                    />
+                  </td>
+                }
+
+                @for (column of columns(); track column.key) {
+                  <td [class]="bodyCellClasses(column)">
+                    @if (effectiveCellTemplate(); as cellTpl) {
+                      <ng-container
+                        [ngTemplateOutlet]="cellTpl"
+                        [ngTemplateOutletContext]="{
+                          $implicit: row,
+                          column: column,
+                          value: resolveCellValue(row, column),
+                          index: $index,
+                        }"
+                      />
+                    } @else {
+                      {{ formatCellValue(row, column) }}
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          }
+        } @else {
+          <tr>
+            <td [attr.colspan]="totalColumnSpan()" class="iv-table__empty">
+              @if (effectiveEmptyTemplate(); as emptyTpl) {
+                <ng-container [ngTemplateOutlet]="emptyTpl" />
+              } @else {
+                <span>{{ emptyMessage() }}</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+
+      @if (effectiveFooterTemplate(); as footerTpl) {
+        <tfoot>
+          <ng-container [ngTemplateOutlet]="footerTpl" />
+        </tfoot>
+      }
+    </table>
+  </div>
+
+  @if (paginator()) {
+    <div class="iv-table-shell__paginator">
+      <iv-paginator
+        [first]="first()"
+        [rows]="pageSize()"
+        [totalRecords]="effectiveTotalRecords()"
+        [rowsPerPageOptions]="pageSizeOptions()"
+        [disabled]="loading()"
+        (pageChange)="pageChange.emit($event)"
+      />
+    </div>
+  }
+</div>

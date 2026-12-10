@@ -1,0 +1,121 @@
+@use '../stepper.tokens';
+
+:host {
+  display: flex;
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+:host(.iv-step-host--last) {
+  flex: 0 0 auto;
+}
+
+:host(.iv-step-host--vertical) {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.iv-step {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: var(--iv-space-2-5);
+}
+
+.iv-step__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iv-space-2-5);
+  padding: var(--iv-space-1);
+  border: 0;
+  border-radius: var(--iv-radius-md);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity var(--iv-step-transition);
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iv-color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.iv-step__indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--iv-step-size);
+  height: var(--iv-step-size);
+  border-radius: var(--iv-radius-pill);
+  border: var(--iv-step-border-width) solid var(--iv-step-connector-color);
+  background-color: var(--iv-color-surface);
+  color: var(--iv-step-muted-color);
+  font-size: var(--iv-font-size-sm);
+  font-weight: 600;
+  flex-shrink: 0;
+  transition:
+    background-color var(--iv-step-transition),
+    border-color var(--iv-step-transition),
+    color var(--iv-step-transition);
+}
+
+.iv-step--state-active .iv-step__indicator {
+  border-color: var(--iv-step-active-color);
+  background-color: var(--iv-step-active-color);
+  color: var(--iv-color-primary-foreground);
+}
+
+.iv-step--state-complete .iv-step__indicator {
+  border-color: var(--iv-step-complete-color);
+  background-color: var(--iv-color-success-subtle);
+  color: var(--iv-step-complete-color);
+}
+
+.iv-step--state-error .iv-step__indicator {
+  border-color: var(--iv-step-error-color);
+  background-color: var(--iv-color-danger-subtle);
+  color: var(--iv-step-error-color);
+}
+
+.iv-step__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.iv-step__label {
+  font-size: var(--iv-font-size-md);
+  font-weight: 600;
+  color: var(--iv-step-muted-color);
+  white-space: nowrap;
+}
+
+.iv-step--state-active .iv-step__label,
+.iv-step--state-complete .iv-step__label {
+  color: var(--iv-color-foreground);
+}
+
+.iv-step--state-error .iv-step__label {
+  color: var(--iv-step-error-color);
+}
+
+.iv-step__description {
+  font-size: var(--iv-font-size-xs);
+  color: var(--iv-step-muted-color);
+}
+
+.iv-step__connector {
+  flex: 1 1 auto;
+  height: 2px;
+  min-width: 1.5rem;
+  background-color: var(--iv-step-connector-color);
+  transition: background-color var(--iv-step-transition);
+}
+
+.iv-step--state-complete .iv-step__connector {
+  background-color: var(--iv-step-complete-color);
+}

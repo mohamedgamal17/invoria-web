@@ -1,0 +1,29 @@
+@use '../stepper.tokens';
+
+:host {
+  display: block;
+}
+
+.iv-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iv-space-5);
+  width: 100%;
+}
+
+.iv-stepper__headers {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.iv-stepper--vertical .iv-stepper__headers {
+  flex-direction: column;
+  gap: var(--iv-space-2);
+}
+
+.iv-stepper__panels {
+  width: 100%;
+}

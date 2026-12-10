@@ -1,0 +1,50 @@
+@use './paginator.tokens';
+
+.iv-paginator-host {
+  display: block;
+}
+
+.iv-paginator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--iv-space-3);
+  width: 100%;
+}
+
+.iv-paginator__summary {
+  font-size: var(--iv-paginator-summary-font-size);
+  color: var(--iv-paginator-summary-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.iv-paginator__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--iv-paginator-gap);
+}
+
+.iv-paginator__pages {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iv-space-1);
+}
+
+.iv-paginator__rows {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iv-space-2);
+}
+
+.iv-paginator__rows .iv-paginator__rows-select {
+  width: var(--iv-paginator-rows-select-width);
+  min-width: var(--iv-paginator-rows-select-min-width);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.iv-paginator__rows-panel {
+  font-variant-numeric: tabular-nums;
+}

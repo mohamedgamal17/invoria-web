@@ -1,0 +1,97 @@
+<nav
+  [attr.id]="domId() || null"
+  [class]="paginatorClasses()"
+  [attr.aria-label]="ariaLabel() || 'Pagination'"
+>
+  @if (showSummary()) {
+    <div class="iv-paginator__summary">
+      @if (effectiveSummaryTemplate(); as summaryTpl) {
+        <ng-container
+          [ngTemplateOutlet]="summaryTpl"
+          [ngTemplateOutletContext]="summaryContext()"
+        />
+      } @else {
+        @if (totalRecords() > 0) {
+          <span>
+            Showing {{ displayRangeStart() }}–{{ displayRangeEnd() }} of {{ totalRecords() }}
+          </span>
+        } @else {
+          <span>0 results</span>
+        }
+      }
+    </div>
+  }
+
+  <div class="iv-paginator__controls">
+    <div class="iv-paginator__pages">
+      <iv-button
+        variant="secondary"
+        appearance="ghost"
+        size="sm"
+        [icon]="firstIcon"
+        [disabled]="!canGoPrevious()"
+        ariaLabel="First page"
+        (click)="goToPage(0)"
+      />
+      <iv-button
+        variant="secondary"
+        appearance="ghost"
+        size="sm"
+        [icon]="prevIcon"
+        [disabled]="!canGoPrevious()"
+        ariaLabel="Previous page"
+        (click)="goToPage(currentPage() - 1)"
+      />
+
+      @for (pageIndex of visiblePageIndices(); track pageIndex) {
+        @let isCurrent = pageIndex === currentPage();
+        <iv-button
+          [variant]="isCurrent ? 'primary' : 'secondary'"
+          [appearance]="isCurrent ? 'solid' : 'ghost'"
+          size="sm"
+          [text]="'' + (pageIndex + 1)"
+          [disabled]="disabled()"
+          [ariaLabel]="'Page ' + (pageIndex + 1)"
+          (click)="goToPage(pageIndex)"
+        />
+      }
+
+      <iv-button
+        variant="secondary"
+        appearance="ghost"
+        size="sm"
+        [icon]="nextIcon"
+        [disabled]="!canGoNext()"
+        ariaLabel="Next page"
+        (click)="goToPage(currentPage() + 1)"
+      />
+      <iv-button
+        variant="secondary"
+        appearance="ghost"
+        size="sm"
+        [icon]="lastIcon"
+        [disabled]="!canGoNext()"
+        ariaLabel="Last page"
+        (click)="goToPage(pageCount() - 1)"
+      />
+    </div>
+
+    @if (showRowsPerPage() && rowsPerPageSelectOptions().length > 0) {
+      <div class="iv-paginator__rows">
+        <iv-select
+          class="iv-paginator__rows-select"
+          styleClass="iv-paginator__rows-select"
+          panelStyleClass="iv-paginator__rows-panel"
+          size="sm"
+          anchorWidthMode="min"
+          ariaLabel="Rows per page"
+          [options]="rowsPerPageSelectOptions()"
+          [value]="normalizedRows()"
+          [disabled]="disabled()"
+          [clearable]="false"
+          (selectionChange)="onRowsSelectionChange($event.value)"
+        />
+      </div>
+    }
+  </div>
+</nav>

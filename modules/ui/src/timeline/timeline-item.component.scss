@@ -1,0 +1,57 @@
+@use './timeline.tokens';
+
+:host {
+  display: block;
+}
+
+.iv-timeline-item {
+  display: flex;
+  flex-direction: row;
+  min-height: 3.5rem;
+}
+
+.iv-timeline-item__opposite {
+  flex: 0 0 auto;
+  padding: 0 var(--iv-timeline-gap) var(--iv-space-5) 0;
+  font-size: var(--iv-font-size-xs);
+  color: var(--iv-color-muted-foreground);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.iv-timeline-item__separator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.iv-timeline-item__marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iv-timeline-item__dot {
+  width: var(--iv-timeline-marker-size);
+  height: var(--iv-timeline-marker-size);
+  border-radius: var(--iv-radius-pill);
+  border: 2px solid var(--iv-timeline-marker-border);
+  background-color: var(--iv-timeline-marker-bg);
+}
+
+.iv-timeline-item__connector {
+  flex: 1 1 auto;
+  width: var(--iv-timeline-connector-width);
+  min-height: 1.5rem;
+  background-color: var(--iv-timeline-connector-color);
+}
+
+.iv-timeline-item__content {
+  flex: 1 1 0%;
+  min-width: 0;
+  padding: 0 0 var(--iv-space-5) var(--iv-timeline-gap);
+}

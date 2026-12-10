@@ -1,0 +1,119 @@
+@use './timeline.tokens';
+
+:host {
+  display: block;
+}
+
+.iv-timeline {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iv-timeline--horizontal {
+  flex-direction: row;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.iv-timeline__event {
+  display: flex;
+  position: relative;
+  min-height: 3.5rem;
+}
+
+.iv-timeline--vertical .iv-timeline__event {
+  flex-direction: row;
+}
+
+.iv-timeline--vertical.iv-timeline--align-right .iv-timeline__event {
+  flex-direction: row-reverse;
+}
+
+.iv-timeline--vertical.iv-timeline--align-alternate .iv-timeline__event:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.iv-timeline--horizontal .iv-timeline__event {
+  flex-direction: column;
+  flex: 1 1 0%;
+  min-width: 10rem;
+}
+
+.iv-timeline__opposite {
+  flex: 1 1 0%;
+  padding: 0 var(--iv-timeline-gap) var(--iv-space-5);
+  font-size: var(--iv-font-size-xs);
+  color: var(--iv-color-muted-foreground);
+  text-align: right;
+}
+
+.iv-timeline--align-right .iv-timeline__opposite,
+.iv-timeline--align-alternate .iv-timeline__event:nth-child(even) .iv-timeline__opposite {
+  text-align: left;
+}
+
+.iv-timeline__opposite--empty {
+  flex: 0 0 0%;
+  padding: 0;
+}
+
+.iv-timeline--align-alternate .iv-timeline__opposite--empty {
+  flex: 1 1 0%;
+}
+
+.iv-timeline__separator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.iv-timeline--horizontal .iv-timeline__separator {
+  flex-direction: row;
+  width: 100%;
+}
+
+.iv-timeline__marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iv-timeline__dot {
+  width: var(--iv-timeline-marker-size);
+  height: var(--iv-timeline-marker-size);
+  border-radius: var(--iv-radius-pill);
+  border: 2px solid var(--iv-timeline-marker-border);
+  background-color: var(--iv-timeline-marker-bg);
+}
+
+.iv-timeline__connector {
+  flex: 1 1 auto;
+  width: var(--iv-timeline-connector-width);
+  min-height: 1.5rem;
+  background-color: var(--iv-timeline-connector-color);
+}
+
+.iv-timeline--horizontal .iv-timeline__connector {
+  width: auto;
+  height: var(--iv-timeline-connector-width);
+  min-height: 0;
+  min-width: 1.5rem;
+}
+
+.iv-timeline__content {
+  flex: 1 1 0%;
+  min-width: 0;
+  padding: 0 var(--iv-timeline-gap) var(--iv-space-5);
+}
+
+.iv-timeline--horizontal .iv-timeline__content,
+.iv-timeline--horizontal .iv-timeline__opposite {
+  text-align: left;
+  padding: var(--iv-space-2) var(--iv-timeline-gap) 0 0;
+}

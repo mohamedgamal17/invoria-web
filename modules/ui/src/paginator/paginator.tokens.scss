@@ -1,0 +1,10 @@
+/* Paginator tokens — derived from global @invoria/ui design tokens. */
+
+.iv-paginator-host,
+.iv-paginator__rows-panel {
+  --iv-paginator-gap: var(--iv-space-2);
+  --iv-paginator-summary-color: var(--iv-color-muted-foreground);
+  --iv-paginator-summary-font-size: var(--iv-font-size-xs);
+  --iv-paginator-rows-select-width: auto;
+  --iv-paginator-rows-select-min-width: 4.75rem;
+}

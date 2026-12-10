@@ -1,0 +1,12 @@
+/* Tabs tokens — derived from global @invoria/ui design tokens. */
+
+:host {
+  --iv-tabs-border-color: var(--iv-color-border);
+  --iv-tabs-active-color: var(--iv-color-primary);
+  --iv-tabs-inactive-color: var(--iv-color-muted-foreground);
+  --iv-tabs-hover-color: var(--iv-color-foreground);
+  --iv-tabs-pill-bg: var(--iv-color-surface-subtle);
+  --iv-tabs-pill-active-bg: var(--iv-color-surface);
+  --iv-tabs-radius: var(--iv-radius-md);
+  --iv-tabs-transition: var(--iv-duration-fast) var(--iv-ease-standard);
+}

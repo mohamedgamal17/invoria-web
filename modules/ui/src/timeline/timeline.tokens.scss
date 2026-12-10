@@ -1,0 +1,10 @@
+/* Timeline tokens — derived from global @invoria/ui design tokens. */
+
+:host {
+  --iv-timeline-marker-size: 0.75rem;
+  --iv-timeline-marker-bg: var(--iv-color-surface);
+  --iv-timeline-marker-border: var(--iv-color-primary);
+  --iv-timeline-connector-color: var(--iv-color-border);
+  --iv-timeline-connector-width: 2px;
+  --iv-timeline-gap: var(--iv-space-3);
+}

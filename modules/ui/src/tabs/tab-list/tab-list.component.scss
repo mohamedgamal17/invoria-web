@@ -1,0 +1,35 @@
+@use '../tabs.tokens';
+
+:host {
+  display: block;
+}
+
+.iv-tab-list {
+  display: flex;
+  align-items: center;
+  gap: var(--iv-space-1);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.iv-tab-list--variant-underline {
+  gap: var(--iv-space-4);
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-tabs-border-color);
+}
+
+.iv-tab-list--variant-pills {
+  display: inline-flex;
+  padding: var(--iv-space-1);
+  border-radius: var(--iv-tabs-radius);
+  background-color: var(--iv-tabs-pill-bg);
+}
+
+.iv-tab-list--variant-enclosed {
+  gap: 0;
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-tabs-border-color);
+}
+
+.iv-tab-list--full {
+  display: flex;
+  width: 100%;
+}

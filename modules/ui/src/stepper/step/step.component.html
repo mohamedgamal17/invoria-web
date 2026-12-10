@@ -1,0 +1,39 @@
+<div [attr.id]="domId() || null" [class]="stepClasses()" role="listitem">
+  <button
+    type="button"
+    class="iv-step__trigger"
+    [disabled]="!isSelectable()"
+    [attr.aria-current]="resolvedState() === 'active' ? 'step' : null"
+    [attr.aria-label]="ariaLabel() || null"
+    (click)="onStepClick($event)"
+  >
+    <span class="iv-step__indicator" aria-hidden="true">
+      @if (resolvedState() === 'complete' && !icon()) {
+        <lucide-icon [img]="checkIcon" [size]="15" />
+      } @else if (resolvedState() === 'error' && !icon()) {
+        <lucide-icon [img]="errorIcon" [size]="15" />
+      } @else if (icon(); as stepIcon) {
+        <lucide-icon [img]="stepIcon" [size]="15" />
+      } @else {
+        <span>{{ displayNumber() }}</span>
+      }
+    </span>
+
+    <span class="iv-step__text">
+      <span class="iv-step__label">
+        @if (label()) {
+          {{ label() }}
+        } @else {
+          <ng-content />
+        }
+      </span>
+      @if (description()) {
+        <span class="iv-step__description">{{ description() }}</span>
+      }
+    </span>
+  </button>
+
+  @if (!isLast() && !isVertical()) {
+    <span class="iv-step__connector" aria-hidden="true"></span>
+  }
+</div>

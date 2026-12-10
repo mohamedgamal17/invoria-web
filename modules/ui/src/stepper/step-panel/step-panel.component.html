@@ -1,0 +1,12 @@
+@if (isActive()) {
+  <div [attr.id]="domId() || null" [class]="panelClasses()" [attr.aria-label]="ariaLabel() || null">
+    @if (effectiveContentTemplate(); as stepTemplate) {
+      <ng-container
+        [ngTemplateOutlet]="stepTemplate"
+        [ngTemplateOutletContext]="{ activateStep: activateStepFn }"
+      />
+    } @else {
+      <ng-content />
+    }
+  </div>
+}

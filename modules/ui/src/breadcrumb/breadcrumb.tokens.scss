@@ -1,0 +1,11 @@
+/* Breadcrumb component tokens — derived from global @invoria/ui design tokens. */
+
+:host {
+  --iv-breadcrumb-font-size: var(--iv-font-size-md);
+  --iv-breadcrumb-gap: var(--iv-space-1-5);
+  --iv-breadcrumb-color: var(--iv-color-muted-foreground);
+  --iv-breadcrumb-link-color: var(--iv-color-primary);
+  --iv-breadcrumb-active-color: var(--iv-color-foreground);
+  --iv-breadcrumb-separator-color: var(--iv-color-border);
+  --iv-breadcrumb-radius: var(--iv-radius-sm);
+}

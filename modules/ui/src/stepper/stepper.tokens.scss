@@ -1,0 +1,13 @@
+/* Stepper & StepBar tokens — derived from global @invoria/ui design tokens. */
+
+:host {
+  --iv-step-size: 2rem;
+  --iv-step-bar-size: 2rem;
+  --iv-step-border-width: 2px;
+  --iv-step-connector-color: var(--iv-color-border);
+  --iv-step-active-color: var(--iv-color-primary);
+  --iv-step-complete-color: var(--iv-color-success);
+  --iv-step-error-color: var(--iv-color-danger);
+  --iv-step-muted-color: var(--iv-color-muted-foreground);
+  --iv-step-transition: var(--iv-duration-fast) var(--iv-ease-standard);
+}

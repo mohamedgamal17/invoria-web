@@ -1,0 +1,112 @@
+@use '../tabs.tokens';
+
+:host {
+  display: inline-flex;
+}
+
+:host(.iv-tab-host--full) {
+  flex: 1 1 0%;
+}
+
+.iv-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--iv-space-2);
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--iv-tabs-inactive-color);
+  font-weight: var(--iv-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--iv-tabs-transition),
+    background-color var(--iv-tabs-transition),
+    border-color var(--iv-tabs-transition),
+    box-shadow var(--iv-tabs-transition);
+
+  &:hover:not(:disabled) {
+    color: var(--iv-tabs-hover-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iv-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: var(--iv-opacity-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.iv-tab--size-sm {
+  padding: var(--iv-space-1-5) var(--iv-space-2-5);
+  font-size: var(--iv-font-size-xs);
+}
+
+.iv-tab--size-md {
+  padding: var(--iv-space-2-5) var(--iv-space-3);
+  font-size: var(--iv-font-size-md);
+}
+
+.iv-tab--size-lg {
+  padding: var(--iv-space-3) var(--iv-space-4);
+  font-size: var(--iv-font-size-lg);
+}
+
+.iv-tab--variant-underline {
+  padding-inline: var(--iv-space-1);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+
+  &.iv-tab--active {
+    color: var(--iv-tabs-active-color);
+    border-bottom-color: var(--iv-tabs-active-color);
+  }
+}
+
+.iv-tab--variant-pills {
+  border-radius: calc(var(--iv-tabs-radius) - 2px);
+
+  &.iv-tab--active {
+    background-color: var(--iv-tabs-pill-active-bg);
+    color: var(--iv-color-foreground);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+  }
+}
+
+.iv-tab--variant-enclosed {
+  border: var(--iv-border-width-thin) solid transparent;
+  border-bottom: 0;
+  border-top-left-radius: var(--iv-tabs-radius);
+  border-top-right-radius: var(--iv-tabs-radius);
+  margin-bottom: -1px;
+
+  &.iv-tab--active {
+    background-color: var(--iv-color-surface);
+    border-color: var(--iv-tabs-border-color);
+    color: var(--iv-color-foreground);
+  }
+}
+
+.iv-tab__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 var(--iv-space-1-5);
+  border-radius: var(--iv-radius-pill);
+  background-color: var(--iv-color-surface-subtle);
+  color: var(--iv-color-muted-foreground);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.iv-tab--active .iv-tab__badge {
+  background-color: var(--iv-color-primary-subtle);
+  color: var(--iv-color-primary);
+}

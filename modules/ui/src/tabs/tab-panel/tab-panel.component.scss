@@ -1,0 +1,9 @@
+@use '../tabs.tokens';
+
+:host {
+  display: block;
+}
+
+.iv-tab-panel {
+  padding-top: var(--iv-space-4);
+}

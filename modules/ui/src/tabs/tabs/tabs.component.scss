@@ -1,0 +1,11 @@
+@use '../tabs.tokens';
+
+:host {
+  display: block;
+}
+
+.iv-tabs {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}

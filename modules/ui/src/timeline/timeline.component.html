@@ -1,0 +1,71 @@
+<ol
+  [attr.id]="domId() || null"
+  [class]="timelineClasses()"
+  [attr.aria-label]="ariaLabel() || null"
+>
+  @if (items().length > 0) {
+    @for (item of items(); track $index) {
+      @let isFirst = $index === 0;
+      @let isLast = $index === items().length - 1;
+
+      <li class="iv-timeline__event">
+        <div
+          class="iv-timeline__opposite"
+          [class.iv-timeline__opposite--empty]="!effectiveOppositeTemplate()"
+        >
+          @if (effectiveOppositeTemplate(); as oppositeTpl) {
+            <ng-container
+              [ngTemplateOutlet]="oppositeTpl"
+              [ngTemplateOutletContext]="{
+                $implicit: item,
+                index: $index,
+                isFirst: isFirst,
+                isLast: isLast,
+              }"
+            />
+          }
+        </div>
+
+        <div class="iv-timeline__separator">
+          <div class="iv-timeline__marker">
+            @if (effectiveMarkerTemplate(); as markerTpl) {
+              <ng-container
+                [ngTemplateOutlet]="markerTpl"
+                [ngTemplateOutletContext]="{
+                  $implicit: item,
+                  index: $index,
+                  isFirst: isFirst,
+                  isLast: isLast,
+                }"
+              />
+            } @else {
+              <span class="iv-timeline__dot" aria-hidden="true"></span>
+            }
+          </div>
+
+          @if (!isLast) {
+            <div class="iv-timeline__connector" aria-hidden="true"></div>
+          }
+        </div>
+
+        <div class="iv-timeline__content">
+          @if (effectiveContentTemplate(); as contentTpl) {
+            <ng-container
+              [ngTemplateOutlet]="contentTpl"
+              [ngTemplateOutletContext]="{
+                $implicit: item,
+                index: $index,
+                isFirst: isFirst,
+                isLast: isLast,
+              }"
+            />
+          } @else {
+            <span>{{ item }}</span>
+          }
+        </div>
+      </li>
+    }
+  } @else {
+    <ng-content />
+  }
+</ol>

@@ -1,0 +1,24 @@
+<button
+  type="button"
+  role="tab"
+  [attr.id]="resolvedTabId()"
+  [class]="tabClasses()"
+  [disabled]="isDisabled()"
+  [attr.aria-selected]="isActive()"
+  [attr.aria-controls]="resolvedPanelId()"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.tabindex]="isActive() ? 0 : -1"
+  (click)="onTabClick($event)"
+>
+  @if (icon(); as tabIcon) {
+    <lucide-icon [img]="tabIcon" [size]="iconSize()" aria-hidden="true" />
+  }
+
+  <span class="iv-tab__label">
+    <ng-content />
+  </span>
+
+  @if (badge() !== null && badge() !== undefined && badge() !== '') {
+    <span class="iv-tab__badge">{{ badge() }}</span>
+  }
+</button>

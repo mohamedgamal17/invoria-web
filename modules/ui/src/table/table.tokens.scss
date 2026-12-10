@@ -1,0 +1,14 @@
+/* Table component tokens — derived from global @invoria/ui design tokens. */
+
+:host {
+  --iv-table-bg: var(--iv-color-surface);
+  --iv-table-border: var(--iv-color-border);
+  --iv-table-radius: var(--iv-radius-lg);
+  --iv-table-header-bg: var(--iv-color-surface-subtle);
+  --iv-table-header-color: var(--iv-color-muted-foreground);
+  --iv-table-row-hover-bg: color-mix(in srgb, var(--iv-color-primary) 5%, transparent);
+  --iv-table-row-striped-bg: color-mix(in srgb, var(--iv-color-foreground) 2%, transparent);
+  --iv-table-row-selected-bg: var(--iv-color-primary-subtle);
+  --iv-table-shimmer-bg: color-mix(in srgb, var(--iv-color-border) 55%, transparent);
+  --iv-table-transition: var(--iv-duration-fast) var(--iv-ease-standard);
+}

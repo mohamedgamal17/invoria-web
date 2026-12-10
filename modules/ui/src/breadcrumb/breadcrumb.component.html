@@ -1,0 +1,72 @@
+<nav
+  [attr.id]="domId() || null"
+  [class]="breadcrumbClasses()"
+  [attr.aria-label]="ariaLabel() || 'Breadcrumb'"
+>
+  <ol class="iv-breadcrumb__list">
+    @for (entry of renderedEntries(); track $index) {
+      @let isLast = $index === renderedEntries().length - 1;
+
+      <li class="iv-breadcrumb__entry">
+        @if ($index > 0) {
+          <span class="iv-breadcrumb__separator" aria-hidden="true">
+            @if (effectiveSeparatorTemplate(); as customSeparator) {
+              <ng-container [ngTemplateOutlet]="customSeparator" />
+            } @else if (separator() === 'chevron') {
+              <lucide-icon [img]="chevronIcon" [size]="14" />
+            } @else {
+              <span>/</span>
+            }
+          </span>
+        }
+
+        @if (entry.kind === 'ellipsis') {
+          <button
+            type="button"
+            class="iv-breadcrumb__ellipsis"
+            aria-label="Show full breadcrumb path"
+            (click)="expandAll()"
+          >
+            <lucide-icon [img]="ellipsisIcon" [size]="15" aria-hidden="true" />
+          </button>
+        } @else {
+          @let item = entry.item;
+
+          @if (effectiveItemTemplate(); as customItemTemplate) {
+            <ng-container
+              [ngTemplateOutlet]="customItemTemplate"
+              [ngTemplateOutletContext]="{
+                $implicit: item,
+                index: $index,
+                isLast: isLast,
+              }"
+            />
+          } @else if (item.routerLink && !isLast && !item.disabled) {
+            <a
+              class="iv-breadcrumb__link"
+              [routerLink]="item.routerLink"
+              [queryParams]="item.queryParams"
+              (click)="onItemClick(item, $event)"
+            >
+              @if (item.icon; as itemIcon) {
+                <lucide-icon [img]="itemIcon" [size]="14" aria-hidden="true" />
+              }
+              <span>{{ item.label }}</span>
+            </a>
+          } @else {
+            <span
+              [class.iv-breadcrumb__current]="isLast"
+              [class.iv-breadcrumb__link--disabled]="item.disabled"
+              [attr.aria-current]="isLast ? 'page' : null"
+            >
+              @if (item.icon; as itemIcon) {
+                <lucide-icon [img]="itemIcon" [size]="14" aria-hidden="true" />
+              }
+              <span>{{ item.label }}</span>
+            </span>
+          }
+        }
+      </li>
+    }
+  </ol>
+</nav>

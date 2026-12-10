@@ -1,0 +1,22 @@
+<li [attr.id]="domId() || null" [class]="itemClasses()">
+  <div class="iv-timeline-item__opposite">
+    <ng-content select="[ivTimelineOpposite]" />
+  </div>
+
+  <div class="iv-timeline-item__separator">
+    <div class="iv-timeline-item__marker">
+      <ng-content select="[ivTimelineMarker]" />
+      @if (!hasCustomMarker()) {
+        <span class="iv-timeline-item__dot" aria-hidden="true"></span>
+      }
+    </div>
+
+    @if (!last()) {
+      <div class="iv-timeline-item__connector" aria-hidden="true"></div>
+    }
+  </div>
+
+  <div class="iv-timeline-item__content">
+    <ng-content />
+  </div>
+</li>

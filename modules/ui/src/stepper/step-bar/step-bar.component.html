@@ -1,0 +1,47 @@
+<div [attr.id]="domId() || null" [class]="stepBarClasses()" [attr.aria-label]="ariaLabel() || null">
+  <ol class="iv-step-bar__track">
+    @for (entry of resolvedSteps(); track entry.item.id ?? $index) {
+      @let isLast = $index === resolvedSteps().length - 1;
+
+      <li
+        class="iv-step-bar__item"
+        [class.iv-step-bar__item--last]="isLast"
+        [class.iv-step-bar__item--complete]="entry.state === 'complete'"
+        [class.iv-step-bar__item--active]="entry.state === 'active'"
+        [class.iv-step-bar__item--pending]="entry.state === 'pending'"
+        [class.iv-step-bar__item--error]="entry.state === 'error'"
+        [class.iv-step-bar__item--pulse]="pulse() && entry.state === 'active'"
+      >
+        <button
+          type="button"
+          class="iv-step-bar__node"
+          [class.iv-step-bar__node--clickable]="clickable()"
+          [disabled]="!clickable()"
+          [attr.aria-current]="entry.state === 'active' ? 'step' : null"
+          (click)="onStepClick(entry.item, $index)"
+        >
+          <span class="iv-step-bar__circle" aria-hidden="true">
+            @if (entry.item.icon; as stepIcon) {
+              <lucide-icon [img]="stepIcon" [size]="15" />
+            } @else if (entry.state === 'complete') {
+              <lucide-icon [img]="checkIcon" [size]="15" />
+            } @else if (entry.state === 'error') {
+              <lucide-icon [img]="errorIcon" [size]="15" />
+            } @else {
+              <lucide-icon [img]="pendingIcon" [size]="14" />
+            }
+          </span>
+          <span class="iv-step-bar__label">{{ entry.item.label }}</span>
+        </button>
+
+        @if (!isLast) {
+          <span class="iv-step-bar__connector" aria-hidden="true"></span>
+        }
+      </li>
+    }
+  </ol>
+
+  @if (caption()) {
+    <p class="iv-step-bar__caption">{{ caption() }}</p>
+  }
+</div>

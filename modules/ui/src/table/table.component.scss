@@ -1,0 +1,186 @@
+@use './table.tokens';
+
+:host {
+  display: block;
+}
+
+.iv-table-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--iv-table-bg);
+  border-radius: var(--iv-table-radius);
+}
+
+.iv-table-shell--bordered {
+  border: var(--iv-border-width-thin) solid var(--iv-table-border);
+}
+
+.iv-table-shell__caption {
+  padding: var(--iv-space-3) var(--iv-space-4);
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-table-border);
+}
+
+.iv-table-shell__scroll {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.iv-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--iv-font-size-md);
+  color: var(--iv-color-foreground);
+}
+
+.iv-table--sticky-header thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.iv-table thead th {
+  background-color: var(--iv-table-header-bg);
+  color: var(--iv-table-header-color);
+  font-size: var(--iv-font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-table-border);
+  white-space: nowrap;
+}
+
+.iv-table tbody td,
+.iv-table tfoot td {
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-table-border);
+}
+
+.iv-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.iv-table tfoot td {
+  border-top: var(--iv-border-width-thin) solid var(--iv-table-border);
+  border-bottom: 0;
+  background-color: var(--iv-table-header-bg);
+  font-weight: 600;
+}
+
+.iv-table--density-compact th,
+.iv-table--density-compact td {
+  padding: var(--iv-space-2) var(--iv-space-3);
+}
+
+.iv-table--density-default th,
+.iv-table--density-default td {
+  padding: var(--iv-space-3) var(--iv-space-4);
+}
+
+.iv-table--density-comfortable th,
+.iv-table--density-comfortable td {
+  padding: var(--iv-space-4) var(--iv-space-5);
+}
+
+.iv-table--striped tbody tr:nth-child(even) {
+  background-color: var(--iv-table-row-striped-bg);
+}
+
+.iv-table--hoverable tbody tr:hover {
+  background-color: var(--iv-table-row-hover-bg);
+}
+
+.iv-table__row--clickable {
+  cursor: pointer;
+}
+
+.iv-table__row--selected {
+  background-color: var(--iv-table-row-selected-bg);
+}
+
+.iv-table__cell--left {
+  text-align: left;
+}
+
+.iv-table__cell--center {
+  text-align: center;
+}
+
+.iv-table__cell--right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.iv-table__selection-col {
+  width: 2.75rem;
+  text-align: center;
+}
+
+.iv-table__sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iv-space-1-5);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--iv-color-focus-ring);
+    outline-offset: 2px;
+    border-radius: var(--iv-radius-sm);
+  }
+}
+
+.iv-table__sort-icon {
+  opacity: 0.55;
+  transition: opacity var(--iv-table-transition);
+}
+
+.iv-table__sort-icon--active {
+  opacity: 1;
+  color: var(--iv-color-primary);
+}
+
+.iv-table__checkbox {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--iv-color-primary);
+  cursor: pointer;
+}
+
+.iv-table__shimmer {
+  display: block;
+  height: 0.875rem;
+  width: 75%;
+  border-radius: var(--iv-radius-sm);
+  background-color: var(--iv-table-shimmer-bg);
+  animation: iv-table-pulse 1.4s ease-in-out infinite;
+}
+
+.iv-table__empty {
+  padding: var(--iv-space-6) var(--iv-space-4);
+  text-align: center;
+  color: var(--iv-color-muted-foreground);
+  font-size: var(--iv-font-size-md);
+}
+
+.iv-table-shell__paginator {
+  padding: var(--iv-space-3) var(--iv-space-4);
+  border-top: var(--iv-border-width-thin) solid var(--iv-table-border);
+}
+
+@keyframes iv-table-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
