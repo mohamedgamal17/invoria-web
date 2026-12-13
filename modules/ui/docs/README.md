@@ -19,7 +19,7 @@ Navigation entry point for humans and AI tools using or maintaining `@invoria/ui
 
 | Folder Index                                 | Layer                                     | Contents                                                                                                                     |
 | -------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| [primitives/README.md](primitives/README.md) | Design-system primitives (`<iv-*>`)       | 25 token-driven UI primitives (actions, surfaces, feedback, forms, lists, trees, menus, navigation, sidebar, overlays)       |
+| [primitives/README.md](primitives/README.md) | Design-system primitives (`<iv-*>`)       | 27 token-driven UI primitives (actions, surfaces, feedback, forms, lists, trees, menus, navigation, sidebar, overlays)       |
 | [components/README.md](components/README.md) | Atomic molecules & organisms (`<iv-*>`)   | 9 generic layout-agnostic components (search, autocomplete, breadcrumb, tabs, stepper, step-bar, timeline, paginator, table) |
 | [composite/README.md](composite/README.md)   | Legacy composites (`<app-*>`, deprecated) | Deprecated Invoria Web screen widgets (kept isolated until removed)                                                          |
 
@@ -40,6 +40,8 @@ Navigation entry point for humans and AI tools using or maintaining `@invoria/ui
 | `<iv-toast>`           | `IvToastComponent`, `IvToastService`                                     | Feedback & Status  | [primitives/toast.md](primitives/toast.md)                     |
 | `<iv-label>`           | `IvLabelComponent`                                                       | Forms & Inputs     | [primitives/label.md](primitives/label.md)                     |
 | `<iv-float-label>`     | `IvFloatLabelComponent`                                                  | Forms & Inputs     | [primitives/float-label.md](primitives/float-label.md)         |
+| `<iv-checkbox>`        | `IvCheckboxComponent`                                                    | Forms & Inputs     | [primitives/checkbox.md](primitives/checkbox.md)               |
+| `<iv-radio-group>`     | `IvRadioGroupComponent`, `IvRadioOptionComponent`                        | Forms & Inputs     | [primitives/radio-group.md](primitives/radio-group.md)         |
 | `<iv-text-input>`      | `IvTextInputComponent`                                                   | Forms & Inputs     | [primitives/text-input.md](primitives/text-input.md)           |
 | `<iv-number-input>`    | `IvNumberInputComponent`                                                 | Forms & Inputs     | [primitives/number-input.md](primitives/number-input.md)       |
 | `<iv-select>`          | `IvSelectComponent`                                                      | Forms & Inputs     | [primitives/select.md](primitives/select.md)                   |

@@ -11,7 +11,8 @@ IvBaseComponent
 │   IvTabListComponent, IvTabsComponent, IvTableComponent, IvTagComponent,
 │   IvTimelineComponent, IvTimelineItemComponent, IvToastComponent, IvTreeComponent
 └── IvBaseInteractiveComponent
-    ├── IvButtonComponent, IvListItemComponent, IvNavigationItemComponent,
+    ├── IvButtonComponent, IvCheckboxComponent, IvListItemComponent,
+    │   IvNavigationItemComponent, IvRadioGroupComponent, IvRadioOptionComponent,
     │   IvStepComponent, IvTabComponent, IvTreeItemComponent
     ├── IvBaseFormControl<TValue>
     │   ├── IvAutocompleteComponent

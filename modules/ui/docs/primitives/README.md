@@ -34,6 +34,8 @@ Low-level, token-driven UI building blocks exported from `@invoria/ui`. All prim
 | ------------------------ | ------------------- | ------------- | ------------------------------------------------------------------------------------ | ---------------------------------- |
 | `IvLabelComponent`       | `<iv-label>`        | `@invoria/ui` | Form field label with `htmlFor`, required marker, disabled state, and icon           | [label.md](label.md)               |
 | `IvFloatLabelComponent`  | `<iv-float-label>`  | `@invoria/ui` | Floating label wrapper (`in`, `on`, `over`) for inputs and selects                   | [float-label.md](float-label.md)   |
+| `IvCheckboxComponent`    | `<iv-checkbox>`     | `@invoria/ui` | Checkbox with `checked`, `indeterminate`, `description`, `labelPosition`, and CVA    | [checkbox.md](checkbox.md)         |
+| `IvRadioGroupComponent`  | `<iv-radio-group>`  | `@invoria/ui` | Radio group coordinating `<iv-radio-option>` items with orientation, size, and CVA   | [radio-group.md](radio-group.md)   |
 | `IvTextInputComponent`   | `<iv-text-input>`   | `@invoria/ui` | Text/email/phone/url input with CVA, masks, prefix/suffix, clearable, and validation | [text-input.md](text-input.md)     |
 | `IvNumberInputComponent` | `<iv-number-input>` | `@invoria/ui` | Decimal/integer numeric input with CVA, min/max/step, and arrow-key stepping         | [number-input.md](number-input.md) |
 | `IvSelectComponent`      | `<iv-select>`       | `@invoria/ui` | Single/multi select dropdown with CVA, chips, overflow summary, and custom templates | [select.md](select.md)             |
