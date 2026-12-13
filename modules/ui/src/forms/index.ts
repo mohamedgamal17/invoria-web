@@ -6,6 +6,7 @@ export {
   type IvAutocompleteSelectedItemTemplateContext,
   type IvAutocompleteSelectionChangeEvent,
 } from './autocomplete';
+export { IvCheckboxComponent, type IvCheckboxLabelPosition } from './checkbox';
 export { IvFloatLabelComponent, type IvFloatLabelVariant } from './float-label';
 export {
   IV_INPUT_ICON_SIZES,
@@ -18,6 +19,14 @@ export {
   type IvTextInputType,
 } from './inputs';
 export { IvLabelComponent } from './label';
+export {
+  IV_RADIO_GROUP_CONTEXT,
+  IvRadioGroupComponent,
+  IvRadioOptionComponent,
+  type IvRadioGroupContext,
+  type IvRadioLabelPosition,
+  type IvRadioOrientation,
+} from './radio-group';
 export {
   IvSelectComponent,
   type IvSelectChangeEvent,
