@@ -1,0 +1,24 @@
+<div
+  role="radiogroup"
+  [id]="domId()"
+  [class]="groupClasses()"
+  [attr.aria-label]="ariaLabel() || label() || null"
+  [attr.aria-orientation]="orientation()"
+  [attr.aria-required]="required() ? 'true' : null"
+  [attr.aria-disabled]="isDisabled() ? 'true' : null"
+  [attr.aria-invalid]="valid() === false ? 'true' : null"
+  (focusin)="handleFocusin($event)"
+  (focusout)="handleFocusout($event)"
+>
+  @if (label()) {
+    <span class="iv-radio-group__label">
+      {{ label() }}
+      @if (required()) {
+        <span class="iv-radio-group__required" aria-hidden="true">*</span>
+      }
+    </span>
+  }
+  <div class="iv-radio-group__options">
+    <ng-content />
+  </div>
+</div>

@@ -1,0 +1,41 @@
+/* Checkbox component custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to :host so every iv-checkbox instance inherits and can override them. */
+
+:host {
+  --iv-checkbox-size-xs: 0.875rem;
+  --iv-checkbox-size-sm: 1rem;
+  --iv-checkbox-size-md: 1.125rem;
+  --iv-checkbox-size-lg: 1.25rem;
+  --iv-checkbox-size-xl: 1.375rem;
+
+  --iv-checkbox-radius: var(--iv-radius-sm);
+  --iv-checkbox-border-width: var(--iv-border-width-thin);
+  --iv-checkbox-border-color: var(--iv-color-border);
+  --iv-checkbox-border-hover-color: var(--iv-color-primary);
+  --iv-checkbox-bg: var(--iv-color-surface);
+  --iv-checkbox-checked-bg: var(--iv-color-primary);
+  --iv-checkbox-checked-border: var(--iv-color-primary);
+  --iv-checkbox-checked-fg: var(--iv-color-primary-foreground);
+  --iv-checkbox-invalid-border: var(--iv-color-danger);
+  --iv-checkbox-focus-ring: var(--iv-color-focus-ring);
+  --iv-checkbox-focus-ring-width: var(--iv-focus-ring-width);
+
+  --iv-checkbox-gap-xs: var(--iv-space-1-5);
+  --iv-checkbox-gap-sm: var(--iv-space-2);
+  --iv-checkbox-gap-md: var(--iv-space-2);
+  --iv-checkbox-gap-lg: var(--iv-space-2-5);
+  --iv-checkbox-gap-xl: var(--iv-space-3);
+
+  --iv-checkbox-label-font-xs: var(--iv-font-size-xs);
+  --iv-checkbox-label-font-sm: var(--iv-font-size-sm);
+  --iv-checkbox-label-font-md: var(--iv-font-size-md);
+  --iv-checkbox-label-font-lg: var(--iv-font-size-lg);
+  --iv-checkbox-label-font-xl: var(--iv-font-size-xl);
+
+  --iv-checkbox-label-color: var(--iv-color-foreground);
+  --iv-checkbox-description-color: var(--iv-color-muted-foreground);
+  --iv-checkbox-required-color: var(--iv-color-danger);
+  --iv-checkbox-disabled-opacity: var(--iv-opacity-disabled);
+  --iv-checkbox-transition-duration: var(--iv-duration-fast);
+  --iv-checkbox-transition-ease: var(--iv-ease-standard);
+}

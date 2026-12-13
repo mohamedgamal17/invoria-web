@@ -1,0 +1,48 @@
+<label
+  [class]="wrapperClasses()"
+  [attr.for]="inputId()"
+  (mouseenter)="handleMouseenter($event)"
+  (mouseleave)="handleMouseleave($event)"
+  (focusin)="handleFocusin($event)"
+  (focusout)="handleFocusout($event)"
+>
+  <span class="iv-radio-option__control">
+    <input
+      type="radio"
+      class="iv-radio-option__native"
+      [id]="inputId()"
+      [name]="groupName()"
+      [checked]="isChecked()"
+      [disabled]="effectiveDisabled()"
+      [required]="effectiveRequired()"
+      [attr.aria-label]="ariaLabel() || null"
+      [attr.aria-describedby]="descriptionId()"
+      (change)="onNativeChange()"
+      (click)="handleClick($event)"
+      (focus)="handleFocus($event)"
+      (blur)="handleBlur($event)"
+      (keydown)="handleKeydown($event)"
+      (keyup)="handleKeyup($event)"
+    />
+    <span class="iv-radio-option__circle" aria-hidden="true">
+      <span class="iv-radio-option__dot"></span>
+    </span>
+  </span>
+
+  @if (label() || description()) {
+    <span class="iv-radio-option__content">
+      @if (label()) {
+        <span class="iv-radio-option__label">{{ label() }}</span>
+      }
+      @if (description()) {
+        <span class="iv-radio-option__description" [id]="descriptionId()">
+          {{ description() }}
+        </span>
+      }
+    </span>
+  } @else {
+    <span class="iv-radio-option__content">
+      <ng-content />
+    </span>
+  }
+</label>

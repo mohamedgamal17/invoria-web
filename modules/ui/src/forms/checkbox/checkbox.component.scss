@@ -1,0 +1,199 @@
+:host {
+  display: inline-block;
+}
+
+.iv-checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  cursor: pointer;
+  user-select: none;
+  color: var(--iv-checkbox-label-color);
+  transition: opacity var(--iv-checkbox-transition-duration) var(--iv-checkbox-transition-ease);
+
+  &--label-start {
+    flex-direction: row-reverse;
+  }
+
+  &--label-end {
+    flex-direction: row;
+  }
+
+  &--xs {
+    gap: var(--iv-checkbox-gap-xs);
+
+    .iv-checkbox__control {
+      width: var(--iv-checkbox-size-xs);
+      height: var(--iv-checkbox-size-xs);
+      margin-top: 0.125rem;
+    }
+
+    .iv-checkbox__label {
+      font-size: var(--iv-checkbox-label-font-xs);
+    }
+
+    .iv-checkbox__description {
+      font-size: var(--iv-font-size-xs);
+    }
+  }
+
+  &--sm {
+    gap: var(--iv-checkbox-gap-sm);
+
+    .iv-checkbox__control {
+      width: var(--iv-checkbox-size-sm);
+      height: var(--iv-checkbox-size-sm);
+      margin-top: 0.125rem;
+    }
+
+    .iv-checkbox__label {
+      font-size: var(--iv-checkbox-label-font-sm);
+    }
+
+    .iv-checkbox__description {
+      font-size: var(--iv-font-size-xs);
+    }
+  }
+
+  &--md {
+    gap: var(--iv-checkbox-gap-md);
+
+    .iv-checkbox__control {
+      width: var(--iv-checkbox-size-md);
+      height: var(--iv-checkbox-size-md);
+      margin-top: 0.125rem;
+    }
+
+    .iv-checkbox__label {
+      font-size: var(--iv-checkbox-label-font-md);
+    }
+
+    .iv-checkbox__description {
+      font-size: var(--iv-font-size-xs);
+    }
+  }
+
+  &--lg {
+    gap: var(--iv-checkbox-gap-lg);
+
+    .iv-checkbox__control {
+      width: var(--iv-checkbox-size-lg);
+      height: var(--iv-checkbox-size-lg);
+      margin-top: 0.125rem;
+    }
+
+    .iv-checkbox__label {
+      font-size: var(--iv-checkbox-label-font-lg);
+    }
+
+    .iv-checkbox__description {
+      font-size: var(--iv-font-size-sm);
+    }
+  }
+
+  &--xl {
+    gap: var(--iv-checkbox-gap-xl);
+
+    .iv-checkbox__control {
+      width: var(--iv-checkbox-size-xl);
+      height: var(--iv-checkbox-size-xl);
+      margin-top: 0.125rem;
+    }
+
+    .iv-checkbox__label {
+      font-size: var(--iv-checkbox-label-font-xl);
+    }
+
+    .iv-checkbox__description {
+      font-size: var(--iv-font-size-sm);
+    }
+  }
+
+  &__control {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__native {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+    z-index: 1;
+  }
+
+  &__box {
+    width: 100%;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--iv-checkbox-radius);
+    border: var(--iv-checkbox-border-width) solid var(--iv-checkbox-border-color);
+    background-color: var(--iv-checkbox-bg);
+    color: var(--iv-checkbox-checked-fg);
+    transition:
+      background-color var(--iv-checkbox-transition-duration) var(--iv-checkbox-transition-ease),
+      border-color var(--iv-checkbox-transition-duration) var(--iv-checkbox-transition-ease),
+      box-shadow var(--iv-checkbox-transition-duration) var(--iv-checkbox-transition-ease);
+  }
+
+  &:hover:not(&--disabled) .iv-checkbox__box {
+    border-color: var(--iv-checkbox-border-hover-color);
+  }
+
+  &__native:focus-visible + .iv-checkbox__box {
+    outline: none;
+    border-color: var(--iv-checkbox-checked-border);
+    box-shadow: 0 0 0 var(--iv-checkbox-focus-ring-width) var(--iv-checkbox-focus-ring);
+  }
+
+  &--checked .iv-checkbox__box,
+  &--indeterminate .iv-checkbox__box {
+    background-color: var(--iv-checkbox-checked-bg);
+    border-color: var(--iv-checkbox-checked-border);
+  }
+
+  &--invalid .iv-checkbox__box {
+    border-color: var(--iv-checkbox-invalid-border);
+  }
+
+  &--disabled {
+    opacity: var(--iv-checkbox-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  &__content {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: var(--iv-font-weight-medium);
+    line-height: 1.35;
+  }
+
+  &__required {
+    color: var(--iv-checkbox-required-color);
+    line-height: 1;
+  }
+
+  &__description {
+    color: var(--iv-checkbox-description-color);
+    line-height: 1.4;
+  }
+}
