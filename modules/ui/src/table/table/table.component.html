@@ -1,0 +1,19 @@
+<div
+  [attr.id]="domId() || null"
+  class="iv-table-shell"
+  [class.iv-table-shell--bordered]="bordered()"
+  [attr.aria-busy]="loading() ? 'true' : null"
+>
+  <ng-content select="iv-table-caption" />
+
+  <div class="iv-table-shell__scroll">
+    <div role="table" [class]="tableClasses()" [attr.aria-label]="ariaLabel() || null">
+      <ng-content select="iv-table-header" />
+      <ng-content select="iv-table-body" />
+      <ng-content />
+    </div>
+  </div>
+
+  <ng-content select="iv-table-empty" />
+  <ng-content select="iv-table-footer" />
+</div>

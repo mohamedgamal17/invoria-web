@@ -13,13 +13,20 @@
       >
         <iv-alert
           [severity]="item.severity"
-          [title]="item.summary"
-          [message]="item.detail"
-          [icon]="item.icon"
           [closable]="item.closable"
           variant="outlined"
           (closed)="onDismiss(item.id)"
-        />
+        >
+          @if (item.icon; as toastIcon) {
+            <iv-alert-icon><lucide-icon [img]="toastIcon" [size]="18" /></iv-alert-icon>
+          }
+          @if (item.summary) {
+            <iv-alert-title>{{ item.summary }}</iv-alert-title>
+          }
+          @if (item.detail) {
+            <iv-alert-description>{{ item.detail }}</iv-alert-description>
+          }
+        </iv-alert>
       </div>
     }
   </div>

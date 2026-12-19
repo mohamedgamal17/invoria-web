@@ -1,0 +1,3 @@
+@use '../../common/styles/surface-sections' as surface;
+:host { @include surface.iv-surface-header; }
+.iv-chart-header__main { @include surface.iv-surface-header-text; }

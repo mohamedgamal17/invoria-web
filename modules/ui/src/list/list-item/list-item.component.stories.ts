@@ -1,16 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/angular';
-import { Bell, Home, Settings } from 'lucide-angular';
-import { IvListItemComponent } from './index';
+import { Bell, Home, LucideAngularModule, Settings } from 'lucide-angular';
+import {
+  IvListItemBadgeComponent,
+  IvListItemComponent,
+  IvListItemIconComponent,
+  IvListItemLabelComponent,
+} from '../index';
 
 const meta: Meta<IvListItemComponent> = {
   title: 'UI/IvListItem',
   component: IvListItemComponent,
   tags: ['autodocs'],
   argTypes: {
-    label: { control: 'text' },
     active: { control: 'boolean' },
     disabled: { control: 'boolean' },
-    badge: { control: 'text' },
     variant: {
       control: { type: 'select' },
       options: ['default', 'pill', 'underline'],
@@ -20,10 +23,8 @@ const meta: Meta<IvListItemComponent> = {
     click: { action: 'clicked' },
   },
   args: {
-    label: 'Dashboard',
     active: false,
     disabled: false,
-    badge: null,
     variant: 'default',
   },
 };
@@ -31,42 +32,92 @@ const meta: Meta<IvListItemComponent> = {
 export default meta;
 type Story = StoryObj<IvListItemComponent>;
 
-export const Default: Story = {};
+const slotImports = [
+  LucideAngularModule,
+  IvListItemComponent,
+  IvListItemIconComponent,
+  IvListItemLabelComponent,
+  IvListItemBadgeComponent,
+];
+
+export const Default: Story = {
+  render: (args) => ({
+    props: args,
+    moduleMetadata: { imports: slotImports },
+    template: `
+      <iv-list-item [active]="active" [disabled]="disabled" [variant]="variant">
+        <iv-list-item-label>Dashboard</iv-list-item-label>
+      </iv-list-item>
+    `,
+  }),
+};
 
 export const ActiveWithIconAndBadge: Story = {
   args: {
-    label: 'Notifications',
-    icon: Bell,
     active: true,
-    badge: 12,
     variant: 'default',
   },
+  render: (args) => ({
+    props: { ...args, bellIcon: Bell },
+    moduleMetadata: { imports: slotImports },
+    template: `
+      <iv-list-item [active]="active" [disabled]="disabled" [variant]="variant">
+        <iv-list-item-icon><lucide-icon [img]="bellIcon" [size]="16" /></iv-list-item-icon>
+        <iv-list-item-label>Notifications</iv-list-item-label>
+        <iv-list-item-badge>12</iv-list-item-badge>
+      </iv-list-item>
+    `,
+  }),
 };
 
 export const PillActive: Story = {
   args: {
-    label: 'Overview',
-    icon: Home,
     active: true,
-    badge: 'New',
     variant: 'pill',
   },
+  render: (args) => ({
+    props: { ...args, homeIcon: Home },
+    moduleMetadata: { imports: slotImports },
+    template: `
+      <iv-list-item [active]="active" [disabled]="disabled" [variant]="variant">
+        <iv-list-item-icon><lucide-icon [img]="homeIcon" [size]="16" /></iv-list-item-icon>
+        <iv-list-item-label>Overview</iv-list-item-label>
+        <iv-list-item-badge>New</iv-list-item-badge>
+      </iv-list-item>
+    `,
+  }),
 };
 
 export const UnderlineActive: Story = {
   args: {
-    label: 'Settings',
-    icon: Settings,
     active: true,
     variant: 'underline',
   },
+  render: (args) => ({
+    props: { ...args, settingsIcon: Settings },
+    moduleMetadata: { imports: slotImports },
+    template: `
+      <iv-list-item [active]="active" [disabled]="disabled" [variant]="variant">
+        <iv-list-item-icon><lucide-icon [img]="settingsIcon" [size]="16" /></iv-list-item-icon>
+        <iv-list-item-label>Settings</iv-list-item-label>
+      </iv-list-item>
+    `,
+  }),
 };
 
 export const Disabled: Story = {
   args: {
-    label: 'Disabled Item',
-    icon: Settings,
     disabled: true,
-    badge: 0,
   },
+  render: (args) => ({
+    props: { ...args, settingsIcon: Settings },
+    moduleMetadata: { imports: slotImports },
+    template: `
+      <iv-list-item [active]="active" [disabled]="disabled" [variant]="variant">
+        <iv-list-item-icon><lucide-icon [img]="settingsIcon" [size]="16" /></iv-list-item-icon>
+        <iv-list-item-label>Disabled Item</iv-list-item-label>
+        <iv-list-item-badge>0</iv-list-item-badge>
+      </iv-list-item>
+    `,
+  }),
 };

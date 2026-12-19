@@ -1,0 +1,17 @@
+<div
+  role="radiogroup"
+  [id]="domId()"
+  [class]="groupClasses()"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-orientation]="orientation()"
+  [attr.aria-required]="required() ? 'true' : null"
+  [attr.aria-disabled]="isDisabled() ? 'true' : null"
+  [attr.aria-invalid]="valid() === false ? 'true' : null"
+  (focusin)="handleFocusin($event)"
+  (focusout)="handleFocusout($event)"
+>
+  <ng-content select="iv-radio-group-label" />
+  <div class="iv-radio-group__options">
+    <ng-content />
+  </div>
+</div>

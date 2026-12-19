@@ -1,0 +1,49 @@
+@use './skeleton.tokens' as *;
+
+:host {
+  display: block;
+}
+
+.iv-skeleton-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iv-skeleton-gap);
+}
+
+.iv-skeleton {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  background-color: var(--iv-skeleton-bg);
+  border-radius: var(--iv-skeleton-radius);
+
+  &--circle {
+    border-radius: var(--iv-skeleton-radius-circle);
+    flex-shrink: 0;
+  }
+
+  &--text {
+    height: 0.875rem;
+  }
+
+  &--animated::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent 0%, var(--iv-skeleton-shimmer) 50%, transparent 100%);
+    animation: iv-skeleton-wave 1.5s infinite ease-in-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iv-skeleton--animated::after {
+    animation: none;
+  }
+}
+
+@keyframes iv-skeleton-wave {
+  100% {
+    transform: translateX(100%);
+  }
+}

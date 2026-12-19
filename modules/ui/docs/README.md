@@ -19,7 +19,7 @@ Navigation entry point for humans and AI tools using or maintaining `@invoria/ui
 
 | Folder Index                                 | Layer                                     | Contents                                                                                                                     |
 | -------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| [primitives/README.md](primitives/README.md) | Design-system primitives (`<iv-*>`)       | 27 token-driven UI primitives (actions, surfaces, feedback, forms, lists, trees, menus, navigation, sidebar, overlays)       |
+| [primitives/README.md](primitives/README.md) | Design-system primitives (`<iv-*>`)       | 26 token-driven UI primitives (actions, surfaces, feedback, forms, lists, trees, menus, navigation, sidebar, overlays)       |
 | [components/README.md](components/README.md) | Atomic molecules & organisms (`<iv-*>`)   | 9 generic layout-agnostic components (search, autocomplete, breadcrumb, tabs, stepper, step-bar, timeline, paginator, table) |
 | [composite/README.md](composite/README.md)   | Legacy composites (`<app-*>`, deprecated) | Deprecated Invoria Web screen widgets (kept isolated until removed)                                                          |
 
@@ -55,22 +55,30 @@ Navigation entry point for humans and AI tools using or maintaining `@invoria/ui
 | `<iv-sidebar>`         | `IvSidebarComponent`                                                     | Navigation & Menus | [primitives/sidebar.md](primitives/sidebar.md)                 |
 | `<iv-sidebar-section>` | `IvSidebarSectionComponent`                                              | Navigation & Menus | [primitives/sidebar-section.md](primitives/sidebar-section.md) |
 | `<iv-overlay>`         | `IvOverlayComponent`, `IvOverlayStackService`, `computeAnchoredPosition` | Overlays & Dialogs | [primitives/overlay.md](primitives/overlay.md)                 |
-| `<iv-overlay-panel>`   | `IvOverlayPanelComponent`                                                | Overlays & Dialogs | [primitives/overlay-panel.md](primitives/overlay-panel.md)     |
 | `<iv-dialog>`          | `IvDialogComponent`                                                      | Overlays & Dialogs | [primitives/dialog.md](primitives/dialog.md)                   |
 | `[ivTooltip]`          | `IvTooltipDirective`, `IvTooltipComponent`                               | Overlays & Dialogs | [primitives/tooltip.md](primitives/tooltip.md)                 |
 
 ### `<iv-*>` Molecules & Organisms
 
-| Selector            | Exported Class                                                                   | Category           | Doc                                                      |
-| ------------------- | -------------------------------------------------------------------------------- | ------------------ | -------------------------------------------------------- |
-| `<iv-autocomplete>` | `IvAutocompleteComponent`                                                        | Forms & Search     | [components/autocomplete.md](components/autocomplete.md) |
-| `<iv-breadcrumb>`   | `IvBreadcrumbComponent`                                                          | Navigation & Flows | [components/breadcrumb.md](components/breadcrumb.md)     |
-| `<iv-tabs>`         | `IvTabsComponent`, `IvTabListComponent`, `IvTabComponent`, `IvTabPanelComponent` | Navigation & Flows | [components/tabs.md](components/tabs.md)                 |
-| `<iv-stepper>`      | `IvStepperComponent`, `IvStepComponent`, `IvStepPanelComponent`                  | Navigation & Flows | [components/stepper.md](components/stepper.md)           |
-| `<iv-step-bar>`     | `IvStepBarComponent`                                                             | Navigation & Flows | [components/step-bar.md](components/step-bar.md)         |
-| `<iv-timeline>`     | `IvTimelineComponent`, `IvTimelineItemComponent`                                 | Navigation & Flows | [components/timeline.md](components/timeline.md)         |
-| `<iv-paginator>`    | `IvPaginatorComponent`                                                           | Data & Pagination  | [components/paginator.md](components/paginator.md)       |
-| `<iv-table>`        | `IvTableComponent`                                                               | Data & Pagination  | [components/table.md](components/table.md)               |
+| Selector            | Exported Class / Bundle                                                                                      | Category           | Doc                                                      |
+| ------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------ | -------------------------------------------------------- |
+| `<iv-item>`         | `IV_ITEM_COMPONENTS` (`iv-item-media`, `content`, `title`, `description`, `trailing`)                        | Shared Composition | [shared-api.md](shared-api.md)                           |
+| `<iv-skeleton>`     | `IV_SKELETON_COMPONENTS` (`IvSkeletonComponent`)                                                             | Shared Composition | [shared-api.md](shared-api.md)                           |
+| `<iv-listbox>`      | `IV_LISTBOX_COMPONENTS` (`iv-option`, `iv-option-group`, `iv-option-group-label`)                            | Forms & Search     | [shared-api.md](shared-api.md)                           |
+| `<iv-autocomplete>` | `IV_AUTOCOMPLETE_COMPONENTS` (`IvAutocompleteComponent`)                                                     | Forms & Search     | [components/autocomplete.md](components/autocomplete.md) |
+| `<iv-breadcrumb>`   | `IV_BREADCRUMB_COMPONENTS` (`iv-breadcrumb-item`, `iv-breadcrumb-separator`)                                 | Navigation & Flows | [components/breadcrumb.md](components/breadcrumb.md)     |
+| `<iv-menu>`         | `IV_MENU_COMPONENTS` (`iv-menu-item`, `iv-menu-group`, `iv-menu-label`, `iv-menu-separator`)                 | Navigation & Menus | [primitives/menu.md](primitives/menu.md)                 |
+| `<iv-tabs>`         | `IV_TABS_COMPONENTS` (`iv-tab-list`, `iv-tab`, `iv-tab-panel`)                                               | Navigation & Flows | [components/tabs.md](components/tabs.md)                 |
+| `<iv-stepper>`      | `IV_STEPPER_COMPONENTS` (`iv-step`, `iv-step-panel`, `iv-step-bar`)                                          | Navigation & Flows | [components/stepper.md](components/stepper.md)           |
+| `<iv-timeline>`     | `IV_TIMELINE_COMPONENTS` (`iv-timeline-item`)                                                                | Navigation & Flows | [components/timeline.md](components/timeline.md)         |
+| `<iv-paginator>`    | `IvPaginatorComponent`                                                                                       | Data & Pagination  | [components/paginator.md](components/paginator.md)       |
+| `<iv-table>`        | `IV_TABLE_COMPONENTS` (`caption`, `header`, `body`, `row`, `head`, `cell`, `empty`, `footer`)                | Data & Pagination  | [components/table.md](components/table.md)               |
+| `<iv-empty-state>`  | `IV_EMPTY_STATE_COMPONENTS` (`media`, `title`, `description`, `actions`)                                     | Composites         | [shared-api.md](shared-api.md)                           |
+| `<iv-page-header>`  | `IV_PAGE_HEADER_COMPONENTS` (`breadcrumb`, `eyebrow`, `title`, `description`, `actions`)                     | Composites         | [shared-api.md](shared-api.md)                           |
+| `<iv-stat-card>`    | `IV_STAT_CARD_COMPONENTS` (`label`, `value`, `trend`, `media`, `footer`)                                     | Composites         | [shared-api.md](shared-api.md)                           |
+| `<iv-chart-card>`   | `IV_CHART_CARD_COMPONENTS` (`header`, `title`, `description`, `actions`, `empty`)                            | Composites         | [shared-api.md](shared-api.md)                           |
+| `<iv-filter-panel>` | `IV_FILTER_PANEL_COMPONENTS` (`header`, `fields`, `actions`)                                                 | Composites         | [shared-api.md](shared-api.md)                           |
+| `<iv-toolbar>`      | `IV_TOOLBAR_COMPONENTS` (`start`, `center`, `end`)                                                           | Composites         | [shared-api.md](shared-api.md)                           |
 
 ### `<app-*>` Feature Composite Components
 

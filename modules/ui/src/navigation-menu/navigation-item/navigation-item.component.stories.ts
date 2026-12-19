@@ -1,7 +1,12 @@
 import { provideRouter } from '@angular/router';
 import { applicationConfig, type Meta, type StoryObj } from '@storybook/angular';
-import { Bell, ExternalLink, Folder, Home, Package, Settings } from 'lucide-angular';
-import { IvNavigationItemComponent } from './index';
+import { Bell, ExternalLink, Folder, Home, LucideAngularModule, Package, Settings } from 'lucide-angular';
+import {
+  IvNavigationItemBadgeComponent,
+  IvNavigationItemComponent,
+  IvNavigationItemIconComponent,
+  IvNavigationItemLabelComponent,
+} from '../index';
 
 const meta: Meta<IvNavigationItemComponent> = {
   title: 'UI/IvNavigationItem',
@@ -13,10 +18,8 @@ const meta: Meta<IvNavigationItemComponent> = {
     }),
   ],
   argTypes: {
-    label: { control: 'text' },
     active: { control: 'boolean' },
     disabled: { control: 'boolean' },
-    badge: { control: 'text' },
     variant: {
       control: { type: 'select' },
       options: ['default', 'pill', 'underline'],
@@ -28,11 +31,8 @@ const meta: Meta<IvNavigationItemComponent> = {
     itemSelect: { action: 'selected' },
   },
   args: {
-    label: 'Dashboard',
-    icon: Home,
     active: false,
     disabled: false,
-    badge: null,
     variant: 'default',
   },
 };
@@ -40,53 +40,123 @@ const meta: Meta<IvNavigationItemComponent> = {
 export default meta;
 type Story = StoryObj<IvNavigationItemComponent>;
 
-export const Default: Story = {};
+const navItemImports = [
+  LucideAngularModule,
+  IvNavigationItemComponent,
+  IvNavigationItemIconComponent,
+  IvNavigationItemLabelComponent,
+  IvNavigationItemBadgeComponent,
+];
+
+export const Default: Story = {
+  render: (args) => ({
+    props: { ...args, homeIcon: Home },
+    moduleMetadata: { imports: navItemImports },
+    template: `
+      <div style="max-width: 260px;">
+        <iv-navigation-item [active]="active" [disabled]="disabled" [variant]="variant">
+          <iv-navigation-item-icon><lucide-icon [img]="homeIcon" [size]="16" /></iv-navigation-item-icon>
+          <iv-navigation-item-label>Dashboard</iv-navigation-item-label>
+        </iv-navigation-item>
+      </div>
+    `,
+  }),
+};
 
 export const ActiveWithIconAndBadge: Story = {
   args: {
-    label: 'Notifications',
-    icon: Bell,
     active: true,
-    badge: 12,
-    variant: 'default',
   },
+  render: (args) => ({
+    props: { ...args, bellIcon: Bell },
+    moduleMetadata: { imports: navItemImports },
+    template: `
+      <div style="max-width: 260px;">
+        <iv-navigation-item [active]="active" [disabled]="disabled" [variant]="variant">
+          <iv-navigation-item-icon><lucide-icon [img]="bellIcon" [size]="16" /></iv-navigation-item-icon>
+          <iv-navigation-item-label>Notifications</iv-navigation-item-label>
+          <iv-navigation-item-badge>12</iv-navigation-item-badge>
+        </iv-navigation-item>
+      </div>
+    `,
+  }),
 };
 
 export const PillActive: Story = {
   args: {
-    label: 'Overview',
-    icon: Home,
     active: true,
-    badge: 'New',
     variant: 'pill',
   },
+  render: (args) => ({
+    props: { ...args, homeIcon: Home },
+    moduleMetadata: { imports: navItemImports },
+    template: `
+      <div style="max-width: 260px;">
+        <iv-navigation-item [active]="active" [disabled]="disabled" [variant]="variant">
+          <iv-navigation-item-icon><lucide-icon [img]="homeIcon" [size]="16" /></iv-navigation-item-icon>
+          <iv-navigation-item-label>Overview</iv-navigation-item-label>
+          <iv-navigation-item-badge>New</iv-navigation-item-badge>
+        </iv-navigation-item>
+      </div>
+    `,
+  }),
 };
 
 export const UnderlineActive: Story = {
   args: {
-    label: 'Settings',
-    icon: Settings,
     active: true,
     variant: 'underline',
   },
+  render: (args) => ({
+    props: { ...args, settingsIcon: Settings },
+    moduleMetadata: { imports: navItemImports },
+    template: `
+      <div style="max-width: 260px;">
+        <iv-navigation-item [active]="active" [disabled]="disabled" [variant]="variant">
+          <iv-navigation-item-icon><lucide-icon [img]="settingsIcon" [size]="16" /></iv-navigation-item-icon>
+          <iv-navigation-item-label>Settings</iv-navigation-item-label>
+        </iv-navigation-item>
+      </div>
+    `,
+  }),
 };
 
 export const RouterLinkItem: Story = {
   args: {
-    label: 'Products',
-    icon: Package,
     routerLink: '/products',
-    badge: 48,
   },
+  render: (args) => ({
+    props: { ...args, packageIcon: Package },
+    moduleMetadata: { imports: navItemImports },
+    template: `
+      <div style="max-width: 260px;">
+        <iv-navigation-item [routerLink]="routerLink" [active]="active" [disabled]="disabled" [variant]="variant">
+          <iv-navigation-item-icon><lucide-icon [img]="packageIcon" [size]="16" /></iv-navigation-item-icon>
+          <iv-navigation-item-label>Products</iv-navigation-item-label>
+          <iv-navigation-item-badge>48</iv-navigation-item-badge>
+        </iv-navigation-item>
+      </div>
+    `,
+  }),
 };
 
 export const ExternalHrefItem: Story = {
   args: {
-    label: 'Documentation',
-    icon: ExternalLink,
     href: 'https://example.com/docs',
     target: '_blank',
   },
+  render: (args) => ({
+    props: { ...args, externalIcon: ExternalLink },
+    moduleMetadata: { imports: navItemImports },
+    template: `
+      <div style="max-width: 260px;">
+        <iv-navigation-item [href]="href" [target]="target" [active]="active" [disabled]="disabled" [variant]="variant">
+          <iv-navigation-item-icon><lucide-icon [img]="externalIcon" [size]="16" /></iv-navigation-item-icon>
+          <iv-navigation-item-label>Documentation</iv-navigation-item-label>
+        </iv-navigation-item>
+      </div>
+    `,
+  }),
 };
 
 export const WithSubmenu: Story = {
@@ -98,13 +168,22 @@ export const WithSubmenu: Story = {
       settingsIcon: Settings,
     },
     moduleMetadata: {
-      imports: [IvNavigationItemComponent],
+      imports: navItemImports,
     },
     template: `
       <div style="max-width: 260px;">
-        <iv-navigation-item label="Catalog" [icon]="folderIcon" [expanded]="true">
-          <iv-navigation-item label="Products" [icon]="packageIcon" [active]="true" [badge]="24" />
-          <iv-navigation-item label="Categories" [icon]="settingsIcon" />
+        <iv-navigation-item [expanded]="true">
+          <iv-navigation-item-icon><lucide-icon [img]="folderIcon" [size]="16" /></iv-navigation-item-icon>
+          <iv-navigation-item-label>Catalog</iv-navigation-item-label>
+          <iv-navigation-item [active]="true">
+            <iv-navigation-item-icon><lucide-icon [img]="packageIcon" [size]="16" /></iv-navigation-item-icon>
+            <iv-navigation-item-label>Products</iv-navigation-item-label>
+            <iv-navigation-item-badge>24</iv-navigation-item-badge>
+          </iv-navigation-item>
+          <iv-navigation-item>
+            <iv-navigation-item-icon><lucide-icon [img]="settingsIcon" [size]="16" /></iv-navigation-item-icon>
+            <iv-navigation-item-label>Categories</iv-navigation-item-label>
+          </iv-navigation-item>
         </iv-navigation-item>
       </div>
     `,
@@ -113,9 +192,19 @@ export const WithSubmenu: Story = {
 
 export const Disabled: Story = {
   args: {
-    label: 'Restricted Area',
-    icon: Settings,
     disabled: true,
-    badge: 'Locked',
   },
+  render: (args) => ({
+    props: { ...args, settingsIcon: Settings },
+    moduleMetadata: { imports: navItemImports },
+    template: `
+      <div style="max-width: 260px;">
+        <iv-navigation-item [active]="active" [disabled]="disabled" [variant]="variant">
+          <iv-navigation-item-icon><lucide-icon [img]="settingsIcon" [size]="16" /></iv-navigation-item-icon>
+          <iv-navigation-item-label>Restricted Area</iv-navigation-item-label>
+          <iv-navigation-item-badge>Locked</iv-navigation-item-badge>
+        </iv-navigation-item>
+      </div>
+    `,
+  }),
 };

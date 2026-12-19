@@ -1,0 +1,12 @@
+<header [attr.id]="domId() || null" [class]="hostClasses()">
+  <ng-content select="iv-page-header-breadcrumb" />
+  <div class="iv-page-header__row">
+    <div class="iv-page-header__main">
+      <ng-content select="iv-page-header-eyebrow" />
+      <ng-content select="iv-page-header-title" />
+      <ng-content select="iv-page-header-description" />
+      <ng-content />
+    </div>
+    <ng-content select="iv-page-header-actions" />
+  </div>
+</header>

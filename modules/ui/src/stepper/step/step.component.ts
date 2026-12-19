@@ -1,11 +1,20 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  contentChild,
+  inject,
+  input,
+} from '@angular/core';
 import { AlertCircle, Check, LucideAngularModule } from 'lucide-angular';
-import { IvBaseInteractiveComponent, type IvIcon } from '../../common';
+import { IvBaseInteractiveComponent } from '../../common';
+import { IvStepIconComponent } from '../step-icon';
 import { IV_STEPPER_CONTEXT } from '../stepper-context';
 import type { IvStepState, IvStepValue } from '../stepper.types';
 
 /**
- * Step header item (`iv-step`) inside `<iv-stepper>`.
+ * Composable step header item (`iv-step`) inside `<iv-stepper>`.
+ * Project `<iv-step-icon>`, `<iv-step-label>`, `<iv-step-description>`, or plain text.
  */
 @Component({
   selector: 'iv-step',
@@ -21,15 +30,14 @@ import type { IvStepState, IvStepValue } from '../stepper.types';
 })
 export class IvStepComponent extends IvBaseInteractiveComponent {
   value = input.required<IvStepValue>();
-  label = input<string>('');
-  description = input<string>('');
-  icon = input<IvIcon | null>(null);
   state = input<IvStepState | null>(null);
 
   private readonly stepperContext = inject(IV_STEPPER_CONTEXT, { optional: true });
+  private readonly customIconSlot = contentChild(IvStepIconComponent);
 
   protected readonly checkIcon = Check;
   protected readonly errorIcon = AlertCircle;
+  protected readonly hasCustomIcon = computed(() => Boolean(this.customIconSlot()));
 
   protected readonly resolvedState = computed<IvStepState>(
     () => this.stepperContext?.resolveStepState(this.value(), this.state()) ?? 'pending',

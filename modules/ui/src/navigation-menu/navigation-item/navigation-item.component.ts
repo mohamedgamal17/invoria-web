@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
   contentChildren,
   DestroyRef,
   effect,
@@ -23,17 +24,17 @@ import {
 } from '@angular/router';
 import { ChevronDown, LucideAngularModule } from 'lucide-angular';
 import { TooltipModule } from 'primeng/tooltip';
-import { IvBaseInteractiveComponent, type IvIcon } from '../../common';
-import { IvOverlayPanelComponent } from '../../overlay/overlay-panel/overlay-panel.component';
-import type { IvOverlayAnchoredPlacement } from '../../overlay/overlay/overlay.types';
+import { IvBaseInteractiveComponent } from '../../common';
+import {
+  createOverlayDelayController,
+  IvOverlayComponent,
+  type IvOverlayAnchoredPlacement,
+} from '../../overlay';
 import { IV_SIDEBAR_CONTEXT } from '../../sidebar/sidebar/sidebar-context';
+import { IvNavigationItemLabelComponent } from '../navigation-item-label';
 import { IV_NAVIGATION_MENU_CONTEXT } from '../navigation-menu-context';
 import type { IvNavigationOrientation } from '../navigation-menu/navigation-menu.types';
-import {
-  NAVIGATION_ITEM_ICON_SIZE,
-  type IvNavigationBadge,
-  type IvNavigationItemVariant,
-} from './navigation-item.types';
+import type { IvNavigationItemVariant } from './navigation-item.types';
 
 const DEFAULT_ROUTER_ACTIVE_OPTIONS: IsActiveMatchOptions = {
   paths: 'subset',
@@ -46,10 +47,9 @@ const HOVER_CLOSE_DELAY_MS = 120;
 let nextNavItemInstanceId = 0;
 
 /**
- * Specialized navigation item primitive (`iv-navigation-item`).
- * Supports hybrid rendering (`routerLink`, `href`, or `<button>`), optional Lucide icon,
- * badge, active/disabled states, inline collapsible submenus in vertical mode,
- * anchored dropdown panels in horizontal mode, and collapsed sidebar rail flyouts.
+ * Composable navigation item primitive (`iv-navigation-item`).
+ * Project `<iv-navigation-item-icon>`, `<iv-navigation-item-label>`,
+ * `<iv-navigation-item-badge>`, and nested `<iv-navigation-item>` children.
  */
 @Component({
   selector: 'iv-navigation-item',
@@ -60,7 +60,7 @@ let nextNavItemInstanceId = 0;
     RouterLinkActive,
     LucideAngularModule,
     TooltipModule,
-    IvOverlayPanelComponent,
+    IvOverlayComponent,
   ],
   templateUrl: './navigation-item.component.html',
   styleUrl: './navigation-item.component.scss',
@@ -80,6 +80,7 @@ export class IvNavigationItemComponent extends IvBaseInteractiveComponent {
     skipSelf: true,
   });
 
+  private readonly labelSlot = contentChild(IvNavigationItemLabelComponent);
   private readonly childItems = contentChildren(IvNavigationItemComponent, { descendants: false });
   private readonly descendantItems = contentChildren(IvNavigationItemComponent, {
     descendants: true,
@@ -87,13 +88,10 @@ export class IvNavigationItemComponent extends IvBaseInteractiveComponent {
   protected readonly interactiveControl = viewChild<ElementRef<HTMLElement>>('interactiveControl');
 
   private readonly instanceId = `iv-navigation-item-${++nextNavItemInstanceId}`;
-  private hoverCloseTimerId: ReturnType<typeof setTimeout> | null = null;
+  private readonly hoverDelayController = createOverlayDelayController(this.destroyRef);
   private lastCloseSubmenusVersion = 0;
 
   id = input<string>('');
-  label = input<string>('');
-  icon = input<IvIcon | null>(null);
-  badge = input<IvNavigationBadge>(null);
   active = input<boolean>(false);
   variant = input<IvNavigationItemVariant | null>(null);
 
@@ -115,13 +113,15 @@ export class IvNavigationItemComponent extends IvBaseInteractiveComponent {
   expandedChange = output<boolean>();
   itemSelect = output<MouseEvent>();
 
-  protected readonly iconSize = NAVIGATION_ITEM_ICON_SIZE;
   protected readonly chevronSize = 14;
   protected readonly chevronDownIcon = ChevronDown;
   protected readonly dropdownOpen = signal<boolean>(false);
   private readonly routerActive = signal<boolean>(false);
 
   protected readonly resolvedId = computed<string>(() => this.id() || this.instanceId);
+  protected readonly resolvedLabelText = computed<string>(
+    () => this.labelSlot()?.getText() || this.ariaLabel().trim(),
+  );
 
   protected readonly treeDepth = computed<number>(() => {
     let level = 0;
@@ -221,22 +221,12 @@ export class IvNavigationItemComponent extends IvBaseInteractiveComponent {
   });
 
   protected readonly tooltipText = computed<string>(() =>
-    this.isCollapsedRailItem() && !this.dropdownOpen() ? this.label() : '',
+    this.isCollapsedRailItem() && !this.dropdownOpen() ? this.resolvedLabelText() : '',
   );
 
   protected readonly tooltipPosition = computed<'left' | 'right'>(() =>
     this.sidebarContext?.position() === 'end' ? 'left' : 'right',
   );
-
-  protected readonly monogram = computed<string>(() => {
-    const trimmedLabel = this.label().trim();
-    return trimmedLabel ? trimmedLabel.charAt(0).toUpperCase() : '';
-  });
-
-  protected readonly hasBadge = computed<boolean>(() => {
-    const badgeValue = this.badge();
-    return badgeValue !== null && badgeValue !== undefined && badgeValue !== '';
-  });
 
   protected readonly effectiveRel = computed<string | null>(() => {
     const explicitRel = this.rel();
@@ -251,8 +241,8 @@ export class IvNavigationItemComponent extends IvBaseInteractiveComponent {
     if (explicitLabel) {
       return explicitLabel;
     }
-    if (this.isCollapsedRailItem() && this.label()) {
-      return this.label();
+    if (this.isCollapsedRailItem() && this.resolvedLabelText()) {
+      return this.resolvedLabelText();
     }
     return null;
   });
@@ -338,10 +328,6 @@ export class IvNavigationItemComponent extends IvBaseInteractiveComponent {
         }
       }
     });
-
-    this.destroyRef.onDestroy(() => {
-      this.clearHoverCloseTimer();
-    });
   }
 
   protected onRouterActiveChange(isActive: boolean): void {
@@ -407,7 +393,7 @@ export class IvNavigationItemComponent extends IvBaseInteractiveComponent {
     if (this.menuContext?.submenuTrigger() !== 'hover') {
       return;
     }
-    this.clearHoverCloseTimer();
+    this.hoverDelayController.clear();
     this.dropdownOpen.set(true);
   }
 
@@ -418,11 +404,9 @@ export class IvNavigationItemComponent extends IvBaseInteractiveComponent {
     if (this.menuContext?.submenuTrigger() !== 'hover') {
       return;
     }
-    this.clearHoverCloseTimer();
-    this.hoverCloseTimerId = setTimeout(() => {
-      this.hoverCloseTimerId = null;
+    this.hoverDelayController.scheduleHide(HOVER_CLOSE_DELAY_MS, () => {
       this.dropdownOpen.set(false);
-    }, HOVER_CLOSE_DELAY_MS);
+    });
   }
 
   private toggleInlineExpanded(): void {
@@ -440,12 +424,5 @@ export class IvNavigationItemComponent extends IvBaseInteractiveComponent {
       return;
     }
     this.dropdownOpen.set(false);
-  }
-
-  private clearHoverCloseTimer(): void {
-    if (this.hoverCloseTimerId !== null) {
-      clearTimeout(this.hoverCloseTimerId);
-      this.hoverCloseTimerId = null;
-    }
   }
 }

@@ -1,9 +1,5 @@
 <div [class]="containerClasses()">
-  @if (showStartIcon()) {
-    @if (icon(); as iconData) {
-      <lucide-icon [img]="iconData" [size]="iconSize()" class="iv-input__icon" aria-hidden="true" />
-    }
-  }
+  <ng-content select="iv-input-prefix" />
   @if (showStartSpinner()) {
     <lucide-icon
       [img]="loaderIcon"
@@ -11,10 +7,6 @@
       class="iv-input__spinner"
       aria-hidden="true"
     />
-  }
-
-  @if (prefix()) {
-    <span class="iv-input__prefix">{{ prefix() }}</span>
   }
 
   <input
@@ -48,9 +40,7 @@
     </button>
   }
 
-  @if (suffix()) {
-    <span class="iv-input__suffix">{{ suffix() }}</span>
-  }
+  <ng-content select="iv-input-suffix" />
 
   @if (showEndSpinner()) {
     <lucide-icon
@@ -75,11 +65,5 @@
       class="iv-input__status-icon iv-input__status-icon--invalid"
       aria-hidden="true"
     />
-  }
-
-  @if (showEndIcon()) {
-    @if (icon(); as iconData) {
-      <lucide-icon [img]="iconData" [size]="iconSize()" class="iv-input__icon" aria-hidden="true" />
-    }
   }
 </div>

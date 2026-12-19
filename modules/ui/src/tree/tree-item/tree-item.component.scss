@@ -347,6 +347,15 @@
   margin-top: var(--iv-tree-active-gap, var(--iv-space-1));
 }
 
+.iv-tree-item__flyout-header {
+  margin-bottom: var(--iv-space-3);
+  padding-bottom: var(--iv-space-2);
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-color-border);
+  font-size: var(--iv-font-size-sm);
+  font-weight: 600;
+  color: var(--iv-color-foreground);
+}
+
 .iv-tree-item__flyout-tree {
   min-width: 12rem;
 }

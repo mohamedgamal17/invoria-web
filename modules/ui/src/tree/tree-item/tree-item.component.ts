@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
   contentChildren,
   effect,
   ElementRef,
@@ -15,30 +16,28 @@ import {
 } from '@angular/core';
 import { ChevronRight, LucideAngularModule } from 'lucide-angular';
 import { TooltipModule } from 'primeng/tooltip';
-import { IvBaseInteractiveComponent, type IvIcon } from '../../common';
-import { IvOverlayPanelComponent } from '../../overlay/overlay-panel/overlay-panel.component';
-import type { IvOverlayAnchoredPlacement } from '../../overlay/overlay/overlay.types';
+import { IvBaseInteractiveComponent } from '../../common';
+import { IvOverlayComponent, type IvOverlayAnchoredPlacement } from '../../overlay';
 import { IV_SIDEBAR_CONTEXT } from '../../sidebar/sidebar/sidebar-context';
+import { IvTreeItemLabelComponent } from '../tree-item-label';
 import { IvTreeComponent } from '../tree/tree.component';
 import type { IvTreeConnectorAppearance } from '../tree/tree.types';
-import {
-  TREE_ITEM_ICON_SIZE,
-  TREE_ITEM_TOGGLE_ICON_SIZE,
-  type IvTreeItemBadge,
-  type IvTreeItemVariant,
-} from './tree-item.types';
+import { TREE_ITEM_TOGGLE_ICON_SIZE, type IvTreeItemVariant } from './tree-item.types';
 
 /**
- * Custom Invoria tree item primitive (`iv-tree-item`).
- * Mirrors `iv-list-item` with recursive subtree nesting, expand/collapse toggle,
- * automatic depth indentation, and `default` / `pill` / `underline` variants.
- * Adapts to collapsed `iv-sidebar` rails by showing tooltips and opening
- * nested subtrees in an anchored `iv-overlay-panel` flyout.
+ * Composable Invoria tree item primitive (`iv-tree-item`).
+ * Project `<iv-tree-item-icon>`, `<iv-tree-item-label>`, `<iv-tree-item-badge>`,
+ * and nested `<iv-tree-item>` children.
  */
 @Component({
   selector: 'iv-tree-item',
   standalone: true,
-  imports: [LucideAngularModule, NgTemplateOutlet, TooltipModule, IvOverlayPanelComponent],
+  imports: [
+    LucideAngularModule,
+    NgTemplateOutlet,
+    TooltipModule,
+    IvOverlayComponent,
+  ],
   templateUrl: './tree-item.component.html',
   styleUrl: './tree-item.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -58,25 +57,26 @@ export class IvTreeItemComponent extends IvBaseInteractiveComponent {
   });
   protected readonly sidebarContext = inject(IV_SIDEBAR_CONTEXT, { optional: true });
 
+  private readonly labelSlot = contentChild(IvTreeItemLabelComponent);
   private readonly childItems = contentChildren(IvTreeItemComponent, { descendants: false });
   private readonly descendantItems = contentChildren(IvTreeItemComponent, { descendants: true });
   protected readonly itemContentButton =
     viewChild<ElementRef<HTMLButtonElement>>('itemContentButton');
 
-  label = input<string>('');
-  icon = input<IvIcon | null>(null);
   active = input<boolean>(false);
-  badge = input<IvTreeItemBadge>(null);
   expanded = model<boolean>(false);
   expandable = input<boolean>(false);
   variant = input<IvTreeItemVariant | null>(null);
 
   expandedChange = output<boolean>();
 
-  protected readonly iconSize = TREE_ITEM_ICON_SIZE;
   protected readonly toggleIconSize = TREE_ITEM_TOGGLE_ICON_SIZE;
   protected readonly chevronIcon = ChevronRight;
   protected readonly flyoutOpen = signal<boolean>(false);
+
+  protected readonly resolvedLabelText = computed<string>(
+    () => this.labelSlot()?.getText() || this.ariaLabel().trim(),
+  );
 
   protected readonly hasChildren = computed<boolean>(
     () => this.expandable() || this.childItems().length > 0,
@@ -133,16 +133,6 @@ export class IvTreeItemComponent extends IvBaseInteractiveComponent {
   protected readonly tooltipPosition = computed<'left' | 'right'>(() =>
     this.sidebarContext?.position() === 'end' ? 'left' : 'right',
   );
-
-  protected readonly monogram = computed<string>(() => {
-    const trimmedLabel = this.label().trim();
-    return trimmedLabel ? trimmedLabel.charAt(0).toUpperCase() : '';
-  });
-
-  protected readonly hasBadge = computed<boolean>(() => {
-    const badgeValue = this.badge();
-    return badgeValue !== null && badgeValue !== undefined && badgeValue !== '';
-  });
 
   protected readonly itemClasses = computed(() => {
     const classes = ['iv-tree-item', `iv-tree-item--${this.effectiveVariant()}`];

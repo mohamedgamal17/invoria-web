@@ -1,0 +1,49 @@
+:host {
+  display: block;
+}
+
+.iv-stat-card__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--iv-space-3);
+}
+
+.iv-stat-card__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iv-space-1);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.iv-stat-card__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iv-space-2);
+}
+
+.iv-stat-card--tone-primary {
+  --iv-stat-accent: var(--iv-color-primary);
+  --iv-stat-subtle: var(--iv-color-primary-subtle);
+}
+
+.iv-stat-card--tone-success {
+  --iv-stat-accent: var(--iv-color-success);
+  --iv-stat-subtle: var(--iv-color-success-subtle);
+}
+
+.iv-stat-card--tone-warning {
+  --iv-stat-accent: var(--iv-color-warning);
+  --iv-stat-subtle: var(--iv-color-warning-subtle);
+}
+
+.iv-stat-card--tone-danger {
+  --iv-stat-accent: var(--iv-color-danger);
+  --iv-stat-subtle: var(--iv-color-danger-subtle);
+}
+
+.iv-stat-card--tone-neutral {
+  --iv-stat-accent: var(--iv-color-muted-foreground);
+  --iv-stat-subtle: var(--iv-color-secondary-subtle);
+}

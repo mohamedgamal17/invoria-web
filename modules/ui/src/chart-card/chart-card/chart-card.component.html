@@ -1,0 +1,15 @@
+<iv-card variant="outlined" padding="md" [styleClass]="extraStyleClass() ?? ''">
+  <ng-content select="iv-chart-header" />
+  <div [class]="'iv-chart-card__canvas ' + heightClass()">
+    @if (loading()) {
+      <iv-skeleton variant="rect" width="100%" height="100%" />
+    } @else if (options(); as chartOptions) {
+      <div echarts [options]="chartOptions" class="iv-chart-card__echarts"></div>
+    } @else {
+      <div class="iv-chart-card__empty">
+        <ng-content select="iv-chart-empty" />
+      </div>
+    }
+  </div>
+  <ng-content />
+</iv-card>

@@ -1,0 +1,102 @@
+<div #anchorRef class="iv-autocomplete">
+  @if (!multiple() && hasSelectedValue()) {
+    <div
+      [class]="'iv-autocomplete__selected-box iv-autocomplete__selected-box--' + size()"
+      [class.iv-autocomplete__selected-box--disabled]="isDisabled()"
+      [attr.aria-disabled]="isDisabled() ? 'true' : null"
+    >
+      <div class="iv-autocomplete__selected-content">
+        @if (hasCustomSelected()) {
+          <ng-content select="iv-autocomplete-selected" />
+        } @else {
+          <span class="iv-autocomplete__selected-label">{{ resolvedSelectedLabel() }}</span>
+        }
+      </div>
+      @if (clearable() && !isDisabled() && !readonly()) {
+        <iv-button
+          variant="secondary"
+          appearance="ghost"
+          size="xs"
+          ariaLabel="Clear selection"
+          (click)="clearSelection()"
+        >
+          <lucide-icon [img]="clearIcon" [size]="14" aria-hidden="true" />
+        </iv-button>
+      }
+    </div>
+  } @else {
+    <div class="iv-autocomplete__control">
+      <div class="iv-autocomplete__input-wrap">
+        <iv-text-input
+          [domId]="domId()"
+          [ariaLabel]="resolvedAriaLabel()"
+          [styleClass]="styleClass()"
+          [size]="size()"
+          [placeholder]="placeholder()"
+          [disabled]="isDisabled()"
+          [readonly]="readonly()"
+          [loading]="loading()"
+          [valid]="valid()"
+          [clearable]="clearable()"
+          [value]="queryText()"
+          (valueChange)="onQueryInput($event)"
+          (cleared)="clearSelection()"
+          (focus)="onInputFocus($event)"
+          (blur)="onInputBlur($event)"
+          (keydown)="onInputKeydown($event)"
+        >
+          <ng-content select="iv-input-prefix" />
+          <ng-content select="iv-input-suffix" />
+        </iv-text-input>
+      </div>
+    </div>
+
+    @if (multiple() && selectedEntries().length > 0) {
+      <div class="iv-autocomplete__chips" role="list" aria-label="Selected items">
+        @for (entry of selectedEntries(); track entry.value ?? $index) {
+          <span class="iv-autocomplete__chip" role="listitem">
+            <span class="iv-autocomplete__chip-label">{{ entry.label }}</span>
+            @if (!isDisabled() && !readonly()) {
+              <button
+                type="button"
+                class="iv-autocomplete__chip-remove"
+                [attr.aria-label]="'Remove ' + entry.label"
+                (click)="removeSelectedEntry(entry.value, $event)"
+              >
+                <lucide-icon [img]="clearIcon" [size]="12" aria-hidden="true" />
+              </button>
+            }
+          </span>
+        }
+      </div>
+    }
+  }
+</div>
+
+<iv-overlay
+  [open]="panelOpen()"
+  [anchor]="anchorRef"
+  [placement]="placement()"
+  [offset]="offset()"
+  [matchAnchorWidth]="matchAnchorWidth()"
+  [closeOnEscape]="true"
+  [closeOnOutsideClick]="true"
+  [styleClass]="panelStyleClass()"
+  (closed)="onPanelClosed()"
+>
+  <div
+    class="iv-autocomplete-panel__scroll"
+    role="listbox"
+    [attr.id]="listboxId"
+    [attr.aria-multiselectable]="multiple() ? 'true' : null"
+    [style.max-height]="maxPanelHeight()"
+  >
+    @if (loading()) {
+      <ng-content select="iv-autocomplete-loading" />
+    } @else if (hasProjectedOptions()) {
+      <ng-content select="iv-option, iv-option-group" />
+    } @else {
+      <ng-content select="iv-autocomplete-empty" />
+    }
+  </div>
+</iv-overlay>

@@ -1,0 +1,18 @@
+:host {
+  display: block;
+}
+
+.iv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--iv-space-3);
+  padding: var(--iv-space-2-5) var(--iv-space-3);
+  border-radius: var(--iv-radius-lg);
+
+  &--card {
+    border: var(--iv-border-width-thin) solid var(--iv-color-border);
+    background-color: var(--iv-color-surface);
+  }
+}

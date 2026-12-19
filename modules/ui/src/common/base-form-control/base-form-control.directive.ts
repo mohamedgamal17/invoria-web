@@ -1,12 +1,7 @@
 import { computed, Directive, input, model, output } from '@angular/core';
 import type { ControlValueAccessor } from '@angular/forms';
 import { CircleAlert, CircleCheck, LoaderCircle, X } from 'lucide-angular';
-import type { IvIcon } from '../common.types';
-import {
-  IV_INPUT_ICON_SIZES,
-  type IvInputIconPosition,
-  type IvInputSize,
-} from './form-control.types';
+import { IV_INPUT_ICON_SIZES, type IvInputSize } from './form-control.types';
 import { IvBaseInteractiveComponent } from '../base-interactive/base-interactive.directive';
 
 /**
@@ -28,8 +23,6 @@ export abstract class IvBaseFormControl<TValue>
   placeholder = input<string>('');
   readonly = input<boolean>(false);
   valid = input<boolean | null>(null);
-  icon = input<IvIcon | null>(null);
-  iconPos = input<IvInputIconPosition>('start');
   clearable = input<boolean>(false);
 
   cleared = output<void>();

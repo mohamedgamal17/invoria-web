@@ -1,0 +1,13 @@
+:host {
+  display: block;
+
+  &:not(:first-child) {
+    margin-top: var(--iv-space-1);
+  }
+}
+
+.iv-menu-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}

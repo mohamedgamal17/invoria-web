@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { IvAlertComponent } from '../alert';
+import { LucideAngularModule } from 'lucide-angular';
+import { IV_ALERT_COMPONENTS } from '../alert';
 import { IvBaseComponent } from '../common';
 import { IvToastService } from './toast.service';
 import type { IvToastPosition } from './toast.types';
@@ -10,7 +11,7 @@ import type { IvToastPosition } from './toast.types';
 @Component({
   selector: 'iv-toast',
   standalone: true,
-  imports: [IvAlertComponent],
+  imports: [...IV_ALERT_COMPONENTS, LucideAngularModule],
   templateUrl: './toast.component.html',
   styleUrl: './toast.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

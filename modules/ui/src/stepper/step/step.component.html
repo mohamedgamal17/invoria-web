@@ -8,12 +8,12 @@
     (click)="onStepClick($event)"
   >
     <span class="iv-step__indicator" aria-hidden="true">
-      @if (resolvedState() === 'complete' && !icon()) {
+      @if (hasCustomIcon()) {
+        <ng-content select="iv-step-icon" />
+      } @else if (resolvedState() === 'complete') {
         <lucide-icon [img]="checkIcon" [size]="15" />
-      } @else if (resolvedState() === 'error' && !icon()) {
+      } @else if (resolvedState() === 'error') {
         <lucide-icon [img]="errorIcon" [size]="15" />
-      } @else if (icon(); as stepIcon) {
-        <lucide-icon [img]="stepIcon" [size]="15" />
       } @else {
         <span>{{ displayNumber() }}</span>
       }
@@ -21,15 +21,10 @@
 
     <span class="iv-step__text">
       <span class="iv-step__label">
-        @if (label()) {
-          {{ label() }}
-        } @else {
-          <ng-content />
-        }
+        <ng-content select="iv-step-label" />
+        <ng-content />
       </span>
-      @if (description()) {
-        <span class="iv-step__description">{{ description() }}</span>
-      }
+      <ng-content select="iv-step-description" />
     </span>
   </button>
 

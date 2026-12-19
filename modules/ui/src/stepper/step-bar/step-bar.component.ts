@@ -1,50 +1,68 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { AlertCircle, Check, Circle, LucideAngularModule } from 'lucide-angular';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  contentChildren,
+  input,
+  output,
+} from '@angular/core';
 import { IvBaseComponent } from '../../common';
-import type { IvStepBarClickEvent, IvStepBarItem, IvStepState } from '../stepper.types';
+import { IV_STEP_BAR_CONTEXT, type IvStepBarContext } from '../step-bar-context';
+import { IvStepBarItemComponent } from '../step-bar-item';
+import type { IvStepState } from '../stepper.types';
 
 /**
- * Compact horizontal milestone / status step bar (`iv-step-bar`).
- * Renders step states (`complete`, `active`, `pending`, `error`) with optional `pulse`
- * highlight and optional `clickable` step navigation.
+ * Composable horizontal milestone / status step bar (`iv-step-bar`).
+ * Project `<iv-step-bar-item>` children and optional `<iv-step-bar-caption>`.
  */
 @Component({
   selector: 'iv-step-bar',
   standalone: true,
-  imports: [LucideAngularModule],
   templateUrl: './step-bar.component.html',
   styleUrl: './step-bar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: IV_STEP_BAR_CONTEXT,
+      useFactory: (component: IvStepBarComponent): IvStepBarContext => component.context,
+      deps: [IvStepBarComponent],
+    },
+  ],
 })
 export class IvStepBarComponent extends IvBaseComponent {
-  steps = input.required<readonly IvStepBarItem[]>();
   activeIndex = input<number>(0);
   pulse = input<boolean>(false);
-  caption = input<string>('');
   clickable = input<boolean>(false);
 
-  stepClick = output<IvStepBarClickEvent>();
+  stepClick = output<{ index: number }>();
 
-  protected readonly checkIcon = Check;
-  protected readonly errorIcon = AlertCircle;
-  protected readonly pendingIcon = Circle;
+  private readonly stepItems = contentChildren(IvStepBarItemComponent);
 
-  protected readonly resolvedSteps = computed(() => {
-    const activeIdx = this.activeIndex();
-    return this.steps().map((item, index) => {
-      let state: IvStepState;
-      if (item.state) {
-        state = item.state;
-      } else if (index < activeIdx) {
-        state = 'complete';
-      } else if (index === activeIdx) {
-        state = 'active';
-      } else {
-        state = 'pending';
+  readonly context: IvStepBarContext = {
+    activeIndex: this.activeIndex,
+    pulse: this.pulse,
+    clickable: this.clickable,
+    getItemIndex: (item: unknown) => this.stepItems().indexOf(item as IvStepBarItemComponent),
+    isLastItem: (item: unknown) => {
+      const items = this.stepItems();
+      return items.length > 0 && items[items.length - 1] === item;
+    },
+    resolveState: (item: unknown, explicitState: IvStepState | null) => {
+      if (explicitState) {
+        return explicitState;
       }
-      return { item, state };
-    });
-  });
+      const index = this.stepItems().indexOf(item as IvStepBarItemComponent);
+      const activeIdx = this.activeIndex();
+      if (index < activeIdx) {
+        return 'complete';
+      }
+      if (index === activeIdx) {
+        return 'active';
+      }
+      return 'pending';
+    },
+    notifyClick: (index: number) => this.stepClick.emit({ index }),
+  };
 
   protected readonly stepBarClasses = computed(() => {
     const classes = ['iv-step-bar'];
@@ -54,11 +72,4 @@ export class IvStepBarComponent extends IvBaseComponent {
     }
     return classes.join(' ');
   });
-
-  protected onStepClick(step: IvStepBarItem, index: number): void {
-    if (!this.clickable()) {
-      return;
-    }
-    this.stepClick.emit({ step, index });
-  }
 }

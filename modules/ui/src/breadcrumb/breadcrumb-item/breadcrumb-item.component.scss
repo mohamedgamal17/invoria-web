@@ -1,0 +1,12 @@
+@use '../breadcrumb/breadcrumb.tokens';
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iv-breadcrumb-gap);
+  min-width: 0;
+
+  &[hidden] {
+    display: none;
+  }
+}

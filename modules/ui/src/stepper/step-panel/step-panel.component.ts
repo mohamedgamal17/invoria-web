@@ -26,7 +26,6 @@ import type { IvStepPanelTemplateContext, IvStepValue } from '../stepper.types';
 })
 export class IvStepPanelComponent extends IvBaseComponent {
   value = input.required<IvStepValue>();
-  contentTemplate = input<TemplateRef<IvStepPanelTemplateContext> | null>(null);
 
   private readonly projectedContentTemplate = contentChild<
     TemplateRef<IvStepPanelTemplateContext>
@@ -34,7 +33,7 @@ export class IvStepPanelComponent extends IvBaseComponent {
   private readonly stepperContext = inject(IV_STEPPER_CONTEXT, { optional: true });
 
   protected readonly effectiveContentTemplate = computed(
-    () => this.contentTemplate() ?? this.projectedContentTemplate() ?? null,
+    () => this.projectedContentTemplate() ?? null,
   );
 
   protected readonly isActive = computed(() =>

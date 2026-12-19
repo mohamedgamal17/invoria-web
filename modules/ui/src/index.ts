@@ -1,50 +1,170 @@
-export { IvAlertComponent, type IvAlertSeverity, type IvAlertVariant } from './alert';
 export {
+  IV_ALERT_COMPONENTS,
+  IvAlertActionsComponent,
+  IvAlertComponent,
+  IvAlertDescriptionComponent,
+  IvAlertIconComponent,
+  IvAlertTitleComponent,
+  type IvAlertSeverity,
+  type IvAlertVariant,
+} from './alert';
+export {
+  IV_BREADCRUMB_COMPONENTS,
+  IV_BREADCRUMB_CONTEXT,
   IvBreadcrumbComponent,
-  type IvBreadcrumbItem,
-  type IvBreadcrumbItemTemplateContext,
+  IvBreadcrumbItemComponent,
+  IvBreadcrumbSeparatorComponent,
+  type IvBreadcrumbContext,
+  type IvBreadcrumbItemState,
   type IvBreadcrumbSeparator,
 } from './breadcrumb';
 export {
+  IV_BUTTON_COMPONENTS,
+  IvButtonComponent,
+  IvButtonIconComponent,
+  IvButtonLabelComponent,
+  IvButtonLoadingComponent,
+  type IvButtonAppearance,
+  type IvButtonIconPosition,
+  type IvButtonShape,
+  type IvButtonSize,
+  type IvButtonType,
+  type IvButtonVariant,
+} from './button';
+export {
+  IV_CARD_COMPONENTS,
+  IvCardActionsComponent,
+  IvCardBodyComponent,
+  IvCardComponent,
+  IvCardDescriptionComponent,
+  IvCardFooterComponent,
+  IvCardHeaderComponent,
+  IvCardTitleComponent,
+  type IvCardPadding,
+  type IvCardSize,
+  type IvCardVariant,
+} from './card';
+export {
+  IV_CHART_CARD_COMPONENTS,
+  IvChartActionsComponent,
+  IvChartCardComponent,
+  IvChartDescriptionComponent,
+  IvChartEmptyComponent,
+  IvChartHeaderComponent,
+  IvChartTitleComponent,
+} from './chart-card';
+export {
   IV_ICON_SIZES,
+  IV_ITEM_COMPONENTS,
   IvBaseComponent,
   IvBaseFormControl,
   IvBaseInteractiveComponent,
   IvBaseOverlayComponent,
+  IvItemComponent,
+  IvItemContentComponent,
+  IvItemDescriptionComponent,
+  IvItemMediaComponent,
+  IvItemTitleComponent,
+  IvItemTrailingComponent,
   type IvCloseReason,
   type IvIcon,
   type IvIconPosition,
   type IvInteractiveEvents,
+  type IvItemVariant,
   type IvSize,
 } from './common';
 export {
+  IV_DIALOG_COMPONENTS,
+  IvDialogBodyComponent,
+  IvDialogComponent,
+  IvDialogDescriptionComponent,
+  IvDialogFooterComponent,
+  IvDialogHeaderComponent,
+  IvDialogTitleComponent,
+  type IvDialogCloseReason,
+  type IvDialogPosition,
+  type IvDialogSize,
+} from './dialog';
+export {
+  IV_DIVIDER_COMPONENTS,
   IvDividerComponent,
+  IvDividerLabelComponent,
   type IvDividerAlign,
   type IvDividerOrientation,
   type IvDividerVariant,
 } from './divider';
 export {
+  IV_EMPTY_STATE_COMPONENTS,
+  IvEmptyActionsComponent,
+  IvEmptyDescriptionComponent,
+  IvEmptyMediaComponent,
+  IvEmptyStateComponent,
+  IvEmptyTitleComponent,
+  type IvEmptyStateSize,
+  type IvEmptyStateVariant,
+} from './empty-state';
+export {
+  IV_FILTER_PANEL_COMPONENTS,
+  IvFilterActionsComponent,
+  IvFilterFieldsComponent,
+  IvFilterHeaderComponent,
+  IvFilterPanelComponent,
+} from './filter-panel';
+export {
+  IV_AUTOCOMPLETE_COMPONENTS,
+  IV_CHECKBOX_COMPONENTS,
+  IV_CHECKBOX_CONTEXT,
+  IV_INPUT_COMPONENTS,
   IV_INPUT_ICON_SIZES,
+  IV_LABEL_COMPONENTS,
+  IV_LISTBOX_COMPONENTS,
+  IV_LISTBOX_CONTEXT,
+  IV_RADIO_GROUP_COMPONENTS,
   IV_RADIO_GROUP_CONTEXT,
+  IV_SELECT_COMPONENTS,
   IvAutocompleteComponent,
+  IvAutocompleteEmptyComponent,
+  IvAutocompleteLoadingComponent,
+  IvAutocompleteSelectedComponent,
   IvBaseInputDirective,
   IvCheckboxComponent,
+  IvCheckboxDescriptionComponent,
+  IvCheckboxLabelComponent,
   IvFloatLabelComponent,
+  IvInputPrefixComponent,
+  IvInputSuffixComponent,
   IvLabelComponent,
+  IvLabelIconComponent,
+  IvLabelTextComponent,
+  IvListboxComponent,
   IvNumberInputComponent,
+  IvOptionComponent,
+  IvOptionGroupComponent,
+  IvOptionGroupLabelComponent,
   IvRadioGroupComponent,
+  IvRadioGroupLabelComponent,
   IvRadioOptionComponent,
+  IvRadioOptionDescriptionComponent,
+  IvRadioOptionLabelComponent,
   IvSelectComponent,
+  IvSelectDropdownIconComponent,
+  IvSelectEmptyComponent,
+  IvSelectPlaceholderComponent,
+  IvSelectPrefixComponent,
+  IvSelectValueComponent,
   IvTextInputComponent,
   type IvAutocompleteFilterMode,
   type IvAutocompleteItemTemplateContext,
   type IvAutocompleteSearchEvent,
   type IvAutocompleteSelectedItemTemplateContext,
   type IvAutocompleteSelectionChangeEvent,
+  type IvCheckboxContext,
   type IvCheckboxLabelPosition,
   type IvFloatLabelVariant,
   type IvInputIconPosition,
   type IvInputSize,
+  type IvListboxContext,
+  type IvListboxOptionRef,
   type IvNumberInputMode,
   type IvRadioGroupContext,
   type IvRadioLabelPosition,
@@ -58,40 +178,13 @@ export {
   type IvSelectValueTemplateContext,
   type IvTextInputType,
 } from './forms';
-export { AutosearchComponent } from './ui/autosearch/autosearch.component';
 export {
-  IvButtonComponent,
-  type IvButtonAppearance,
-  type IvButtonIconPosition,
-  type IvButtonShape,
-  type IvButtonSize,
-  type IvButtonType,
-  type IvButtonVariant,
-} from './button';
-export { IvCardComponent, type IvCardPadding, type IvCardSize, type IvCardVariant } from './card';
-export { ChartCardComponent } from './ui/chart-card/chart-card.component';
-export { ConfirmDialogComponent } from './ui/confirm-dialog/confirm-dialog.component';
-export {
-  ConfirmDialogService,
-  type ConfirmDialogSeverity,
-  type ConfirmDialogOptions,
-} from './ui/confirm-dialog/confirm-dialog.service';
-export { DetailsSkeletonComponent } from './ui/details-skeleton/details-skeleton.component';
-export { DetailsToolbarComponent } from './ui/details-toolbar/details-toolbar.component';
-export {
-  IvDialogComponent,
-  type IvDialogCloseReason,
-  type IvDialogPosition,
-  type IvDialogSize,
-} from './dialog';
-export { EmptyStateComponent } from './ui/empty-state/empty-state.component';
-export { ErrorCardComponent } from './ui/error-card/error-card.component';
-export { FinancialObligationListComponent } from './ui/financial-obligation-list/financial-obligation-list.component';
-export { FinancialObligationOverviewCardComponent } from './ui/financial-obligation-overview-card/financial-obligation-overview-card.component';
-export { KpiCardComponent } from './ui/kpi-card/kpi-card.component';
-export {
+  IV_LIST_COMPONENTS,
   IvListComponent,
+  IvListItemBadgeComponent,
   IvListItemComponent,
+  IvListItemIconComponent,
+  IvListItemLabelComponent,
   LIST_ITEM_ICON_SIZE,
   type IvListBadge,
   type IvListDirection,
@@ -99,23 +192,29 @@ export {
   type IvListItemVariant,
 } from './list';
 export {
-  ListSkeletonComponent,
-  DEFAULT_LIST_SKELETON_COLUMNS,
-  type ListSkeletonColumn,
-  type ListSkeletonVariant,
-} from './ui/list-skeleton/list-skeleton.component';
-export {
+  IV_MENU_COMPONENTS,
+  IV_MENU_CONTEXT,
+  IV_MENU_GROUP_CONTEXT,
   IvMenuComponent,
-  type IvMenuGroupTemplateContext,
-  type IvMenuItem,
-  type IvMenuItemSelectEvent,
-  type IvMenuItemTemplateContext,
-  type IvMenuVariant,
+  IvMenuGroupComponent,
+  IvMenuItemComponent,
+  IvMenuLabelComponent,
+  IvMenuSeparatorComponent,
+  type IvMenuContext,
+  type IvMenuGroupContext,
 } from './menu';
 export {
+  IV_NAVIGATION_COMPONENTS,
   IV_NAVIGATION_MENU_CONTEXT,
+  IvNavigationGroupComponent,
+  IvNavigationGroupLabelComponent,
+  IvNavigationItemBadgeComponent,
   IvNavigationItemComponent,
+  IvNavigationItemIconComponent,
+  IvNavigationItemLabelComponent,
   IvNavigationMenuComponent,
+  IvNavigationMobileTriggerComponent,
+  IvNavigationSeparatorComponent,
   NAVIGATION_ITEM_ICON_SIZE,
   type IvNavigationBadge,
   type IvNavigationDrawerPosition,
@@ -132,43 +231,83 @@ export {
   type IvNavigationSubmenuTrigger,
 } from './navigation-menu';
 export {
-  NameFilterPanelComponent,
-  type NameListFilters,
-} from './ui/name-filter-panel/name-filter-panel.component';
-export {
+  IV_OVERLAY_COMPONENTS,
   IvOverlayComponent,
-  IvOverlayPanelComponent,
   IvOverlayStackService,
   computeAnchoredPosition,
+  createOverlayDelayController,
   type IvOverlayAnchor,
   type IvOverlayAnchorWidthMode,
   type IvOverlayAnchoredPlacement,
   type IvOverlayCloseReason,
-  type IvOverlayDrawerPlacement,
-  type IvOverlayMode,
+  type IvOverlayDelayController,
+  type IvOverlayLayer,
   type IvOverlayOffset,
-  type IvOverlayPanelAnchor,
-  type IvOverlayPanelOffset,
-  type IvOverlayPanelPlacement,
   type IvOverlayPlacement,
 } from './overlay';
 export {
+  IV_PAGE_HEADER_COMPONENTS,
+  IvPageHeaderActionsComponent,
+  IvPageHeaderBreadcrumbComponent,
+  IvPageHeaderComponent,
+  IvPageHeaderDescriptionComponent,
+  IvPageHeaderEyebrowComponent,
+  IvPageHeaderTitleComponent,
+  type IvPageHeaderVariant,
+} from './page-header';
+export {
+  IV_PAGINATOR_COMPONENTS,
   IvPaginatorComponent,
+  IvPaginatorSummaryComponent,
   type IvPaginatorPageEvent,
   type IvPaginatorSummaryTemplateContext,
 } from './paginator';
 export {
+  IV_PROGRESS_BAR_COMPONENTS,
+  IV_PROGRESS_BAR_CONTEXT,
   IvProgressBarComponent,
+  IvProgressBarValueComponent,
+  type IvProgressBarContext,
   type IvProgressBarSize,
   type IvProgressBarTone,
 } from './progress-bar';
 export {
+  IV_SIDEBAR_COMPONENTS,
+  IvSidebarComponent,
+  IvSidebarSectionComponent,
+  IvSidebarSectionLabelComponent,
+  type IvSidebarAppearance,
+  type IvSidebarMode,
+  type IvSidebarPosition,
+} from './sidebar';
+export { IV_SKELETON_COMPONENTS, IvSkeletonComponent, type IvSkeletonVariant } from './skeleton';
+export {
+  IV_STAT_CARD_COMPONENTS,
+  IvStatCardComponent,
+  IvStatFooterComponent,
+  IvStatLabelComponent,
+  IvStatMediaComponent,
+  IvStatTrendComponent,
+  IvStatValueComponent,
+  type IvStatTone,
+} from './stat-card';
+export {
+  IV_STEP_BAR_CONTEXT,
+  IV_STEPPER_COMPONENTS,
   IV_STEPPER_CONTEXT,
+  IvStepBarCaptionComponent,
   IvStepBarComponent,
+  IvStepBarIconComponent,
+  IvStepBarItemComponent,
+  IvStepBarLabelComponent,
   IvStepComponent,
+  IvStepDescriptionComponent,
+  IvStepIconComponent,
+  IvStepLabelComponent,
   IvStepPanelComponent,
   IvStepperComponent,
   type IvStepBarClickEvent,
+  type IvStepBarContext,
   type IvStepBarItem,
   type IvStepPanelTemplateContext,
   type IvStepState,
@@ -177,27 +316,27 @@ export {
   type IvStepperOrientation,
 } from './stepper';
 export {
-  IV_TAG_ICON_SIZES,
-  IvTagComponent,
-  type IvTagRounded,
-  type IvTagSize,
-  type IvTagTone,
-  type IvTagVariant,
-} from './tag';
-export {
+  IV_TABLE_COMPONENTS,
+  IvTableBodyComponent,
+  IvTableCaptionComponent,
+  IvTableCellComponent,
   IvTableComponent,
+  IvTableEmptyComponent,
+  IvTableFooterComponent,
+  IvTableHeadComponent,
+  IvTableHeaderComponent,
+  IvTableRowComponent,
   type IvTableAlign,
-  type IvTableCellTemplateContext,
-  type IvTableColumn,
   type IvTableDensity,
-  type IvTableRowTemplateContext,
-  type IvTableSelectionMode,
-  type IvTableSortEvent,
   type IvTableSortOrder,
 } from './table';
 export {
+  IV_TABS_COMPONENTS,
   IV_TABS_CONTEXT,
+  IvTabBadgeComponent,
   IvTabComponent,
+  IvTabIconComponent,
+  IvTabLabelComponent,
   IvTabListComponent,
   IvTabPanelComponent,
   IvTabsComponent,
@@ -207,9 +346,25 @@ export {
   type IvTabsVariant,
 } from './tabs';
 export {
+  IV_TAG_COMPONENTS,
+  IV_TAG_ICON_SIZES,
+  IvTagComponent,
+  IvTagDotComponent,
+  type IvTagRounded,
+  type IvTagSize,
+  type IvTagTone,
+  type IvTagVariant,
+} from './tag';
+export {
+  IV_TIMELINE_COMPONENTS,
+  IV_TIMELINE_CONTEXT,
   IvTimelineComponent,
+  IvTimelineContentComponent,
   IvTimelineItemComponent,
+  IvTimelineMarkerComponent,
+  IvTimelineOppositeComponent,
   type IvTimelineAlign,
+  type IvTimelineContext,
   type IvTimelineLayout,
   type IvTimelineTemplateContext,
 } from './timeline';
@@ -221,24 +376,55 @@ export {
   type IvToastPosition,
   type IvToastSeverity,
 } from './toast';
+export {
+  IV_TOOLBAR_COMPONENTS,
+  IvToolbarCenterComponent,
+  IvToolbarComponent,
+  IvToolbarEndComponent,
+  IvToolbarStartComponent,
+  type IvToolbarVariant,
+} from './toolbar';
 export { IvTooltipComponent, IvTooltipDirective, type IvTooltipPosition } from './tooltip';
-export { PageHeaderComponent } from './ui/page-header/page-header.component';
-export { ReportPeriodFilterPanelComponent } from './ui/report-period-filter-panel/report-period-filter-panel.component';
 export {
-  IvSidebarComponent,
-  IvSidebarSectionComponent,
-  type IvSidebarAppearance,
-  type IvSidebarMode,
-  type IvSidebarPosition,
-} from './sidebar';
-export {
+  IV_TREE_COMPONENTS,
   IvTreeComponent,
+  IvTreeItemBadgeComponent,
   IvTreeItemComponent,
+  IvTreeItemIconComponent,
+  IvTreeItemLabelComponent,
   TREE_ITEM_ICON_SIZE,
   type IvTreeGap,
   type IvTreeItemBadge,
   type IvTreeItemVariant,
 } from './tree';
+// Deprecated legacy <app-*> composite widgets (kept until removed)
+export { AutosearchComponent } from './ui/autosearch/autosearch.component';
+export { ChartCardComponent } from './ui/chart-card/chart-card.component';
+export { ConfirmDialogComponent } from './ui/confirm-dialog/confirm-dialog.component';
+export {
+  ConfirmDialogService,
+  type ConfirmDialogSeverity,
+  type ConfirmDialogOptions,
+} from './ui/confirm-dialog/confirm-dialog.service';
+export { DetailsSkeletonComponent } from './ui/details-skeleton/details-skeleton.component';
+export { DetailsToolbarComponent } from './ui/details-toolbar/details-toolbar.component';
+export { EmptyStateComponent } from './ui/empty-state/empty-state.component';
+export { ErrorCardComponent } from './ui/error-card/error-card.component';
+export { FinancialObligationListComponent } from './ui/financial-obligation-list/financial-obligation-list.component';
+export { FinancialObligationOverviewCardComponent } from './ui/financial-obligation-overview-card/financial-obligation-overview-card.component';
+export { KpiCardComponent } from './ui/kpi-card/kpi-card.component';
+export {
+  ListSkeletonComponent,
+  DEFAULT_LIST_SKELETON_COLUMNS,
+  type ListSkeletonColumn,
+  type ListSkeletonVariant,
+} from './ui/list-skeleton/list-skeleton.component';
+export {
+  NameFilterPanelComponent,
+  type NameListFilters,
+} from './ui/name-filter-panel/name-filter-panel.component';
+export { PageHeaderComponent } from './ui/page-header/page-header.component';
+export { ReportPeriodFilterPanelComponent } from './ui/report-period-filter-panel/report-period-filter-panel.component';
 export { SettleModalComponent } from './ui/settle-modal/settle-modal.component';
 export { SettlementsTabComponent } from './ui/settlements-tab/settlements-tab.component';
 export { StatusStepsComponent } from './ui/status-steps/status-steps.component';

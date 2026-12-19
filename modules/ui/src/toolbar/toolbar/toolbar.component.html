@@ -1,0 +1,6 @@
+<div [attr.id]="domId() || null" [class]="hostClasses()" role="toolbar" [attr.aria-label]="ariaLabel() || null">
+  <ng-content select="iv-toolbar-start" />
+  <ng-content select="iv-toolbar-center" />
+  <ng-content />
+  <ng-content select="iv-toolbar-end" />
+</div>

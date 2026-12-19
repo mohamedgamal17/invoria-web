@@ -1,22 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { LucideAngularModule } from 'lucide-angular';
-import { IvBaseInteractiveComponent, type IvIcon } from '../../common';
+import { IvBaseInteractiveComponent } from '../../common';
 import { IV_TABS_CONTEXT } from '../tabs-context';
-import type { IvTabsSize, IvTabValue } from '../tabs.types';
-
-const TAB_ICON_SIZES: Record<IvTabsSize, number> = {
-  sm: 14,
-  md: 16,
-  lg: 18,
-};
+import type { IvTabValue } from '../tabs.types';
 
 /**
- * Individual tab trigger (`iv-tab`) inside `<iv-tab-list>`.
+ * Composable tab trigger (`iv-tab`) inside `<iv-tab-list>`.
+ * Project `<iv-tab-icon>`, `<iv-tab-label>`, `<iv-tab-badge>`, or custom HTML.
  */
 @Component({
   selector: 'iv-tab',
   standalone: true,
-  imports: [LucideAngularModule],
   templateUrl: './tab.component.html',
   styleUrl: './tab.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,8 +19,6 @@ const TAB_ICON_SIZES: Record<IvTabsSize, number> = {
 })
 export class IvTabComponent extends IvBaseInteractiveComponent {
   value = input.required<IvTabValue>();
-  icon = input<IvIcon | null>(null);
-  badge = input<string | number | null>(null);
 
   private readonly tabsContext = inject(IV_TABS_CONTEXT, { optional: true });
 
@@ -36,11 +27,6 @@ export class IvTabComponent extends IvBaseInteractiveComponent {
   );
 
   protected readonly isFullWidth = computed(() => this.tabsContext?.fullWidth() ?? false);
-
-  protected readonly iconSize = computed(() => {
-    const size = this.tabsContext?.size() ?? 'md';
-    return TAB_ICON_SIZES[size];
-  });
 
   protected readonly resolvedTabId = computed(
     () => this.domId() || this.tabsContext?.getTabId(this.value()) || null,

@@ -1,0 +1,2 @@
+@use '../../common/styles/surface-sections' as surface;
+:host { display: block; @include surface.iv-surface-description; }

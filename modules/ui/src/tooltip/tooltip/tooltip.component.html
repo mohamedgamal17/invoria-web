@@ -1,0 +1,24 @@
+<iv-overlay
+  [open]="open()"
+  [anchor]="anchor()"
+  [placement]="placement()"
+  [offset]="offset()"
+  [panelId]="tooltipId()"
+  role="tooltip"
+  layer="tooltip"
+  [interactive]="false"
+  [restoreFocus]="false"
+  [closeOnOutsideClick]="false"
+  [unstyled]="true"
+  [animated]="animated()"
+  styleClass="iv-tooltip"
+  (closed)="closed.emit($event)"
+>
+  @if (contentTemplate(); as customTemplate) {
+    <ng-container [ngTemplateOutlet]="customTemplate" />
+  } @else if (contentText()) {
+    {{ contentText() }}
+  } @else {
+    <ng-content />
+  }
+</iv-overlay>

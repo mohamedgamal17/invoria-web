@@ -1,0 +1,7 @@
+<div [attr.id]="domId() || null" [class]="hostClasses()">
+  <ng-content select="iv-empty-media" />
+  <ng-content select="iv-empty-title" />
+  <ng-content select="iv-empty-description" />
+  <ng-content />
+  <ng-content select="iv-empty-actions" />
+</div>

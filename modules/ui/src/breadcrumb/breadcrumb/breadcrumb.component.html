@@ -1,0 +1,9 @@
+<nav
+  [attr.id]="domId() || null"
+  [class]="breadcrumbClasses()"
+  [attr.aria-label]="ariaLabel() || 'Breadcrumb'"
+>
+  <ol class="iv-breadcrumb__list">
+    <ng-content />
+  </ol>
+</nav>

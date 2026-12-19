@@ -1,11 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { IvBaseComponent } from '../../common';
 import { IvSidebarComponent } from '../sidebar/sidebar.component';
 
 /**
- * Custom Invoria sidebar section primitive (`iv-sidebar-section`).
- * Groups navigation items (`iv-list` or `iv-tree`) under an optional uppercase label
- * that automatically hides when the parent `iv-sidebar` is collapsed.
+ * Composable sidebar section primitive (`iv-sidebar-section`).
+ * Project `<iv-sidebar-section-label>` (auto-hidden when collapsed) and navigation items.
  */
 @Component({
   selector: 'iv-sidebar-section',
@@ -20,11 +19,7 @@ import { IvSidebarComponent } from '../sidebar/sidebar.component';
 export class IvSidebarSectionComponent extends IvBaseComponent {
   private readonly parentSidebar = inject(IvSidebarComponent, { optional: true });
 
-  label = input<string>('');
-
-  protected readonly isCollapsed = computed<boolean>(
-    () => this.parentSidebar?.isCollapsed() ?? false,
-  );
+  readonly isCollapsed = computed<boolean>(() => this.parentSidebar?.isCollapsed() ?? false);
 
   protected readonly hostClasses = computed(() => {
     const classes = ['iv-sidebar-section-host'];

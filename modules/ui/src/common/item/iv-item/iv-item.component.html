@@ -1,0 +1,28 @@
+@if (interactive()) {
+  <button
+    type="button"
+    [attr.id]="domId() || null"
+    [disabled]="disabled()"
+    [attr.aria-current]="active() ? 'page' : null"
+    [attr.aria-label]="ariaLabel() || null"
+    [class]="itemClasses()"
+    (click)="onItemClick($event)"
+    (focus)="handleFocus($event)"
+    (blur)="handleBlur($event)"
+  >
+    <ng-container *ngTemplateOutlet="contentTpl" />
+  </button>
+} @else {
+  <div
+    [attr.id]="domId() || null"
+    [attr.aria-current]="active() ? 'page' : null"
+    [attr.aria-label]="ariaLabel() || null"
+    [class]="itemClasses()"
+  >
+    <ng-container *ngTemplateOutlet="contentTpl" />
+  </div>
+}
+
+<ng-template #contentTpl>
+  <ng-content />
+</ng-template>

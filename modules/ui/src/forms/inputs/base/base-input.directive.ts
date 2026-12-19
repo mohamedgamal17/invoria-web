@@ -3,14 +3,12 @@ import { IvBaseFormControl, type IvInputIconPosition } from '../../../common';
 
 /**
  * Abstract base directive for `@invoria/ui` input primitives (`iv-text-input`, `iv-number-input`).
- * Extends `IvBaseFormControl` with text/number input adornments (`prefix`, `suffix`, `loadingPos`)
- * and native HTML form attributes (`name`, `autocomplete`).
+ * Extends `IvBaseFormControl` with `loadingPos` and native HTML form attributes (`name`, `autocomplete`).
+ * Compose leading/trailing adornments using `<iv-input-prefix>` and `<iv-input-suffix>`.
  */
 @Directive()
 export abstract class IvBaseInputDirective<TValue> extends IvBaseFormControl<TValue> {
   loadingPos = input<IvInputIconPosition>('end');
-  prefix = input<string>('');
-  suffix = input<string>('');
   name = input<string | null>(null);
   autocomplete = input<string | null>(null);
 
@@ -19,12 +17,6 @@ export abstract class IvBaseInputDirective<TValue> extends IvBaseFormControl<TVa
   );
 
   protected readonly showEndSpinner = computed(() => this.loading() && this.loadingPos() === 'end');
-
-  protected readonly showStartIcon = computed(
-    () => this.icon() !== null && this.iconPos() === 'start',
-  );
-
-  protected readonly showEndIcon = computed(() => this.icon() !== null && this.iconPos() === 'end');
 
   protected readonly containerClasses = computed(() => {
     const classes = ['iv-input', `iv-input--${this.size()}`];

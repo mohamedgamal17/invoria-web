@@ -1,18 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/angular';
-import { FileText, Folder, Settings } from 'lucide-angular';
-import { IvTreeItemComponent } from './index';
+import { FileText, Folder, Settings, LucideAngularModule } from 'lucide-angular';
+import {
+  IvTreeItemBadgeComponent,
+  IvTreeItemComponent,
+  IvTreeItemIconComponent,
+  IvTreeItemLabelComponent,
+} from '../index';
 
 const meta: Meta<IvTreeItemComponent> = {
   title: 'UI/IvTreeItem',
   component: IvTreeItemComponent,
   tags: ['autodocs'],
   argTypes: {
-    label: { control: 'text' },
     active: { control: 'boolean' },
     disabled: { control: 'boolean' },
     expanded: { control: 'boolean' },
     expandable: { control: 'boolean' },
-    badge: { control: 'text' },
     variant: {
       control: { type: 'select' },
       options: ['default', 'pill', 'underline'],
@@ -23,13 +26,10 @@ const meta: Meta<IvTreeItemComponent> = {
     expandedChange: { action: 'expandedChanged' },
   },
   args: {
-    label: 'Documents',
-    icon: Folder,
     active: false,
     disabled: false,
     expanded: false,
     expandable: false,
-    badge: null,
     variant: 'default',
   },
 };
@@ -37,25 +37,78 @@ const meta: Meta<IvTreeItemComponent> = {
 export default meta;
 type Story = StoryObj<IvTreeItemComponent>;
 
-export const Default: Story = {};
+const treeImports = [
+  LucideAngularModule,
+  IvTreeItemComponent,
+  IvTreeItemIconComponent,
+  IvTreeItemLabelComponent,
+  IvTreeItemBadgeComponent,
+];
+
+export const Default: Story = {
+  render: (args) => ({
+    props: { ...args, folderIcon: Folder },
+    moduleMetadata: { imports: treeImports },
+    template: `
+      <iv-tree-item
+        [active]="active"
+        [disabled]="disabled"
+        [expanded]="expanded"
+        [expandable]="expandable"
+        [variant]="variant"
+      >
+        <iv-tree-item-icon><lucide-icon [img]="folderIcon" [size]="16" /></iv-tree-item-icon>
+        <iv-tree-item-label>Documents</iv-tree-item-label>
+      </iv-tree-item>
+    `,
+  }),
+};
 
 export const ActiveWithBadge: Story = {
   args: {
-    label: 'Invoices',
-    icon: FileText,
     active: true,
-    badge: 14,
   },
+  render: (args) => ({
+    props: { ...args, fileIcon: FileText },
+    moduleMetadata: { imports: treeImports },
+    template: `
+      <iv-tree-item
+        [active]="active"
+        [disabled]="disabled"
+        [expanded]="expanded"
+        [expandable]="expandable"
+        [variant]="variant"
+      >
+        <iv-tree-item-icon><lucide-icon [img]="fileIcon" [size]="16" /></iv-tree-item-icon>
+        <iv-tree-item-label>Invoices</iv-tree-item-label>
+        <iv-tree-item-badge>14</iv-tree-item-badge>
+      </iv-tree-item>
+    `,
+  }),
 };
 
 export const ExpandableCollapsed: Story = {
   args: {
-    label: 'Projects',
-    icon: Folder,
     expandable: true,
     expanded: false,
-    badge: 5,
   },
+  render: (args) => ({
+    props: { ...args, folderIcon: Folder },
+    moduleMetadata: { imports: treeImports },
+    template: `
+      <iv-tree-item
+        [active]="active"
+        [disabled]="disabled"
+        [expanded]="expanded"
+        [expandable]="expandable"
+        [variant]="variant"
+      >
+        <iv-tree-item-icon><lucide-icon [img]="folderIcon" [size]="16" /></iv-tree-item-icon>
+        <iv-tree-item-label>Projects</iv-tree-item-label>
+        <iv-tree-item-badge>5</iv-tree-item-badge>
+      </iv-tree-item>
+    `,
+  }),
 };
 
 export const ExpandedWithSubtree: Story = {
@@ -66,13 +119,22 @@ export const ExpandedWithSubtree: Story = {
       fileIcon: FileText,
     },
     moduleMetadata: {
-      imports: [IvTreeItemComponent],
+      imports: treeImports,
     },
     template: `
       <div style="max-width: 280px;">
-        <iv-tree-item label="Parent Folder" [icon]="folderIcon" [expanded]="true" [badge]="2">
-          <iv-tree-item label="Child Document" [icon]="fileIcon" [active]="true" />
-          <iv-tree-item label="Another Document" [icon]="fileIcon" />
+        <iv-tree-item [expanded]="true">
+          <iv-tree-item-icon><lucide-icon [img]="folderIcon" [size]="16" /></iv-tree-item-icon>
+          <iv-tree-item-label>Parent Folder</iv-tree-item-label>
+          <iv-tree-item-badge>2</iv-tree-item-badge>
+          <iv-tree-item [active]="true">
+            <iv-tree-item-icon><lucide-icon [img]="fileIcon" [size]="16" /></iv-tree-item-icon>
+            <iv-tree-item-label>Child Document</iv-tree-item-label>
+          </iv-tree-item>
+          <iv-tree-item>
+            <iv-tree-item-icon><lucide-icon [img]="fileIcon" [size]="16" /></iv-tree-item-icon>
+            <iv-tree-item-label>Another Document</iv-tree-item-label>
+          </iv-tree-item>
         </iv-tree-item>
       </div>
     `,
@@ -87,20 +149,22 @@ export const ActiveExpandedParent: Story = {
       fileIcon: FileText,
     },
     moduleMetadata: {
-      imports: [IvTreeItemComponent],
+      imports: treeImports,
     },
     template: `
       <div style="max-width: 280px;">
-        <iv-tree-item
-          label="Active Folder"
-          [icon]="folderIcon"
-          [active]="true"
-          [expanded]="true"
-          [badge]="3"
-          [variant]="variant"
-        >
-          <iv-tree-item label="Child Document" [icon]="fileIcon" [variant]="variant" />
-          <iv-tree-item label="Another Document" [icon]="fileIcon" [variant]="variant" />
+        <iv-tree-item [active]="true" [expanded]="true" [variant]="variant">
+          <iv-tree-item-icon><lucide-icon [img]="folderIcon" [size]="16" /></iv-tree-item-icon>
+          <iv-tree-item-label>Active Folder</iv-tree-item-label>
+          <iv-tree-item-badge>3</iv-tree-item-badge>
+          <iv-tree-item [variant]="variant">
+            <iv-tree-item-icon><lucide-icon [img]="fileIcon" [size]="16" /></iv-tree-item-icon>
+            <iv-tree-item-label>Child Document</iv-tree-item-label>
+          </iv-tree-item>
+          <iv-tree-item [variant]="variant">
+            <iv-tree-item-icon><lucide-icon [img]="fileIcon" [size]="16" /></iv-tree-item-icon>
+            <iv-tree-item-label>Another Document</iv-tree-item-label>
+          </iv-tree-item>
         </iv-tree-item>
       </div>
     `,
@@ -109,9 +173,23 @@ export const ActiveExpandedParent: Story = {
 
 export const Disabled: Story = {
   args: {
-    label: 'Restricted Settings',
-    icon: Settings,
     disabled: true,
     expandable: true,
   },
+  render: (args) => ({
+    props: { ...args, settingsIcon: Settings },
+    moduleMetadata: { imports: treeImports },
+    template: `
+      <iv-tree-item
+        [active]="active"
+        [disabled]="disabled"
+        [expanded]="expanded"
+        [expandable]="expandable"
+        [variant]="variant"
+      >
+        <iv-tree-item-icon><lucide-icon [img]="settingsIcon" [size]="16" /></iv-tree-item-icon>
+        <iv-tree-item-label>Restricted Settings</iv-tree-item-label>
+      </iv-tree-item>
+    `,
+  }),
 };

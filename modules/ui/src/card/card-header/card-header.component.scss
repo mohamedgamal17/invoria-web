@@ -1,0 +1,9 @@
+@use '../../common/styles/surface-sections' as surface;
+
+:host {
+  @include surface.iv-surface-header;
+}
+
+.iv-card-header__main {
+  @include surface.iv-surface-header-text;
+}

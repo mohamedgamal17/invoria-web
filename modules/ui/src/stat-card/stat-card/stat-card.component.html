@@ -1,0 +1,20 @@
+<iv-card variant="outlined" padding="md" [styleClass]="cardClasses()">
+  @if (loading()) {
+    <div class="iv-stat-card__skeleton">
+      <iv-skeleton variant="text" width="45%" height="0.75rem" />
+      <iv-skeleton variant="rect" width="60%" height="1.75rem" />
+      <iv-skeleton variant="text" width="35%" height="0.75rem" />
+    </div>
+  } @else {
+    <div class="iv-stat-card__row">
+      <div class="iv-stat-card__main">
+        <ng-content select="iv-stat-label" />
+        <ng-content select="iv-stat-value" />
+        <ng-content select="iv-stat-trend" />
+        <ng-content />
+      </div>
+      <ng-content select="iv-stat-media" />
+    </div>
+    <ng-content select="iv-stat-footer" />
+  }
+</iv-card>

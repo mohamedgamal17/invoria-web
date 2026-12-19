@@ -109,9 +109,29 @@
   &__mobile-popover {
     min-width: var(--iv-nav-menu-mobile-popover-min-width);
     max-width: var(--iv-nav-menu-mobile-popover-max-width);
+  }
 
-    .iv-overlay-panel-content {
-      padding: 0;
+  &__mobile-drawer-root {
+    &--left {
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+
+    &--right {
+      justify-content: flex-end;
+      align-items: stretch;
+    }
+
+    &--top {
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+
+    &--bottom {
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: stretch;
     }
   }
 
@@ -119,6 +139,61 @@
     display: flex;
     flex-direction: column;
     gap: var(--iv-space-3);
+    border-radius: 0;
+
+    &--left,
+    &--right {
+      width: min(26rem, 100vw);
+      height: 100%;
+    }
+
+    &--top,
+    &--bottom {
+      width: 100%;
+      height: min(22rem, 100vh);
+    }
+
+    &--left {
+      animation: iv-nav-drawer-left-enter var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+
+    &--right {
+      animation: iv-nav-drawer-right-enter var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+
+    &--top {
+      animation: iv-nav-drawer-top-enter var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+
+    &--bottom {
+      animation: iv-nav-drawer-bottom-enter var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+  }
+
+  &__mobile-drawer-root.iv-overlay-root--closing {
+    .iv-navigation-menu__mobile-drawer--left {
+      animation: iv-nav-drawer-left-leave var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+
+    .iv-navigation-menu__mobile-drawer--right {
+      animation: iv-nav-drawer-right-leave var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+
+    .iv-navigation-menu__mobile-drawer--top {
+      animation: iv-nav-drawer-top-leave var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
+
+    .iv-navigation-menu__mobile-drawer--bottom {
+      animation: iv-nav-drawer-bottom-leave var(--iv-overlay-transition-duration)
+        var(--iv-overlay-transition-ease) both;
+    }
   }
 
   &__drawer-header {
@@ -159,5 +234,77 @@
       outline: none;
       box-shadow: 0 0 0 var(--iv-focus-ring-width) var(--iv-color-focus-ring);
     }
+  }
+}
+
+@keyframes iv-nav-drawer-left-enter {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iv-nav-drawer-left-leave {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes iv-nav-drawer-right-enter {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iv-nav-drawer-right-leave {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes iv-nav-drawer-top-enter {
+  from {
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iv-nav-drawer-top-leave {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+@keyframes iv-nav-drawer-bottom-enter {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iv-nav-drawer-bottom-leave {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 100%, 0);
   }
 }

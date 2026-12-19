@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+
+.iv-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--iv-space-2);
+  border-radius: var(--iv-radius-lg);
+  color: var(--iv-color-foreground);
+
+  &--sm {
+    padding: var(--iv-space-4);
+  }
+
+  &--md {
+    padding: var(--iv-space-6);
+  }
+
+  &--lg {
+    padding: 2.5rem var(--iv-space-6);
+  }
+
+  &--bordered {
+    border: 1px dashed var(--iv-color-border);
+  }
+
+  &--card {
+    border: var(--iv-border-width-thin) solid var(--iv-color-border);
+    background-color: var(--iv-color-surface);
+  }
+}

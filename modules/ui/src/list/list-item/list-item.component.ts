@@ -1,19 +1,17 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { LucideAngularModule } from 'lucide-angular';
-import { IvBaseInteractiveComponent, type IvIcon } from '../../common';
+import { IvBaseInteractiveComponent } from '../../common';
 import { IvListComponent } from '../list/list.component';
 import type { IvListDirection } from '../list/list.types';
-import { LIST_ITEM_ICON_SIZE, type IvListBadge, type IvListItemVariant } from './list-item.types';
+import type { IvListItemVariant } from './list-item.types';
 
 /**
- * Custom Invoria list item primitive (`iv-list-item`).
- * Renders an interactive item with optional Lucide icon, label, badge,
- * active/disabled states, and `default` / `pill` / `underline` variants.
+ * Composable Invoria list item primitive (`iv-list-item`).
+ * Project content using `<iv-list-item-icon>`, `<iv-list-item-label>`,
+ * `<iv-list-item-badge>`, `<iv-item>`, or custom HTML.
  */
 @Component({
   selector: 'iv-list-item',
   standalone: true,
-  imports: [LucideAngularModule],
   templateUrl: './list-item.component.html',
   styleUrl: './list-item.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -27,13 +25,8 @@ import { LIST_ITEM_ICON_SIZE, type IvListBadge, type IvListItemVariant } from '.
 export class IvListItemComponent extends IvBaseInteractiveComponent {
   private readonly parentList = inject(IvListComponent, { optional: true });
 
-  label = input<string>('');
-  icon = input<IvIcon | null>(null);
   active = input<boolean>(false);
-  badge = input<IvListBadge>(null);
   variant = input<IvListItemVariant | null>(null);
-
-  protected readonly iconSize = LIST_ITEM_ICON_SIZE;
 
   protected readonly direction = computed<IvListDirection>(
     () => this.parentList?.direction() ?? 'vertical',
@@ -44,11 +37,6 @@ export class IvListItemComponent extends IvBaseInteractiveComponent {
   protected readonly effectiveVariant = computed<IvListItemVariant>(
     () => this.variant() ?? this.parentList?.variant() ?? 'default',
   );
-
-  protected readonly hasBadge = computed<boolean>(() => {
-    const badgeValue = this.badge();
-    return badgeValue !== null && badgeValue !== undefined && badgeValue !== '';
-  });
 
   protected readonly itemClasses = computed(() => {
     const classes = [

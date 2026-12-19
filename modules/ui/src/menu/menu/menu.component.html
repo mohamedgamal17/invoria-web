@@ -1,0 +1,18 @@
+<iv-overlay
+  #overlayRef
+  [(open)]="open"
+  [anchor]="anchor()"
+  [placement]="placement()"
+  [offset]="offset()"
+  [matchAnchorWidth]="matchAnchorWidth()"
+  [closeOnOutsideClick]="closeOnOutsideClick()"
+  [closeOnEscape]="closeOnEscape()"
+  [ariaLabel]="ariaLabel()"
+  [styleClass]="computedPanelClass()"
+  (opened)="opened.emit()"
+  (closed)="closed.emit($event)"
+>
+  <div class="iv-menu-list" role="menu" [attr.aria-label]="ariaLabel()">
+    <ng-content />
+  </div>
+</iv-overlay>

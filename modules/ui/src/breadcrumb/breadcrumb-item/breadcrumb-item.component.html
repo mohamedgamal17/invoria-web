@@ -1,0 +1,56 @@
+@if (state().visible) {
+  @if (state().showSeparator) {
+    <span class="iv-breadcrumb__separator" aria-hidden="true">
+      @if (separator() === 'chevron') {
+        <lucide-icon [img]="chevronIcon" [size]="14" />
+      } @else {
+        <span>/</span>
+      }
+    </span>
+  }
+
+  @if (state().showEllipsisBefore) {
+    <button
+      type="button"
+      class="iv-breadcrumb__ellipsis"
+      aria-label="Show full breadcrumb path"
+      (click)="onExpandClick()"
+    >
+      <lucide-icon [img]="ellipsisIcon" [size]="15" aria-hidden="true" />
+    </button>
+    <span class="iv-breadcrumb__separator" aria-hidden="true">
+      @if (separator() === 'chevron') {
+        <lucide-icon [img]="chevronIcon" [size]="14" />
+      } @else {
+        <span>/</span>
+      }
+    </span>
+  }
+
+  @if (routerLink() && !isCurrent() && !disabled()) {
+    <a
+      class="iv-breadcrumb__link"
+      [routerLink]="routerLink()!"
+      [queryParams]="queryParams() ?? null"
+      (click)="onClick($event)"
+    >
+      <ng-container *ngTemplateOutlet="itemContent" />
+    </a>
+  } @else if (href() && !isCurrent() && !disabled()) {
+    <a class="iv-breadcrumb__link" [href]="href()!" (click)="onClick($event)">
+      <ng-container *ngTemplateOutlet="itemContent" />
+    </a>
+  } @else {
+    <span
+      [class.iv-breadcrumb__current]="isCurrent()"
+      [class.iv-breadcrumb__link--disabled]="disabled()"
+      [attr.aria-current]="isCurrent() ? 'page' : null"
+    >
+      <ng-container *ngTemplateOutlet="itemContent" />
+    </span>
+  }
+}
+
+<ng-template #itemContent>
+  <ng-content />
+</ng-template>

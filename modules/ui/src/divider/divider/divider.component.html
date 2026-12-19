@@ -1,0 +1,12 @@
+<div
+  [attr.id]="domId() || null"
+  [class]="dividerClasses()"
+  role="separator"
+  [attr.aria-orientation]="orientation()"
+  [attr.aria-label]="ariaLabel() || null"
+>
+  <span class="iv-divider__label">
+    <ng-content select="iv-divider-label" />
+    <ng-content />
+  </span>
+</div>

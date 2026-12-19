@@ -1,0 +1,11 @@
+:host {
+  display: block;
+  padding: var(--iv-space-1-5) var(--iv-space-2-5) var(--iv-space-1);
+  font-size: var(--iv-font-size-xs);
+  font-weight: 600;
+  color: var(--iv-color-muted-foreground);
+  line-height: var(--iv-line-height-none);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  user-select: none;
+}

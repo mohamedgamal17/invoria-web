@@ -1,0 +1,43 @@
+@use '../../common/styles/item-layout' as item;
+
+:host {
+  display: block;
+}
+
+.iv-menu-item {
+  @include item.iv-item-row-layout;
+  min-height: 2.125rem;
+  padding: var(--iv-space-1-5) var(--iv-space-2-5);
+  border: 0;
+  border-radius: var(--iv-radius-md);
+  background-color: transparent;
+  color: var(--iv-color-foreground);
+  font-family: inherit;
+  font-size: var(--iv-font-size-md);
+  font-weight: var(--iv-font-weight-medium);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color var(--iv-duration-fast) var(--iv-ease-standard),
+    color var(--iv-duration-fast) var(--iv-ease-standard);
+
+  &:hover:not(:disabled) {
+    background-color: var(--iv-color-secondary-subtle);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 var(--iv-focus-ring-width) var(--iv-color-focus-ring);
+  }
+
+  &--active {
+    background-color: var(--iv-color-primary-subtle);
+    color: var(--iv-color-primary);
+  }
+
+  &:disabled,
+  &--disabled {
+    opacity: var(--iv-opacity-disabled);
+    cursor: not-allowed;
+  }
+}

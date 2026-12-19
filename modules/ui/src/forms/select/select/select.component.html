@@ -1,0 +1,128 @@
+<div
+  #triggerRef
+  [class]="triggerClasses()"
+  role="combobox"
+  [attr.id]="domId() || null"
+  [attr.tabindex]="isDisabled() ? -1 : 0"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-expanded]="open()"
+  aria-haspopup="listbox"
+  [attr.aria-controls]="open() ? listboxId : null"
+  [attr.aria-disabled]="isDisabled() ? 'true' : null"
+  [attr.aria-invalid]="valid() === false ? 'true' : null"
+  [attr.aria-busy]="loading() ? 'true' : null"
+  (click)="onTriggerClick()"
+  (keydown)="onTriggerKeyDown($event)"
+  (focus)="handleFocus($event)"
+  (blur)="handleBlur($event)"
+>
+  <ng-content select="iv-select-prefix" />
+
+  <div class="iv-select__values">
+    @if (!hasValue() || selectedOptions().length === 0) {
+      <ng-content select="iv-select-placeholder" />
+    } @else if (hasCustomValue()) {
+      <ng-content select="iv-select-value" />
+    } @else if (multiple()) {
+      @for (selectedOption of selectedOptions(); track selectedOption.value ?? $index) {
+        <span class="iv-select__chip">
+          <span class="iv-select__chip-label">{{ selectedOption.label }}</span>
+          @if (!isDisabled() && !readonly() && !loading() && !selectedOption.disabled) {
+            <button
+              type="button"
+              class="iv-select__chip-remove"
+              [attr.aria-label]="'Remove ' + selectedOption.label"
+              (click)="removeSelectedOption(selectedOption, $event)"
+            >
+              <lucide-icon [img]="clearIcon" [size]="12" aria-hidden="true" />
+            </button>
+          }
+        </span>
+      }
+    } @else {
+      <span class="iv-select__single-value">{{ selectedOptions()[0]?.label }}</span>
+    }
+  </div>
+
+  <div class="iv-select__adornments">
+    @if (showClearButton()) {
+      <button
+        type="button"
+        class="iv-select__clear"
+        aria-label="Clear selection"
+        (click)="onClearClick($event)"
+      >
+        <lucide-icon [img]="clearIcon" [size]="iconSize()" aria-hidden="true" />
+      </button>
+    }
+
+    @if (loading()) {
+      <lucide-icon
+        [img]="loaderIcon"
+        [size]="iconSize()"
+        class="iv-select__spinner"
+        aria-hidden="true"
+      />
+    }
+
+    @if (valid() === true) {
+      <lucide-icon
+        [img]="validIcon"
+        [size]="iconSize()"
+        class="iv-select__status-icon iv-select__status-icon--valid"
+        aria-hidden="true"
+      />
+    } @else if (valid() === false) {
+      <lucide-icon
+        [img]="invalidIcon"
+        [size]="iconSize()"
+        class="iv-select__status-icon iv-select__status-icon--invalid"
+        aria-hidden="true"
+      />
+    }
+
+    @if (hasCustomDropdownIcon()) {
+      <span class="iv-select__chevron" aria-hidden="true">
+        <ng-content select="iv-select-dropdown-icon" />
+      </span>
+    } @else {
+      <lucide-icon
+        [img]="chevronIcon"
+        [size]="iconSize()"
+        class="iv-select__chevron iv-select__chevron--rotatable"
+        aria-hidden="true"
+      />
+    }
+  </div>
+</div>
+
+<iv-overlay
+  #overlayRef
+  [(open)]="open"
+  [anchor]="anchorElement()"
+  [placement]="placement()"
+  [offset]="offset()"
+  [matchAnchorWidth]="matchAnchorWidth()"
+  [anchorWidthMode]="anchorWidthMode()"
+  [ariaLabel]="ariaLabel() || 'Select options'"
+  [styleClass]="computedPanelClass()"
+  (opened)="onPanelOpened()"
+  (closed)="onPanelClosed($event)"
+>
+  <div
+    #listContainerRef
+    class="iv-select-panel__list-wrap"
+    [style.max-height]="maxPanelHeight()"
+    role="listbox"
+    [attr.id]="listboxId"
+    [attr.aria-multiselectable]="multiple() ? 'true' : null"
+  >
+    @if (hasProjectedOptions()) {
+      <div class="iv-select-panel__list">
+        <ng-content select="iv-option, iv-option-group" />
+      </div>
+    } @else {
+      <ng-content select="iv-select-empty" />
+    }
+  </div>
+</iv-overlay>

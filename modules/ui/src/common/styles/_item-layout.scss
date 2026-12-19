@@ -1,0 +1,51 @@
+/* Shared row layout tokens and flex alignment for composable item primitives
+   (iv-item, iv-list-item, iv-tree-item, iv-navigation-item, iv-menu-item, iv-option). */
+
+@mixin iv-item-row-layout {
+  display: flex;
+  align-items: center;
+  gap: var(--iv-space-2-5);
+  min-width: 0;
+  width: 100%;
+}
+
+@mixin iv-item-media-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+@mixin iv-item-content-slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iv-space-0-5);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+@mixin iv-item-title-slot {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--iv-font-weight-medium);
+  line-height: 1.35;
+}
+
+@mixin iv-item-description-slot {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--iv-font-size-xs);
+  line-height: 1.35;
+  color: var(--iv-color-muted-foreground);
+}
+
+@mixin iv-item-trailing-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iv-space-1-5);
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}

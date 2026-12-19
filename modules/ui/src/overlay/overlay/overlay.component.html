@@ -1,6 +1,6 @@
 @if (open() || isClosing()) {
   <div #overlayRoot [class]="rootClasses()" [attr.data-state]="isClosing() ? 'closing' : 'open'">
-    @if (effectiveBackdrop()) {
+    @if (backdrop()) {
       <div [class]="backdropClasses()" aria-hidden="true" (click)="onBackdropClick($event)"></div>
     }
 
@@ -8,20 +8,15 @@
       #overlayPanel
       [id]="panelId() || null"
       [class]="panelClasses()"
-      [attr.role]="effectiveRole()"
+      [attr.role]="role()"
       [attr.aria-label]="ariaLabel() || null"
-      [attr.aria-modal]="effectiveAriaModal() ? 'true' : null"
-      [attr.data-mode]="mode()"
+      [attr.aria-modal]="ariaModal() ? 'true' : null"
       [attr.data-placement]="resolvedPlacement()"
-      [style.top.px]="mode() === 'anchored' ? anchoredTop() : null"
-      [style.left.px]="mode() === 'anchored' ? anchoredLeft() : null"
-      [style.width.px]="
-        mode() === 'anchored' && anchorWidthMode() === 'exact' ? anchoredWidth() : null
-      "
-      [style.min-width.px]="
-        mode() === 'anchored' && anchorWidthMode() === 'min' ? anchoredWidth() : null
-      "
-      tabindex="-1"
+      [style.top.px]="isAnchored() ? anchoredTop() : null"
+      [style.left.px]="isAnchored() ? anchoredLeft() : null"
+      [style.width.px]="isAnchored() && anchorWidthMode() === 'exact' ? anchoredWidth() : null"
+      [style.min-width.px]="isAnchored() && anchorWidthMode() === 'min' ? anchoredWidth() : null"
+      [attr.tabindex]="interactive() ? -1 : null"
     >
       <ng-content />
     </div>

@@ -1,0 +1,12 @@
+<div
+  [attr.id]="domId() || null"
+  role="listbox"
+  tabindex="0"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-multiselectable]="multiple() ? 'true' : null"
+  [attr.aria-activedescendant]="activeOptionId()"
+  [class]="listboxClasses()"
+  (keydown)="onKeydown($event)"
+>
+  <ng-content />
+</div>

@@ -1,10 +1,17 @@
-export {
-  IV_INPUT_ICON_SIZES,
-  IvBaseInputDirective,
-  type IvInputIconPosition,
-  type IvInputSize,
-  type IvNumberInputMode,
-  type IvTextInputType,
-} from './base';
-export { IvNumberInputComponent } from './number-input';
+import { IvInputPrefixComponent } from './input-prefix';
+import { IvInputSuffixComponent } from './input-suffix';
+import { IvNumberInputComponent } from './number-input';
+import { IvTextInputComponent } from './text-input';
+
+export { IvBaseInputDirective, type IvTextInputType, type IvNumberInputMode } from './base';
+export { IvInputPrefixComponent } from './input-prefix';
+export { IvInputSuffixComponent } from './input-suffix';
 export { IvTextInputComponent } from './text-input';
+export { IvNumberInputComponent } from './number-input';
+
+export const IV_INPUT_COMPONENTS = [
+  IvTextInputComponent,
+  IvNumberInputComponent,
+  IvInputPrefixComponent,
+  IvInputSuffixComponent,
+] as const;

@@ -1,0 +1,33 @@
+@if (isVisible()) {
+  <button
+    type="button"
+    role="option"
+    [attr.id]="resolvedId()"
+    [disabled]="disabled()"
+    [attr.aria-selected]="isSelected()"
+    [attr.aria-disabled]="disabled() || null"
+    [class]="optionClasses()"
+    (click)="onOptionClick($event)"
+    (mouseenter)="onMouseEnter()"
+  >
+    @if (isMultiple()) {
+      <span
+        class="iv-option__checkbox"
+        [class.iv-option__checkbox--checked]="isSelected()"
+        aria-hidden="true"
+      >
+        @if (isSelected()) {
+          <lucide-icon [img]="checkIcon" [size]="12" />
+        }
+      </span>
+    }
+
+    <span #labelHost class="iv-option__content">
+      <ng-content />
+    </span>
+
+    @if (!isMultiple() && isSelected()) {
+      <lucide-icon [img]="checkIcon" [size]="14" class="iv-option__check" aria-hidden="true" />
+    }
+  </button>
+}

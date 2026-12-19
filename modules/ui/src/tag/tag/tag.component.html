@@ -1,0 +1,21 @@
+<span
+  [attr.id]="domId() || null"
+  [class]="tagClasses()"
+  [attr.aria-label]="ariaLabel() || null"
+>
+  <ng-content select="iv-tag-dot" />
+  <span class="iv-tag__label">
+    <ng-content />
+  </span>
+
+  @if (removable()) {
+    <button
+      type="button"
+      class="iv-tag__remove"
+      aria-label="Remove tag"
+      (click)="onRemoveClick($event)"
+    >
+      <lucide-icon [img]="removeIcon" [size]="iconSize()" aria-hidden="true" />
+    </button>
+  }
+</span>

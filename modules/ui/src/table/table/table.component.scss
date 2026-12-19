@@ -1,0 +1,130 @@
+@use './table.tokens';
+
+:host {
+  display: block;
+}
+
+.iv-table-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--iv-table-bg);
+  border-radius: var(--iv-table-radius);
+}
+
+.iv-table-shell--bordered {
+  border: var(--iv-border-width-thin) solid var(--iv-table-border);
+}
+
+.iv-table-shell__caption {
+  padding: var(--iv-space-3) var(--iv-space-4);
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-table-border);
+}
+
+.iv-table-shell__scroll {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.iv-table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--iv-font-size-md);
+  color: var(--iv-color-foreground);
+}
+
+.iv-table--sticky-header .iv-table__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.iv-table__head {
+  background-color: var(--iv-table-header-bg);
+  color: var(--iv-table-header-color);
+  font-size: var(--iv-font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-table-border);
+  white-space: nowrap;
+}
+
+.iv-table__body .iv-table__cell {
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-table-border);
+}
+
+.iv-table__body .iv-table__row:last-child .iv-table__cell {
+  border-bottom: 0;
+}
+
+.iv-table--density-compact .iv-table__head,
+.iv-table--density-compact .iv-table__cell {
+  padding: var(--iv-space-2) var(--iv-space-3);
+}
+
+.iv-table--density-default .iv-table__head,
+.iv-table--density-default .iv-table__cell {
+  padding: var(--iv-space-3) var(--iv-space-4);
+}
+
+.iv-table--density-comfortable .iv-table__head,
+.iv-table--density-comfortable .iv-table__cell {
+  padding: var(--iv-space-4) var(--iv-space-5);
+}
+
+.iv-table--striped .iv-table__body .iv-table__row:nth-child(even) {
+  background-color: var(--iv-table-row-striped-bg);
+}
+
+.iv-table--hoverable .iv-table__body .iv-table__row:hover {
+  background-color: var(--iv-table-row-hover-bg);
+}
+
+.iv-table__row--clickable {
+  cursor: pointer;
+}
+
+.iv-table__row--selected {
+  background-color: var(--iv-table-row-selected-bg);
+}
+
+.iv-table__cell--left {
+  text-align: left;
+}
+
+.iv-table__cell--center {
+  text-align: center;
+}
+
+.iv-table__cell--right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.iv-table__sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iv-space-1);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--iv-color-focus-ring);
+    outline-offset: 2px;
+    border-radius: var(--iv-radius-sm);
+  }
+}
+
+.iv-table__sort-icon {
+  opacity: 0.7;
+}

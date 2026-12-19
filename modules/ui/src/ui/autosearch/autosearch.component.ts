@@ -16,11 +16,11 @@ import { Check, ChevronDown, LucideAngularModule, Search, X } from 'lucide-angul
 import { IvButtonComponent } from '../../button';
 import { IvTextInputComponent } from '../../forms';
 import { IvListComponent, IvListItemComponent } from '../../list';
-import { IvOverlayPanelComponent } from '../../overlay';
+import { IvOverlayComponent } from '../../overlay';
 import { type CompositeIconInput, resolveLucideIcon } from '../_shared/icon-resolver';
 
 /**
- * Dumb entity search control built on `<iv-text-input>`, `<iv-overlay-panel>`,
+ * Dumb entity search control built on `<iv-text-input>`, `<iv-overlay>`,
  * `<iv-list>`, and `<iv-button>`. Supports both remote `(search)` delegation and
  * optional client-side row filtering (`localFilter`), as well as single or
  * multiple (`multiple`) selection.
@@ -39,7 +39,7 @@ import { type CompositeIconInput, resolveLucideIcon } from '../_shared/icon-reso
     IvButtonComponent,
     IvListComponent,
     IvListItemComponent,
-    IvOverlayPanelComponent,
+    IvOverlayComponent,
     IvTextInputComponent,
   ],
   providers: [

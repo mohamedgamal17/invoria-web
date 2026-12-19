@@ -16,7 +16,6 @@
       [disabled]="effectiveDisabled()"
       [required]="effectiveRequired()"
       [attr.aria-label]="ariaLabel() || null"
-      [attr.aria-describedby]="descriptionId()"
       (change)="onNativeChange()"
       (click)="handleClick($event)"
       (focus)="handleFocus($event)"
@@ -29,20 +28,9 @@
     </span>
   </span>
 
-  @if (label() || description()) {
-    <span class="iv-radio-option__content">
-      @if (label()) {
-        <span class="iv-radio-option__label">{{ label() }}</span>
-      }
-      @if (description()) {
-        <span class="iv-radio-option__description" [id]="descriptionId()">
-          {{ description() }}
-        </span>
-      }
-    </span>
-  } @else {
-    <span class="iv-radio-option__content">
-      <ng-content />
-    </span>
-  }
+  <span class="iv-radio-option__content">
+    <ng-content select="iv-radio-option-label" />
+    <ng-content select="iv-radio-option-description" />
+    <ng-content />
+  </span>
 </label>

@@ -1,0 +1,92 @@
+<nav
+  [attr.id]="domId() || null"
+  [class]="paginatorClasses()"
+  [attr.aria-label]="ariaLabel() || 'Pagination'"
+>
+  @if (showSummary()) {
+    <div class="iv-paginator__summary">
+      <ng-content select="iv-paginator-summary" />
+    </div>
+  }
+
+  <div class="iv-paginator__controls">
+    <div class="iv-paginator__pages">
+      <iv-button
+        variant="secondary"
+        appearance="ghost"
+        size="sm"
+        [disabled]="!canGoPrevious()"
+        ariaLabel="First page"
+        (click)="goToPage(0)"
+      >
+        <lucide-icon [img]="firstIcon" [size]="16" aria-hidden="true" />
+      </iv-button>
+      <iv-button
+        variant="secondary"
+        appearance="ghost"
+        size="sm"
+        [disabled]="!canGoPrevious()"
+        ariaLabel="Previous page"
+        (click)="goToPage(currentPage() - 1)"
+      >
+        <lucide-icon [img]="prevIcon" [size]="16" aria-hidden="true" />
+      </iv-button>
+
+      @for (pageIndex of visiblePageIndices(); track pageIndex) {
+        @let isCurrent = pageIndex === currentPage();
+        <iv-button
+          [variant]="isCurrent ? 'primary' : 'secondary'"
+          [appearance]="isCurrent ? 'solid' : 'ghost'"
+          size="sm"
+          [disabled]="disabled()"
+          [ariaLabel]="'Page ' + (pageIndex + 1)"
+          (click)="goToPage(pageIndex)"
+        >
+          {{ pageIndex + 1 }}
+        </iv-button>
+      }
+
+      <iv-button
+        variant="secondary"
+        appearance="ghost"
+        size="sm"
+        [disabled]="!canGoNext()"
+        ariaLabel="Next page"
+        (click)="goToPage(currentPage() + 1)"
+      >
+        <lucide-icon [img]="nextIcon" [size]="16" aria-hidden="true" />
+      </iv-button>
+      <iv-button
+        variant="secondary"
+        appearance="ghost"
+        size="sm"
+        [disabled]="!canGoNext()"
+        ariaLabel="Last page"
+        (click)="goToPage(pageCount() - 1)"
+      >
+        <lucide-icon [img]="lastIcon" [size]="16" aria-hidden="true" />
+      </iv-button>
+    </div>
+
+    @if (showRowsPerPage() && sortedRowsOptions().length > 0) {
+      <div class="iv-paginator__rows">
+        <iv-select
+          class="iv-paginator__rows-select"
+          styleClass="iv-paginator__rows-select"
+          panelStyleClass="iv-paginator__rows-panel"
+          size="sm"
+          anchorWidthMode="min"
+          ariaLabel="Rows per page"
+          [value]="normalizedRows()"
+          [disabled]="disabled()"
+          [clearable]="false"
+          (selectionChange)="onRowsSelectionChange($event.value)"
+        >
+          @for (rowOption of sortedRowsOptions(); track rowOption) {
+            <iv-option [value]="rowOption">{{ rowOption }}</iv-option>
+          }
+        </iv-select>
+      </div>
+    }
+  </div>
+</nav>

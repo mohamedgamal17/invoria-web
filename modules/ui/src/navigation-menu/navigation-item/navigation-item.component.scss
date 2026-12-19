@@ -268,10 +268,15 @@
   &__dropdown-panel {
     min-width: var(--iv-nav-item-dropdown-min-width);
     padding: var(--iv-nav-item-dropdown-padding);
+  }
 
-    .iv-overlay-panel-content {
-      padding: 0;
-    }
+  &__dropdown-header {
+    margin-bottom: var(--iv-space-3);
+    padding-bottom: var(--iv-space-2);
+    border-bottom: var(--iv-border-width-thin) solid var(--iv-color-border);
+    font-size: var(--iv-font-size-sm);
+    font-weight: 600;
+    color: var(--iv-color-foreground);
   }
 
   &__dropdown-list {

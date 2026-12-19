@@ -10,15 +10,10 @@
   [attr.tabindex]="isActive() ? 0 : -1"
   (click)="onTabClick($event)"
 >
-  @if (icon(); as tabIcon) {
-    <lucide-icon [img]="tabIcon" [size]="iconSize()" aria-hidden="true" />
-  }
-
+  <ng-content select="iv-tab-icon" />
   <span class="iv-tab__label">
+    <ng-content select="iv-tab-label" />
     <ng-content />
   </span>
-
-  @if (badge() !== null && badge() !== undefined && badge() !== '') {
-    <span class="iv-tab__badge">{{ badge() }}</span>
-  }
+  <ng-content select="iv-tab-badge" />
 </button>

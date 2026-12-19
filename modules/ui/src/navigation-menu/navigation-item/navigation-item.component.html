@@ -131,34 +131,15 @@
 </div>
 
 <ng-template #controlBody>
-  @if (icon(); as iconData) {
-    <lucide-icon
-      [img]="iconData"
-      [size]="iconSize"
-      class="iv-navigation-item__icon"
-      aria-hidden="true"
-    />
-  } @else if (isCollapsedRailItem() && monogram()) {
-    <span class="iv-navigation-item__icon iv-navigation-item__monogram" aria-hidden="true">
-      {{ monogram() }}
-    </span>
-  }
-
-  @if (label()) {
-    <span class="iv-navigation-item__label">{{ label() }}</span>
-  }
-  <ng-content select="[ivNavigationItemLabel]" />
-
-  @if (hasBadge()) {
-    <span class="iv-navigation-item__badge">{{ badge() }}</span>
-  }
+  <ng-content select="iv-navigation-item-icon" />
+  <ng-content select="iv-navigation-item-label, [ivNavigationItemLabel]" />
+  <ng-content select="iv-navigation-item-badge" />
 
   @if (hasChildren() && !hasLink() && !isCollapsedRailItem()) {
     <lucide-icon
       [img]="chevronDownIcon"
       [size]="chevronSize"
       class="iv-navigation-item__chevron"
-      [class.iv-navigation-item__chevron--badge-present]="hasBadge()"
       [class.iv-navigation-item__chevron--rotated]="
         usesOverlaySubmenu() ? dropdownOpen() : expanded()
       "
@@ -172,16 +153,18 @@
 </ng-template>
 
 @if (hasChildren() && usesOverlaySubmenu()) {
-  <iv-overlay-panel
+  <iv-overlay
     [open]="dropdownOpen()"
     (openChange)="onDropdownOpenChange($event)"
     [anchor]="interactiveControl()"
     [placement]="effectiveDropdownPlacement()"
     [offset]="8"
-    [header]="isCollapsedRailItem() ? label() : ''"
-    [ariaLabel]="ariaLabel() || label() || 'Submenu'"
+    [ariaLabel]="resolvedLabelText() || 'Submenu'"
     styleClass="iv-navigation-item__dropdown-panel"
   >
+    @if (isCollapsedRailItem() && resolvedLabelText()) {
+      <div class="iv-navigation-item__dropdown-header">{{ resolvedLabelText() }}</div>
+    }
     <div
       class="iv-navigation-item__dropdown-list"
       role="menu"
@@ -190,7 +173,7 @@
     >
       <ng-container [ngTemplateOutlet]="childrenContent" />
     </div>
-  </iv-overlay-panel>
+  </iv-overlay>
 } @else if (hasChildren() && expanded()) {
   <div class="iv-navigation-item__children" role="group">
     <ng-container [ngTemplateOutlet]="childrenContent" />

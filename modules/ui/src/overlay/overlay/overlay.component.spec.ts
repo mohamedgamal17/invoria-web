@@ -3,8 +3,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { computeAnchoredPosition } from './overlay-position';
 import {
   IvOverlayComponent,
+  type IvOverlayAnchor,
   type IvOverlayCloseReason,
-  type IvOverlayMode,
+  type IvOverlayLayer,
   type IvOverlayOffset,
   type IvOverlayPlacement,
 } from './index';
@@ -14,21 +15,31 @@ import {
   imports: [IvOverlayComponent],
   template: `
     <button #triggerBtn type="button" data-testid="anchor-btn">Trigger</button>
+    <button #altTriggerBtn type="button" data-testid="alt-anchor-btn">Alt Trigger</button>
     <button type="button" data-testid="outside-btn">Outside</button>
 
     <iv-overlay
+      #overlayRef
       [(open)]="isOpen"
-      [mode]="mode()"
       [placement]="placement()"
       [offset]="offset()"
-      [anchor]="triggerElement()"
+      [anchor]="anchor()"
       [closeOnOutsideClick]="closeOnOutsideClick()"
       [closeOnEscape]="closeOnEscape()"
       [backdrop]="backdrop()"
       [lockScroll]="lockScroll()"
+      [role]="role()"
+      [ariaModal]="ariaModal()"
+      [autoFocus]="autoFocus()"
       [matchAnchorWidth]="matchAnchorWidth()"
       [ariaLabel]="ariaLabel()"
+      [rootStyleClass]="rootStyleClass()"
       [styleClass]="styleClass()"
+      [interactive]="interactive()"
+      [restoreFocus]="restoreFocus()"
+      [trackViewport]="trackViewport()"
+      [unstyled]="unstyled()"
+      [layer]="layer()"
       (opened)="onOpened()"
       (closed)="onClosed($event)"
     >
@@ -38,17 +49,28 @@ import {
 })
 class TestHostComponent {
   readonly triggerElement = viewChild<ElementRef<HTMLElement>>('triggerBtn');
+  readonly altTriggerElement = viewChild<ElementRef<HTMLElement>>('altTriggerBtn');
+  readonly overlayRef = viewChild.required<IvOverlayComponent>('overlayRef');
   readonly isOpen = signal(false);
-  readonly mode = signal<IvOverlayMode>('anchored');
+  readonly anchor = signal<IvOverlayAnchor | null | undefined>(null);
   readonly placement = signal<IvOverlayPlacement>('bottom-start');
   readonly offset = signal<IvOverlayOffset>(8);
   readonly closeOnOutsideClick = signal(true);
   readonly closeOnEscape = signal(true);
-  readonly backdrop = signal<boolean | null>(null);
-  readonly lockScroll = signal<boolean | null>(null);
+  readonly backdrop = signal<boolean>(false);
+  readonly lockScroll = signal<boolean>(false);
+  readonly role = signal<string>('region');
+  readonly ariaModal = signal<boolean>(false);
+  readonly autoFocus = signal<boolean>(false);
   readonly matchAnchorWidth = signal(false);
   readonly ariaLabel = signal('Test Overlay');
+  readonly rootStyleClass = signal('');
   readonly styleClass = signal('');
+  readonly interactive = signal(true);
+  readonly restoreFocus = signal(true);
+  readonly trackViewport = signal(true);
+  readonly unstyled = signal(false);
+  readonly layer = signal<IvOverlayLayer>('default');
 
   openCount = 0;
   readonly closeReasons: IvOverlayCloseReason[] = [];
@@ -66,9 +88,23 @@ class TestHostComponent {
   standalone: true,
   imports: [IvOverlayComponent],
   template: `
-    <iv-overlay [(open)]="parentOpen" mode="modal" ariaLabel="Parent Modal">
+    <iv-overlay
+      [(open)]="parentOpen"
+      [backdrop]="true"
+      [lockScroll]="true"
+      role="dialog"
+      [ariaModal]="true"
+      ariaLabel="Parent Modal"
+    >
       <div>Parent</div>
-      <iv-overlay [(open)]="childOpen" mode="modal" ariaLabel="Child Modal">
+      <iv-overlay
+        [(open)]="childOpen"
+        [backdrop]="true"
+        [lockScroll]="true"
+        role="dialog"
+        [ariaModal]="true"
+        ariaLabel="Child Modal"
+      >
         <div>Child</div>
       </iv-overlay>
     </iv-overlay>
@@ -272,8 +308,31 @@ describe('IvOverlayComponent', () => {
     expect(host.closeReasons).toEqual([]);
   });
 
-  it('applies modal defaults (backdrop, scroll lock, dialog role, aria-modal)', () => {
-    host.mode.set('modal');
+  it('defaults to non-modal surface without backdrop, scroll lock, or inline anchor styles', () => {
+    host.isOpen.set(true);
+    fixture.detectChanges();
+
+    const backdrop = document.body.querySelector('.iv-overlay-backdrop');
+    const panel = document.body.querySelector('.iv-overlay-panel') as HTMLElement;
+
+    expect(backdrop).toBeNull();
+    expect(panel.classList.contains('iv-overlay-panel--anchored')).toBe(false);
+    expect(panel.getAttribute('role')).toBe('region');
+    expect(panel.getAttribute('aria-modal')).toBeNull();
+    expect(panel.style.top).toBe('');
+    expect(panel.style.left).toBe('');
+    expect(panel.style.width).toBe('');
+    expect(document.body.style.overflow).toBe('');
+  });
+
+  it('applies explicit backdrop, scroll lock, role, aria-modal, autoFocus, and rootStyleClass', () => {
+    host.backdrop.set(true);
+    host.lockScroll.set(true);
+    host.role.set('dialog');
+    host.ariaModal.set(true);
+    host.autoFocus.set(true);
+    host.rootStyleClass.set('custom-modal-root');
+    host.styleClass.set('custom-modal-panel');
     host.isOpen.set(true);
     fixture.detectChanges();
 
@@ -281,10 +340,12 @@ describe('IvOverlayComponent', () => {
     const backdrop = document.body.querySelector('.iv-overlay-backdrop');
     const panel = document.body.querySelector('.iv-overlay-panel');
 
-    expect(root?.classList.contains('iv-overlay-root--modal')).toBe(true);
+    expect(root?.classList.contains('custom-modal-root')).toBe(true);
     expect(backdrop).not.toBeNull();
+    expect(panel?.classList.contains('custom-modal-panel')).toBe(true);
     expect(panel?.getAttribute('role')).toBe('dialog');
     expect(panel?.getAttribute('aria-modal')).toBe('true');
+    expect(document.activeElement).toBe(panel);
     expect(document.body.style.overflow).toBe('hidden');
 
     host.isOpen.set(false);
@@ -294,22 +355,9 @@ describe('IvOverlayComponent', () => {
     expect(document.body.style.overflow).toBe('');
   });
 
-  it('applies drawer placement classes', () => {
-    host.mode.set('drawer');
-    host.placement.set('left');
-    host.isOpen.set(true);
-    fixture.detectChanges();
-
-    const root = document.body.querySelector('.iv-overlay-root');
-    const panel = document.body.querySelector('.iv-overlay-panel');
-
-    expect(root?.classList.contains('iv-overlay-root--drawer')).toBe(true);
-    expect(root?.classList.contains('iv-overlay-root--drawer--left')).toBe(true);
-    expect(panel?.classList.contains('iv-overlay-panel--drawer-left')).toBe(true);
-  });
-
   it('dismisses on backdrop click when closeOnOutsideClick is true and ignores when false', () => {
-    host.mode.set('modal');
+    host.backdrop.set(true);
+    host.lockScroll.set(true);
     host.closeOnOutsideClick.set(false);
     host.isOpen.set(true);
     fixture.detectChanges();
@@ -331,7 +379,6 @@ describe('IvOverlayComponent', () => {
   });
 
   it('dismisses on Escape when closeOnEscape is true and ignores when false', () => {
-    host.mode.set('modal');
     host.closeOnEscape.set(false);
     host.isOpen.set(true);
     fixture.detectChanges();
@@ -352,7 +399,7 @@ describe('IvOverlayComponent', () => {
   });
 
   it('dismisses anchored overlay on outside click but not on anchor or panel click', async () => {
-    host.mode.set('anchored');
+    host.anchor.set(host.triggerElement());
     host.isOpen.set(true);
     fixture.detectChanges();
     await Promise.resolve();
@@ -383,6 +430,39 @@ describe('IvOverlayComponent', () => {
     expect(host.closeReasons).toEqual(['outside-click']);
   });
 
+  it('supports imperative show, hide, and toggle with target anchor override', () => {
+    const altAnchor = host.altTriggerElement()!.nativeElement;
+    vi.spyOn(altAnchor, 'getBoundingClientRect').mockReturnValue({
+      top: 120,
+      left: 80,
+      right: 260,
+      bottom: 160,
+      width: 180,
+      height: 40,
+      x: 80,
+      y: 120,
+      toJSON: () => ({}),
+    });
+
+    host.overlayRef().show(altAnchor);
+    fixture.detectChanges();
+
+    const panel = document.body.querySelector('.iv-overlay-panel') as HTMLElement;
+    expect(host.isOpen()).toBe(true);
+    expect(panel.classList.contains('iv-overlay-panel--anchored')).toBe(true);
+    expect(panel.style.left).toBe('80px');
+
+    host.overlayRef().hide();
+    fixture.detectChanges();
+    vi.advanceTimersByTime(150);
+    fixture.detectChanges();
+    expect(host.isOpen()).toBe(false);
+
+    host.overlayRef().toggle(altAnchor);
+    fixture.detectChanges();
+    expect(host.isOpen()).toBe(true);
+  });
+
   it('matches anchor width when matchAnchorWidth is true', () => {
     const anchorElement = host.triggerElement()?.nativeElement;
     expect(anchorElement).toBeTruthy();
@@ -399,7 +479,7 @@ describe('IvOverlayComponent', () => {
       toJSON: () => ({}),
     });
 
-    host.mode.set('anchored');
+    host.anchor.set(anchorElement);
     host.matchAnchorWidth.set(true);
     host.isOpen.set(true);
     fixture.detectChanges();
@@ -454,7 +534,7 @@ describe('IvOverlayComponent', () => {
       toJSON: () => ({}),
     });
 
-    host.mode.set('anchored');
+    host.anchor.set(anchorElement);
     host.placement.set('top-start');
     host.isOpen.set(true);
     fixture.detectChanges();
@@ -480,5 +560,71 @@ describe('IvOverlayComponent', () => {
 
     // anchor top (400) - offsetHeight (200) - default offset (8) = 192
     expect(panel.style.top).toBe('192px');
+  });
+
+  it('applies non-interactive, unstyled, and semantic layer modifiers', () => {
+    host.interactive.set(false);
+    host.unstyled.set(true);
+    host.layer.set('tooltip');
+    host.isOpen.set(true);
+    fixture.detectChanges();
+
+    const root = document.body.querySelector('.iv-overlay-root') as HTMLElement;
+    const panel = document.body.querySelector('.iv-overlay-panel') as HTMLElement;
+
+    expect(root.classList.contains('iv-overlay-root--layer-tooltip')).toBe(true);
+    expect(panel.classList.contains('iv-overlay-panel--non-interactive')).toBe(true);
+    expect(panel.classList.contains('iv-overlay-panel--unstyled')).toBe(true);
+    expect(panel.getAttribute('tabindex')).toBeNull();
+  });
+
+  it('skips restoring focus when restoreFocus is false', () => {
+    const triggerButton = host.triggerElement()?.nativeElement as HTMLButtonElement;
+    const outsideButton = fixture.nativeElement.querySelector(
+      '[data-testid="outside-btn"]',
+    ) as HTMLButtonElement;
+
+    triggerButton.focus();
+    expect(document.activeElement).toBe(triggerButton);
+
+    host.restoreFocus.set(false);
+    host.isOpen.set(true);
+    fixture.detectChanges();
+
+    outsideButton.focus();
+    host.isOpen.set(false);
+    fixture.detectChanges();
+    vi.advanceTimersByTime(150);
+    fixture.detectChanges();
+
+    expect(document.activeElement).toBe(outsideButton);
+  });
+
+  it('skips resize and scroll listeners when trackViewport is false', () => {
+    const windowAddSpy = vi.spyOn(window, 'addEventListener');
+    const anchorElement = host.triggerElement()?.nativeElement;
+
+    host.anchor.set(anchorElement);
+    host.trackViewport.set(false);
+    host.isOpen.set(true);
+    fixture.detectChanges();
+
+    const registeredEvents = windowAddSpy.mock.calls.map(([eventName]) => eventName);
+    expect(registeredEvents).not.toContain('resize');
+    expect(registeredEvents).not.toContain('scroll');
+  });
+
+  it('skips pointerdown and keydown listeners when dismissal inputs are false', async () => {
+    const docAddSpy = vi.spyOn(document, 'addEventListener');
+
+    host.closeOnEscape.set(false);
+    host.closeOnOutsideClick.set(false);
+    host.isOpen.set(true);
+    fixture.detectChanges();
+    await Promise.resolve();
+
+    const registeredEvents = docAddSpy.mock.calls.map(([eventName]) => eventName);
+    expect(registeredEvents).not.toContain('keydown');
+    expect(registeredEvents).not.toContain('pointerdown');
   });
 });

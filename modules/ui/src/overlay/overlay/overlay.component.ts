@@ -19,8 +19,7 @@ import type {
   IvOverlayAnchor,
   IvOverlayAnchorWidthMode,
   IvOverlayCloseReason,
-  IvOverlayDrawerPlacement,
-  IvOverlayMode,
+  IvOverlayLayer,
   IvOverlayOffset,
   IvOverlayPlacement,
 } from './overlay.types';
@@ -29,10 +28,12 @@ const DEFAULT_CLOSE_DURATION_MS = 150;
 let nextOverlayInstanceId = 0;
 
 /**
- * Generic overlay primitive (`iv-overlay`) supporting `anchored`, `drawer`, and
- * `modal` modes. Portals to `document.body` while open, manages backdrop,
- * ref-counted scroll locking, Escape/outside-click dismissal, and viewport-aware
- * anchored positioning.
+ * Generic overlay primitive (`iv-overlay`) for building modals, dialogs, drawers,
+ * popovers, dropdowns, menus, selects, and flyouts. Portals to `document.body` while
+ * open, manages optional backdrop, ref-counted scroll locking, Escape/outside-click
+ * dismissal, imperative `show()`/`hide()`/`toggle()`, and viewport-aware anchored
+ * positioning whenever an `anchor` is supplied. High-level components own layout and
+ * enter/leave animations via `rootStyleClass` and `styleClass`.
  */
 @Component({
   selector: 'iv-overlay',
@@ -43,20 +44,26 @@ let nextOverlayInstanceId = 0;
 })
 export class IvOverlayComponent extends IvBaseOverlayComponent<IvOverlayCloseReason> {
   open = model<boolean>(false);
-  mode = input<IvOverlayMode>('anchored');
+  anchor = input<IvOverlayAnchor | null | undefined>(null);
   placement = input<IvOverlayPlacement>('bottom-start');
   offset = input<IvOverlayOffset>(8);
-  anchor = input<IvOverlayAnchor | null | undefined>(null);
-  backdrop = input<boolean | null>(null);
-  lockScroll = input<boolean | null>(null);
   matchAnchorWidth = input<boolean>(false);
   anchorWidthMode = input<IvOverlayAnchorWidthMode>('exact');
-  role = input<string | null>(null);
-  ariaModal = input<boolean | null>(null);
+  backdrop = input<boolean>(false);
+  lockScroll = input<boolean>(false);
+  role = input<string>('region');
+  ariaModal = input<boolean>(false);
+  autoFocus = input<boolean>(false);
+  rootStyleClass = input<string>('');
   backdropClass = input<string>('');
   panelId = input<string>('');
   animated = input<boolean>(true);
   closeDuration = input<number>(DEFAULT_CLOSE_DURATION_MS);
+  interactive = input<boolean>(true);
+  restoreFocus = input<boolean>(true);
+  trackViewport = input<boolean>(true);
+  unstyled = input<boolean>(false);
+  layer = input<IvOverlayLayer>('default');
 
   private readonly documentRef = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
@@ -65,6 +72,8 @@ export class IvOverlayComponent extends IvBaseOverlayComponent<IvOverlayCloseRea
 
   private readonly overlayRoot = viewChild<ElementRef<HTMLElement>>('overlayRoot');
   private readonly overlayPanel = viewChild<ElementRef<HTMLElement>>('overlayPanel');
+
+  private readonly imperativeAnchor = signal<IvOverlayAnchor | null | undefined>(undefined);
 
   protected readonly anchoredTop = signal<number | null>(null);
   protected readonly anchoredLeft = signal<number | null>(null);
@@ -81,56 +90,22 @@ export class IvOverlayComponent extends IvBaseOverlayComponent<IvOverlayCloseRea
   private closeTimerId: ReturnType<typeof setTimeout> | null = null;
   private cleanupListeners: (() => void) | null = null;
 
-  protected readonly effectiveBackdrop = computed(() => {
-    const explicitBackdrop = this.backdrop();
-    if (explicitBackdrop !== null) {
-      return explicitBackdrop;
-    }
-    return this.mode() !== 'anchored';
+  protected readonly effectiveAnchor = computed<IvOverlayAnchor | null | undefined>(() => {
+    const dynamicAnchor = this.imperativeAnchor();
+    return dynamicAnchor !== undefined ? dynamicAnchor : this.anchor();
   });
 
-  protected readonly effectiveLockScroll = computed(() => {
-    const explicitLock = this.lockScroll();
-    if (explicitLock !== null) {
-      return explicitLock;
-    }
-    return this.mode() !== 'anchored';
-  });
-
-  protected readonly effectiveRole = computed(() => {
-    const explicitRole = this.role();
-    if (explicitRole !== null) {
-      return explicitRole;
-    }
-    return this.mode() === 'anchored' ? 'region' : 'dialog';
-  });
-
-  protected readonly effectiveAriaModal = computed(() => {
-    const explicitModal = this.ariaModal();
-    if (explicitModal !== null) {
-      return explicitModal;
-    }
-    return this.mode() !== 'anchored';
-  });
-
-  protected readonly drawerPlacement = computed<IvOverlayDrawerPlacement>(() => {
-    const rawPlacement = this.placement();
-    if (
-      rawPlacement === 'left' ||
-      rawPlacement === 'right' ||
-      rawPlacement === 'top' ||
-      rawPlacement === 'bottom'
-    ) {
-      return rawPlacement;
-    }
-    return 'right';
-  });
+  protected readonly isAnchored = computed(() => this.resolveAnchorElement() !== null);
 
   protected readonly rootClasses = computed(() => {
-    const currentMode = this.mode();
-    const classes = ['iv-overlay-root', `iv-overlay-root--${currentMode}`];
-    if (currentMode === 'drawer') {
-      classes.push(`iv-overlay-root--drawer--${this.drawerPlacement()}`);
+    const classes = ['iv-overlay-root'];
+    const activeLayer = this.layer();
+    if (activeLayer !== 'default') {
+      classes.push(`iv-overlay-root--layer-${activeLayer}`);
+    }
+    const extraRootClass = this.rootStyleClass().trim();
+    if (extraRootClass) {
+      classes.push(extraRootClass);
     }
     if (this.isClosing()) {
       classes.push('iv-overlay-root--closing');
@@ -151,10 +126,15 @@ export class IvOverlayComponent extends IvBaseOverlayComponent<IvOverlayCloseRea
   });
 
   protected readonly panelClasses = computed(() => {
-    const currentMode = this.mode();
-    const classes = ['iv-overlay-panel', `iv-overlay-panel--${currentMode}`];
-    if (currentMode === 'drawer') {
-      classes.push(`iv-overlay-panel--drawer-${this.drawerPlacement()}`);
+    const classes = ['iv-overlay-panel'];
+    if (this.isAnchored()) {
+      classes.push('iv-overlay-panel--anchored');
+    }
+    if (!this.interactive()) {
+      classes.push('iv-overlay-panel--non-interactive');
+    }
+    if (this.unstyled()) {
+      classes.push('iv-overlay-panel--unstyled');
     }
     const extraClass = this.styleClass().trim();
     if (extraClass) {
@@ -184,30 +164,45 @@ export class IvOverlayComponent extends IvBaseOverlayComponent<IvOverlayCloseRea
         return;
       }
       // Track reactive inputs that affect anchored positioning or resolved placement.
-      const currentMode = this.mode();
       const currentPlacement = this.placement();
       this.offset();
-      this.anchor();
       this.matchAnchorWidth();
       this.anchorWidthMode();
 
-      if (currentMode === 'anchored') {
+      if (this.isAnchored()) {
         this.scheduleAnchoredReposition();
+        if (currentPlacement === 'center') {
+          this.resolvedPlacement.set('bottom');
+        }
       } else {
         this.anchoredTop.set(null);
         this.anchoredLeft.set(null);
         this.anchoredWidth.set(null);
-        this.resolvedPlacement.set(currentMode === 'drawer' ? this.drawerPlacement() : 'center');
-      }
-
-      if (currentMode === 'anchored' && currentPlacement === 'center') {
-        this.resolvedPlacement.set('bottom');
+        this.resolvedPlacement.set(currentPlacement);
       }
     });
 
     this.destroyRef.onDestroy(() => {
       this.teardownOpenState();
     });
+  }
+
+  show(targetAnchor?: IvOverlayAnchor): void {
+    if (targetAnchor !== undefined) {
+      this.imperativeAnchor.set(targetAnchor);
+    }
+    this.open.set(true);
+  }
+
+  hide(): void {
+    this.open.set(false);
+  }
+
+  toggle(targetAnchor?: IvOverlayAnchor): void {
+    if (targetAnchor !== undefined) {
+      this.imperativeAnchor.set(targetAnchor);
+    }
+    this.open.update((isOpen) => !isOpen);
   }
 
   protected onBackdropClick(event: MouseEvent): void {
@@ -235,7 +230,9 @@ export class IvOverlayComponent extends IvBaseOverlayComponent<IvOverlayCloseRea
     this.wasOpen = true;
     this.pendingCloseReason = null;
     this.previouslyFocused =
-      this.documentRef.activeElement instanceof HTMLElement ? this.documentRef.activeElement : null;
+      this.restoreFocus() && this.documentRef.activeElement instanceof HTMLElement
+        ? this.documentRef.activeElement
+        : null;
 
     this.beforeOpen.emit();
 
@@ -246,16 +243,17 @@ export class IvOverlayComponent extends IvBaseOverlayComponent<IvOverlayCloseRea
 
     this.stackService.register(this.instanceId);
 
-    if (this.effectiveLockScroll() && !this.hasScrollLock) {
+    if (this.lockScroll() && !this.hasScrollLock) {
       this.stackService.acquireScrollLock();
       this.hasScrollLock = true;
     }
 
     this.attachDocumentListeners(panelElement);
 
-    if (this.mode() === 'anchored') {
+    if (this.isAnchored()) {
       this.updateAnchoredPosition();
-    } else {
+    }
+    if (this.autoFocus()) {
       panelElement.focus({ preventScroll: true });
     }
 
@@ -322,7 +320,11 @@ export class IvOverlayComponent extends IvBaseOverlayComponent<IvOverlayCloseRea
     }
     this.portalRootElement = null;
 
-    if (this.previouslyFocused && typeof this.previouslyFocused.focus === 'function') {
+    if (
+      this.restoreFocus() &&
+      this.previouslyFocused &&
+      typeof this.previouslyFocused.focus === 'function'
+    ) {
       this.previouslyFocused.focus({ preventScroll: true });
     }
     this.previouslyFocused = null;
@@ -382,7 +384,7 @@ export class IvOverlayComponent extends IvBaseOverlayComponent<IvOverlayCloseRea
         return;
       }
       const anchorElement = this.resolveAnchorElement();
-      if (this.mode() === 'anchored' && anchorElement?.contains(target)) {
+      if (anchorElement?.contains(target)) {
         return;
       }
       this.outsideClick.emit(event);
@@ -393,32 +395,51 @@ export class IvOverlayComponent extends IvBaseOverlayComponent<IvOverlayCloseRea
     };
 
     const onViewportChange = (): void => {
-      if (this.mode() === 'anchored' && this.open()) {
+      if (this.isAnchored() && this.open()) {
         this.scheduleAnchoredReposition();
       }
     };
 
-    let pointerListenerActive = false;
-    queueMicrotask(() => {
-      if (!this.wasOpen) {
-        return;
-      }
-      this.documentRef.addEventListener('pointerdown', onPointerDown, true);
-      pointerListenerActive = true;
-    });
+    const shouldListenEscape = this.closeOnEscape();
+    const shouldListenOutsideClick = this.closeOnOutsideClick();
+    const shouldTrackViewport = this.trackViewport() && this.isAnchored();
 
-    this.documentRef.addEventListener('keydown', onKeyDown, true);
+    if (!shouldListenEscape && !shouldListenOutsideClick && !shouldTrackViewport) {
+      return;
+    }
+
+    let pointerListenerActive = false;
+    if (shouldListenOutsideClick) {
+      queueMicrotask(() => {
+        if (!this.wasOpen) {
+          return;
+        }
+        this.documentRef.addEventListener('pointerdown', onPointerDown, true);
+        pointerListenerActive = true;
+      });
+    }
+
+    if (shouldListenEscape) {
+      this.documentRef.addEventListener('keydown', onKeyDown, true);
+    }
+
     const windowRef = this.documentRef.defaultView;
-    windowRef?.addEventListener('resize', onViewportChange, { passive: true });
-    windowRef?.addEventListener('scroll', onViewportChange, { capture: true, passive: true });
+    if (shouldTrackViewport) {
+      windowRef?.addEventListener('resize', onViewportChange, { passive: true });
+      windowRef?.addEventListener('scroll', onViewportChange, { capture: true, passive: true });
+    }
 
     this.cleanupListeners = () => {
-      this.documentRef.removeEventListener('keydown', onKeyDown, true);
+      if (shouldListenEscape) {
+        this.documentRef.removeEventListener('keydown', onKeyDown, true);
+      }
       if (pointerListenerActive) {
         this.documentRef.removeEventListener('pointerdown', onPointerDown, true);
       }
-      windowRef?.removeEventListener('resize', onViewportChange);
-      windowRef?.removeEventListener('scroll', onViewportChange, true);
+      if (shouldTrackViewport) {
+        windowRef?.removeEventListener('resize', onViewportChange);
+        windowRef?.removeEventListener('scroll', onViewportChange, true);
+      }
     };
   }
 
@@ -472,7 +493,7 @@ export class IvOverlayComponent extends IvBaseOverlayComponent<IvOverlayCloseRea
   }
 
   private resolveAnchorElement(): HTMLElement | null {
-    const rawAnchor = this.anchor();
+    const rawAnchor = this.effectiveAnchor();
     if (!rawAnchor) {
       return null;
     }

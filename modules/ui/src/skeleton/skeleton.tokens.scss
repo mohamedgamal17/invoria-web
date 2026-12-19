@@ -1,0 +1,7 @@
+:host {
+  --iv-skeleton-bg: var(--iv-color-secondary-subtle);
+  --iv-skeleton-shimmer: color-mix(in srgb, var(--iv-color-surface) 55%, transparent);
+  --iv-skeleton-radius: var(--iv-radius-md);
+  --iv-skeleton-radius-circle: var(--iv-radius-pill);
+  --iv-skeleton-gap: var(--iv-space-2);
+}

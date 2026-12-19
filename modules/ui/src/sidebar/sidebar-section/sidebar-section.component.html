@@ -1,6 +1,6 @@
-<div class="iv-sidebar-section" role="group" [attr.aria-label]="label() || null">
-  @if (label() && !isCollapsed()) {
-    <div class="iv-sidebar-section__label">{{ label() }}</div>
+<div class="iv-sidebar-section" role="group" [attr.aria-label]="ariaLabel() || null">
+  @if (!isCollapsed()) {
+    <ng-content select="iv-sidebar-section-label" />
   }
   <div class="iv-sidebar-section__content">
     <ng-content />

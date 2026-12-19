@@ -8,16 +8,8 @@
   (focus)="handleFocus($event)"
   (blur)="handleBlur($event)"
 >
-  @if (icon(); as iconData) {
-    <lucide-icon [img]="iconData" [size]="iconSize" class="iv-list-item__icon" aria-hidden="true" />
-  }
-
-  @if (label()) {
-    <span class="iv-list-item__label">{{ label() }}</span>
-  }
+  <ng-content select="iv-list-item-icon" />
+  <ng-content select="iv-list-item-label" />
   <ng-content />
-
-  @if (hasBadge()) {
-    <span class="iv-list-item__badge">{{ badge() }}</span>
-  }
+  <ng-content select="iv-list-item-badge" />
 </button>

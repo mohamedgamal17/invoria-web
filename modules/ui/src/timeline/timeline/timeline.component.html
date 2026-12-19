@@ -1,0 +1,7 @@
+<ol
+  [attr.id]="domId() || null"
+  [class]="timelineClasses()"
+  [attr.aria-label]="ariaLabel() || null"
+>
+  <ng-content />
+</ol>

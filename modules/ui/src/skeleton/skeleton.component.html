@@ -1,0 +1,25 @@
+@if (variant() === 'text') {
+  <div
+    [attr.id]="domId() || null"
+    class="iv-skeleton-stack"
+    [attr.aria-label]="ariaLabel() || null"
+    aria-hidden="true"
+  >
+    @for (lineIndex of lineIndices(); track lineIndex) {
+      <span
+        [class]="skeletonClasses()"
+        [style.width]="lineWidth(lineIndex)"
+        [style.height]="resolvedHeight()"
+      ></span>
+    }
+  </div>
+} @else {
+  <span
+    [attr.id]="domId() || null"
+    [class]="skeletonClasses()"
+    [style.width]="resolvedWidth()"
+    [style.height]="resolvedHeight()"
+    [attr.aria-label]="ariaLabel() || null"
+    aria-hidden="true"
+  ></span>
+}

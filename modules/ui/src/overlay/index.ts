@@ -1,20 +1,18 @@
+import { IvOverlayComponent } from './overlay';
+
 export {
   IvOverlayComponent,
   IvOverlayStackService,
   computeAnchoredPosition,
+  createOverlayDelayController,
   type IvOverlayAnchor,
   type IvOverlayAnchorWidthMode,
   type IvOverlayAnchoredPlacement,
   type IvOverlayCloseReason,
-  type IvOverlayDrawerPlacement,
-  type IvOverlayMode,
+  type IvOverlayDelayController,
+  type IvOverlayLayer,
   type IvOverlayOffset,
   type IvOverlayPlacement,
 } from './overlay';
 
-export {
-  IvOverlayPanelComponent,
-  type IvOverlayPanelAnchor,
-  type IvOverlayPanelOffset,
-  type IvOverlayPanelPlacement,
-} from './overlay-panel';
+export const IV_OVERLAY_COMPONENTS = [IvOverlayComponent] as const;

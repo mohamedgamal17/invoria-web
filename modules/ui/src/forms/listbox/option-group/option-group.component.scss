@@ -1,0 +1,15 @@
+:host {
+  display: block;
+
+  &:not(:first-child) {
+    margin-top: var(--iv-space-1);
+    padding-top: var(--iv-space-1);
+    border-top: var(--iv-border-width-thin) solid var(--iv-color-border);
+  }
+}
+
+.iv-option-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iv-space-0-5);
+}

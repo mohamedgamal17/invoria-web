@@ -8,7 +8,10 @@ import { IvOverlayComponent, type IvOverlayCloseReason } from '../../overlay/ove
   template: `
     <iv-overlay
       [(open)]="open"
-      mode="modal"
+      [backdrop]="true"
+      [lockScroll]="true"
+      role="dialog"
+      [ariaModal]="true"
       [closeOnEscape]="closeOnEscape()"
       [closeOnOutsideClick]="closeOnOutsideClick()"
       [closeOnBackdropClick]="closeOnBackdropClick()"

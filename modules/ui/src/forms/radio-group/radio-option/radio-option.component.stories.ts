@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { IvRadioOptionComponent } from './radio-option.component';
+import { IvRadioOptionDescriptionComponent } from '../radio-option-description';
+import { IvRadioOptionLabelComponent } from '../radio-option-label';
 
 const meta: Meta<IvRadioOptionComponent<string>> = {
   title: 'UI/Forms/IvRadioOption',
@@ -15,14 +17,10 @@ const meta: Meta<IvRadioOptionComponent<string>> = {
       options: ['start', 'end'],
     },
     disabled: { control: 'boolean' },
-    label: { control: 'text' },
-    description: { control: 'text' },
     value: { control: 'text' },
   },
   args: {
     value: 'option-1',
-    label: 'Radio Option',
-    description: 'Optional helper description for this choice.',
     size: 'md',
     labelPosition: 'end',
     disabled: false,
@@ -32,11 +30,44 @@ const meta: Meta<IvRadioOptionComponent<string>> = {
 export default meta;
 type Story = StoryObj<IvRadioOptionComponent<string>>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  render: (args) => ({
+    props: { ...args, optionLabel: 'Radio Option', optionDescription: 'Optional helper description for this choice.' },
+    moduleMetadata: {
+      imports: [IvRadioOptionComponent, IvRadioOptionLabelComponent, IvRadioOptionDescriptionComponent],
+    },
+    template: `
+      <iv-radio-option
+        [value]="value"
+        [size]="size"
+        [labelPosition]="labelPosition"
+        [disabled]="disabled"
+      >
+        <iv-radio-option-label>{{ optionLabel }}</iv-radio-option-label>
+        <iv-radio-option-description>{{ optionDescription }}</iv-radio-option-description>
+      </iv-radio-option>
+    `,
+  }),
+};
 
 export const Disabled: Story = {
   args: {
     disabled: true,
-    label: 'Disabled Radio Option',
   },
+  render: (args) => ({
+    props: args,
+    moduleMetadata: {
+      imports: [IvRadioOptionComponent, IvRadioOptionLabelComponent],
+    },
+    template: `
+      <iv-radio-option
+        [value]="value"
+        [size]="size"
+        [labelPosition]="labelPosition"
+        [disabled]="disabled"
+      >
+        <iv-radio-option-label>Disabled Radio Option</iv-radio-option-label>
+      </iv-radio-option>
+    `,
+  }),
 };

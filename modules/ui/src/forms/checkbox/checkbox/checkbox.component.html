@@ -1,0 +1,45 @@
+<label
+  [class]="wrapperClasses()"
+  [attr.for]="inputId()"
+  (mouseenter)="handleMouseenter($event)"
+  (mouseleave)="handleMouseleave($event)"
+  (focusin)="handleFocusin($event)"
+  (focusout)="handleFocusout($event)"
+>
+  <span class="iv-checkbox__control">
+    <input
+      type="checkbox"
+      class="iv-checkbox__native"
+      [id]="inputId()"
+      [attr.name]="name()"
+      [checked]="checked()"
+      [indeterminate]="indeterminate()"
+      [disabled]="isDisabled()"
+      [required]="required()"
+      [attr.aria-label]="ariaLabel() || null"
+      [attr.aria-checked]="indeterminate() ? 'mixed' : checked()"
+      [attr.aria-required]="required() ? 'true' : null"
+      [attr.aria-invalid]="valid() === false ? 'true' : null"
+      [attr.aria-describedby]="activeDescriptionId()"
+      (change)="onNativeChange($event)"
+      (click)="handleClick($event)"
+      (focus)="handleFocus($event)"
+      (blur)="handleBlur($event)"
+      (keydown)="handleKeydown($event)"
+      (keyup)="handleKeyup($event)"
+    />
+    <span class="iv-checkbox__box" aria-hidden="true">
+      @if (indeterminate()) {
+        <lucide-icon [img]="minusIcon" [size]="iconSize()" [strokeWidth]="2.5" />
+      } @else if (checked()) {
+        <lucide-icon [img]="checkIcon" [size]="iconSize()" [strokeWidth]="2.5" />
+      }
+    </span>
+  </span>
+
+  <span class="iv-checkbox__content">
+    <ng-content select="iv-checkbox-label" />
+    <ng-content select="iv-checkbox-description" />
+    <ng-content />
+  </span>
+</label>

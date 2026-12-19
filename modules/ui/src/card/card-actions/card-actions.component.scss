@@ -1,0 +1,5 @@
+@use '../../common/styles/surface-sections' as surface;
+
+:host {
+  @include surface.iv-surface-actions;
+}

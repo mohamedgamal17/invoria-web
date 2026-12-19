@@ -1,9 +1,5 @@
 import type { ElementRef } from '@angular/core';
 
-export type IvOverlayMode = 'anchored' | 'drawer' | 'modal';
-
-export type IvOverlayDrawerPlacement = 'left' | 'right' | 'top' | 'bottom';
-
 export type IvOverlayAnchoredPlacement =
   | 'top'
   | 'top-start'
@@ -27,3 +23,5 @@ export type IvOverlayAnchor = HTMLElement | ElementRef<HTMLElement>;
 export type IvOverlayAnchorWidthMode = 'exact' | 'min';
 
 export type IvOverlayOffset = number | { mainAxis?: number; crossAxis?: number };
+
+export type IvOverlayLayer = 'default' | 'popover' | 'tooltip' | 'modal';

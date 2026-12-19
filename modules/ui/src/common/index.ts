@@ -17,3 +17,13 @@ export {
   type IvNumberInputMode,
   type IvTextInputType,
 } from './base-form-control/form-control.types';
+export {
+  IV_ITEM_COMPONENTS,
+  IvItemComponent,
+  IvItemContentComponent,
+  IvItemDescriptionComponent,
+  IvItemMediaComponent,
+  IvItemTitleComponent,
+  IvItemTrailingComponent,
+  type IvItemVariant,
+} from './item';

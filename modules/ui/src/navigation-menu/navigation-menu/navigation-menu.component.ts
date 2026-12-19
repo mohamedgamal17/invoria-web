@@ -11,58 +11,37 @@ import {
   model,
   output,
   signal,
-  TemplateRef,
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import type { IsActiveMatchOptions } from '@angular/router';
 import { LucideAngularModule, Menu, X } from 'lucide-angular';
 import { IvBaseComponent } from '../../common';
-import { IvOverlayComponent } from '../../overlay/overlay/overlay.component';
-import { IvOverlayPanelComponent } from '../../overlay/overlay-panel/overlay-panel.component';
+import { IvOverlayComponent } from '../../overlay';
 import { IV_SIDEBAR_CONTEXT } from '../../sidebar/sidebar/sidebar-context';
-import { IvNavigationItemComponent } from '../navigation-item/navigation-item.component';
 import {
   IV_NAVIGATION_MENU_CONTEXT,
   type IvNavigationMenuContext,
 } from '../navigation-menu-context';
+import { IvNavigationMobileTriggerComponent } from '../navigation-mobile-trigger';
 import type {
   IvNavigationDrawerPosition,
   IvNavigationGap,
-  IvNavigationGroupTemplateContext,
-  IvNavigationItem,
   IvNavigationItemSelectEvent,
-  IvNavigationItemTemplateContext,
   IvNavigationItemVariant,
-  IvNavigationMobileTriggerTemplateContext,
   IvNavigationOrientation,
   IvNavigationResponsiveMode,
   IvNavigationSubmenuTrigger,
 } from './navigation-menu.types';
 
-const DEFAULT_ROUTER_ACTIVE_OPTIONS: IsActiveMatchOptions = {
-  paths: 'subset',
-  queryParams: 'ignored',
-  matrixParams: 'ignored',
-  fragment: 'ignored',
-};
-
 /**
- * Specialized navigation menu container (`iv-navigation-menu`) designed for
- * horizontal navbars, vertical sidebars (with collapsed rail support via
- * `IV_SIDEBAR_CONTEXT`), dropdown menus, and responsive mobile drawers/popovers.
- * Supports both data-driven `[items]` and declarative `<iv-navigation-item>` projection.
+ * Composable navigation menu container (`iv-navigation-menu`).
+ * Project `<iv-navigation-item>`, `<iv-navigation-group>`, `<iv-navigation-separator>`,
+ * and optional `<iv-navigation-mobile-trigger>`.
  */
 @Component({
   selector: 'iv-navigation-menu',
   standalone: true,
-  imports: [
-    NgTemplateOutlet,
-    LucideAngularModule,
-    IvOverlayComponent,
-    IvOverlayPanelComponent,
-    IvNavigationItemComponent,
-  ],
+  imports: [NgTemplateOutlet, LucideAngularModule, IvOverlayComponent],
   templateUrl: './navigation-menu.component.html',
   styleUrl: './navigation-menu.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -103,8 +82,8 @@ const DEFAULT_ROUTER_ACTIVE_OPTIONS: IsActiveMatchOptions = {
 })
 export class IvNavigationMenuComponent extends IvBaseComponent {
   private readonly sidebarContext = inject(IV_SIDEBAR_CONTEXT, { optional: true });
+  private readonly customMobileTrigger = contentChild(IvNavigationMobileTriggerComponent);
 
-  items = input<readonly IvNavigationItem[]>([]);
   orientation = input<IvNavigationOrientation>('vertical');
   gap = input<IvNavigationGap>('xs');
   variant = input<IvNavigationItemVariant>('default');
@@ -116,50 +95,24 @@ export class IvNavigationMenuComponent extends IvBaseComponent {
   responsiveMode = input<IvNavigationResponsiveMode>('none');
   responsiveBreakpoint = input<string>('(max-width: 768px)');
   mobileDrawerPosition = input<IvNavigationDrawerPosition>('left');
-  mobileTriggerLabel = input<string>('Menu');
   mobileMenuAriaLabel = input<string>('Toggle navigation menu');
   mobileOpen = model<boolean>(false);
   override ariaLabel = input<string>('Navigation');
 
-  itemTemplate = input<TemplateRef<IvNavigationItemTemplateContext> | null>(null);
-  groupTemplate = input<TemplateRef<IvNavigationGroupTemplateContext> | null>(null);
-  mobileTriggerTemplate = input<TemplateRef<IvNavigationMobileTriggerTemplateContext> | null>(null);
-
   itemSelect = output<IvNavigationItemSelectEvent>();
   mobileOpenChange = output<boolean>();
-
-  private readonly projectedItemTemplate =
-    contentChild<TemplateRef<IvNavigationItemTemplateContext>>('navigationItem');
-  private readonly projectedGroupTemplate =
-    contentChild<TemplateRef<IvNavigationGroupTemplateContext>>('navigationGroup');
-  private readonly projectedMobileTriggerTemplate =
-    contentChild<TemplateRef<IvNavigationMobileTriggerTemplateContext>>('mobileTrigger');
 
   protected readonly mobileTriggerAnchor =
     viewChild<ElementRef<HTMLElement>>('mobileTriggerAnchor');
 
   protected readonly menuIcon = Menu;
   protected readonly closeIcon = X;
-  protected readonly defaultRouterActiveOptions = DEFAULT_ROUTER_ACTIVE_OPTIONS;
 
   private readonly isCompactViewport = signal<boolean>(false);
   readonly activeExpandedItemId = signal<string | null>(null);
   readonly closeSubmenusVersion = signal<number>(0);
 
-  protected readonly effectiveItemTemplate =
-    computed<TemplateRef<IvNavigationItemTemplateContext> | null>(
-      () => this.itemTemplate() ?? this.projectedItemTemplate() ?? null,
-    );
-
-  protected readonly effectiveGroupTemplate =
-    computed<TemplateRef<IvNavigationGroupTemplateContext> | null>(
-      () => this.groupTemplate() ?? this.projectedGroupTemplate() ?? null,
-    );
-
-  protected readonly effectiveMobileTriggerTemplate =
-    computed<TemplateRef<IvNavigationMobileTriggerTemplateContext> | null>(
-      () => this.mobileTriggerTemplate() ?? this.projectedMobileTriggerTemplate() ?? null,
-    );
+  protected readonly hasCustomMobileTrigger = computed(() => Boolean(this.customMobileTrigger()));
 
   protected readonly isCompactActive = computed<boolean>(
     () => this.responsiveMode() !== 'none' && this.isCompactViewport(),
@@ -180,10 +133,6 @@ export class IvNavigationMenuComponent extends IvBaseComponent {
       !this.usesCompactOverlay() &&
       (this.collapsed() || (this.sidebarContext?.isCollapsed() ?? false)),
   );
-
-  protected readonly toggleMobileBound = (): void => {
-    this.toggleMobile();
-  };
 
   protected readonly hostClasses = computed(() => {
     const classes = [
@@ -274,33 +223,5 @@ export class IvNavigationMenuComponent extends IvBaseComponent {
   protected onMobileOpenChange(nextOpen: boolean): void {
     this.mobileOpen.set(nextOpen);
     this.mobileOpenChange.emit(nextOpen);
-  }
-
-  protected onDataItemSelect(
-    navItem: IvNavigationItem,
-    itemIndex: number,
-    originalEvent: MouseEvent,
-    parentDisabled = false,
-  ): void {
-    if (parentDisabled || navItem.disabled || navItem.separator || navItem.isGroup) {
-      return;
-    }
-
-    navItem.command?.(navItem, originalEvent);
-    this.itemSelect.emit({ item: navItem, index: itemIndex, originalEvent });
-
-    if (this.closeOnSelect()) {
-      this.closeMobile();
-    }
-  }
-
-  protected hasActiveDescendantItem(navItem: IvNavigationItem): boolean {
-    const childItems = navItem.items;
-    if (!childItems?.length) {
-      return false;
-    }
-    return childItems.some(
-      (childItem) => Boolean(childItem.active) || this.hasActiveDescendantItem(childItem),
-    );
   }
 }

@@ -1,0 +1,28 @@
+@use '../../common/styles/surface-sections' as surface;
+
+:host {
+  display: block;
+}
+
+.iv-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iv-space-2);
+  border-radius: var(--iv-radius-lg);
+
+  &--card {
+    padding: var(--iv-space-5);
+    border: var(--iv-border-width-thin) solid var(--iv-color-border);
+    background-color: var(--iv-color-surface);
+  }
+
+  &__row {
+    @include surface.iv-surface-header;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  &__main {
+    @include surface.iv-surface-header-text;
+  }
+}

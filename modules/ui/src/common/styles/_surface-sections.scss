@@ -1,0 +1,55 @@
+/* Shared layout mixins for composable surface headers, bodies, and footers. */
+
+@mixin iv-surface-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--iv-space-3);
+  min-width: 0;
+}
+
+@mixin iv-surface-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iv-space-1);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+@mixin iv-surface-title {
+  margin: 0;
+  font-size: var(--iv-font-size-xl);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--iv-color-foreground);
+}
+
+@mixin iv-surface-description {
+  margin: 0;
+  font-size: var(--iv-font-size-md);
+  line-height: 1.45;
+  color: var(--iv-color-muted-foreground);
+}
+
+@mixin iv-surface-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iv-space-2);
+  flex-shrink: 0;
+}
+
+@mixin iv-surface-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iv-space-3);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+@mixin iv-surface-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--iv-space-2);
+  min-width: 0;
+}

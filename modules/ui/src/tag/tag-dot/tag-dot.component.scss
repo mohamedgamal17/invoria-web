@@ -1,0 +1,12 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.iv-tag__dot {
+  width: var(--iv-tag-dot-size, 0.375rem);
+  height: var(--iv-tag-dot-size, 0.375rem);
+  border-radius: var(--iv-radius-pill);
+  background-color: currentColor;
+}

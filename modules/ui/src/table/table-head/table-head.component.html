@@ -1,0 +1,8 @@
+@if (sortable()) {
+  <button type="button" class="iv-table__sort-btn" (click)="toggleSort()">
+    <ng-content />
+    <lucide-icon [img]="sortIcon()" [size]="14" class="iv-table__sort-icon" aria-hidden="true" />
+  </button>
+} @else {
+  <ng-content />
+}

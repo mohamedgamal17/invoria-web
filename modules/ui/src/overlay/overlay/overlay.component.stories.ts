@@ -13,10 +13,6 @@ const meta: Meta<IvOverlayComponent> = {
     }),
   ],
   argTypes: {
-    mode: {
-      control: { type: 'select' },
-      options: ['anchored', 'drawer', 'modal'],
-    },
     placement: {
       control: { type: 'select' },
       options: [
@@ -37,19 +33,27 @@ const meta: Meta<IvOverlayComponent> = {
     },
     offset: { control: 'number' },
     open: { control: 'boolean' },
+    backdrop: { control: 'boolean' },
+    lockScroll: { control: 'boolean' },
+    ariaModal: { control: 'boolean' },
+    autoFocus: { control: 'boolean' },
     closeOnOutsideClick: { control: 'boolean' },
     closeOnEscape: { control: 'boolean' },
     matchAnchorWidth: { control: 'boolean' },
     ariaLabel: { control: 'text' },
+    rootStyleClass: { control: 'text' },
     styleClass: { control: 'text' },
     opened: { action: 'opened' },
     closed: { action: 'closed' },
   },
   args: {
     open: false,
-    mode: 'modal',
     placement: 'bottom-start',
     offset: 8,
+    backdrop: false,
+    lockScroll: false,
+    ariaModal: false,
+    autoFocus: false,
     closeOnOutsideClick: true,
     closeOnEscape: true,
     matchAnchorWidth: false,
@@ -60,72 +64,8 @@ const meta: Meta<IvOverlayComponent> = {
 export default meta;
 type Story = StoryObj<IvOverlayComponent>;
 
-export const Modal: Story = {
-  render: (storyArgs) => ({
-    props: {
-      ...storyArgs,
-      isOpen: false,
-    },
-    template: `
-      <iv-button text="Open Modal" (click)="isOpen = true" />
-      <iv-overlay
-        [(open)]="isOpen"
-        mode="modal"
-        [closeOnOutsideClick]="closeOnOutsideClick"
-        [closeOnEscape]="closeOnEscape"
-        [ariaLabel]="ariaLabel"
-      >
-        <div class="flex flex-col gap-4">
-          <h3 class="text-lg font-semibold text-foreground">Modal Overlay</h3>
-          <p class="text-sm text-muted-foreground">
-            Centered modal with backdrop, scroll lock, and Escape/outside-click dismissal.
-          </p>
-          <div class="flex justify-end gap-2">
-            <iv-button variant="secondary" appearance="outline" text="Close" (click)="isOpen = false" />
-          </div>
-        </div>
-      </iv-overlay>
-    `,
-  }),
-};
-
-export const Drawer: Story = {
-  args: {
-    mode: 'drawer',
-    placement: 'right',
-  },
-  render: (storyArgs) => ({
-    props: {
-      ...storyArgs,
-      isOpen: false,
-    },
-    template: `
-      <iv-button text="Open Drawer" (click)="isOpen = true" />
-      <iv-overlay
-        [(open)]="isOpen"
-        mode="drawer"
-        [placement]="placement"
-        [closeOnOutsideClick]="closeOnOutsideClick"
-        [closeOnEscape]="closeOnEscape"
-        [ariaLabel]="ariaLabel"
-      >
-        <div class="flex flex-col gap-4">
-          <h3 class="text-lg font-semibold text-foreground">Drawer Overlay</h3>
-          <p class="text-sm text-muted-foreground">
-            Edge-docked drawer supporting left, right, top, and bottom placements.
-          </p>
-          <div>
-            <iv-button variant="secondary" appearance="outline" text="Close" (click)="isOpen = false" />
-          </div>
-        </div>
-      </iv-overlay>
-    `,
-  }),
-};
-
 export const Anchored: Story = {
   args: {
-    mode: 'anchored',
     placement: 'bottom-start',
     offset: 8,
   },
@@ -147,7 +87,6 @@ export const Anchored: Story = {
 
         <iv-overlay
           [(open)]="isOpen"
-          mode="anchored"
           [anchor]="anchorTrigger"
           [placement]="placement"
           [offset]="offset"
@@ -168,9 +107,92 @@ export const Anchored: Story = {
   }),
 };
 
+export const CenteredModal: Story = {
+  args: {
+    backdrop: true,
+    lockScroll: true,
+    ariaModal: true,
+    autoFocus: true,
+  },
+  render: (storyArgs) => ({
+    props: {
+      ...storyArgs,
+      isOpen: false,
+    },
+    template: `
+      <iv-button text="Open Modal" (click)="isOpen = true" />
+      <iv-overlay
+        [(open)]="isOpen"
+        [backdrop]="true"
+        [lockScroll]="true"
+        role="dialog"
+        [ariaModal]="true"
+        [autoFocus]="true"
+        [closeOnOutsideClick]="closeOnOutsideClick"
+        [closeOnEscape]="closeOnEscape"
+        [ariaLabel]="ariaLabel"
+        rootStyleClass="items-center justify-center p-4"
+        styleClass="w-full max-w-lg"
+      >
+        <div class="flex flex-col gap-4">
+          <h3 class="text-lg font-semibold text-foreground">Modal Overlay</h3>
+          <p class="text-sm text-muted-foreground">
+            Composed using generic iv-overlay inputs plus rootStyleClass/styleClass.
+          </p>
+          <div class="flex justify-end gap-2">
+            <iv-button variant="secondary" appearance="outline" text="Close" (click)="isOpen = false" />
+          </div>
+        </div>
+      </iv-overlay>
+    `,
+  }),
+};
+
+export const EdgeDrawer: Story = {
+  args: {
+    backdrop: true,
+    lockScroll: true,
+    ariaModal: true,
+    autoFocus: true,
+  },
+  render: (storyArgs) => ({
+    props: {
+      ...storyArgs,
+      isOpen: false,
+    },
+    template: `
+      <iv-button text="Open Drawer" (click)="isOpen = true" />
+      <iv-overlay
+        [(open)]="isOpen"
+        [backdrop]="true"
+        [lockScroll]="true"
+        role="dialog"
+        [ariaModal]="true"
+        [autoFocus]="true"
+        [closeOnOutsideClick]="closeOnOutsideClick"
+        [closeOnEscape]="closeOnEscape"
+        [ariaLabel]="ariaLabel"
+        rootStyleClass="justify-end items-stretch"
+        styleClass="h-full w-96 max-w-full rounded-none"
+      >
+        <div class="flex flex-col gap-4">
+          <h3 class="text-lg font-semibold text-foreground">Drawer Overlay</h3>
+          <p class="text-sm text-muted-foreground">
+            Edge-docked drawer styled entirely from the consuming component.
+          </p>
+          <div>
+            <iv-button variant="secondary" appearance="outline" text="Close" (click)="isOpen = false" />
+          </div>
+        </div>
+      </iv-overlay>
+    `,
+  }),
+};
+
 export const NonDismissible: Story = {
   args: {
-    mode: 'modal',
+    backdrop: true,
+    lockScroll: true,
     closeOnOutsideClick: false,
     closeOnEscape: false,
   },
@@ -183,10 +205,16 @@ export const NonDismissible: Story = {
       <iv-button text="Open Locked Modal" (click)="isOpen = true" />
       <iv-overlay
         [(open)]="isOpen"
-        mode="modal"
+        [backdrop]="true"
+        [lockScroll]="true"
+        role="dialog"
+        [ariaModal]="true"
+        [autoFocus]="true"
         [closeOnOutsideClick]="false"
         [closeOnEscape]="false"
         ariaLabel="Locked Modal"
+        rootStyleClass="items-center justify-center p-4"
+        styleClass="w-full max-w-md"
       >
         <div class="flex flex-col gap-4">
           <h3 class="text-lg font-semibold text-foreground">Explicit Action Required</h3>

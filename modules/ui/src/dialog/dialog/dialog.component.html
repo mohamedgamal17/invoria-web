@@ -1,0 +1,66 @@
+<iv-overlay
+  [(open)]="visible"
+  [backdrop]="true"
+  [lockScroll]="true"
+  role="dialog"
+  [ariaModal]="true"
+  [autoFocus]="true"
+  [closeOnEscape]="effectiveCloseOnEscape()"
+  [closeOnOutsideClick]="effectiveCloseOnOutsideClick()"
+  [ariaLabel]="effectiveAriaLabel()"
+  rootStyleClass="iv-dialog-overlay-root"
+  [styleClass]="computedPanelClass()"
+  (opened)="opened.emit()"
+  (closed)="onOverlayClosed($event)"
+>
+  <div
+    #dialogSurface
+    class="iv-dialog-surface"
+    [class.iv-dialog-surface--dragging]="isDragging()"
+    [class.iv-dialog-surface--resizing]="isResizing()"
+    [style.transform]="surfaceTransform()"
+    [style.width.px]="resizedWidth()"
+    [style.height.px]="resizedHeight()"
+  >
+    <iv-card variant="elevated" [size]="size()" padding="none" styleClass="iv-dialog-card">
+      <div
+        ivCardHeader
+        class="iv-dialog-header"
+        [class.iv-dialog-header--draggable]="draggable()"
+        [class.iv-dialog-header--slot-only]="!closable()"
+        (pointerdown)="onDragStart($event)"
+      >
+        <div class="iv-dialog-header-content">
+          <ng-content select="iv-dialog-header, [ivDialogHeader]" />
+        </div>
+        @if (closable()) {
+          <button
+            type="button"
+            class="iv-dialog-close"
+            [attr.aria-label]="closeAriaLabel()"
+            (click)="close()"
+          >
+            <lucide-icon [img]="closeIcon" [size]="16" aria-hidden="true" />
+          </button>
+        }
+      </div>
+
+      <div class="iv-dialog-body">
+        <ng-content select="iv-dialog-body" />
+        <ng-content />
+      </div>
+
+      <div ivCardFooter class="iv-dialog-footer">
+        <ng-content select="iv-dialog-footer, [ivDialogFooter]" />
+      </div>
+    </iv-card>
+
+    @if (resizable()) {
+      <div
+        class="iv-dialog-resize-handle"
+        aria-hidden="true"
+        (pointerdown)="onResizeStart($event)"
+      ></div>
+    }
+  </div>
+</iv-overlay>

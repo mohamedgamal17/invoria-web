@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+.iv-menu-separator {
+  height: var(--iv-border-width-thin);
+  margin: var(--iv-space-1) 0;
+  background-color: var(--iv-color-border);
+}

@@ -1,0 +1,11 @@
+<label
+  [attr.for]="htmlFor()"
+  [attr.aria-disabled]="disabled() ? 'true' : null"
+  [class]="labelClasses()"
+>
+  <ng-content />
+
+  @if (required()) {
+    <span class="iv-label__required" aria-hidden="true">*</span>
+  }
+</label>

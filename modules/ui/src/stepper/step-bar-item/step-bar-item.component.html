@@ -1,0 +1,38 @@
+<li
+  class="iv-step-bar__item"
+  [class.iv-step-bar__item--last]="isLast()"
+  [class.iv-step-bar__item--complete]="resolvedState() === 'complete'"
+  [class.iv-step-bar__item--active]="resolvedState() === 'active'"
+  [class.iv-step-bar__item--pending]="resolvedState() === 'pending'"
+  [class.iv-step-bar__item--error]="resolvedState() === 'error'"
+  [class.iv-step-bar__item--pulse]="pulse() && resolvedState() === 'active'"
+>
+  <button
+    type="button"
+    class="iv-step-bar__node"
+    [class.iv-step-bar__node--clickable]="clickable()"
+    [disabled]="!clickable()"
+    [attr.aria-current]="resolvedState() === 'active' ? 'step' : null"
+    (click)="onClick()"
+  >
+    <span class="iv-step-bar__circle" aria-hidden="true">
+      @if (hasCustomIcon()) {
+        <ng-content select="iv-step-bar-icon" />
+      } @else if (resolvedState() === 'complete') {
+        <lucide-icon [img]="checkIcon" [size]="15" />
+      } @else if (resolvedState() === 'error') {
+        <lucide-icon [img]="errorIcon" [size]="15" />
+      } @else {
+        <lucide-icon [img]="pendingIcon" [size]="14" />
+      }
+    </span>
+    <span class="iv-step-bar__label">
+      <ng-content select="iv-step-bar-label" />
+      <ng-content />
+    </span>
+  </button>
+
+  @if (!isLast()) {
+    <span class="iv-step-bar__connector" aria-hidden="true"></span>
+  }
+</li>

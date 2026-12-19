@@ -1,0 +1,5 @@
+<section [attr.id]="domId() || null" [class]="cardClasses()" [attr.aria-label]="ariaLabel() || null">
+  <ng-content select="iv-card-header, [ivCardHeader]" />
+  <ng-content />
+  <ng-content select="iv-card-footer, [ivCardFooter]" />
+</section>

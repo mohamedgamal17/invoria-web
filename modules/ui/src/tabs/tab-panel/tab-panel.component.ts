@@ -27,13 +27,12 @@ import type { IvTabValue } from '../tabs.types';
 })
 export class IvTabPanelComponent extends IvBaseComponent {
   value = input.required<IvTabValue>();
-  contentTemplate = input<TemplateRef<void> | null>(null);
 
   private readonly projectedContentTemplate = contentChild<TemplateRef<void>>('content');
   private readonly tabsContext = inject(IV_TABS_CONTEXT, { optional: true });
 
   protected readonly effectiveContentTemplate = computed(
-    () => this.contentTemplate() ?? this.projectedContentTemplate() ?? null,
+    () => this.projectedContentTemplate() ?? null,
   );
 
   protected readonly isActive = computed(() =>

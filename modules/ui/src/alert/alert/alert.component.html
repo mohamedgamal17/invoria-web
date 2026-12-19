@@ -1,0 +1,38 @@
+<div
+  [attr.id]="domId() || null"
+  [class]="alertClasses()"
+  [attr.role]="alertRole()"
+  [attr.aria-label]="ariaLabel() || null"
+>
+  <span class="iv-alert__icon" aria-hidden="true">
+    @if (hasCustomIcon()) {
+      <ng-content select="iv-alert-icon" />
+    } @else {
+      <lucide-icon [img]="defaultIcon()" [size]="18" />
+    }
+  </span>
+
+  <div class="iv-alert__content">
+    <ng-content select="iv-alert-title" />
+
+    <div class="iv-alert__message">
+      <ng-content select="iv-alert-description" />
+      <ng-content />
+    </div>
+
+    <div class="iv-alert__actions">
+      <ng-content select="iv-alert-actions" />
+    </div>
+  </div>
+
+  @if (closable()) {
+    <button
+      type="button"
+      class="iv-alert__close"
+      aria-label="Dismiss alert"
+      (click)="closed.emit()"
+    >
+      <lucide-icon [img]="closeIcon" [size]="16" aria-hidden="true" />
+    </button>
+  }
+</div>

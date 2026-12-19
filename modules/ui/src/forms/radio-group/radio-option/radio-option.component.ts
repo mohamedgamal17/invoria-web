@@ -20,7 +20,7 @@ let nextRadioOptionId = 0;
   selector: 'iv-radio-option',
   standalone: true,
   templateUrl: './radio-option.component.html',
-  styleUrls: ['../radio-group.tokens.scss', './radio-option.component.scss'],
+  styleUrls: ['../radio-group/radio-group.tokens.scss', './radio-option.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'iv-radio-option-host',
@@ -33,15 +33,11 @@ export class IvRadioOptionComponent<TValue = unknown> extends IvBaseInteractiveC
   private readonly groupContext = inject(IV_RADIO_GROUP_CONTEXT, { optional: true });
 
   value = input.required<TValue>();
-  label = input<string>('');
-  description = input<string>('');
   size = input<IvSize | null>(null);
   labelPosition = input<IvRadioLabelPosition>('end');
 
   protected readonly inputId = computed(() => this.domId() ?? this.generatedId);
-  protected readonly descriptionId = computed(() =>
-    this.description() ? `${this.inputId()}-description` : null,
-  );
+  protected readonly descriptionId = computed(() => null);
 
   protected readonly effectiveSize = computed<IvSize>(
     () => this.size() ?? this.groupContext?.size() ?? 'md',

@@ -1,6 +1,7 @@
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
-import { Globe, Mail, Phone, Search, User } from 'lucide-angular';
+import { Globe, LucideAngularModule, Mail, Phone, Search, User } from 'lucide-angular';
 import { IvFloatLabelComponent } from '../../float-label';
+import { IvInputPrefixComponent, IvInputSuffixComponent } from '../index';
 import { IvTextInputComponent } from './index';
 
 const meta: Meta<IvTextInputComponent> = {
@@ -9,7 +10,12 @@ const meta: Meta<IvTextInputComponent> = {
   tags: ['autodocs'],
   decorators: [
     moduleMetadata({
-      imports: [IvFloatLabelComponent],
+      imports: [
+        LucideAngularModule,
+        IvFloatLabelComponent,
+        IvInputPrefixComponent,
+        IvInputSuffixComponent,
+      ],
     }),
   ],
   argTypes: {
@@ -20,10 +26,6 @@ const meta: Meta<IvTextInputComponent> = {
     type: {
       control: { type: 'select' },
       options: ['text', 'email', 'phone', 'url'],
-    },
-    iconPos: {
-      control: { type: 'select' },
-      options: ['start', 'end'],
     },
     loadingPos: {
       control: { type: 'select' },
@@ -38,8 +40,6 @@ const meta: Meta<IvTextInputComponent> = {
     readonly: { control: 'boolean' },
     disabled: { control: 'boolean' },
     placeholder: { control: 'text' },
-    prefix: { control: 'text' },
-    suffix: { control: 'text' },
     minLength: { control: 'number' },
     maxLength: { control: 'number' },
     mask: { control: 'text' },
@@ -53,12 +53,9 @@ const meta: Meta<IvTextInputComponent> = {
     valid: null,
     loading: false,
     loadingPos: 'end',
-    iconPos: 'start',
     clearable: false,
     readonly: false,
     disabled: false,
-    prefix: '',
-    suffix: '',
     mask: null,
     unmask: false,
   },
@@ -93,10 +90,21 @@ export const Types: Story = {
     },
     template: `
       <div class="flex flex-col gap-3 max-w-sm">
-        <iv-text-input type="text" [icon]="userIcon" placeholder="Full name" />
-        <iv-text-input type="email" [icon]="mailIcon" placeholder="name@company.com" />
-        <iv-text-input type="phone" [icon]="phoneIcon" placeholder="+20 100 000 0000" />
-        <iv-text-input type="url" [icon]="globeIcon" prefix="https://" placeholder="invoria.app" />
+        <iv-text-input type="text" placeholder="Full name">
+          <iv-input-prefix><lucide-icon [img]="userIcon" [size]="15" /></iv-input-prefix>
+        </iv-text-input>
+        <iv-text-input type="email" placeholder="name@company.com">
+          <iv-input-prefix><lucide-icon [img]="mailIcon" [size]="15" /></iv-input-prefix>
+        </iv-text-input>
+        <iv-text-input type="phone" placeholder="+20 100 000 0000">
+          <iv-input-prefix><lucide-icon [img]="phoneIcon" [size]="15" /></iv-input-prefix>
+        </iv-text-input>
+        <iv-text-input type="url" placeholder="invoria.app">
+          <iv-input-prefix>
+            <lucide-icon [img]="globeIcon" [size]="15" />
+            https://
+          </iv-input-prefix>
+        </iv-text-input>
       </div>
     `,
   }),
@@ -119,8 +127,16 @@ export const WithIconsAndAffixes: Story = {
     props: { searchIcon: Search, mailIcon: Mail },
     template: `
       <div class="flex flex-col gap-3 max-w-sm">
-        <iv-text-input [icon]="searchIcon" iconPos="start" placeholder="Search products..." [clearable]="true" />
-        <iv-text-input [icon]="mailIcon" iconPos="end" prefix="to:" suffix="@invoria.io" value="sales" />
+        <iv-text-input placeholder="Search products..." [clearable]="true">
+          <iv-input-prefix><lucide-icon [img]="searchIcon" [size]="15" /></iv-input-prefix>
+        </iv-text-input>
+        <iv-text-input value="sales">
+          <iv-input-prefix>to:</iv-input-prefix>
+          <iv-input-suffix>
+            <lucide-icon [img]="mailIcon" [size]="15" />
+            @invoria.io
+          </iv-input-suffix>
+        </iv-text-input>
       </div>
     `,
   }),
@@ -131,9 +147,15 @@ export const LoadingReadonlyAndDisabled: Story = {
     props: { searchIcon: Search, mailIcon: Mail },
     template: `
       <div class="flex flex-col gap-3 max-w-sm">
-        <iv-text-input [loading]="true" loadingPos="end" [icon]="searchIcon" iconPos="start" value="Loading at end with start icon" />
-        <iv-text-input [loading]="true" loadingPos="start" [icon]="searchIcon" iconPos="start" value="Loading & icon both at start" />
-        <iv-text-input [loading]="true" loadingPos="end" [icon]="mailIcon" iconPos="end" [valid]="true" value="Loading, icon & valid at end" />
+        <iv-text-input [loading]="true" loadingPos="end" value="Loading at end with start icon">
+          <iv-input-prefix><lucide-icon [img]="searchIcon" [size]="15" /></iv-input-prefix>
+        </iv-text-input>
+        <iv-text-input [loading]="true" loadingPos="start" value="Loading & icon both at start">
+          <iv-input-prefix><lucide-icon [img]="searchIcon" [size]="15" /></iv-input-prefix>
+        </iv-text-input>
+        <iv-text-input [loading]="true" loadingPos="end" [valid]="true" value="Loading, icon & valid at end">
+          <iv-input-suffix><lucide-icon [img]="mailIcon" [size]="15" /></iv-input-suffix>
+        </iv-text-input>
         <iv-text-input [readonly]="true" value="Read-only value" [clearable]="true" />
         <iv-text-input [disabled]="true" value="Disabled value" />
       </div>
@@ -152,7 +174,9 @@ export const WithFloatLabel: Story = {
         </iv-float-label>
 
         <iv-float-label variant="on">
-          <iv-text-input domId="text-float-on" type="email" [icon]="mailIcon" iconPos="end" [valid]="true" value="jane@invoria.app" />
+          <iv-text-input domId="text-float-on" type="email" [valid]="true" value="jane@invoria.app">
+            <iv-input-suffix><lucide-icon [img]="mailIcon" [size]="15" /></iv-input-suffix>
+          </iv-text-input>
           <label for="text-float-on">Email Address (On + Valid)</label>
         </iv-float-label>
 
@@ -172,11 +196,12 @@ export const WithMask: Story = {
       <div class="flex flex-col gap-3 max-w-sm">
         <iv-text-input
           type="phone"
-          [icon]="phoneIcon"
           mask="(999) 999-9999"
           placeholder="(010) 123-4567"
           [clearable]="true"
-        />
+        >
+          <iv-input-prefix><lucide-icon [img]="phoneIcon" [size]="15" /></iv-input-prefix>
+        </iv-text-input>
         <iv-text-input
           mask="99/99/9999"
           placeholder="DD/MM/YYYY"

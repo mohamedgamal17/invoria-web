@@ -63,8 +63,7 @@ Low-level, token-driven UI building blocks exported from `@invoria/ui`. All prim
 
 | Component                 | Selector             | Import        | Summary                                                                                      | Doc                                  |
 | ------------------------- | -------------------- | ------------- | -------------------------------------------------------------------------------------------- | ------------------------------------ |
-| `IvOverlayComponent`      | `<iv-overlay>`       | `@invoria/ui` | Low-level portal primitive for `anchored`, `drawer`, and `modal` overlays                    | [overlay.md](overlay.md)             |
-| `IvOverlayPanelComponent` | `<iv-overlay-panel>` | `@invoria/ui` | Anchored popover card with optional header, close button, footer, and `show`/`hide`/`toggle` | [overlay-panel.md](overlay-panel.md) |
+| `IvOverlayComponent`      | `<iv-overlay>`       | `@invoria/ui` | Generic portal primitive for dialogs, drawers, popovers, dropdowns, and anchored overlays    | [overlay.md](overlay.md)             |
 | `IvDialogComponent`       | `<iv-dialog>`        | `@invoria/ui` | Modal dialog with header/footer slots, close button, and optional drag/resize                | [dialog.md](dialog.md)               |
 | `IvTooltipDirective`      | `[ivTooltip]`        | `@invoria/ui` | Anchored portal tooltip triggered on hover and keyboard focus                                | [tooltip.md](tooltip.md)             |
 
