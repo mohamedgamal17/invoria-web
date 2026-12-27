@@ -4,6 +4,8 @@ import * as SettleModal from '../../../../modules/ui/src/ui/settle-modal/settle-
 
 <Meta title="Gallery/Overlays" />
 
+<div className="sb-gallery-wrap">
+
 # Gallery / Overlays — Ui
 
 Dialog and modal components render with `appendTo="body"`, so an open modal would cover
@@ -18,4 +20,6 @@ the whole page. Each overlay story below is rendered in its own iframe
 <div className="sb-overlay-row">
   <div className="sb-overlay-title">Settle Modal</div>
   <Story of={SettleModal.OpenModal} meta={SettleModal} inline={false} height="320px" />
+</div>
+
 </div>

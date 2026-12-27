@@ -7,34 +7,97 @@ import * as ProductsBreadcrumb from '../../../../modules/catalog/src/components/
 
 <Meta title="Gallery/Overview" />
 
+<div className="sb-gallery-wrap">
+
 # Component Gallery — Catalog
 
-Isolated view of every presentational component in the `Catalog` module. Each card shows the component's primary story.
+Organized, responsive preview of every presentational component in the `Catalog` module. Wide tables, panels, headers, and forms span the full row for readability, while compact primitives adapt to a multi-column grid.
 
-## Catalog
+<div className="sb-gallery-stats">
+  <span className="sb-gallery-count">5 components</span>
+  <span className="sb-gallery-count">1 module</span>
+</div>
 
-<div className="sb-gallery-grid">
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Product Details Info Panel</div>
-    <Story of={ProductDetailsInfoPanel.Default} meta={ProductDetailsInfoPanel} />
+<ul className="sb-gallery-toc">
+  <li><a href="#catalog-headers-navigation">Headers & Navigation <span className="sb-gallery-count">2</span></a></li>
+  <li><a href="#catalog-lists-tables">Lists & Tables <span className="sb-gallery-count">1</span></a></li>
+  <li><a href="#catalog-panels-cards">Panels & Cards <span className="sb-gallery-count">2</span></a></li>
+</ul>
+
+<h2 id="catalog">Catalog</h2>
+
+<div className="sb-gallery-category" id="catalog-headers-navigation">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
+    <span className="sb-gallery-count">2</span>
+  </div>
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Product Header</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ProductHeader.Default} meta={ProductHeader} />
+    </div>
   </div>
   <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Product Details Orders Panel</div>
-    <Story of={ProductDetailsOrdersPanel.WithOrders} meta={ProductDetailsOrdersPanel} />
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Products Breadcrumb</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ProductsBreadcrumb.Default} meta={ProductsBreadcrumb} />
+    </div>
   </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Product Header</div>
-    <Story of={ProductHeader.Default} meta={ProductHeader} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Product List</div>
-    <Story of={ProductList.WithProducts} meta={ProductList} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Products Breadcrumb</div>
-    <Story of={ProductsBreadcrumb.Default} meta={ProductsBreadcrumb} />
   </div>
 </div>
 
+<div className="sb-gallery-category" id="catalog-lists-tables">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Lists & Tables</h3>
+    <span className="sb-gallery-count">1</span>
+  </div>
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Product List</div>
+      <span className="sb-gallery-badge">WithProducts</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ProductList.WithProducts} meta={ProductList} />
+    </div>
+  </div>
+  </div>
+</div>
+
+<div className="sb-gallery-category" id="catalog-panels-cards">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Panels & Cards</h3>
+    <span className="sb-gallery-count">2</span>
+  </div>
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Product Details Info Panel</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ProductDetailsInfoPanel.Default} meta={ProductDetailsInfoPanel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Product Details Orders Panel</div>
+      <span className="sb-gallery-badge">WithOrders</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ProductDetailsOrdersPanel.WithOrders} meta={ProductDetailsOrdersPanel} />
+    </div>
+  </div>
+  </div>
+</div>
 
 <p className="sb-hint">Total components rendered: 5.</p>
+
+</div>

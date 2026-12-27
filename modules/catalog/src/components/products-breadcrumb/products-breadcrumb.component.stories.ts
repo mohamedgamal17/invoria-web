@@ -26,3 +26,27 @@ export const Default: Story = {
     ],
   },
 };
+
+export const SlashSeparator: Story = {
+  args: {
+    separator: 'slash',
+    items: [
+      { label: 'Catalog', routerLink: ['/catalog'] },
+      { label: 'Products', routerLink: ['/catalog/products'] },
+      { label: 'Logitech MX Master 3S' },
+    ],
+  },
+};
+
+export const Collapsed: Story = {
+  args: {
+    maxItems: 3,
+    items: [
+      { label: 'Home', routerLink: ['/'] },
+      { label: 'Catalog', routerLink: ['/catalog'] },
+      { label: 'Products', routerLink: ['/catalog/products'] },
+      { label: 'Peripherals', routerLink: ['/catalog/products/peripherals'] },
+      { label: 'Logitech MX Master 3S' },
+    ],
+  },
+};

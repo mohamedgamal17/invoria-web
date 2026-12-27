@@ -2,13 +2,31 @@
 
 :host {
   --iv-table-bg: var(--iv-color-surface);
-  --iv-table-border: var(--iv-color-border);
+  --iv-table-border: color-mix(in srgb, var(--iv-color-foreground) 12%, var(--iv-color-border));
+  --iv-table-cell-border: color-mix(in srgb, var(--iv-color-foreground) 8%, var(--iv-color-border));
   --iv-table-radius: var(--iv-radius-lg);
-  --iv-table-header-bg: var(--iv-color-surface-subtle);
-  --iv-table-header-color: var(--iv-color-muted-foreground);
-  --iv-table-row-hover-bg: color-mix(in srgb, var(--iv-color-primary) 5%, transparent);
-  --iv-table-row-striped-bg: color-mix(in srgb, var(--iv-color-foreground) 2%, transparent);
+  --iv-table-header-bg: color-mix(in srgb, var(--iv-color-foreground) 6%, var(--iv-color-surface));
+  --iv-table-header-border: color-mix(
+    in srgb,
+    var(--iv-color-foreground) 18%,
+    var(--iv-color-border)
+  );
+  --iv-table-header-color: color-mix(
+    in srgb,
+    var(--iv-color-foreground) 78%,
+    var(--iv-color-muted-foreground)
+  );
+  --iv-table-footer-bg: color-mix(in srgb, var(--iv-color-foreground) 3%, var(--iv-color-surface));
+  --iv-table-row-hover-bg: color-mix(in srgb, var(--iv-color-primary) 7%, var(--iv-color-surface));
+  --iv-table-row-striped-bg: color-mix(
+    in srgb,
+    var(--iv-color-foreground) 2.5%,
+    var(--iv-color-surface)
+  );
   --iv-table-row-selected-bg: var(--iv-color-primary-subtle);
   --iv-table-shimmer-bg: color-mix(in srgb, var(--iv-color-border) 55%, transparent);
+  --iv-table-shadow:
+    0 1px 3px 0 color-mix(in srgb, var(--iv-color-foreground) 6%, transparent),
+    0 1px 2px -1px color-mix(in srgb, var(--iv-color-foreground) 4%, transparent);
   --iv-table-transition: var(--iv-duration-fast) var(--iv-ease-standard);
 }

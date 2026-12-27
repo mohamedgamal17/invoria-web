@@ -15,66 +15,179 @@ import * as SupplierList from '../../../../modules/procurement/src/suppliers/com
 
 <Meta title="Gallery/Overview" />
 
+<div className="sb-gallery-wrap">
+
 # Component Gallery — Procurement
 
-Isolated view of every presentational component in the `Procurement` module. Each card shows the component's primary story.
+Organized, responsive preview of every presentational component in the `Procurement` module. Wide tables, panels, headers, and forms span the full row for readability, while compact primitives adapt to a multi-column grid.
 
-## Procurement
+<div className="sb-gallery-stats">
+  <span className="sb-gallery-count">13 components</span>
+  <span className="sb-gallery-count">1 module</span>
+</div>
 
-<div className="sb-gallery-grid">
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Purchase Completion Metrics List</div>
-    <Story of={PurchaseCompletionMetricsList.Default} meta={PurchaseCompletionMetricsList} />
+<ul className="sb-gallery-toc">
+  <li><a href="#procurement-headers-navigation">Headers & Navigation <span className="sb-gallery-count">2</span></a></li>
+  <li><a href="#procurement-lists-tables">Lists & Tables <span className="sb-gallery-count">4</span></a></li>
+  <li><a href="#procurement-panels-cards">Panels & Cards <span className="sb-gallery-count">6</span></a></li>
+  <li><a href="#procurement-forms-filters">Forms & Filters <span className="sb-gallery-count">1</span></a></li>
+</ul>
+
+<h2 id="procurement">Procurement</h2>
+
+<div className="sb-gallery-category" id="procurement-headers-navigation">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
+    <span className="sb-gallery-count">2</span>
   </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Purchase Order Details History Tab</div>
-    <Story of={PurchaseOrderDetailsHistoryTab.Default} meta={PurchaseOrderDetailsHistoryTab} />
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Purchase Order Header</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PurchaseOrderHeader.Default} meta={PurchaseOrderHeader} />
+    </div>
   </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Purchase Order Details Lines Tab</div>
-    <Story of={PurchaseOrderDetailsLinesTab.Default} meta={PurchaseOrderDetailsLinesTab} />
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Supplier Header</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={SupplierHeader.Default} meta={SupplierHeader} />
+    </div>
   </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Purchase Order Details Overview Tab</div>
-    <Story of={PurchaseOrderDetailsOverviewTab.Default} meta={PurchaseOrderDetailsOverviewTab} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Purchase Order Form</div>
-    <Story of={PurchaseOrderForm.CreateMode} meta={PurchaseOrderForm} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Purchase Order Header</div>
-    <Story of={PurchaseOrderHeader.Default} meta={PurchaseOrderHeader} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Purchase Order List</div>
-    <Story of={PurchaseOrderList.WithOrders} meta={PurchaseOrderList} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Purchase Orders Filter Panel</div>
-    <Story of={PurchaseOrdersFilterPanel.Default} meta={PurchaseOrdersFilterPanel} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Purchase Sales Metrics List</div>
-    <Story of={PurchaseSalesMetricsList.Default} meta={PurchaseSalesMetricsList} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Supplier Details Profile</div>
-    <Story of={SupplierDetailsProfile.Default} meta={SupplierDetailsProfile} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Supplier Details Purchase Orders Tab</div>
-    <Story of={SupplierDetailsPurchaseOrdersTab.Default} meta={SupplierDetailsPurchaseOrdersTab} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Supplier Header</div>
-    <Story of={SupplierHeader.Default} meta={SupplierHeader} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Supplier List</div>
-    <Story of={SupplierList.WithSuppliers} meta={SupplierList} />
   </div>
 </div>
 
+<div className="sb-gallery-category" id="procurement-lists-tables">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Lists & Tables</h3>
+    <span className="sb-gallery-count">4</span>
+  </div>
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Purchase Completion Metrics List</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PurchaseCompletionMetricsList.Default} meta={PurchaseCompletionMetricsList} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Purchase Order List</div>
+      <span className="sb-gallery-badge">WithOrders</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PurchaseOrderList.WithOrders} meta={PurchaseOrderList} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Purchase Sales Metrics List</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PurchaseSalesMetricsList.Default} meta={PurchaseSalesMetricsList} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Supplier List</div>
+      <span className="sb-gallery-badge">WithSuppliers</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={SupplierList.WithSuppliers} meta={SupplierList} />
+    </div>
+  </div>
+  </div>
+</div>
+
+<div className="sb-gallery-category" id="procurement-panels-cards">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Panels & Cards</h3>
+    <span className="sb-gallery-count">6</span>
+  </div>
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Purchase Order Details History Tab</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PurchaseOrderDetailsHistoryTab.Default} meta={PurchaseOrderDetailsHistoryTab} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Purchase Order Details Lines Tab</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PurchaseOrderDetailsLinesTab.Default} meta={PurchaseOrderDetailsLinesTab} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Purchase Order Details Overview Tab</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PurchaseOrderDetailsOverviewTab.Default} meta={PurchaseOrderDetailsOverviewTab} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Purchase Orders Filter Panel</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PurchaseOrdersFilterPanel.Default} meta={PurchaseOrdersFilterPanel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Supplier Details Profile</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={SupplierDetailsProfile.Default} meta={SupplierDetailsProfile} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Supplier Details Purchase Orders Tab</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={SupplierDetailsPurchaseOrdersTab.Default} meta={SupplierDetailsPurchaseOrdersTab} />
+    </div>
+  </div>
+  </div>
+</div>
+
+<div className="sb-gallery-category" id="procurement-forms-filters">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Forms & Filters</h3>
+    <span className="sb-gallery-count">1</span>
+  </div>
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Purchase Order Form</div>
+      <span className="sb-gallery-badge">CreateMode</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PurchaseOrderForm.CreateMode} meta={PurchaseOrderForm} />
+    </div>
+  </div>
+  </div>
+</div>
 
 <p className="sb-hint">Total components rendered: 13.</p>
+
+</div>

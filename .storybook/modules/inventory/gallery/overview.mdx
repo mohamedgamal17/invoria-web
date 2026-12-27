@@ -5,26 +5,79 @@ import * as ProductBatchesPanel from '../../../../modules/inventory/src/componen
 
 <Meta title="Gallery/Overview" />
 
+<div className="sb-gallery-wrap">
+
 # Component Gallery — Inventory
 
-Isolated view of every presentational component in the `Inventory` module. Each card shows the component's primary story.
+Organized, responsive preview of every presentational component in the `Inventory` module. Wide tables, panels, headers, and forms span the full row for readability, while compact primitives adapt to a multi-column grid.
 
-## Inventory
+<div className="sb-gallery-stats">
+  <span className="sb-gallery-count">3 components</span>
+  <span className="sb-gallery-count">1 module</span>
+</div>
 
-<div className="sb-gallery-grid">
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Batch Form</div>
-    <Story of={BatchForm.CreateMode} meta={BatchForm} />
+<ul className="sb-gallery-toc">
+  <li><a href="#inventory-lists-tables">Lists & Tables <span className="sb-gallery-count">1</span></a></li>
+  <li><a href="#inventory-panels-cards">Panels & Cards <span className="sb-gallery-count">1</span></a></li>
+  <li><a href="#inventory-forms-filters">Forms & Filters <span className="sb-gallery-count">1</span></a></li>
+</ul>
+
+<h2 id="inventory">Inventory</h2>
+
+<div className="sb-gallery-category" id="inventory-lists-tables">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Lists & Tables</h3>
+    <span className="sb-gallery-count">1</span>
   </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Batch List</div>
-    <Story of={BatchList.WithBatches} meta={BatchList} />
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Batch List</div>
+      <span className="sb-gallery-badge">WithBatches</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={BatchList.WithBatches} meta={BatchList} />
+    </div>
   </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Product Batches Panel</div>
-    <Story of={ProductBatchesPanel.Default} meta={ProductBatchesPanel} />
   </div>
 </div>
 
+<div className="sb-gallery-category" id="inventory-panels-cards">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Panels & Cards</h3>
+    <span className="sb-gallery-count">1</span>
+  </div>
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Product Batches Panel</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ProductBatchesPanel.Default} meta={ProductBatchesPanel} />
+    </div>
+  </div>
+  </div>
+</div>
+
+<div className="sb-gallery-category" id="inventory-forms-filters">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Forms & Filters</h3>
+    <span className="sb-gallery-count">1</span>
+  </div>
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Batch Form</div>
+      <span className="sb-gallery-badge">CreateMode</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={BatchForm.CreateMode} meta={BatchForm} />
+    </div>
+  </div>
+  </div>
+</div>
 
 <p className="sb-hint">Total components rendered: 3.</p>
+
+</div>

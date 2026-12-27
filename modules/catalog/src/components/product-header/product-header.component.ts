@@ -1,14 +1,16 @@
 ﻿import { ChangeDetectionStrategy, Component, output } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { PageHeaderComponent } from '@invoria/ui';
+import { LucideAngularModule, Plus } from 'lucide-angular';
+import { IV_BUTTON_COMPONENTS, IV_PAGE_HEADER_COMPONENTS } from '@invoria/ui';
 
 @Component({
   selector: 'app-product-header',
   standalone: true,
-  imports: [ButtonModule, PageHeaderComponent],
+  imports: [...IV_PAGE_HEADER_COMPONENTS, ...IV_BUTTON_COMPONENTS, LucideAngularModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './product-header.component.html',
 })
 export class ProductHeaderComponent {
-  create = output<void>();
+  protected readonly plusIcon = Plus;
+
+  readonly create = output<void>();
 }

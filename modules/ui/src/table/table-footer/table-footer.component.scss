@@ -1,5 +1,6 @@
 :host {
   display: block;
   padding: var(--iv-space-3) var(--iv-space-4);
+  background-color: var(--iv-table-footer-bg, var(--iv-color-surface-subtle));
   border-top: var(--iv-border-width-thin) solid var(--iv-table-border, var(--iv-color-border));
 }

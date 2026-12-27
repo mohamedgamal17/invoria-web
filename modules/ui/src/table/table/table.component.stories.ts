@@ -66,6 +66,15 @@ export const Default: Story = {
   }),
 };
 
+export const StripedAndBordered: Story = {
+  args: {
+    striped: true,
+    bordered: true,
+    hoverable: true,
+  },
+  render: Default.render,
+};
+
 export const Empty: Story = {
   render: () => ({
     moduleMetadata: { imports: [...IV_TABLE_COMPONENTS] },

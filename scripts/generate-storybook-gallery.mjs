@@ -3,7 +3,7 @@
  * Generates the Storybook component gallery MDX pages from the colocated
  * *.component.stories.ts files.
  *
- * - .storybook/gallery/overview.mdx   : one card per presentational component
+ * - .storybook/gallery/overview.mdx   : categorized, responsive visual index
  *   across every module (global Storybook sidebar: Gallery › Overview).
  * - .storybook/gallery/overlays.mdx   : dialog/modal components (appendTo="body")
  *   shown one per iframe so open modals don't cover the gallery.
@@ -38,135 +38,418 @@ const MODULE_ORDER = [
   'sales',
 ];
 
+const CATEGORY_ORDER = [
+  'Headers & Navigation',
+  'Lists & Tables',
+  'Panels & Cards',
+  'Forms & Filters',
+  'Data Visualization & Progress',
+  'Feedback & Overlays',
+];
+
+const FULL_WIDTH_BASES = new Set([
+  'table',
+  'navigation-menu',
+  'details-toolbar',
+  'details-skeleton',
+  'list-skeleton',
+  'settlements-tab',
+  'product-details-info-panel',
+  'product-details-orders-panel',
+  'financial-obligation-list',
+  'financial-obligation-overview-card',
+]);
+
+const COMPACT_BASES = new Set([
+  'button',
+  'tag',
+  'divider',
+  'label',
+  'skeleton',
+  'float-label',
+  'autosearch',
+]);
+
 function pascalWords(kebab) {
-  return kebab.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
+  return kebab
+    .split('-')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
 }
 
 function aliasOf(kebab) {
-  return kebab.split('-').map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join('');
+  return kebab
+    .split(/[^a-zA-Z0-9]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join('');
 }
 
-function findStoryFiles(dir, out = []) {
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const full = join(dir, entry.name);
+function slugify(value) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function classifyComponent(baseName) {
+  let category = 'Feedback & Overlays';
+
+  if (
+    baseName.endsWith('-header') ||
+    baseName.includes('breadcrumb') ||
+    baseName.startsWith('navigation-') ||
+    baseName.startsWith('sidebar') ||
+    baseName.startsWith('toolbar') ||
+    baseName.startsWith('page-header') ||
+    baseName === 'details-toolbar' ||
+    baseName === 'tabs' ||
+    baseName.startsWith('tab-') ||
+    baseName === 'tab'
+  ) {
+    category = 'Headers & Navigation';
+  } else if (
+    baseName.endsWith('-list') ||
+    baseName.endsWith('-metrics-list') ||
+    baseName === 'table' ||
+    baseName.startsWith('table-') ||
+    baseName === 'list' ||
+    baseName.startsWith('list-') ||
+    baseName.startsWith('paginator') ||
+    baseName === 'financial-obligation-list'
+  ) {
+    category = 'Lists & Tables';
+  } else if (
+    baseName.endsWith('-panel') ||
+    baseName.endsWith('-tab') ||
+    baseName.endsWith('-card') ||
+    baseName.endsWith('-profile') ||
+    baseName.endsWith('-info') ||
+    baseName.endsWith('-lines') ||
+    baseName.includes('-summary') ||
+    baseName === 'card' ||
+    baseName.startsWith('card-') ||
+    baseName.startsWith('stat-') ||
+    baseName === 'kpi-card' ||
+    baseName === 'surface-card' ||
+    baseName === 'error-card'
+  ) {
+    category = 'Panels & Cards';
+  } else if (
+    baseName.endsWith('-form') ||
+    baseName.endsWith('-filter-panel') ||
+    baseName.startsWith('autocomplete') ||
+    baseName.startsWith('checkbox') ||
+    baseName.startsWith('radio-') ||
+    baseName.startsWith('select') ||
+    baseName.startsWith('listbox') ||
+    baseName.startsWith('option') ||
+    baseName.endsWith('-input') ||
+    baseName.startsWith('input-') ||
+    baseName === 'float-label' ||
+    baseName === 'label' ||
+    baseName.startsWith('label-') ||
+    baseName === 'autosearch'
+  ) {
+    category = 'Forms & Filters';
+  } else if (
+    baseName.startsWith('chart') ||
+    baseName.startsWith('progress-') ||
+    baseName.startsWith('step') ||
+    baseName.startsWith('timeline') ||
+    baseName.endsWith('-progress')
+  ) {
+    category = 'Data Visualization & Progress';
+  }
+
+  let layout = 'default';
+  if (
+    FULL_WIDTH_BASES.has(baseName) ||
+    baseName.endsWith('-list') ||
+    baseName.endsWith('-metrics-list') ||
+    baseName.endsWith('-panel') ||
+    baseName.endsWith('-tab') ||
+    baseName.endsWith('-form') ||
+    baseName.endsWith('-header')
+  ) {
+    layout = 'full';
+  } else if (
+    COMPACT_BASES.has(baseName) ||
+    baseName.includes('breadcrumb') ||
+    baseName.endsWith('-icon') ||
+    baseName.endsWith('-dot') ||
+    baseName.endsWith('-badge') ||
+    baseName.endsWith('-label') ||
+    baseName.endsWith('-separator') ||
+    baseName.endsWith('-title') ||
+    baseName.endsWith('-description') ||
+    baseName.endsWith('-actions') ||
+    baseName.endsWith('-media') ||
+    baseName.endsWith('-prefix') ||
+    baseName.endsWith('-suffix')
+  ) {
+    layout = 'compact';
+  }
+
+  return { category, layout };
+}
+
+function findStoryFiles(directory, collected = []) {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const fullPath = join(directory, entry.name);
     if (entry.isDirectory()) {
-      findStoryFiles(full, out);
+      findStoryFiles(fullPath, collected);
     } else if (entry.isFile() && entry.name.endsWith('.component.stories.ts')) {
-      out.push(full);
+      collected.push(fullPath);
     }
   }
-  return out;
+  return collected;
 }
 
-function firstExport(file) {
-  const text = readFileSync(file, 'utf8');
-  const m = text.match(/^export const (\w+)/m);
-  return m ? m[1] : null;
+function firstExport(filePath) {
+  const fileText = readFileSync(filePath, 'utf8');
+  const match = fileText.match(/^export const (\w+)/m);
+  return match ? match[1] : null;
 }
 
-function componentBase(file) {
-  return basename(file, '.component.stories.ts');
+function componentBase(filePath) {
+  return basename(filePath, '.component.stories.ts');
 }
 
-function importPath(file, fromDir) {
-  const rel = relative(fromDir, file).replace(/\.ts$/, '');
-  return `'${rel.split('\\').join('/')}'`;
+function importPath(filePath, fromDirectory) {
+  const relativePath = relative(fromDirectory, filePath).replace(/\.ts$/, '');
+  return `'${relativePath.split('\\').join('/')}'`;
+}
+
+function assignUniqueAliases(items) {
+  const baseCounts = new Map();
+  for (const item of items) {
+    const candidate = aliasOf(item.base);
+    baseCounts.set(candidate, (baseCounts.get(candidate) || 0) + 1);
+  }
+
+  const usedAliases = new Set();
+  return items.map((item) => {
+    const baseAlias = aliasOf(item.base);
+    let alias = baseAlias;
+    let displayTitle = pascalWords(item.base);
+
+    if ((baseCounts.get(baseAlias) || 0) > 1) {
+      const parentSegments = relative(MODULES, dirname(item.file))
+        .split(/[\\/]/)
+        .filter((segment) => segment && segment !== 'src' && segment !== 'components');
+      const qualifierSegment =
+        parentSegments.find((segment) => segment !== item.base && segment !== item.module) ||
+        parentSegments[parentSegments.length - 1] ||
+        item.module;
+      const qualifiedAlias = `${aliasOf(qualifierSegment)}${baseAlias}`;
+      alias = qualifiedAlias;
+      displayTitle = `${pascalWords(item.base)} (${pascalWords(qualifierSegment)})`;
+    }
+
+    let suffix = 2;
+    while (usedAliases.has(alias)) {
+      alias = `${baseAlias}${suffix}`;
+      suffix += 1;
+    }
+    usedAliases.add(alias);
+
+    const { category, layout } = classifyComponent(item.base);
+    return {
+      ...item,
+      alias,
+      displayTitle,
+      category,
+      layout,
+    };
+  });
 }
 
 const storyFiles = findStoryFiles(MODULES);
 const byModule = {};
-for (const file of storyFiles) {
-  const rel = relative(MODULES, file);
-  const module = rel.split(/[\\/]/)[0];
-  const base = componentBase(file);
-  const story = firstExport(file);
-  if (!story) continue;
-  (byModule[module] || (byModule[module] = [])).push({ file, base, story, module });
+for (const filePath of storyFiles) {
+  const relativeToModules = relative(MODULES, filePath);
+  const moduleName = relativeToModules.split(/[\\/]/)[0];
+  const baseName = componentBase(filePath);
+  const storyName = firstExport(filePath);
+  if (!storyName) continue;
+  if (!byModule[moduleName]) {
+    byModule[moduleName] = [];
+  }
+  byModule[moduleName].push({
+    file: filePath,
+    base: baseName,
+    story: storyName,
+    module: moduleName,
+  });
 }
 
-for (const module of Object.keys(byModule)) {
-  byModule[module].sort((a, b) => a.base.localeCompare(b.base));
+for (const moduleName of Object.keys(byModule)) {
+  byModule[moduleName].sort((firstItem, secondItem) =>
+    firstItem.base.localeCompare(secondItem.base),
+  );
 }
 
 function introText(moduleFilter) {
   const moduleLabel = moduleFilter ? pascalWords(moduleFilter) : null;
   if (moduleLabel) {
-    return `# Component Gallery — ${moduleLabel}\n\nIsolated view of every presentational component in the \`${moduleLabel}\` module. Each card shows the component's primary story.`;
+    return `# Component Gallery — ${moduleLabel}\n\nOrganized, responsive preview of every presentational component in the \`${moduleLabel}\` module. Wide tables, panels, headers, and forms span the full row for readability, while compact primitives adapt to a multi-column grid.`;
   }
-  return `# Component Gallery\n\nA visual index of every presentational component in Invoria Web. Each card shows the component's primary story, so reviewers can scan all components at a glance.\n\nUse the Storybook sidebar to open any component's docs page (e.g. \`UI/KpiCard › Docs\`) and see every variant (Loading, Empty, etc.).`;
+  return `# Component Gallery\n\nAn organized, responsive visual index of every presentational component in Invoria Web. Components are grouped by module and UI category, with full-width slots for tables, panels, headers, and forms.\n\nUse the Storybook sidebar to open any component's docs page (e.g. \`UI/KpiCard › Docs\`) and inspect every variant.`;
 }
 
-function buildOverview(moduleFilter, fromDir) {
-  const sections = [];
-  let total = 0;
-  const modules = moduleFilter ? [moduleFilter] : MODULE_ORDER;
-
-  for (const module of modules) {
-    const items = (byModule[module] || []).filter((i) => !OVERLAY_BASES.has(i.base));
-    if (!items.length) continue;
-    total += items.length;
-    const cards = items.map(({ base, story }) => {
-      const Alias = aliasOf(base);
-      return `  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">${pascalWords(base)}</div>
-    <Story of={${Alias}.${story}} meta={${Alias}} />
+function renderCard(item) {
+  const spanClass =
+    item.layout === 'full'
+      ? ' sb-gallery-card--full'
+      : item.layout === 'wide'
+        ? ' sb-gallery-card--wide'
+        : '';
+  return `  <div className="sb-gallery-card${spanClass}">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">${item.displayTitle}</div>
+      <span className="sb-gallery-badge">${item.story}</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={${item.alias}.${item.story}} meta={${item.alias}} />
+    </div>
   </div>`;
-    }).join('\n');
-    sections.push(`## ${pascalWords(module)}\n\n<div className="sb-gallery-grid">\n${cards}\n</div>\n`);
+}
+
+function renderCategorySection(categoryName, categoryItems, sectionPrefix) {
+  const isCompactOnly = categoryItems.every((item) => item.layout === 'compact');
+  const gridClass = isCompactOnly ? 'sb-gallery-grid sb-gallery-grid--compact' : 'sb-gallery-grid';
+  const anchorId = `${sectionPrefix}-${slugify(categoryName)}`;
+  const cards = categoryItems.map((item) => renderCard(item)).join('\n');
+
+  return `<div className="sb-gallery-category" id="${anchorId}">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">${categoryName}</h3>
+    <span className="sb-gallery-count">${categoryItems.length}</span>
+  </div>
+  <div className="${gridClass}">
+${cards}
+  </div>
+</div>`;
+}
+
+function buildOverview(moduleFilter, fromDirectory) {
+  const modules = moduleFilter ? [moduleFilter] : MODULE_ORDER;
+  const rawItems = [];
+
+  for (const moduleName of modules) {
+    const filtered = (byModule[moduleName] || []).filter((item) => !OVERLAY_BASES.has(item.base));
+    rawItems.push(...filtered);
   }
 
-  const imports = [];
-  const seen = new Set();
-  const modulesToScan = moduleFilter ? [moduleFilter] : MODULE_ORDER;
-  for (const module of modulesToScan) {
-    for (const { base, file } of byModule[module] || []) {
-      if (OVERLAY_BASES.has(base)) continue;
-      const Alias = aliasOf(base);
-      if (seen.has(Alias)) continue;
-      seen.add(Alias);
-      imports.push(`import * as ${Alias} from ${importPath(file, fromDir)};`);
+  const resolvedItems = assignUniqueAliases(rawItems);
+  const imports = resolvedItems.map(
+    (item) => `import * as ${item.alias} from ${importPath(item.file, fromDirectory)};`,
+  );
+
+  const tocLinks = [];
+  const sections = [];
+  const totalCount = resolvedItems.length;
+
+  for (const moduleName of modules) {
+    const moduleItems = resolvedItems.filter((item) => item.module === moduleName);
+    if (!moduleItems.length) continue;
+
+    const moduleLabel = pascalWords(moduleName);
+    const moduleSlug = slugify(moduleName);
+
+    const groupedByCategory = new Map();
+    for (const categoryName of CATEGORY_ORDER) {
+      const matchingItems = moduleItems.filter((item) => item.category === categoryName);
+      if (matchingItems.length) {
+        groupedByCategory.set(categoryName, matchingItems);
+      }
     }
+
+    if (moduleFilter) {
+      for (const [categoryName, categoryItems] of groupedByCategory.entries()) {
+        const anchorId = `${moduleSlug}-${slugify(categoryName)}`;
+        tocLinks.push(
+          `<li><a href="#${anchorId}">${categoryName} <span className="sb-gallery-count">${categoryItems.length}</span></a></li>`,
+        );
+      }
+    } else {
+      tocLinks.push(
+        `<li><a href="#${moduleSlug}">${moduleLabel} <span className="sb-gallery-count">${moduleItems.length}</span></a></li>`,
+      );
+    }
+
+    const categoryBlocks = [];
+    for (const [categoryName, categoryItems] of groupedByCategory.entries()) {
+      categoryBlocks.push(renderCategorySection(categoryName, categoryItems, moduleSlug));
+    }
+
+    sections.push(`<h2 id="${moduleSlug}">${moduleLabel}</h2>
+
+${categoryBlocks.join('\n\n')}`);
   }
+
+  const tocMarkup = tocLinks.length
+    ? `<ul className="sb-gallery-toc">\n  ${tocLinks.join('\n  ')}\n</ul>`
+    : '';
 
   return `import { Meta, Story } from '@storybook/addon-docs/blocks';
 ${imports.join('\n')}
 
 <Meta title="Gallery/Overview" />
 
+<div className="sb-gallery-wrap">
+
 ${introText(moduleFilter)}
 
-${sections.join('\n')}
+<div className="sb-gallery-stats">
+  <span className="sb-gallery-count">${totalCount} components</span>
+  <span className="sb-gallery-count">${moduleFilter ? '1 module' : `${sections.length} modules`}</span>
+</div>
 
-<p className="sb-hint">Total components rendered: ${total}.</p>
+${tocMarkup}
+
+${sections.join('\n\n')}
+
+<p className="sb-hint">Total components rendered: ${totalCount}.</p>
+
+</div>
 `;
 }
 
-function buildOverlays(moduleFilter, fromDir) {
-  const imports = [];
-  const rows = [];
+function buildOverlays(moduleFilter, fromDirectory) {
   const modulesToScan = moduleFilter ? [moduleFilter] : Object.keys(byModule);
+  const overlayItems = [];
 
-  for (const module of modulesToScan) {
-    for (const base of OVERLAY_BASES) {
-      const item = (byModule[module] || []).find((i) => i.base === base);
-      if (!item) continue;
-      const Alias = aliasOf(base);
-      imports.push(`import * as ${Alias} from ${importPath(item.file, fromDir)};`);
-      const story = item.story;
-      rows.push(`<div className="sb-overlay-row">
-  <div className="sb-overlay-title">${pascalWords(base)}</div>
-  <Story of={${Alias}.${story}} meta={${Alias}} inline={false} height="320px" />
-</div>`);
+  for (const moduleName of modulesToScan) {
+    for (const baseName of OVERLAY_BASES) {
+      const match = (byModule[moduleName] || []).find((item) => item.base === baseName);
+      if (match) {
+        overlayItems.push(match);
+      }
     }
   }
 
-  if (!rows.length) return null;
+  if (!overlayItems.length) return null;
+
+  const resolvedOverlays = assignUniqueAliases(overlayItems);
+  const imports = resolvedOverlays.map(
+    (item) => `import * as ${item.alias} from ${importPath(item.file, fromDirectory)};`,
+  );
+  const rows = resolvedOverlays.map(
+    (item) => `<div className="sb-overlay-row">
+  <div className="sb-overlay-title">${item.displayTitle}</div>
+  <Story of={${item.alias}.${item.story}} meta={${item.alias}} inline={false} height="320px" />
+</div>`,
+  );
 
   const moduleLabel = moduleFilter ? ` — ${pascalWords(moduleFilter)}` : '';
   return `import { Meta, Story } from '@storybook/addon-docs/blocks';
 ${imports.join('\n')}
 
 <Meta title="Gallery/Overlays" />
+
+<div className="sb-gallery-wrap">
 
 # Gallery / Overlays${moduleLabel}
 
@@ -175,18 +458,20 @@ the whole page. Each overlay story below is rendered in its own iframe
 (\`inline={false}\`) to keep the modal contained.
 
 ${rows.join('\n\n')}
+
+</div>
 `;
 }
 
 function writeModuleGalleries() {
-  for (const module of Object.keys(byModule)) {
-    const galleryBase = resolve(ROOT, '.storybook', 'modules', module, 'gallery');
+  for (const moduleName of Object.keys(byModule)) {
+    const galleryBase = resolve(ROOT, '.storybook', 'modules', moduleName, 'gallery');
     mkdirSync(galleryBase, { recursive: true });
 
-    const overview = buildOverview(module, galleryBase);
+    const overview = buildOverview(moduleName, galleryBase);
     writeFileSync(join(galleryBase, 'overview.mdx'), overview, 'utf8');
 
-    const overlays = buildOverlays(module, galleryBase);
+    const overlays = buildOverlays(moduleName, galleryBase);
     if (overlays) {
       writeFileSync(join(galleryBase, 'overlays.mdx'), overlays, 'utf8');
     }
@@ -200,12 +485,12 @@ writeFileSync(join(GALLERY, 'overlays.mdx'), buildOverlays(null, GALLERY), 'utf8
 // Per-module galleries for focused Storybook instances.
 writeModuleGalleries();
 
-console.log(`Generated gallery pages:`);
-console.log(`  .storybook/gallery/overview.mdx`);
-console.log(`  .storybook/gallery/overlays.mdx`);
-for (const module of Object.keys(byModule).sort()) {
-  console.log(`  .storybook/modules/${module}/gallery/overview.mdx`);
-  if (byModule[module].some((i) => OVERLAY_BASES.has(i.base))) {
-    console.log(`  .storybook/modules/${module}/gallery/overlays.mdx`);
+console.log('Generated gallery pages:');
+console.log('  .storybook/gallery/overview.mdx');
+console.log('  .storybook/gallery/overlays.mdx');
+for (const moduleName of Object.keys(byModule).sort()) {
+  console.log(`  .storybook/modules/${moduleName}/gallery/overview.mdx`);
+  if (byModule[moduleName].some((item) => OVERLAY_BASES.has(item.base))) {
+    console.log(`  .storybook/modules/${moduleName}/gallery/overlays.mdx`);
   }
 }

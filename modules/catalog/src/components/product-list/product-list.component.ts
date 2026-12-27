@@ -1,38 +1,51 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input, output, signal } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { TableModule } from 'primeng/table';
-import { PaginatorModule } from 'primeng/paginator';
-import { TooltipModule } from 'primeng/tooltip';
-import { EmptyStateComponent } from '@invoria/ui';
-import { SurfaceCardComponent } from '@invoria/ui';
-import { DEFAULT_PAGE_SIZE_OPTIONS, type PaginatorPageEvent } from '@invoria/utils';
+import { DatePipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import { ArrowRight, LucideAngularModule, Package, RotateCcw } from 'lucide-angular';
 import {
-  ListSkeletonComponent,
-  type ListSkeletonColumn
+  IV_BUTTON_COMPONENTS,
+  IV_CARD_COMPONENTS,
+  IV_EMPTY_STATE_COMPONENTS,
+  IV_PAGINATOR_COMPONENTS,
+  IV_SKELETON_COMPONENTS,
+  IV_TABLE_COMPONENTS,
+  IV_TAG_COMPONENTS,
+  IvTooltipDirective,
+  type IvPaginatorPageEvent,
+  type IvTagTone,
 } from '@invoria/ui';
+import {
+  DEFAULT_CURRENCY_CODE,
+  DEFAULT_PAGE_SIZE_OPTIONS,
+  formatCurrency,
+  type PaginatorPageEvent,
+} from '@invoria/utils';
 import type { Product } from '@invoria/catalog/models/product.entity';
-import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
 
 @Component({
   selector: 'app-product-list',
   standalone: true,
   imports: [
-    CommonModule,
-    ButtonModule,
-    TableModule,
-    PaginatorModule,
-    TooltipModule,
-    EmptyStateComponent,
-    SurfaceCardComponent,
-    ListSkeletonComponent
+    DatePipe,
+    LucideAngularModule,
+    IvTooltipDirective,
+    ...IV_CARD_COMPONENTS,
+    ...IV_TABLE_COMPONENTS,
+    ...IV_PAGINATOR_COMPONENTS,
+    ...IV_SKELETON_COMPONENTS,
+    ...IV_EMPTY_STATE_COMPONENTS,
+    ...IV_TAG_COMPONENTS,
+    ...IV_BUTTON_COMPONENTS,
   ],
   templateUrl: './product-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block' }
+  host: { class: 'block' },
 })
 export class ProductListComponent {
   protected readonly currencyCode = signal(DEFAULT_CURRENCY_CODE);
+  protected readonly arrowRightIcon = ArrowRight;
+  protected readonly emptyIcon = Package;
+  protected readonly resetIcon = RotateCcw;
+
   products = input.required<Product[]>();
   totalRecords = input.required<number>();
   first = input.required<number>();
@@ -40,14 +53,9 @@ export class ProductListComponent {
   isListLoading = input.required<boolean>();
   pageSizeOptions = input<number[]>(DEFAULT_PAGE_SIZE_OPTIONS);
 
-  readonly skeletonColumns: ListSkeletonColumn[] = [
-    { width: '60%', lines: 2 },
-    { width: '4rem', align: 'right' },
-    { width: '3.5rem', align: 'right' },
-    { width: '3.5rem', align: 'right' },
-    { width: '5.5rem', align: 'center' },
-    { width: '', actions: 1, align: 'right' }
-  ];
+  readonly skeletonRows = computed(() =>
+    Array.from({ length: Math.min(Math.max(this.pageSize(), 3), 8) }, (_, index) => index),
+  );
 
   viewProduct = output<Product>();
   pageChange = output<PaginatorPageEvent>();
@@ -57,6 +65,11 @@ export class ProductListComponent {
     if (product.stock.actualQuantity === 0) return 'danger';
     if (product.stock.actualQuantity - product.stock.reservedQuantity <= 0) return 'warn';
     return 'success';
+  }
+
+  getStockTone(product: Product): IvTagTone {
+    const severity = this.getStockSeverity(product);
+    return severity === 'warn' ? 'warning' : severity;
   }
 
   stockStatusLabel(product: Product): string {
@@ -73,5 +86,18 @@ export class ProductListComponent {
 
   availableQuantity(product: Product): number {
     return product.stock.actualQuantity - product.stock.reservedQuantity;
+  }
+
+  formatPrice(price: number): string {
+    return formatCurrency(price, this.currencyCode());
+  }
+
+  onPageChange(event: IvPaginatorPageEvent): void {
+    this.pageChange.emit({
+      first: event.first,
+      rows: event.rows,
+      page: event.page,
+      pageCount: event.pageCount,
+    });
   }
 }

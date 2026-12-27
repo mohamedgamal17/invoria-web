@@ -4,6 +4,8 @@ import * as RecordPaymentDialog from '../../../../modules/sales/src/orders/compo
 
 <Meta title="Gallery/Overlays" />
 
+<div className="sb-gallery-wrap">
+
 # Gallery / Overlays — Sales
 
 Dialog and modal components render with `appendTo="body"`, so an open modal would cover
@@ -18,4 +20,6 @@ the whole page. Each overlay story below is rendered in its own iframe
 <div className="sb-overlay-row">
   <div className="sb-overlay-title">Record Payment Dialog</div>
   <Story of={RecordPaymentDialog.Open} meta={RecordPaymentDialog} inline={false} height="320px" />
+</div>
+
 </div>

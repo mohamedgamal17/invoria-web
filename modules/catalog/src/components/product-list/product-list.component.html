@@ -1,246 +1,277 @@
 <!-- Mobile View (Cards) -->
-<div class="block md:hidden space-y-4">
+<div class="block space-y-4 md:hidden">
   @if (isListLoading()) {
-    <app-list-skeleton variant="mobile" [count]="pageSize()" [columns]="skeletonColumns" />
+    @for (skeletonIndex of skeletonRows(); track skeletonIndex) {
+      <iv-card variant="default" padding="md">
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex-1 space-y-2">
+              <iv-skeleton variant="text" width="65%" height="1.125rem" />
+              <iv-skeleton variant="text" width="40%" height="0.75rem" />
+            </div>
+            <iv-skeleton variant="rect" width="5rem" height="1.5rem" />
+          </div>
+          <div class="flex items-center justify-between pt-2">
+            <iv-skeleton variant="rect" width="4rem" height="1.75rem" />
+            <iv-skeleton variant="text" width="4.5rem" height="1.25rem" />
+          </div>
+          <div class="flex items-center justify-between border-t border-border/50 pt-3">
+            <iv-skeleton variant="rect" width="5.5rem" height="1.5rem" />
+            <iv-skeleton variant="rect" width="7rem" height="2rem" />
+          </div>
+        </div>
+      </iv-card>
+    }
   } @else if (products().length > 0) {
     @for (product of products(); track product.id) {
-      <div
-        class="rounded-xl border border-border bg-surface p-4 shadow-sm hover:border-primary/30 transition-all active:scale-[0.98]"
-      >
-        <div class="flex items-start justify-between gap-3 mb-1">
-          <div class="flex flex-col min-w-0 flex-1">
-            <span class="truncate text-base font-bold text-foreground text-left">{{
-              product.name
-            }}</span>
-            <span class="text-xs text-muted-foreground mt-0.5"
-              >Updated {{ product.lastModifiedAt | date: 'shortDate' }}</span
-            >
+      <iv-card variant="default" padding="md">
+        <div class="mb-2 flex items-start justify-between gap-3">
+          <div class="flex min-w-0 flex-1 flex-col">
+            <span class="truncate text-left text-base font-bold text-foreground">
+              {{ product.name }}
+            </span>
+            <span class="mt-0.5 text-xs text-muted-foreground">
+              Updated {{ product.lastModifiedAt | date: 'shortDate' }}
+            </span>
           </div>
-          <span
-            class="inline-flex items-center gap-2 text-sm font-semibold shrink-0 whitespace-nowrap"
-            [class.text-success]="getStockSeverity(product) === 'success'"
-            [class.text-warning]="getStockSeverity(product) === 'warn'"
-            [class.text-danger]="getStockSeverity(product) === 'danger'"
-          >
-            <span
-              class="w-2 h-2 rounded-full inline-block shrink-0"
-              [class.bg-success]="getStockSeverity(product) === 'success'"
-              [class.bg-warning]="getStockSeverity(product) === 'warn'"
-              [class.bg-danger]="getStockSeverity(product) === 'danger'"
-            ></span>
+          <iv-tag [tone]="getStockTone(product)" variant="subtle" size="sm" rounded="pill">
+            <iv-tag-dot />
             {{ stockStatusLabel(product) }}
-          </span>
+          </iv-tag>
         </div>
 
         <div
-          class="flex items-center justify-between gap-4 mb-4 px-1"
-          [attr.aria-label]="
+          class="mb-4 flex items-center justify-between gap-4 px-1"
+          [ivTooltip]="
             formatQuantitySummary(product.stock.actualQuantity, product.stock.reservedQuantity)
           "
-          [attr.title]="
+          tooltipPosition="top"
+          [attr.aria-label]="
             formatQuantitySummary(product.stock.actualQuantity, product.stock.reservedQuantity)
           "
         >
           <div class="flex flex-col gap-0.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground"
-              >Available</span
-            >
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Available
+            </span>
             <span
-              class="text-lg font-black tabular-nums"
-              [class.text-success]="getStockSeverity(product) === 'success'"
-              [class.text-warning]="getStockSeverity(product) === 'warn'"
-              [class.text-danger]="getStockSeverity(product) === 'danger'"
+              class="text-lg font-bold tabular-nums"
+              [class.text-success]="getStockTone(product) === 'success'"
+              [class.text-warning]="getStockTone(product) === 'warning'"
+              [class.text-danger]="getStockTone(product) === 'danger'"
             >
               {{ availableQuantity(product) }}
             </span>
           </div>
-          <div
-            class="flex flex-col items-end gap-0.5 text-[11px] text-muted-foreground tabular-nums"
-          >
+          <div class="flex flex-col items-end gap-0.5 text-xs text-muted-foreground tabular-nums">
             <span>{{ product.stock.actualQuantity }} actual</span>
             <span>{{ product.stock.reservedQuantity }} reserved</span>
           </div>
         </div>
 
-        <div class="flex justify-between items-center pt-4 border-t border-border/50">
+        <div class="flex items-center justify-between border-t border-border/50 pt-3">
           <div class="flex flex-col">
-            <span
-              class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider mb-0.5"
-              >Price</span
-            >
-            <span class="text-lg font-black text-foreground tabular-nums">
-              {{ currencyCode() }} {{ product.price | number: '1.2-2' }}
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Price
+            </span>
+            <span class="text-lg font-bold tabular-nums text-foreground">
+              {{ formatPrice(product.price) }}
             </span>
           </div>
-          <div class="flex flex-col items-end gap-2">
-            <p-button
-              label="View Details"
-              icon="pi pi-arrow-right"
-              size="small"
-              styleClass="h-9"
-              (onClick)="viewProduct.emit(product)"
-            />
-          </div>
+          <iv-button
+            variant="primary"
+            appearance="solid"
+            size="sm"
+            (click)="viewProduct.emit(product)"
+          >
+            <iv-button-label>View Details</iv-button-label>
+            <iv-button-icon>
+              <lucide-icon [img]="arrowRightIcon" [size]="14" />
+            </iv-button-icon>
+          </iv-button>
         </div>
-      </div>
+      </iv-card>
     }
   } @else {
-    <app-empty-state
-      title="No products found"
-      description="Try adjusting your search or create a new product."
-    >
-      <p-button label="Clear filters" [link]="true" (onClick)="clearFilters.emit()" />
-    </app-empty-state>
+    <iv-empty-state variant="bordered" size="md">
+      <iv-empty-media>
+        <lucide-icon [img]="emptyIcon" [size]="28" />
+      </iv-empty-media>
+      <iv-empty-title>No products found</iv-empty-title>
+      <iv-empty-description>
+        Try adjusting your search or create a new product.
+      </iv-empty-description>
+      <iv-empty-actions>
+        <iv-button variant="primary" appearance="link" size="sm" (click)="clearFilters.emit()">
+          <iv-button-icon>
+            <lucide-icon [img]="resetIcon" [size]="14" />
+          </iv-button-icon>
+          <iv-button-label>Clear filters</iv-button-label>
+        </iv-button>
+      </iv-empty-actions>
+    </iv-empty-state>
   }
 
   <!-- Mobile Pagination -->
-  <div class="mt-8 pb-4 flex flex-col items-center gap-4">
-    <div
-      class="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] bg-muted/30 px-3 py-1 rounded-full border border-border/50"
-    >
-      Displaying {{ products().length }} of {{ totalRecords() }} products
-    </div>
-    <p-paginator
+  <div class="mt-6 pb-4">
+    <iv-paginator
       [first]="first()"
       [rows]="pageSize()"
       [totalRecords]="totalRecords()"
       [rowsPerPageOptions]="pageSizeOptions()"
-      (onPageChange)="pageChange.emit($event)"
-      styleClass="bg-transparent border-none"
-      dropdownAppendTo="body"
-      template="FirstPageLink PreviousPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown"
+      [showSummary]="true"
+      (pageChange)="onPageChange($event)"
     />
   </div>
 </div>
 
 <!-- Desktop Table View -->
-<app-surface-card tone="neutral" class="hidden md:block overflow-visible">
-  <p-table
-    [value]="products()"
-    dataKey="id"
-    [lazy]="true"
-    [paginator]="true"
-    [rows]="pageSize()"
-    [first]="first()"
-    [totalRecords]="totalRecords()"
-    [rowsPerPageOptions]="pageSizeOptions()"
-    (onPage)="pageChange.emit($event)"
-    [loading]="isListLoading()"
-    [showLoader]="false"
-    [rowHover]="true"
-    [stripedRows]="true"
-    styleClass="p-datatable-sm"
-  >
-    <ng-template pTemplate="caption">
-      <div class="flex justify-end items-center px-2 py-3">
-        <div class="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-          Displaying {{ products().length }} of {{ totalRecords() }} products
-        </div>
-      </div>
-    </ng-template>
+<iv-table
+  class="hidden md:block"
+  density="default"
+  [striped]="true"
+  [hoverable]="true"
+  [bordered]="true"
+  [loading]="isListLoading()"
+>
+  <iv-table-caption>
+    <div class="flex items-center justify-end">
+      <span class="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+        Displaying {{ products().length }} of {{ totalRecords() }} products
+      </span>
+    </div>
+  </iv-table-caption>
 
-    <!-- Table Header -->
-    <ng-template pTemplate="header">
-      <tr>
-        <th class="px-4 py-5 font-bold uppercase tracking-wider">Product Details</th>
-        <th class="px-4 py-5 font-bold uppercase tracking-wider text-right tabular-nums">Price</th>
-        <th class="px-4 py-5 font-bold uppercase tracking-wider text-right tabular-nums">
-          Available
-        </th>
-        <th class="px-4 py-5 font-bold uppercase tracking-wider text-right tabular-nums">
-          Reserved
-        </th>
-        <th class="px-4 py-5 font-bold uppercase tracking-wider text-center">Status</th>
-        <th class="px-4 py-5 font-bold uppercase tracking-wider text-right">Actions</th>
-      </tr>
-    </ng-template>
+  <iv-table-header>
+    <iv-table-row>
+      <iv-table-head align="left">Product Details</iv-table-head>
+      <iv-table-head align="right">Price</iv-table-head>
+      <iv-table-head align="right">Available</iv-table-head>
+      <iv-table-head align="right">Reserved</iv-table-head>
+      <iv-table-head align="center">Status</iv-table-head>
+      <iv-table-head align="right">Actions</iv-table-head>
+    </iv-table-row>
+  </iv-table-header>
 
-    <!-- Table Body -->
-    <ng-template pTemplate="body" let-product>
-      <tr>
-        <td class="px-4 py-5">
-          <div class="flex flex-col min-w-0">
-            <span class="truncate text-sm font-semibold text-foreground text-left">{{
-              product.name
-            }}</span>
-            <span class="text-xs text-muted-foreground mt-0.5"
-              >Updated {{ product.lastModifiedAt | date: 'shortDate' }}</span
-            >
-          </div>
-        </td>
-        <td class="px-4 py-5 text-right">
-          <div class="text-sm font-bold text-foreground tabular-nums">
-            {{ currencyCode() }} {{ product.price | number: '1.2-2' }}
-          </div>
-        </td>
-        <td class="px-4 py-5 text-right">
-          <span
-            class="text-sm font-bold tabular-nums"
-            [class.text-success]="getStockSeverity(product) === 'success'"
-            [class.text-warning]="getStockSeverity(product) === 'warn'"
-            [class.text-danger]="getStockSeverity(product) === 'danger'"
-            [attr.aria-label]="
-              formatQuantitySummary(product.stock.actualQuantity, product.stock.reservedQuantity)
-            "
-            [attr.title]="
-              formatQuantitySummary(product.stock.actualQuantity, product.stock.reservedQuantity)
-            "
-          >
-            {{ availableQuantity(product) }}
-          </span>
-        </td>
-        <td class="px-4 py-5 text-right">
-          <span class="text-sm font-medium tabular-nums text-muted-foreground">
-            {{ product.stock.reservedQuantity }}
-          </span>
-        </td>
-        <td class="px-4 py-5 text-center">
-          <span
-            class="inline-flex items-center justify-center gap-2 text-sm font-semibold whitespace-nowrap"
-            [class.text-success]="getStockSeverity(product) === 'success'"
-            [class.text-warning]="getStockSeverity(product) === 'warn'"
-            [class.text-danger]="getStockSeverity(product) === 'danger'"
-          >
+  <iv-table-body>
+    @if (isListLoading()) {
+      @for (skeletonIndex of skeletonRows(); track skeletonIndex) {
+        <iv-table-row>
+          <iv-table-cell align="left">
+            <div class="space-y-1.5">
+              <iv-skeleton variant="text" width="55%" height="0.95rem" />
+              <iv-skeleton variant="text" width="35%" height="0.75rem" />
+            </div>
+          </iv-table-cell>
+          <iv-table-cell align="right">
+            <iv-skeleton variant="text" width="4.5rem" height="0.95rem" />
+          </iv-table-cell>
+          <iv-table-cell align="right">
+            <iv-skeleton variant="text" width="3rem" height="0.95rem" />
+          </iv-table-cell>
+          <iv-table-cell align="right">
+            <iv-skeleton variant="text" width="3rem" height="0.95rem" />
+          </iv-table-cell>
+          <iv-table-cell align="center">
+            <iv-skeleton variant="rect" width="5.5rem" height="1.5rem" />
+          </iv-table-cell>
+          <iv-table-cell align="right">
+            <iv-skeleton variant="rect" width="4.5rem" height="2rem" />
+          </iv-table-cell>
+        </iv-table-row>
+      }
+    } @else {
+      @for (product of products(); track product.id) {
+        <iv-table-row>
+          <iv-table-cell align="left">
+            <div class="flex min-w-0 flex-col">
+              <span class="truncate text-left text-sm font-semibold text-foreground">
+                {{ product.name }}
+              </span>
+              <span class="mt-0.5 text-xs text-muted-foreground">
+                Updated {{ product.lastModifiedAt | date: 'shortDate' }}
+              </span>
+            </div>
+          </iv-table-cell>
+          <iv-table-cell align="right" styleClass="font-semibold text-foreground">
+            {{ formatPrice(product.price) }}
+          </iv-table-cell>
+          <iv-table-cell align="right">
             <span
-              class="w-2 h-2 rounded-full inline-block shrink-0"
-              [class.bg-success]="getStockSeverity(product) === 'success'"
-              [class.bg-warning]="getStockSeverity(product) === 'warn'"
-              [class.bg-danger]="getStockSeverity(product) === 'danger'"
-            ></span>
-            {{ stockStatusLabel(product) }}
-          </span>
-        </td>
-        <td class="px-4 py-5 text-right">
-          <div class="flex justify-end items-center gap-1">
-            <p-button
-              label="View"
-              icon="pi pi-arrow-right"
-              size="small"
-              styleClass="h-8 px-3 mr-1"
-              (onClick)="viewProduct.emit(product)"
-            />
-          </div>
-        </td>
-      </tr>
-    </ng-template>
+              class="text-sm font-bold tabular-nums"
+              [class.text-success]="getStockTone(product) === 'success'"
+              [class.text-warning]="getStockTone(product) === 'warning'"
+              [class.text-danger]="getStockTone(product) === 'danger'"
+              [ivTooltip]="
+                formatQuantitySummary(product.stock.actualQuantity, product.stock.reservedQuantity)
+              "
+              tooltipPosition="top"
+              [attr.aria-label]="
+                formatQuantitySummary(product.stock.actualQuantity, product.stock.reservedQuantity)
+              "
+            >
+              {{ availableQuantity(product) }}
+            </span>
+          </iv-table-cell>
+          <iv-table-cell align="right" styleClass="text-muted-foreground">
+            {{ product.stock.reservedQuantity }}
+          </iv-table-cell>
+          <iv-table-cell align="center">
+            <iv-tag [tone]="getStockTone(product)" variant="subtle" size="sm" rounded="pill">
+              <iv-tag-dot />
+              {{ stockStatusLabel(product) }}
+            </iv-tag>
+          </iv-table-cell>
+          <iv-table-cell align="right">
+            <div class="flex items-center justify-end">
+              <iv-button
+                variant="primary"
+                appearance="solid"
+                size="sm"
+                (click)="viewProduct.emit(product)"
+              >
+                <iv-button-label>View</iv-button-label>
+                <iv-button-icon>
+                  <lucide-icon [img]="arrowRightIcon" [size]="14" />
+                </iv-button-icon>
+              </iv-button>
+            </div>
+          </iv-table-cell>
+        </iv-table-row>
+      }
+    }
+  </iv-table-body>
 
-    <!-- Skeleton Loading State -->
-    <ng-template pTemplate="loadingbody">
-      <app-list-skeleton variant="table" [count]="pageSize()" [columns]="skeletonColumns" />
-    </ng-template>
+  @if (!isListLoading() && products().length === 0) {
+    <iv-table-empty>
+      <iv-empty-state variant="default" size="md">
+        <iv-empty-media>
+          <lucide-icon [img]="emptyIcon" [size]="28" />
+        </iv-empty-media>
+        <iv-empty-title>No products found</iv-empty-title>
+        <iv-empty-description>
+          Try adjusting your search or create a new product.
+        </iv-empty-description>
+        <iv-empty-actions>
+          <iv-button variant="primary" appearance="link" size="sm" (click)="clearFilters.emit()">
+            <iv-button-icon>
+              <lucide-icon [img]="resetIcon" [size]="14" />
+            </iv-button-icon>
+            <iv-button-label>Clear filters</iv-button-label>
+          </iv-button>
+        </iv-empty-actions>
+      </iv-empty-state>
+    </iv-table-empty>
+  }
 
-    <!-- Empty Message -->
-    <ng-template pTemplate="emptymessage">
-      <tr>
-        <td colspan="6" class="px-4 py-12 text-center">
-          <app-empty-state
-            title="No products found"
-            description="Try adjusting your search or create a new product."
-          >
-            <p-button label="Clear filters" [link]="true" (onClick)="clearFilters.emit()" />
-          </app-empty-state>
-        </td>
-      </tr>
-    </ng-template>
-  </p-table>
-</app-surface-card>
+  <iv-table-footer>
+    <iv-paginator
+      [first]="first()"
+      [rows]="pageSize()"
+      [totalRecords]="totalRecords()"
+      [rowsPerPageOptions]="pageSizeOptions()"
+      [showSummary]="true"
+      (pageChange)="onPageChange($event)"
+    />
+  </iv-table-footer>
+</iv-table>

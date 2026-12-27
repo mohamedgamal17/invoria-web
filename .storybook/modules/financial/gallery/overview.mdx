@@ -6,30 +6,78 @@ import * as ReceivablesFilterPanel from '../../../../modules/financial/src/recei
 
 <Meta title="Gallery/Overview" />
 
+<div className="sb-gallery-wrap">
+
 # Component Gallery — Financial
 
-Isolated view of every presentational component in the `Financial` module. Each card shows the component's primary story.
+Organized, responsive preview of every presentational component in the `Financial` module. Wide tables, panels, headers, and forms span the full row for readability, while compact primitives adapt to a multi-column grid.
 
-## Financial
+<div className="sb-gallery-stats">
+  <span className="sb-gallery-count">4 components</span>
+  <span className="sb-gallery-count">1 module</span>
+</div>
 
-<div className="sb-gallery-grid">
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Payable Header</div>
-    <Story of={PayableHeader.Default} meta={PayableHeader} />
+<ul className="sb-gallery-toc">
+  <li><a href="#financial-headers-navigation">Headers & Navigation <span className="sb-gallery-count">2</span></a></li>
+  <li><a href="#financial-panels-cards">Panels & Cards <span className="sb-gallery-count">2</span></a></li>
+</ul>
+
+<h2 id="financial">Financial</h2>
+
+<div className="sb-gallery-category" id="financial-headers-navigation">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
+    <span className="sb-gallery-count">2</span>
   </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Payables Filter Panel</div>
-    <Story of={PayablesFilterPanel.DefaultEmpty} meta={PayablesFilterPanel} />
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Payable Header</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PayableHeader.Default} meta={PayableHeader} />
+    </div>
   </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Receivable Header</div>
-    <Story of={ReceivableHeader.Default} meta={ReceivableHeader} />
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Receivable Header</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ReceivableHeader.Default} meta={ReceivableHeader} />
+    </div>
   </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Receivables Filter Panel</div>
-    <Story of={ReceivablesFilterPanel.DefaultEmpty} meta={ReceivablesFilterPanel} />
   </div>
 </div>
 
+<div className="sb-gallery-category" id="financial-panels-cards">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Panels & Cards</h3>
+    <span className="sb-gallery-count">2</span>
+  </div>
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Payables Filter Panel</div>
+      <span className="sb-gallery-badge">DefaultEmpty</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PayablesFilterPanel.DefaultEmpty} meta={PayablesFilterPanel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Receivables Filter Panel</div>
+      <span className="sb-gallery-badge">DefaultEmpty</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ReceivablesFilterPanel.DefaultEmpty} meta={ReceivablesFilterPanel} />
+    </div>
+  </div>
+  </div>
+</div>
 
 <p className="sb-hint">Total components rendered: 4.</p>
+
+</div>

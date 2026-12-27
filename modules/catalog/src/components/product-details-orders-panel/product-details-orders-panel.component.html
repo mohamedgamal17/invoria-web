@@ -1,128 +1,157 @@
 <div class="flex flex-col gap-5">
-  <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-    <p class="text-sm text-muted-foreground m-0">
-      Order and return amounts for this product. Return columns reflect recorded returns when available on loaded
-      orders.
+  <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+    <p class="m-0 text-sm text-muted-foreground">
+      Order and return amounts for this product. Return columns reflect recorded returns when
+      available on loaded orders.
     </p>
-    <p-button
-      label="Refresh"
-      icon="pi pi-refresh"
-      [text]="true"
+    <iv-button
+      variant="secondary"
+      appearance="ghost"
+      size="sm"
       [disabled]="loading()"
-      (onClick)="reload.emit()"
-    />
+      (click)="reload.emit()"
+    >
+      <iv-button-icon>
+        <lucide-icon [img]="refreshIcon" [size]="14" />
+      </iv-button-icon>
+      <iv-button-label>Refresh</iv-button-label>
+    </iv-button>
   </div>
 
   @if (loading()) {
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      @for (_ of [1, 2, 3, 4, 5, 6]; track $index) {
-        <p-skeleton height="4.5rem" width="100%"></p-skeleton>
+      @for (statIndex of skeletonStatIndices; track statIndex) {
+        <iv-stat-card [loading]="true" />
       }
     </div>
+    <div class="space-y-2 rounded-xl border border-border/60 p-4">
+      <iv-skeleton variant="text" width="100%" height="2.25rem" />
+      <iv-skeleton variant="text" width="100%" height="2.25rem" />
+      <iv-skeleton variant="text" width="100%" height="2.25rem" />
+    </div>
   } @else if (hasRows()) {
-    <div
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 rounded-lg border border-border/60 bg-muted/15 p-4 text-sm"
-    >
-      <div class="space-y-1">
-        <div class="text-2xs font-bold uppercase tracking-wider">Orders with product</div>
-        <div class="text-base font-semibold tabular-nums text-foreground">{{ aggregate().orderCount }}</div>
-      </div>
-      <div class="space-y-1">
-        <div class="text-2xs font-bold uppercase tracking-wider">Product line subtotal</div>
-        <div class="text-base font-semibold tabular-nums text-success">
-          {{ currencyCode() }} {{ aggregate().productLineSubtotalTotal | number:'1.2-2' }}
-        </div>
-      </div>
-      <div class="space-y-1">
-        <div class="text-2xs font-bold uppercase tracking-wider">Product returns subtotal</div>
-        <div class="text-base font-semibold tabular-nums text-warn">
-          {{ currencyCode() }} {{ aggregate().productReturnSubtotalTotal | number:'1.2-2' }}
-        </div>
-      </div>
-      <div class="space-y-1">
-        <div class="text-2xs font-bold uppercase tracking-wider">Product net (after returns)</div>
-        <div class="text-base font-bold tabular-nums text-foreground">
-          {{ currencyCode() }} {{ aggregate().productNetSubtotalTotal | number:'1.2-2' }}
-        </div>
-      </div>
-      <div class="space-y-1">
-        <div class="text-2xs font-bold uppercase tracking-wider">Sum of order totals</div>
-        <div class="text-base font-semibold tabular-nums text-foreground">
-          {{ currencyCode() }} {{ aggregate().orderTotalSum | number:'1.2-2' }}
-        </div>
-      </div>
-      <div class="space-y-1">
-        <div class="text-2xs font-bold uppercase tracking-wider">Sum of order nets</div>
-        <div class="text-base font-bold tabular-nums text-foreground">
-          {{ currencyCode() }} {{ aggregate().orderNetAfterReturnsSum | number:'1.2-2' }}
-        </div>
-        <div class="text-xs text-muted-foreground">
-          Order total minus all return line subtotals per order
-        </div>
-      </div>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <iv-stat-card tone="neutral">
+        <iv-stat-label>Orders with product</iv-stat-label>
+        <iv-stat-value class="tabular-nums">{{ aggregate().orderCount }}</iv-stat-value>
+      </iv-stat-card>
+
+      <iv-stat-card tone="success">
+        <iv-stat-label>Product line subtotal</iv-stat-label>
+        <iv-stat-value class="tabular-nums">{{
+          formatAmount(aggregate().productLineSubtotalTotal)
+        }}</iv-stat-value>
+      </iv-stat-card>
+
+      <iv-stat-card tone="warning">
+        <iv-stat-label>Product returns subtotal</iv-stat-label>
+        <iv-stat-value class="tabular-nums">{{
+          formatAmount(aggregate().productReturnSubtotalTotal)
+        }}</iv-stat-value>
+      </iv-stat-card>
+
+      <iv-stat-card tone="primary">
+        <iv-stat-label>Product net (after returns)</iv-stat-label>
+        <iv-stat-value class="tabular-nums">{{
+          formatAmount(aggregate().productNetSubtotalTotal)
+        }}</iv-stat-value>
+      </iv-stat-card>
+
+      <iv-stat-card tone="neutral">
+        <iv-stat-label>Sum of order totals</iv-stat-label>
+        <iv-stat-value class="tabular-nums">{{
+          formatAmount(aggregate().orderTotalSum)
+        }}</iv-stat-value>
+      </iv-stat-card>
+
+      <iv-stat-card tone="neutral">
+        <iv-stat-label>Sum of order nets</iv-stat-label>
+        <iv-stat-value class="tabular-nums">{{
+          formatAmount(aggregate().orderNetAfterReturnsSum)
+        }}</iv-stat-value>
+        <iv-stat-footer>
+          <span class="text-xs text-muted-foreground">
+            Order total minus all return line subtotals per order
+          </span>
+        </iv-stat-footer>
+      </iv-stat-card>
     </div>
 
-    <div class="rounded-xl border border-border/60 overflow-x-auto -mx-1">
-      <p-table [value]="rows()" styleClass="p-datatable-sm min-w-[56rem] w-full">
-        <ng-template pTemplate="header">
-          <tr>
-            <th class="px-3 py-2 text-left text-xs font-bold uppercase tracking-wider">Order</th>
-            <th class="px-3 py-2 text-left text-xs font-bold uppercase tracking-wider">Status</th>
-            <th class="px-3 py-2 text-right text-xs font-bold uppercase tracking-wider text-success">Product subtotal</th>
-            <th class="px-3 py-2 text-right text-xs font-bold uppercase tracking-wider text-warn">Product returns</th>
-            <th class="px-3 py-2 text-right text-xs font-bold uppercase tracking-wider">Product net</th>
-            <th class="px-3 py-2 text-right text-xs font-bold uppercase tracking-wider border-l border-border/40 pl-4">Order total</th>
-            <th class="px-3 py-2 text-right text-xs font-bold uppercase tracking-wider text-warn">Order returns</th>
-            <th class="px-3 py-2 text-right text-xs font-bold uppercase tracking-wider">Order net</th>
-            <th class="px-3 py-2 text-center text-xs font-bold uppercase tracking-wider w-24"></th>
-          </tr>
-        </ng-template>
-        <ng-template pTemplate="body" let-row>
-          <tr>
-            <td class="px-3 py-2 text-sm font-medium text-foreground whitespace-nowrap">{{ row.orderNumber }}</td>
-            <td class="px-3 py-2 whitespace-nowrap">
-              <span
-                class="px-2.5 py-1 rounded-md text-xs font-bold tracking-tight"
-                [class.bg-success/10]="statusSeverity(row.orderStatus) === 'success'"
-                [class.text-success]="statusSeverity(row.orderStatus) === 'success'"
-                [class.bg-info/10]="statusSeverity(row.orderStatus) === 'info'"
-                [class.text-info]="statusSeverity(row.orderStatus) === 'info'"
-                [class.bg-warn/10]="statusSeverity(row.orderStatus) === 'warn'"
-                [class.text-warn]="statusSeverity(row.orderStatus) === 'warn'"
-                [class.bg-danger/10]="statusSeverity(row.orderStatus) === 'danger'"
-                [class.text-danger]="statusSeverity(row.orderStatus) === 'danger'"
-                [class.bg-surface-2]="statusSeverity(row.orderStatus) === 'secondary'"
-                [class.text-muted-foreground]="statusSeverity(row.orderStatus) === 'secondary'"
+    <iv-table density="compact" [hoverable]="true" [bordered]="true">
+      <iv-table-header>
+        <iv-table-row>
+          <iv-table-head align="left">Order</iv-table-head>
+          <iv-table-head align="left">Status</iv-table-head>
+          <iv-table-head align="right" styleClass="text-success">Product subtotal</iv-table-head>
+          <iv-table-head align="right" styleClass="text-warning">Product returns</iv-table-head>
+          <iv-table-head align="right">Product net</iv-table-head>
+          <iv-table-head align="right" styleClass="border-l-2 border-border"
+            >Order total</iv-table-head
+          >
+          <iv-table-head align="right" styleClass="text-warning">Order returns</iv-table-head>
+          <iv-table-head align="right">Order net</iv-table-head>
+          <iv-table-head align="center">Action</iv-table-head>
+        </iv-table-row>
+      </iv-table-header>
+      <iv-table-body>
+        @for (row of rows(); track row.orderId) {
+          <iv-table-row>
+            <iv-table-cell align="left" styleClass="whitespace-nowrap font-medium text-foreground">
+              {{ row.orderNumber }}
+            </iv-table-cell>
+            <iv-table-cell align="left" styleClass="whitespace-nowrap">
+              <iv-tag
+                [tone]="statusTone(row.orderStatus)"
+                variant="subtle"
+                size="xs"
+                rounded="pill"
               >
+                <iv-tag-dot />
                 {{ row.orderStatusLabel }}
-              </span>
-            </td>
-            <td class="px-3 py-2 text-sm text-right tabular-nums text-success">
-              {{ currencyCode() }} {{ row.productLineSubtotal | number:'1.2-2' }}
-            </td>
-            <td class="px-3 py-2 text-sm text-right tabular-nums text-warn">
-              {{ currencyCode() }} {{ row.productReturnSubtotal | number:'1.2-2' }}
-            </td>
-            <td class="px-3 py-2 text-sm text-right tabular-nums font-semibold text-foreground">
-              {{ currencyCode() }} {{ row.productNetSubtotal | number:'1.2-2' }}
-            </td>
-            <td class="px-3 py-2 text-sm text-right tabular-nums border-l border-border/40 pl-4">
-              {{ currencyCode() }} {{ row.orderTotal | number:'1.2-2' }}
-            </td>
-            <td class="px-3 py-2 text-sm text-right tabular-nums text-warn">
-              {{ currencyCode() }} {{ row.orderReturnSubtotal | number:'1.2-2' }}
-            </td>
-            <td class="px-3 py-2 text-sm text-right tabular-nums font-semibold text-foreground">
-              {{ currencyCode() }} {{ row.orderNetAfterReturns | number:'1.2-2' }}
-            </td>
-            <td class="px-3 py-2 text-center whitespace-nowrap">
-              <p-button label="View" [link]="true" type="button" (onClick)="viewOrder.emit(row)" />
-            </td>
-          </tr>
-        </ng-template>
-      </p-table>
-    </div>
+              </iv-tag>
+            </iv-table-cell>
+            <iv-table-cell align="right" styleClass="text-success">
+              {{ formatAmount(row.productLineSubtotal) }}
+            </iv-table-cell>
+            <iv-table-cell align="right" styleClass="text-warning">
+              {{ formatAmount(row.productReturnSubtotal) }}
+            </iv-table-cell>
+            <iv-table-cell align="right" styleClass="font-semibold text-foreground">
+              {{ formatAmount(row.productNetSubtotal) }}
+            </iv-table-cell>
+            <iv-table-cell align="right" styleClass="border-l-2 border-border">
+              {{ formatAmount(row.orderTotal) }}
+            </iv-table-cell>
+            <iv-table-cell align="right" styleClass="text-warning">
+              {{ formatAmount(row.orderReturnSubtotal) }}
+            </iv-table-cell>
+            <iv-table-cell align="right" styleClass="font-semibold text-foreground">
+              {{ formatAmount(row.orderNetAfterReturns) }}
+            </iv-table-cell>
+            <iv-table-cell align="center" styleClass="whitespace-nowrap">
+              <iv-button
+                variant="primary"
+                appearance="link"
+                size="sm"
+                (click)="viewOrder.emit(row)"
+              >
+                <iv-button-label>View</iv-button-label>
+                <iv-button-icon>
+                  <lucide-icon [img]="arrowRightIcon" [size]="14" />
+                </iv-button-icon>
+              </iv-button>
+            </iv-table-cell>
+          </iv-table-row>
+        }
+      </iv-table-body>
+    </iv-table>
   } @else {
-    <p class="text-sm text-muted-foreground">No orders include this product yet.</p>
+    <iv-empty-state variant="bordered" size="md">
+      <iv-empty-media>
+        <lucide-icon [img]="emptyIcon" [size]="28" />
+      </iv-empty-media>
+      <iv-empty-title>No orders yet</iv-empty-title>
+      <iv-empty-description>No orders include this product yet.</iv-empty-description>
+    </iv-empty-state>
   }
 </div>

@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ProductListComponent } from './product-list.component';
 import type { Product } from '@invoria/catalog/models/product.entity';
+import { ProductListComponent } from './product-list.component';
 
 describe('ProductListComponent', () => {
   let component: ProductListComponent;
@@ -14,12 +14,12 @@ describe('ProductListComponent', () => {
     price: 100,
     stock: {
       actualQuantity: 15,
-      reservedQuantity: 4
+      reservedQuantity: 4,
     },
     createdAt: new Date().toISOString(),
     createdBy: 'system',
     lastModifiedAt: new Date().toISOString(),
-    lastModifiedBy: 'system'
+    lastModifiedBy: 'system',
   };
 
   const setRequiredInputs = (): void => {
@@ -32,7 +32,7 @@ describe('ProductListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProductListComponent]
+      imports: [ProductListComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProductListComponent);
@@ -55,16 +55,16 @@ describe('ProductListComponent', () => {
     expect(viewSpy).toHaveBeenCalledWith(mockProduct);
   });
 
-  it('should emit pageChange via output', () => {
+  it('should emit pageChange when onPageChange maps IvPaginatorPageEvent', () => {
     const pageChangeSpy = vi.spyOn(component.pageChange, 'emit');
-    const desktopEvent = { first: 10, rows: 10 };
-    const mobileEvent = { first: 5, rows: 5 };
+    component.onPageChange({ first: 25, rows: 25, page: 1, pageCount: 2, totalRecords: 50 });
 
-    component.pageChange.emit(desktopEvent as any);
-    component.pageChange.emit(mobileEvent as any);
-
-    expect(pageChangeSpy).toHaveBeenCalledWith(desktopEvent);
-    expect(pageChangeSpy).toHaveBeenCalledWith(mobileEvent);
+    expect(pageChangeSpy).toHaveBeenCalledWith({
+      first: 25,
+      rows: 25,
+      page: 1,
+      pageCount: 2,
+    });
   });
 
   it('should emit clearFilters via output', () => {
@@ -73,13 +73,30 @@ describe('ProductListComponent', () => {
     expect(clearSpy).toHaveBeenCalled();
   });
 
-  it('should compute stock severity and label correctly', () => {
+  it('should compute stock severity, tone, and label correctly', () => {
+    expect(component.availableQuantity(mockProduct)).toBe(11);
     expect(component.getStockSeverity(mockProduct)).toBe('success');
+    expect(component.getStockTone(mockProduct)).toBe('success');
     expect(component.stockStatusLabel(mockProduct)).toBe('In stock');
     expect(component.formatQuantitySummary(15, 4)).toBe('Actual 15, Reserved 4, Available 11');
 
+    const fullyReserved = { ...mockProduct, stock: { actualQuantity: 4, reservedQuantity: 4 } };
+    expect(component.getStockSeverity(fullyReserved)).toBe('warn');
+    expect(component.getStockTone(fullyReserved)).toBe('warning');
+    expect(component.stockStatusLabel(fullyReserved)).toBe('Fully reserved');
+
     const outOfStock = { ...mockProduct, stock: { actualQuantity: 0, reservedQuantity: 0 } };
     expect(component.getStockSeverity(outOfStock)).toBe('danger');
+    expect(component.getStockTone(outOfStock)).toBe('danger');
     expect(component.stockStatusLabel(outOfStock)).toBe('Out of stock');
+  });
+
+  it('should render iv-empty-state when list is empty and not loading', () => {
+    fixture.componentRef.setInput('products', []);
+    fixture.componentRef.setInput('totalRecords', 0);
+    fixture.componentRef.setInput('isListLoading', false);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelectorAll('iv-empty-state').length).toBeGreaterThanOrEqual(1);
   });
 });

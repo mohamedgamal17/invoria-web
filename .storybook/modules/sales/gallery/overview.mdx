@@ -27,114 +27,297 @@ import * as ReturnsFilterPanel from '../../../../modules/sales/src/returns/compo
 
 <Meta title="Gallery/Overview" />
 
+<div className="sb-gallery-wrap">
+
 # Component Gallery — Sales
 
-Isolated view of every presentational component in the `Sales` module. Each card shows the component's primary story.
+Organized, responsive preview of every presentational component in the `Sales` module. Wide tables, panels, headers, and forms span the full row for readability, while compact primitives adapt to a multi-column grid.
 
-## Sales
+<div className="sb-gallery-stats">
+  <span className="sb-gallery-count">25 components</span>
+  <span className="sb-gallery-count">1 module</span>
+</div>
 
-<div className="sb-gallery-grid">
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Invoice Details Items Tab</div>
-    <Story of={InvoiceDetailsItemsTab.Default} meta={InvoiceDetailsItemsTab} />
+<ul className="sb-gallery-toc">
+  <li><a href="#sales-headers-navigation">Headers & Navigation <span className="sb-gallery-count">3</span></a></li>
+  <li><a href="#sales-lists-tables">Lists & Tables <span className="sb-gallery-count">5</span></a></li>
+  <li><a href="#sales-panels-cards">Panels & Cards <span className="sb-gallery-count">14</span></a></li>
+  <li><a href="#sales-forms-filters">Forms & Filters <span className="sb-gallery-count">1</span></a></li>
+  <li><a href="#sales-data-visualization-progress">Data Visualization & Progress <span className="sb-gallery-count">2</span></a></li>
+</ul>
+
+<h2 id="sales">Sales</h2>
+
+<div className="sb-gallery-category" id="sales-headers-navigation">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
+    <span className="sb-gallery-count">3</span>
   </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Invoice Details Overview Card</div>
-    <Story of={InvoiceDetailsOverviewCard.Default} meta={InvoiceDetailsOverviewCard} />
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Invoice Header</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={InvoiceHeader.Default} meta={InvoiceHeader} />
+    </div>
   </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Invoice Header</div>
-    <Story of={InvoiceHeader.Default} meta={InvoiceHeader} />
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Header</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderHeader.Default} meta={OrderHeader} />
+    </div>
   </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Invoice List</div>
-    <Story of={InvoiceList.WithInvoices} meta={InvoiceList} />
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Return Header</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ReturnHeader.Default} meta={ReturnHeader} />
+    </div>
   </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Invoices Filter Panel</div>
-    <Story of={InvoicesFilterPanel.DefaultEmpty} meta={InvoicesFilterPanel} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Order Details Line Items Tab</div>
-    <Story of={OrderDetailsLineItemsTab.Default} meta={OrderDetailsLineItemsTab} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Order Details Payment Tab</div>
-    <Story of={OrderDetailsPaymentTab.PartialPayment} meta={OrderDetailsPaymentTab} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Order Details Return Items Tab</div>
-    <Story of={OrderDetailsReturnItemsTab.WithReturns} meta={OrderDetailsReturnItemsTab} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Order Form</div>
-    <Story of={OrderForm.CreateMode} meta={OrderForm} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Order Header</div>
-    <Story of={OrderHeader.Default} meta={OrderHeader} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Order List</div>
-    <Story of={OrderList.WithOrders} meta={OrderList} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Order Profit Metrics List</div>
-    <Story of={OrderProfitMetricsList.Default} meta={OrderProfitMetricsList} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Order Progress</div>
-    <Story of={OrderProgress.PendingOrder} meta={OrderProgress} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Order Sales Metrics List</div>
-    <Story of={OrderSalesMetricsList.Default} meta={OrderSalesMetricsList} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Order Summary Card</div>
-    <Story of={OrderSummaryCard.Default} meta={OrderSummaryCard} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Order Summary Payment</div>
-    <Story of={OrderSummaryPayment.PartialPayment} meta={OrderSummaryPayment} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Order Summary Prices</div>
-    <Story of={OrderSummaryPrices.Default} meta={OrderSummaryPrices} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Order Summary References</div>
-    <Story of={OrderSummaryReferences.Default} meta={OrderSummaryReferences} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Orders Filter Panel</div>
-    <Story of={OrdersFilterPanel.DefaultEmpty} meta={OrdersFilterPanel} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Return Details Info</div>
-    <Story of={ReturnDetailsInfo.Completed} meta={ReturnDetailsInfo} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Return Details Lines</div>
-    <Story of={ReturnDetailsLines.Default} meta={ReturnDetailsLines} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Return Header</div>
-    <Story of={ReturnHeader.Default} meta={ReturnHeader} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Return List</div>
-    <Story of={ReturnList.WithReturns} meta={ReturnList} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Return Progress</div>
-    <Story of={ReturnProgress.Pending} meta={ReturnProgress} />
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-title">Returns Filter Panel</div>
-    <Story of={ReturnsFilterPanel.Default} meta={ReturnsFilterPanel} />
   </div>
 </div>
 
+<div className="sb-gallery-category" id="sales-lists-tables">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Lists & Tables</h3>
+    <span className="sb-gallery-count">5</span>
+  </div>
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Invoice List</div>
+      <span className="sb-gallery-badge">WithInvoices</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={InvoiceList.WithInvoices} meta={InvoiceList} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order List</div>
+      <span className="sb-gallery-badge">WithOrders</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderList.WithOrders} meta={OrderList} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Profit Metrics List</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderProfitMetricsList.Default} meta={OrderProfitMetricsList} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Sales Metrics List</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderSalesMetricsList.Default} meta={OrderSalesMetricsList} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Return List</div>
+      <span className="sb-gallery-badge">WithReturns</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ReturnList.WithReturns} meta={ReturnList} />
+    </div>
+  </div>
+  </div>
+</div>
+
+<div className="sb-gallery-category" id="sales-panels-cards">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Panels & Cards</h3>
+    <span className="sb-gallery-count">14</span>
+  </div>
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Invoice Details Items Tab</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={InvoiceDetailsItemsTab.Default} meta={InvoiceDetailsItemsTab} />
+    </div>
+  </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Invoice Details Overview Card</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={InvoiceDetailsOverviewCard.Default} meta={InvoiceDetailsOverviewCard} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Invoices Filter Panel</div>
+      <span className="sb-gallery-badge">DefaultEmpty</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={InvoicesFilterPanel.DefaultEmpty} meta={InvoicesFilterPanel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Details Line Items Tab</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderDetailsLineItemsTab.Default} meta={OrderDetailsLineItemsTab} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Details Payment Tab</div>
+      <span className="sb-gallery-badge">PartialPayment</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderDetailsPaymentTab.PartialPayment} meta={OrderDetailsPaymentTab} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Details Return Items Tab</div>
+      <span className="sb-gallery-badge">WithReturns</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderDetailsReturnItemsTab.WithReturns} meta={OrderDetailsReturnItemsTab} />
+    </div>
+  </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Summary Card</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderSummaryCard.Default} meta={OrderSummaryCard} />
+    </div>
+  </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Summary Payment</div>
+      <span className="sb-gallery-badge">PartialPayment</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderSummaryPayment.PartialPayment} meta={OrderSummaryPayment} />
+    </div>
+  </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Summary Prices</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderSummaryPrices.Default} meta={OrderSummaryPrices} />
+    </div>
+  </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Summary References</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderSummaryReferences.Default} meta={OrderSummaryReferences} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Orders Filter Panel</div>
+      <span className="sb-gallery-badge">DefaultEmpty</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrdersFilterPanel.DefaultEmpty} meta={OrdersFilterPanel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Return Details Info</div>
+      <span className="sb-gallery-badge">Completed</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ReturnDetailsInfo.Completed} meta={ReturnDetailsInfo} />
+    </div>
+  </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Return Details Lines</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ReturnDetailsLines.Default} meta={ReturnDetailsLines} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Returns Filter Panel</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ReturnsFilterPanel.Default} meta={ReturnsFilterPanel} />
+    </div>
+  </div>
+  </div>
+</div>
+
+<div className="sb-gallery-category" id="sales-forms-filters">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Forms & Filters</h3>
+    <span className="sb-gallery-count">1</span>
+  </div>
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Form</div>
+      <span className="sb-gallery-badge">CreateMode</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderForm.CreateMode} meta={OrderForm} />
+    </div>
+  </div>
+  </div>
+</div>
+
+<div className="sb-gallery-category" id="sales-data-visualization-progress">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Data Visualization & Progress</h3>
+    <span className="sb-gallery-count">2</span>
+  </div>
+  <div className="sb-gallery-grid">
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Progress</div>
+      <span className="sb-gallery-badge">PendingOrder</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderProgress.PendingOrder} meta={OrderProgress} />
+    </div>
+  </div>
+  <div className="sb-gallery-card">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Return Progress</div>
+      <span className="sb-gallery-badge">Pending</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ReturnProgress.Pending} meta={ReturnProgress} />
+    </div>
+  </div>
+  </div>
+</div>
 
 <p className="sb-hint">Total components rendered: 25.</p>
+
+</div>

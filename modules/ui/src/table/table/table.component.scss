@@ -8,16 +8,19 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  overflow: hidden;
   background-color: var(--iv-table-bg);
   border-radius: var(--iv-table-radius);
 }
 
 .iv-table-shell--bordered {
   border: var(--iv-border-width-thin) solid var(--iv-table-border);
+  box-shadow: var(--iv-table-shadow);
 }
 
 .iv-table-shell__caption {
   padding: var(--iv-space-3) var(--iv-space-4);
+  background-color: var(--iv-table-footer-bg);
   border-bottom: var(--iv-border-width-thin) solid var(--iv-table-border);
 }
 
@@ -46,15 +49,24 @@
   background-color: var(--iv-table-header-bg);
   color: var(--iv-table-header-color);
   font-size: var(--iv-font-size-xs);
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  border-bottom: var(--iv-border-width-thin) solid var(--iv-table-border);
+  border-bottom: 2px solid var(--iv-table-header-border);
   white-space: nowrap;
 }
 
+.iv-table-shell--bordered .iv-table__head:not(:last-child),
+.iv-table-shell--bordered .iv-table__cell:not(:last-child) {
+  border-right: var(--iv-border-width-thin) solid var(--iv-table-cell-border);
+}
+
+.iv-table__body .iv-table__row {
+  transition: background-color var(--iv-table-transition);
+}
+
 .iv-table__body .iv-table__cell {
-  border-bottom: var(--iv-border-width-thin) solid var(--iv-table-border);
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-table-cell-border);
 }
 
 .iv-table__body .iv-table__row:last-child .iv-table__cell {
@@ -117,6 +129,11 @@
   text-transform: inherit;
   letter-spacing: inherit;
   cursor: pointer;
+  transition: color var(--iv-table-transition);
+
+  &:hover {
+    color: var(--iv-color-foreground);
+  }
 
   &:focus-visible {
     outline: 2px solid var(--iv-color-focus-ring);

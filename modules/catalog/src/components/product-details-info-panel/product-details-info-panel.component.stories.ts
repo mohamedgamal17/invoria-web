@@ -31,6 +31,20 @@ export const Default: Story = {
   },
 };
 
+export const FullyReserved: Story = {
+  args: {
+    product: {
+      ...sampleProduct,
+      name: 'Mechanical Keyboard Batch A',
+      price: 1850,
+      stock: {
+        actualQuantity: 5,
+        reservedQuantity: 5,
+      },
+    },
+  },
+};
+
 export const OutOfStock: Story = {
   args: {
     product: {
