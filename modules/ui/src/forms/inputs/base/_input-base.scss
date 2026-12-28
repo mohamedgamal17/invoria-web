@@ -6,6 +6,7 @@
 }
 
 .iv-input {
+  --_input-bg: var(--iv-input-bg);
   --_input-border: var(--iv-input-border);
   --_input-focus-ring: var(--iv-input-focus-ring);
 
@@ -14,7 +15,7 @@
   width: 100%;
   font-family: inherit;
   color: var(--iv-input-fg);
-  background-color: var(--iv-input-bg);
+  background-color: var(--_input-bg);
   border: var(--iv-input-border-width) solid var(--_input-border);
   box-shadow: var(--iv-input-shadow);
   transition:
@@ -25,7 +26,7 @@
 
   &:hover:not(.iv-input--disabled):not(.iv-input--readonly):not(:focus-within) {
     --_input-border: var(--iv-input-border-hover);
-    background-color: var(--iv-input-bg-hover);
+    --_input-bg: var(--iv-input-bg-hover);
   }
 
   &:focus-within:not(.iv-input--disabled) {
@@ -80,12 +81,12 @@
   }
 
   &--readonly {
-    background-color: var(--iv-input-readonly-bg);
+    --_input-bg: var(--iv-input-readonly-bg);
     box-shadow: none;
   }
 
   &--disabled {
-    background-color: var(--iv-input-bg-disabled);
+    --_input-bg: var(--iv-input-bg-disabled);
     box-shadow: none;
     cursor: not-allowed;
     opacity: var(--iv-input-disabled-opacity);
@@ -120,6 +121,18 @@
     &:read-only:not(:disabled) {
       cursor: default;
     }
+
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill:active,
+    &:autofill {
+      -webkit-text-fill-color: var(--iv-input-fg);
+      caret-color: var(--iv-input-fg);
+      box-shadow: 0 0 0 1000px var(--_input-bg) inset;
+      -webkit-box-shadow: 0 0 0 1000px var(--_input-bg) inset;
+      transition: background-color 99999s ease-in-out 0s;
+    }
   }
 
   &__icon,
@@ -134,6 +147,15 @@
   }
 
   &__status-icon {
+    line-height: 0;
+    animation: iv-input-status-enter var(--iv-input-transition-duration)
+      var(--iv-input-transition-ease);
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
     &--valid {
       color: var(--iv-input-valid-icon-color);
     }
@@ -196,5 +218,22 @@
 @keyframes iv-input-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes iv-input-status-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iv-input__status-icon {
+    animation: none;
   }
 }
