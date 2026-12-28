@@ -1,6 +1,6 @@
 ﻿import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { MessageService } from 'primeng/api';
+import { IvToastService } from '@invoria/ui';
 import { Observable, catchError, exhaustMap, mergeMap, of, tap } from 'rxjs';
 
 import { APP_ERROR_ACTIONS } from '@invoria/utils';
@@ -21,7 +21,7 @@ import { PURCHASE_ORDERS_MUTATIONS_ACTIONS } from './purchase-orders-mutations.a
 export class PurchaseOrdersMutationsEffects {
   private readonly actions$ = inject(Actions);
   private readonly purchaseOrdersApi = inject(PurchaseOrdersApiService);
-  private readonly messageService = inject(MessageService);
+  private readonly toastService = inject(IvToastService);
 
   readonly transitionPurchaseOrder$ = createEffect(() =>
     this.actions$.pipe(
@@ -60,11 +60,7 @@ export class PurchaseOrdersMutationsEffects {
       this.actions$.pipe(
         ofType(PURCHASE_ORDERS_MUTATIONS_ACTIONS.transitionPurchaseOrderSuccess),
         tap(() => {
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Updated',
-            detail: 'Purchase order state was updated.',
-          });
+          this.toastService.success('Purchase order state was updated.', 'Updated');
         }),
       ),
     { dispatch: false },

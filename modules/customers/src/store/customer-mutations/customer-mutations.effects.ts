@@ -1,7 +1,7 @@
 ﻿import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { MessageService } from 'primeng/api';
+import { IvToastService } from '@invoria/ui';
 import { catchError, exhaustMap, mergeMap, of, tap } from 'rxjs';
 
 import { APP_ERROR_ACTIONS } from '@invoria/utils';
@@ -19,7 +19,7 @@ import { CUSTOMER_MUTATIONS_ACTIONS } from './customer-mutations.actions';
 export class CustomerMutationsEffects {
   private readonly actions$ = inject(Actions);
   private readonly customersApi = inject(CustomersApiService);
-  private readonly messageService = inject(MessageService);
+  private readonly toastService = inject(IvToastService);
   private readonly router = inject(Router);
 
   readonly createCustomer$ = createEffect(() =>
@@ -57,11 +57,7 @@ export class CustomerMutationsEffects {
       this.actions$.pipe(
         ofType(CUSTOMER_MUTATIONS_ACTIONS.createCustomerSuccess),
         tap(({ customer }) => {
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: 'Customer created successfully.',
-          });
+          this.toastService.success('Customer created successfully.', 'Success');
           void this.router.navigate(['/customers', customer.id]);
         }),
       ),
@@ -103,11 +99,7 @@ export class CustomerMutationsEffects {
       this.actions$.pipe(
         ofType(CUSTOMER_MUTATIONS_ACTIONS.updateCustomerSuccess),
         tap(({ customer }) => {
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: 'Customer updated successfully.',
-          });
+          this.toastService.success('Customer updated successfully.', 'Success');
           void this.router.navigate(['/customers', customer.id]);
         }),
       ),

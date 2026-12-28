@@ -1,6 +1,6 @@
 ﻿import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { MessageService } from 'primeng/api';
+import { IvToastService } from '@invoria/ui';
 import { catchError, exhaustMap, from, mergeMap, of, tap } from 'rxjs';
 
 import { APP_ERROR_ACTIONS } from '@invoria/utils';
@@ -23,7 +23,7 @@ export class PayablesMutationsEffects {
   private readonly actions$ = inject(Actions);
   private readonly payablesApi = inject(PayablesApiService);
   private readonly referenceResolver = inject(PayableReferenceResolverService);
-  private readonly messageService = inject(MessageService);
+  private readonly toastService = inject(IvToastService);
 
   readonly settlePayable$ = createEffect(() =>
     this.actions$.pipe(
@@ -66,11 +66,10 @@ export class PayablesMutationsEffects {
       this.actions$.pipe(
         ofType(PAYABLES_MUTATIONS_ACTIONS.settlePayableSuccess),
         tap(({ amount }) => {
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: `Settlement of ${DEFAULT_CURRENCY_CODE} ${amount.toFixed(2)} recorded.`,
-          });
+          this.toastService.success(
+            `Settlement of ${DEFAULT_CURRENCY_CODE} ${amount.toFixed(2)} recorded.`,
+            'Success',
+          );
         }),
       ),
     { dispatch: false },

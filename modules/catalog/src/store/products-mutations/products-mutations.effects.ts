@@ -1,7 +1,7 @@
 ﻿import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { MessageService } from 'primeng/api';
+import { IvToastService } from '@invoria/ui';
 import { catchError, exhaustMap, mergeMap, of, tap } from 'rxjs';
 
 import { APP_ERROR_ACTIONS } from '@invoria/utils';
@@ -19,7 +19,7 @@ import { PRODUCT_MUTATIONS_ACTIONS } from './products-mutations.actions';
 export class ProductsMutationsEffects {
   private readonly actions$ = inject(Actions);
   private readonly productsApi = inject(ProductsApiService);
-  private readonly messageService = inject(MessageService);
+  private readonly toastService = inject(IvToastService);
   private readonly router = inject(Router);
 
   readonly createProduct$ = createEffect(() =>
@@ -57,11 +57,7 @@ export class ProductsMutationsEffects {
       this.actions$.pipe(
         ofType(PRODUCT_MUTATIONS_ACTIONS.createProductSuccess),
         tap(({ product }) => {
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: 'Product created successfully.',
-          });
+          this.toastService.success('Product created successfully.', 'Success');
           void this.router.navigate(['/products', product.id]);
         }),
       ),
@@ -103,11 +99,7 @@ export class ProductsMutationsEffects {
       this.actions$.pipe(
         ofType(PRODUCT_MUTATIONS_ACTIONS.updateProductSuccess),
         tap(({ product }) => {
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: 'Product updated successfully.',
-          });
+          this.toastService.success('Product updated successfully.', 'Success');
           void this.router.navigate(['/products', product.id]);
         }),
       ),
@@ -149,11 +141,7 @@ export class ProductsMutationsEffects {
       this.actions$.pipe(
         ofType(PRODUCT_MUTATIONS_ACTIONS.deleteProductSuccess),
         tap(() => {
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: 'Product deleted successfully.',
-          });
+          this.toastService.success('Product deleted successfully.', 'Success');
           void this.router.navigate(['/products']);
         }),
       ),
