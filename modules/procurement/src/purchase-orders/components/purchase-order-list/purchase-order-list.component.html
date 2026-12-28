@@ -51,7 +51,7 @@
           </iv-table-cell>
           <iv-table-cell align="right">
             <div class="flex justify-end">
-              <iv-skeleton variant="rect" width="2rem" height="2rem" />
+              <iv-skeleton variant="rect" width="4.75rem" height="2rem" />
             </div>
           </iv-table-cell>
         </iv-table-row>
@@ -89,18 +89,10 @@
           </iv-table-cell>
           <iv-table-cell align="right">
             <div class="flex justify-end items-center">
-              <iv-button
-                variant="secondary"
-                appearance="ghost"
-                size="sm"
-                shape="pill"
-                ariaLabel="View purchase order"
-                ivTooltip="View purchase order"
-                tooltipPosition="top"
-                (click)="view.emit(row)"
-              >
+              <iv-button variant="primary" appearance="solid" size="sm" (click)="view.emit(row)">
+                <iv-button-label>View</iv-button-label>
                 <iv-button-icon>
-                  <lucide-icon [img]="chevronRightIcon" [size]="16" aria-hidden="true" />
+                  <lucide-icon [img]="arrowRightIcon" [size]="14" aria-hidden="true" />
                 </iv-button-icon>
               </iv-button>
             </div>

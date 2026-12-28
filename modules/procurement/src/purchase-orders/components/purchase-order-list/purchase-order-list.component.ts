@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { ChevronRight, Inbox, LucideAngularModule } from 'lucide-angular';
+import { ArrowRight, Inbox, LucideAngularModule } from 'lucide-angular';
 
 import type { PurchaseOrder } from '@invoria/procurement/purchase-orders/models/purchase-order.entity';
 import {
@@ -19,7 +19,6 @@ import {
   IV_SKELETON_COMPONENTS,
   IV_TABLE_COMPONENTS,
   IV_TAG_COMPONENTS,
-  IvTooltipDirective,
   type IvPaginatorPageEvent,
   type IvTagTone,
 } from '@invoria/ui';
@@ -36,7 +35,6 @@ import {
     IV_SKELETON_COMPONENTS,
     IV_TABLE_COMPONENTS,
     IV_TAG_COMPONENTS,
-    IvTooltipDirective,
   ],
   templateUrl: './purchase-order-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -58,7 +56,7 @@ export class PurchaseOrderListComponent {
   readonly stateLabel = purchaseStateLabel;
   readonly stateSeverity = purchaseStateSeverity;
 
-  protected readonly chevronRightIcon = ChevronRight;
+  protected readonly arrowRightIcon = ArrowRight;
   protected readonly inboxIcon = Inbox;
 
   readonly skeletonRows = computed(() =>

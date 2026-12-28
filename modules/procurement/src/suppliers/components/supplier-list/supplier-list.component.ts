@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ArrowRight, ChevronRight, LucideAngularModule, Truck } from 'lucide-angular';
+import { ArrowRight, LucideAngularModule, Truck } from 'lucide-angular';
 
 import {
   IV_BUTTON_COMPONENTS,
@@ -9,7 +9,6 @@ import {
   IV_PAGINATOR_COMPONENTS,
   IV_SKELETON_COMPONENTS,
   IV_TABLE_COMPONENTS,
-  IvTooltipDirective,
   type IvPaginatorPageEvent,
 } from '@invoria/ui';
 import type { Supplier } from '@invoria/procurement/suppliers/models/supplier.entity';
@@ -27,7 +26,6 @@ import { DEFAULT_PAGE_SIZE_OPTIONS, type PaginatorPageEvent } from '@invoria/uti
     IV_PAGINATOR_COMPONENTS,
     IV_SKELETON_COMPONENTS,
     IV_TABLE_COMPONENTS,
-    IvTooltipDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './supplier-list.component.html',
@@ -45,7 +43,6 @@ export class SupplierListComponent {
   );
 
   protected readonly arrowRightIcon = ArrowRight;
-  protected readonly chevronRightIcon = ChevronRight;
   protected readonly truckIcon = Truck;
 
   viewSupplier = output<Supplier>();
