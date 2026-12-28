@@ -9,12 +9,13 @@
   align-items: center;
   gap: var(--iv-space-1);
   overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: thin;
 }
 
 .iv-tab-list--variant-underline {
   gap: var(--iv-space-4);
-  border-bottom: var(--iv-border-width-thin) solid var(--iv-tabs-border-color);
+  box-shadow: inset 0 calc(-1 * var(--iv-border-width-thin)) 0 var(--iv-tabs-border-color);
 }
 
 .iv-tab-list--variant-pills {
@@ -26,7 +27,7 @@
 
 .iv-tab-list--variant-enclosed {
   gap: 0;
-  border-bottom: var(--iv-border-width-thin) solid var(--iv-tabs-border-color);
+  box-shadow: inset 0 calc(-1 * var(--iv-border-width-thin)) 0 var(--iv-tabs-border-color);
 }
 
 .iv-tab-list--full {
