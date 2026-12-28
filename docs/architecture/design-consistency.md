@@ -13,7 +13,7 @@ Use it with the [docs index](../README.md) and [Architecture overview](./overvie
 4. Angular Signals must manage local UI state in components; inputs/outputs use `input()` / `output()` / `model()`, not `@Input()` / `@Output()`.
 5. Services must expose Observables for async operations; smart pages/store effects perform the calls — presentational components never inject an API service, `Router`, or `MessageService`.
 6. Standalone components are the default.
-7. Cross-feature UI primitives come from `shared/ui` (`app-chart-card`, `app-kpi-card`, `app-list-skeleton`, `app-details-toolbar`, `app-details-skeleton`, `app-empty-state`, `app-financial-obligation-list`, `app-financial-obligation-overview-card`, `app-report-period-filter-panel`, `app-name-filter-panel`, `app-status-steps`, `app-settle-modal`, `app-autosearch`, `app-confirm-dialog`, `app-page-header`) — do not re-implement them per feature.
+7. Cross-feature UI primitives come from `@invoria/ui` (`<iv-chart-card>`, `<iv-stat-card>`, `<iv-skeleton>`, `<iv-empty-state>`, `<iv-page-header>`, `<iv-autocomplete>`, `<iv-confirm-dialog>` + `IvConfirmDialogService`, `<iv-stepper>`, `<iv-step-bar>`, etc.) and feature-owned shared modules (`modules/financial/src/components/` for financial widgets, `modules/management-ui/src/shared/` for name/report-period filters) — do not re-implement them per feature.
 8. Money and counts render through `shared/utils/format.ts` (`formatCurrency` / `formatNumber`); currency is `DEFAULT_CURRENCY_CODE` (`EGP`) from `shared/models/currency.ts` — never a hardcoded `'USD'` / `'EGP'` literal.
 
 ## Allowed vs Disallowed Patterns
@@ -60,7 +60,7 @@ Use it with the [docs index](../README.md) and [Architecture overview](./overvie
 ### Forms
 
 - Use Reactive Forms for non-trivial forms; never `[(ngModel)]` or mutate input arrays in place.
-- Use PrimeNG form controls first; custom controls (`app-autosearch`) implement `ControlValueAccessor` and are bound with `formControlName`.
+- Use PrimeNG or `@invoria/ui` form controls first; custom controls (`<iv-autocomplete>`, `<iv-text-input>`, `<iv-number-input>`, `<iv-select>`) implement `ControlValueAccessor` and are bound with `formControlName`.
 - Validation feedback should use PrimeNG messaging components and semantic Tailwind classes.
 - Pages submit plain payloads; the page — not the form component — performs the API call.
 
@@ -94,7 +94,7 @@ A UI change is done only when all items pass:
 - PrimeNG-first: no custom replacement of existing PrimeNG interactive components.
 - Tailwind-first styling: layout and visual tweaks are class-driven; status/tone colors are semantic tokens (`text-success`, `text-danger`, `text-warning`), never palette hues.
 - No unmanaged CSS: component CSS is absent or minimal with explicit justification; shared animations live in `src/styles.css`.
-- Shared primitives reused where applicable (`app-chart-card`, `app-kpi-card`, `app-list-skeleton`, `app-details-toolbar`, `app-empty-state`, `app-financial-obligation-list`, `app-financial-obligation-overview-card`, `app-report-period-filter-panel`, `app-name-filter-panel`, `app-status-steps`, `app-settle-modal`, `app-autosearch`).
+- Shared primitives reused where applicable (`<iv-chart-card>`, `<iv-stat-card>`, `<iv-skeleton>`, `<iv-page-header>`, `<iv-empty-state>`, `<iv-autocomplete>`, `<iv-step-bar>`, `@invoria/financial` widgets, management-ui filter panels).
 - Presentational components have signal I/O only and no API/Router/MessageService injection.
 - Responsive behavior works at mobile and desktop breakpoints.
 - Validation, loading, disabled, and empty states are represented.

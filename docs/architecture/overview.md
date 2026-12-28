@@ -21,32 +21,22 @@ Invoria Web follows a **Feature-Based Angular Architecture** using **Standalone 
 ## 2. Project Structure
 
 ```text
-src/app/
-├── core/               # Singleton infrastructure: `provideStore`, HTTP interceptors, `presentApiError`, global error effects
-├── features/           # Domain-specific feature modules
-│   ├── products/
-│   │   ├── models/     # Interface and type definitions
-│   │   ├── pages/      # Smart components (containers)
-│   │   ├── components/ # Presentational components
-│   │   ├── services/   # Data access services
-│   │   ├── store/      # NgRx feature slices (complex-state pages only)
-│   │   └── utils/      # Feature-local pure helpers
-│   └── ...             # Other features (orders, inventory, etc.)
-├── layout/             # Shell components and navigation
-├── shared/             # Cross-feature reuse
-│   ├── ui/             # Shared presentational primitives (chart-card, kpi-card, list-skeleton, details-toolbar, details-skeleton, empty-state, financial-obligation-list, financial-obligation-overview-card, report-period-filter-panel, name-filter-panel, status-steps, settle-modal, app-autosearch, confirm-dialog, page-header)
-│   ├── models/         # Shared constants/types (pagination, debounce, currency, report-period, financial-obligation, select-option, async-request-state)
-│   ├── utils/          # Shared helpers (format, numeric-enum-values, select-options, validators, URL/state services)
-│   ├── charts/         # ECharts presets (`ECHARTS_PALETTE`, `ECHARTS_GRID_COMPACT`, `chartToken`)
-│   ├── entities/       # Base classes for domain models
-│   └── requests/       # Shared HTTP query/body fragments (e.g. paging)
-├── styles/             # Design system configuration
-│   ├── primeng/        # PrimeNG theme presets
-│   └── tokens.css      # Core design tokens
-└── app.routes.ts       # Centralized lazy-loaded routing
+modules/
+├── core/               # Singleton infrastructure: store, HTTP interceptors, `presentApiError`, global error effects
+├── utils/              # Shared constants/types/models/helpers, charts presets, formatting
+├── ui/                 # `@invoria/ui`: `<iv-*>` design-system primitives, molecules/organisms, confirm dialog
+├── shell/              # App shell, routing, confirm-dialog/toast hosts
+├── management-ui/      # Smart pages and shared page-level widgets (`name-filter-panel`, `report-period-filter-panel`)
+├── financial/          # Payables/receivables domain + shared financial components
+├── catalog/            # Products domain
+├── customers/          # Customers domain
+├── sales/              # Orders, returns, invoices domain
+├── procurement/        # Suppliers, purchase orders domain
+├── inventory/          # Inventory/batches domain
+└── event-bus/          # Cross-module events
 ```
 
-**Shared-before-duplicate rule:** when a second feature needs the same visual primitive or constant, move it to `shared/ui`, `shared/models`, or `shared/utils` instead of copying it. One-off page chrome stays in the feature. `shared/ui` components are presentational and obey the same signal-API/no-service rules as feature components.
+**Shared-before-duplicate rule:** when a second feature needs the same visual primitive or constant, move it to `@invoria/ui` (`modules/ui`), `modules/management-ui/src/shared/`, `@invoria/utils`, or the owning shared feature module instead of copying it. One-off page chrome stays in the feature. Shared components are presentational and obey the same signal-API/no-service rules as feature components.
 
 ---
 
@@ -154,29 +144,25 @@ The application uses **Tailwind CSS 4** with a CSS-first configuration.
 - **Consistency**: Hardcoded colors (e.g., `bg-blue-500`, `text-emerald-600`) are discouraged in favor of semantic tokens (`bg-primary`, `text-success`, `text-danger`). Status/tone colors always come from semantic utilities, never from a Tailwind palette hue.
 - **Global keyframes**: Shared animations (e.g. `.pulse-beat` for "live"/allocating indicators) live in `src/styles.css`; components do not declare `styles: []` keyframes.
 
-### Shared UI primitives (`shared/ui/`)
+### Shared UI components
 
-Cross-feature presentational components. Add a new one when a second feature needs the same markup; keep one-off page chrome in the feature.
+Design-system primitives and composable molecules come from `@invoria/ui` (`modules/ui/`). Feature-owned shared widgets live in the owning module (`modules/management-ui/src/shared/` or `modules/financial/src/components/`). Add a new shared component when a second feature needs the same markup; keep one-off page chrome in the feature.
 
-| Component                                     | Purpose                                                                                                |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `app-chart-card`                              | The only ECharts wrapper (period selector, loading skeleton, empty state).                             |
-| `app-kpi-card`                                | KPI tile with `tone` (`primary` \| `success` \| `warning` \| `danger`) on semantic tokens.             |
-| `app-list-skeleton`                           | List/table/card loading placeholder driven by `ListSkeletonColumn[]`.                                  |
-| `app-details-toolbar`                         | Details back/title/description toolbar; pass `title` for a titled card or omit it for back-only pages. |
-| `app-details-skeleton`                        | Standard details-page loading skeleton.                                                                |
-| `app-empty-state`                             | Shared empty-state shell with icon, title, description, and projected actions.                         |
-| `app-financial-obligation-overview-card`      | Shared payable/receivable overview card (party/source links, status, amounts, audit trail).            |
-| `app-financial-obligation-list`               | Shared payable/receivable paged list (mobile cards + desktop table) driven by `FinancialObligation`.   |
-| `app-report-period-filter-panel`              | Shared report-period selector (`ReportPeriodFilters`) used by metrics pages.                           |
-| `app-name-filter-panel`                       | Debounced single `name` filter for list pages (`NameListFilters`).                                     |
-| `app-status-steps`                            | Progress timeline (`StatusStep[]`, `activeIndex`, optional `caption` / `pulse`).                       |
-| `app-settle-modal`                            | Generic payable/receivable settlement dialog.                                                          |
-| `app-autosearch`                              | `ControlValueAccessor` typeahead bound with `formControlName`.                                         |
-| `app-confirm-dialog` + `ConfirmDialogService` | App-wide confirmation host/API.                                                                        |
-| `app-page-header`                             | Standard page header shell.                                                                            |
-
-Products' list skeleton is the one intentional exception (distinct card/table layout); everything else uses `app-list-skeleton`.
+| Component                                        | Location                                                  | Purpose                                                                                                |
+| ------------------------------------------------ | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `<iv-chart-card>`                                | `@invoria/ui`                                             | The only ECharts wrapper (composable header/actions/empty, loading skeleton).                          |
+| `<iv-stat-card>`                                 | `@invoria/ui`                                             | KPI tile with `tone` (`neutral` \| `primary` \| `success` \| `warning` \| `danger`) on semantic tokens. |
+| `<iv-skeleton>`                                  | `@invoria/ui`                                             | Composable loading placeholder (`rect`, `circle`, `text`).                                             |
+| `<iv-page-header>`                               | `@invoria/ui`                                             | Composable page header shell (breadcrumb/eyebrow/title/description/actions).                           |
+| `<iv-empty-state>`                               | `@invoria/ui`                                             | Shared empty-state shell with media, title, description, and actions.                                  |
+| `<iv-step-bar>` / `<iv-stepper>`                 | `@invoria/ui`                                             | Progress timelines (orders/returns wrap `<iv-step-bar>`) and interactive wizards.                      |
+| `<iv-autocomplete>`                              | `@invoria/ui`                                             | `ControlValueAccessor` typeahead bound with `formControlName`.                                         |
+| `<iv-confirm-dialog>` + `IvConfirmDialogService` | `@invoria/ui`                                             | App-wide confirmation host/API.                                                                        |
+| `<app-financial-obligation-overview-card>`       | `modules/financial/src/components/`                       | Shared payable/receivable overview card (party/source links, status, amounts, audit trail).            |
+| `<app-financial-obligation-list>`                | `modules/financial/src/components/`                       | Shared payable/receivable paged list (mobile cards + desktop table) driven by `FinancialObligation`.   |
+| `<app-settle-modal>` / `<app-settlements-tab>`   | `modules/financial/src/components/`                       | Payable/receivable settlement dialog and settlements tab.                                              |
+| `<app-report-period-filter-panel>`               | `modules/management-ui/src/shared/`                       | Shared report-period selector (`ReportPeriodFilters`) used by metrics pages.                           |
+| `<app-name-filter-panel>`                        | `modules/management-ui/src/shared/`                       | Debounced single `name` filter for list pages (`NameListFilters`).                                     |
 
 ### PrimeNG Integration
 
@@ -185,16 +171,16 @@ Products' list skeleton is the one intentional exception (distinct card/table la
 
 ### ECharts Integration
 
-- **Stack**: `echarts` + `ngx-echarts` (`provideEchartsCore` in `src/app/app.config.ts:10`, tree-shaken via `echarts.use(...)`). One-time registration; do not add per-component providers.
-- **Wrapper**: `src/app/shared/ui/chart-card/chart-card.component.ts:1` (`app-chart-card`) — the single chart wrapper in the app; inputs `title`, `subtitle`, `options: EChartsCoreOption | null`, `loading`, `heightClass`. Smart pages compute `EChartsCoreOption` via `computed()` and pass to the card (see `src/app/features/dashboard/pages/dashboard-page/dashboard-page.component.ts`).
-- **Helpers**: `src/app/shared/charts/echarts-presets.ts:1` (`ECHARTS_PALETTE`, `ECHARTS_GRID_COMPACT`, `formatPeriodLabel`).
+- **Stack**: `echarts` + `ngx-echarts` (`provideEchartsCore` in `modules/shell/src/app/app.config.ts`, tree-shaken via `echarts.use(...)`). One-time registration; do not add per-component providers.
+- **Wrapper**: `modules/ui/src/chart-card/chart-card/chart-card.component.ts` (`<iv-chart-card>`) — the single chart wrapper in the app; inputs `options: EChartsCoreOption | null`, `loading`, `heightClass`; compose with `<iv-chart-header>`, `<iv-chart-title>`, `<iv-chart-description>`, `<iv-chart-actions>`, `<iv-chart-empty>`. Smart pages compute `EChartsCoreOption` via `computed()` and pass to the card (see `modules/management-ui/src/pages/dashboard/pages/dashboard-page/dashboard-page.component.ts`).
+- **Helpers**: `modules/utils/src/charts/echarts-presets.ts` (`ECHARTS_PALETTE`, `ECHARTS_GRID_COMPACT`, `formatPeriodLabel`).
 - **Convention**: All future charts must use this wrapper. See the `charts` skill (`.agents/skills/charts/SKILL.md`).
 
 ### Shared formatting and constants
 
-- **Money/number formatting**: `src/app/shared/utils/format.ts` (`formatCurrency`, `formatNumber`); pages expose them as `readonly formatCurrency = formatCurrency` fields for templates. Never re-declare an inline `Intl.NumberFormat`.
-- **Currency**: `src/app/shared/models/currency.ts` (`DEFAULT_CURRENCY_CODE = 'EGP'`) is the app currency; do not hardcode `'USD'`/`'EGP'` literals in components or services.
-- **Enums/constants**: shared statuses and helpers live in `shared/models` / `shared/utils` (e.g. `financial-obligation-status.ts`, `numeric-enum-values.ts`, `pagination.ts`, `debounce.ts`).
+- **Money/number formatting**: `modules/utils/src/utils/format.ts` (`formatCurrency`, `formatNumber`) — re-exported by `@invoria/utils`; pages expose them as `readonly formatCurrency = formatCurrency` fields for templates. Never re-declare an inline `Intl.NumberFormat`.
+- **Currency**: `DEFAULT_CURRENCY_CODE = 'EGP'` from `@invoria/utils` is the app currency; do not hardcode `'USD'`/`'EGP'` literals in components or services.
+- **Enums/constants**: shared statuses and helpers live in `@invoria/utils` (e.g. `financial-obligation-status.ts`, `numeric-enum-values.ts`, `pagination.ts`, `debounce.ts`).
 
 ---
 
@@ -211,13 +197,13 @@ For **file naming**, **entity vs. request types**, and **typed API service patte
 ## 10. Cross-Cutting Concerns
 
 - **Error Handling**: Slice effects dispatch failure actions + `APP_ERROR_ACTIONS.apiError`; `AppErrorEffects` owns toast + error-route navigation. Signals pages call `presentApiError()` from `core/http`, each with its own scoped `MessageService`.
-- **Loading States**: Derived from `AsyncRequestState` (NgRx) or `rxResource().isLoading()` (signals), rendered with shared skeletons (`app-list-skeleton` for lists, `app-chart-card`/`app-kpi-card` loading states elsewhere).
+- **Loading States**: Derived from `AsyncRequestState` (NgRx) or `rxResource().isLoading()` (signals), rendered with shared skeletons (`<iv-skeleton>`, `<iv-chart-card>`, and `<iv-stat-card>` loading states).
 - **Notifications**: PrimeNG `p-toast` + `MessageService`; never a hand-rolled notification.
 
 ---
 
 ## 11. Recommendations
 
-- **New UI primitives go to `shared/ui`** the second feature that needs them (see [§2](#2-project-structure)); do not copy markup between features.
+- **New UI primitives go to `@invoria/ui`** (`modules/ui`) the second feature that needs them (or the owning shared feature module — see [§2](#2-project-structure)); do not copy markup between features.
 - **Forms**: Reactive Forms only — no `ngModel`, no mutation of input arrays; dynamic collections are `FormArray<FormGroup<...>>` with custom controls implementing `ControlValueAccessor`.
 - **Boundaries over guardrails**: keep enforcing them in review and in the `.agents` skills rather than adding lint rules that the current codebase would fail wholesale.

@@ -57,7 +57,7 @@ For smart container component specs (e.g., `customers-page.component.spec.ts`):
    - Use `NO_ERRORS_SCHEMA` or override the page template when testing container logic to prevent coupling to presentational child components.
    - Overriding page templates with `template: ''` is the only approved exception for inline templates.
 4. **Dialog Confirmation Testing**:
-   - Provide `ConfirmDialogService` stubbed with `vi.fn().mockReturnValue(of(true))` or `of(false)`. Never mock raw PrimeNG `ConfirmationService`.
+   - Provide `IvConfirmDialogService` stubbed with `vi.fn().mockReturnValue(of(true))` or `of(false)`. Never mock raw PrimeNG `ConfirmationService`.
 
 ---
 

@@ -8,7 +8,6 @@ import * as Autocomplete from '../../modules/ui/src/forms/autocomplete/autocompl
 import * as AutocompleteEmpty from '../../modules/ui/src/forms/autocomplete/autocomplete-empty/autocomplete-empty.component.stories';
 import * as AutocompleteLoading from '../../modules/ui/src/forms/autocomplete/autocomplete-loading/autocomplete-loading.component.stories';
 import * as AutocompleteSelected from '../../modules/ui/src/forms/autocomplete/autocomplete-selected/autocomplete-selected.component.stories';
-import * as Autosearch from '../../modules/ui/src/ui/autosearch/autosearch.component.stories';
 import * as Breadcrumb from '../../modules/ui/src/breadcrumb/breadcrumb/breadcrumb.component.stories';
 import * as BreadcrumbItem from '../../modules/ui/src/breadcrumb/breadcrumb-item/breadcrumb-item.component.stories';
 import * as BreadcrumbSeparator from '../../modules/ui/src/breadcrumb/breadcrumb-separator/breadcrumb-separator.component.stories';
@@ -24,8 +23,7 @@ import * as CardFooter from '../../modules/ui/src/card/card-footer/card-footer.c
 import * as CardHeader from '../../modules/ui/src/card/card-header/card-header.component.stories';
 import * as CardTitle from '../../modules/ui/src/card/card-title/card-title.component.stories';
 import * as ChartActions from '../../modules/ui/src/chart-card/chart-actions/chart-actions.component.stories';
-import * as ChartCardChartCard from '../../modules/ui/src/chart-card/chart-card/chart-card.component.stories';
-import * as ChartCard2 from '../../modules/ui/src/ui/chart-card/chart-card.component.stories';
+import * as ChartCard from '../../modules/ui/src/chart-card/chart-card/chart-card.component.stories';
 import * as ChartDescription from '../../modules/ui/src/chart-card/chart-description/chart-description.component.stories';
 import * as ChartEmpty from '../../modules/ui/src/chart-card/chart-empty/chart-empty.component.stories';
 import * as ChartHeader from '../../modules/ui/src/chart-card/chart-header/chart-header.component.stories';
@@ -33,8 +31,6 @@ import * as ChartTitle from '../../modules/ui/src/chart-card/chart-title/chart-t
 import * as Checkbox from '../../modules/ui/src/forms/checkbox/checkbox/checkbox.component.stories';
 import * as CheckboxDescription from '../../modules/ui/src/forms/checkbox/checkbox-description/checkbox-description.component.stories';
 import * as CheckboxLabel from '../../modules/ui/src/forms/checkbox/checkbox-label/checkbox-label.component.stories';
-import * as DetailsSkeleton from '../../modules/ui/src/ui/details-skeleton/details-skeleton.component.stories';
-import * as DetailsToolbar from '../../modules/ui/src/ui/details-toolbar/details-toolbar.component.stories';
 import * as Dialog from '../../modules/ui/src/dialog/dialog/dialog.component.stories';
 import * as DialogBody from '../../modules/ui/src/dialog/dialog-body/dialog-body.component.stories';
 import * as DialogDescription from '../../modules/ui/src/dialog/dialog-description/dialog-description.component.stories';
@@ -46,16 +42,12 @@ import * as DividerLabel from '../../modules/ui/src/divider/divider-label/divide
 import * as EmptyActions from '../../modules/ui/src/empty-state/empty-actions/empty-actions.component.stories';
 import * as EmptyDescription from '../../modules/ui/src/empty-state/empty-description/empty-description.component.stories';
 import * as EmptyMedia from '../../modules/ui/src/empty-state/empty-media/empty-media.component.stories';
-import * as EmptyStateEmptyState from '../../modules/ui/src/empty-state/empty-state/empty-state.component.stories';
-import * as EmptyState2 from '../../modules/ui/src/ui/empty-state/empty-state.component.stories';
+import * as EmptyState from '../../modules/ui/src/empty-state/empty-state/empty-state.component.stories';
 import * as EmptyTitle from '../../modules/ui/src/empty-state/empty-title/empty-title.component.stories';
-import * as ErrorCard from '../../modules/ui/src/ui/error-card/error-card.component.stories';
 import * as FilterActions from '../../modules/ui/src/filter-panel/filter-actions/filter-actions.component.stories';
 import * as FilterFields from '../../modules/ui/src/filter-panel/filter-fields/filter-fields.component.stories';
 import * as FilterHeader from '../../modules/ui/src/filter-panel/filter-header/filter-header.component.stories';
 import * as FilterPanel from '../../modules/ui/src/filter-panel/filter-panel/filter-panel.component.stories';
-import * as FinancialObligationList from '../../modules/ui/src/ui/financial-obligation-list/financial-obligation-list.component.stories';
-import * as FinancialObligationOverviewCard from '../../modules/ui/src/ui/financial-obligation-overview-card/financial-obligation-overview-card.component.stories';
 import * as FloatLabel from '../../modules/ui/src/forms/float-label/float-label.component.stories';
 import * as InputPrefix from '../../modules/ui/src/forms/inputs/input-prefix/input-prefix.component.stories';
 import * as InputSuffix from '../../modules/ui/src/forms/inputs/input-suffix/input-suffix.component.stories';
@@ -65,7 +57,6 @@ import * as IvItemDescription from '../../modules/ui/src/common/item/iv-item-des
 import * as IvItemMedia from '../../modules/ui/src/common/item/iv-item-media/iv-item-media.component.stories';
 import * as IvItemTitle from '../../modules/ui/src/common/item/iv-item-title/iv-item-title.component.stories';
 import * as IvItemTrailing from '../../modules/ui/src/common/item/iv-item-trailing/iv-item-trailing.component.stories';
-import * as KpiCard from '../../modules/ui/src/ui/kpi-card/kpi-card.component.stories';
 import * as Label from '../../modules/ui/src/forms/label/label/label.component.stories';
 import * as LabelIcon from '../../modules/ui/src/forms/label/label-icon/label-icon.component.stories';
 import * as LabelText from '../../modules/ui/src/forms/label/label-text/label-text.component.stories';
@@ -74,14 +65,12 @@ import * as ListItem from '../../modules/ui/src/list/list-item/list-item.compone
 import * as ListItemBadge from '../../modules/ui/src/list/list-item-badge/list-item-badge.component.stories';
 import * as ListItemIcon from '../../modules/ui/src/list/list-item-icon/list-item-icon.component.stories';
 import * as ListItemLabel from '../../modules/ui/src/list/list-item-label/list-item-label.component.stories';
-import * as ListSkeleton from '../../modules/ui/src/ui/list-skeleton/list-skeleton.component.stories';
 import * as Listbox from '../../modules/ui/src/forms/listbox/listbox/listbox.component.stories';
 import * as Menu from '../../modules/ui/src/menu/menu/menu.component.stories';
 import * as MenuGroup from '../../modules/ui/src/menu/menu-group/menu-group.component.stories';
 import * as MenuItem from '../../modules/ui/src/menu/menu-item/menu-item.component.stories';
 import * as MenuLabel from '../../modules/ui/src/menu/menu-label/menu-label.component.stories';
 import * as MenuSeparator from '../../modules/ui/src/menu/menu-separator/menu-separator.component.stories';
-import * as NameFilterPanel from '../../modules/ui/src/ui/name-filter-panel/name-filter-panel.component.stories';
 import * as NavigationGroup from '../../modules/ui/src/navigation-menu/navigation-group/navigation-group.component.stories';
 import * as NavigationGroupLabel from '../../modules/ui/src/navigation-menu/navigation-group-label/navigation-group-label.component.stories';
 import * as NavigationItem from '../../modules/ui/src/navigation-menu/navigation-item/navigation-item.component.stories';
@@ -96,8 +85,7 @@ import * as Option from '../../modules/ui/src/forms/listbox/option/option.compon
 import * as OptionGroup from '../../modules/ui/src/forms/listbox/option-group/option-group.component.stories';
 import * as OptionGroupLabel from '../../modules/ui/src/forms/listbox/option-group-label/option-group-label.component.stories';
 import * as Overlay from '../../modules/ui/src/overlay/overlay/overlay.component.stories';
-import * as PageHeaderPageHeader from '../../modules/ui/src/page-header/page-header/page-header.component.stories';
-import * as PageHeader2 from '../../modules/ui/src/ui/page-header/page-header.component.stories';
+import * as PageHeader from '../../modules/ui/src/page-header/page-header/page-header.component.stories';
 import * as PageHeaderActions from '../../modules/ui/src/page-header/page-header-actions/page-header-actions.component.stories';
 import * as PageHeaderBreadcrumb from '../../modules/ui/src/page-header/page-header-breadcrumb/page-header-breadcrumb.component.stories';
 import * as PageHeaderDescription from '../../modules/ui/src/page-header/page-header-description/page-header-description.component.stories';
@@ -112,14 +100,12 @@ import * as RadioGroupLabel from '../../modules/ui/src/forms/radio-group/radio-g
 import * as RadioOption from '../../modules/ui/src/forms/radio-group/radio-option/radio-option.component.stories';
 import * as RadioOptionDescription from '../../modules/ui/src/forms/radio-group/radio-option-description/radio-option-description.component.stories';
 import * as RadioOptionLabel from '../../modules/ui/src/forms/radio-group/radio-option-label/radio-option-label.component.stories';
-import * as ReportPeriodFilterPanel from '../../modules/ui/src/ui/report-period-filter-panel/report-period-filter-panel.component.stories';
 import * as Select from '../../modules/ui/src/forms/select/select/select.component.stories';
 import * as SelectDropdownIcon from '../../modules/ui/src/forms/select/select-dropdown-icon/select-dropdown-icon.component.stories';
 import * as SelectEmpty from '../../modules/ui/src/forms/select/select-empty/select-empty.component.stories';
 import * as SelectPlaceholder from '../../modules/ui/src/forms/select/select-placeholder/select-placeholder.component.stories';
 import * as SelectPrefix from '../../modules/ui/src/forms/select/select-prefix/select-prefix.component.stories';
 import * as SelectValue from '../../modules/ui/src/forms/select/select-value/select-value.component.stories';
-import * as SettlementsTab from '../../modules/ui/src/ui/settlements-tab/settlements-tab.component.stories';
 import * as Sidebar from '../../modules/ui/src/sidebar/sidebar/sidebar.component.stories';
 import * as SidebarSection from '../../modules/ui/src/sidebar/sidebar-section/sidebar-section.component.stories';
 import * as SidebarSectionLabel from '../../modules/ui/src/sidebar/sidebar-section-label/sidebar-section-label.component.stories';
@@ -130,7 +116,6 @@ import * as StatLabel from '../../modules/ui/src/stat-card/stat-label/stat-label
 import * as StatMedia from '../../modules/ui/src/stat-card/stat-media/stat-media.component.stories';
 import * as StatTrend from '../../modules/ui/src/stat-card/stat-trend/stat-trend.component.stories';
 import * as StatValue from '../../modules/ui/src/stat-card/stat-value/stat-value.component.stories';
-import * as StatusSteps from '../../modules/ui/src/ui/status-steps/status-steps.component.stories';
 import * as Step from '../../modules/ui/src/stepper/step/step.component.stories';
 import * as StepBar from '../../modules/ui/src/stepper/step-bar/step-bar.component.stories';
 import * as StepBarCaption from '../../modules/ui/src/stepper/step-bar-caption/step-bar-caption.component.stories';
@@ -142,7 +127,6 @@ import * as StepIcon from '../../modules/ui/src/stepper/step-icon/step-icon.comp
 import * as StepLabel from '../../modules/ui/src/stepper/step-label/step-label.component.stories';
 import * as StepPanel from '../../modules/ui/src/stepper/step-panel/step-panel.component.stories';
 import * as Stepper from '../../modules/ui/src/stepper/stepper/stepper.component.stories';
-import * as SurfaceCard from '../../modules/ui/src/ui/surface-card/surface-card.component.stories';
 import * as Tab from '../../modules/ui/src/tabs/tab/tab.component.stories';
 import * as TabBadge from '../../modules/ui/src/tabs/tab-badge/tab-badge.component.stories';
 import * as TabIcon from '../../modules/ui/src/tabs/tab-icon/tab-icon.component.stories';
@@ -178,6 +162,8 @@ import * as TreeItem from '../../modules/ui/src/tree/tree-item/tree-item.compone
 import * as TreeItemBadge from '../../modules/ui/src/tree/tree-item-badge/tree-item-badge.component.stories';
 import * as TreeItemIcon from '../../modules/ui/src/tree/tree-item-icon/tree-item-icon.component.stories';
 import * as TreeItemLabel from '../../modules/ui/src/tree/tree-item-label/tree-item-label.component.stories';
+import * as NameFilterPanel from '../../modules/management-ui/src/shared/name-filter-panel/name-filter-panel.component.stories';
+import * as ReportPeriodFilterPanel from '../../modules/management-ui/src/shared/report-period-filter-panel/report-period-filter-panel.component.stories';
 import * as ProductDetailsInfoPanel from '../../modules/catalog/src/components/product-details-info-panel/product-details-info-panel.component.stories';
 import * as ProductDetailsOrdersPanel from '../../modules/catalog/src/components/product-details-orders-panel/product-details-orders-panel.component.stories';
 import * as ProductHeader from '../../modules/catalog/src/components/product-header/product-header.component.stories';
@@ -188,10 +174,13 @@ import * as CustomerDetailsProfile from '../../modules/customers/src/components/
 import * as CustomerFilterPanel from '../../modules/customers/src/components/customer-filter-panel/customer-filter-panel.component.stories';
 import * as CustomerHeader from '../../modules/customers/src/components/customer-header/customer-header.component.stories';
 import * as CustomerList from '../../modules/customers/src/components/customer-list/customer-list.component.stories';
+import * as FinancialObligationList from '../../modules/financial/src/components/financial-obligation-list/financial-obligation-list.component.stories';
+import * as FinancialObligationOverviewCard from '../../modules/financial/src/components/financial-obligation-overview-card/financial-obligation-overview-card.component.stories';
 import * as PayableHeader from '../../modules/financial/src/payables/components/payable-header/payable-header.component.stories';
 import * as PayablesFilterPanel from '../../modules/financial/src/payables/components/payables-filter-panel/payables-filter-panel.component.stories';
 import * as ReceivableHeader from '../../modules/financial/src/receivables/components/receivable-header/receivable-header.component.stories';
 import * as ReceivablesFilterPanel from '../../modules/financial/src/receivables/components/receivables-filter-panel/receivables-filter-panel.component.stories';
+import * as SettlementsTab from '../../modules/financial/src/components/settlements-tab/settlements-tab.component.stories';
 import * as BatchForm from '../../modules/inventory/src/components/batch-form/batch-form.component.stories';
 import * as BatchList from '../../modules/inventory/src/components/batch-list/batch-list.component.stories';
 import * as ProductBatchesPanel from '../../modules/inventory/src/components/product-batches-panel/product-batches-panel.component.stories';
@@ -242,19 +231,20 @@ import * as ReturnsFilterPanel from '../../modules/sales/src/returns/components/
 
 An organized, responsive visual index of every presentational component in Invoria Web. Components are grouped by module and UI category, with full-width slots for tables, panels, headers, and forms.
 
-Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€º Docs`) and inspect every variant.
+Use the Storybook sidebar to open any component's docs page (e.g. `UI/StatCard â€º Docs`) and inspect every variant.
 
 <div className="sb-gallery-stats">
-  <span className="sb-gallery-count">234 components</span>
-  <span className="sb-gallery-count">27 categories</span>
-  <span className="sb-gallery-count">7 modules</span>
+  <span className="sb-gallery-count">223 components</span>
+  <span className="sb-gallery-count">30 categories</span>
+  <span className="sb-gallery-count">8 modules</span>
 </div>
 
 <ul className="sb-gallery-toc">
-  <li><a href="#ui">Ui <span className="sb-gallery-count">179</span></a></li>
+  <li><a href="#ui">Ui <span className="sb-gallery-count">163</span></a></li>
+  <li><a href="#management-ui">Management Ui <span className="sb-gallery-count">2</span></a></li>
   <li><a href="#catalog">Catalog <span className="sb-gallery-count">5</span></a></li>
   <li><a href="#customers">Customers <span className="sb-gallery-count">5</span></a></li>
-  <li><a href="#financial">Financial <span className="sb-gallery-count">4</span></a></li>
+  <li><a href="#financial">Financial <span className="sb-gallery-count">7</span></a></li>
   <li><a href="#inventory">Inventory <span className="sb-gallery-count">3</span></a></li>
   <li><a href="#procurement">Procurement <span className="sb-gallery-count">13</span></a></li>
   <li><a href="#sales">Sales <span className="sb-gallery-count">25</span></a></li>
@@ -263,13 +253,13 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
 <section className="sb-gallery-module" id="ui">
   <div className="sb-gallery-module-header">
     <h2>Ui</h2>
-    <span className="sb-gallery-count">179 components</span>
+    <span className="sb-gallery-count">163 components</span>
   </div>
 
 <div className="sb-gallery-category" id="ui-headers-navigation">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
-    <span className="sb-gallery-count">39</span>
+    <span className="sb-gallery-count">37</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
@@ -615,17 +605,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={ChartHeader.Default} meta={ChartHeader} />
     </div>
   </div>
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-detailstoolbar">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Details Toolbar</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">WithTitleAndDescription</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={DetailsToolbar.WithTitleAndDescription} meta={DetailsToolbar} />
-    </div>
-  </div>
   <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-dialogheader">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Dialog Header</div>
@@ -659,26 +638,15 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={NavigationMenu.HorizontalNavbar} meta={NavigationMenu} />
     </div>
   </div>
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-pageheaderpageheader">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-pageheader">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Page Header (Page Header)</div>
+      <div className="sb-gallery-title">Page Header</div>
       <div className="sb-gallery-card-meta">
         <span className="sb-gallery-badge">Default</span>
       </div>
     </div>
     <div className="sb-gallery-story">
-      <Story of={PageHeaderPageHeader.Default} meta={PageHeaderPageHeader} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-pageheader2">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Page Header (Page Header)</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={PageHeader2.Default} meta={PageHeader2} />
+      <Story of={PageHeader.Default} meta={PageHeader} />
     </div>
   </div>
   <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-tablist">
@@ -722,7 +690,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
 <div className="sb-gallery-category" id="ui-lists-tables">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Lists & Tables</h3>
-    <span className="sb-gallery-count">17</span>
+    <span className="sb-gallery-count">15</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
@@ -892,28 +860,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   <div className="sb-gallery-group">
     <div className="sb-gallery-group-label">Full-width views</div>
     <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-financialobligationlist">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Financial Obligation List</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">WithObligations</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={FinancialObligationList.WithObligations} meta={FinancialObligationList} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-listskeleton">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">List Skeleton</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">MobileCardsVariant</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ListSkeleton.MobileCardsVariant} meta={ListSkeleton} />
-    </div>
-  </div>
   <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-table">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Table</div>
@@ -933,7 +879,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
 <div className="sb-gallery-category" id="ui-panels-cards">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Panels & Cards</h3>
-    <span className="sb-gallery-count">21</span>
+    <span className="sb-gallery-count">15</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
@@ -1032,48 +978,15 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={CardFooter.Default} meta={CardFooter} />
     </div>
   </div>
-  <div className="sb-gallery-card" id="card-ui-chartcardchartcard">
+  <div className="sb-gallery-card" id="card-ui-chartcard">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Chart Card (Chart Card)</div>
+      <div className="sb-gallery-title">Chart Card</div>
       <div className="sb-gallery-card-meta">
         <span className="sb-gallery-badge">Default</span>
       </div>
     </div>
     <div className="sb-gallery-story">
-      <Story of={ChartCardChartCard.Default} meta={ChartCardChartCard} />
-    </div>
-  </div>
-  <div className="sb-gallery-card" id="card-ui-chartcard2">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Chart Card (Chart Card)</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">WithData</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ChartCard2.WithData} meta={ChartCard2} />
-    </div>
-  </div>
-  <div className="sb-gallery-card" id="card-ui-errorcard">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Error Card</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ErrorCard.Default} meta={ErrorCard} />
-    </div>
-  </div>
-  <div className="sb-gallery-card" id="card-ui-kpicard">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Kpi Card</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={KpiCard.Default} meta={KpiCard} />
+      <Story of={ChartCard.Default} meta={ChartCard} />
     </div>
   </div>
   <div className="sb-gallery-card" id="card-ui-statcard">
@@ -1120,17 +1033,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={StatValue.Default} meta={StatValue} />
     </div>
   </div>
-  <div className="sb-gallery-card" id="card-ui-surfacecard">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Surface Card</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={SurfaceCard.Default} meta={SurfaceCard} />
-    </div>
-  </div>
     </div>
   </div>
   <div className="sb-gallery-group">
@@ -1145,28 +1047,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
     <div className="sb-gallery-story">
       <Story of={FilterPanel.Default} meta={FilterPanel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-financialobligationoverviewcard">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Financial Obligation Overview Card</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">PartialPayable</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={FinancialObligationOverviewCard.PartialPayable} meta={FinancialObligationOverviewCard} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-settlementstab">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Settlements Tab</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">WithSettlements</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={SettlementsTab.WithSettlements} meta={SettlementsTab} />
     </div>
   </div>
   <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-steppanel">
@@ -1188,23 +1068,12 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
 <div className="sb-gallery-category" id="ui-forms-filters">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Forms & Filters</h3>
-    <span className="sb-gallery-count">33</span>
+    <span className="sb-gallery-count">30</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
     <div className="sb-gallery-group-label">Compact primitives</div>
     <div className="sb-gallery-grid sb-gallery-grid--compact">
-  <div className="sb-gallery-card sb-gallery-card--compact" id="card-ui-autosearch">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Autosearch</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">DefaultEmpty</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={Autosearch.DefaultEmpty} meta={Autosearch} />
-    </div>
-  </div>
   <div className="sb-gallery-card sb-gallery-card--compact" id="card-ui-checkboxdescription">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Checkbox Description</div>
@@ -1542,33 +1411,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
     </div>
   </div>
-  <div className="sb-gallery-group">
-    <div className="sb-gallery-group-label">Full-width views</div>
-    <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-namefilterpanel">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Name Filter Panel</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">DefaultEmpty</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={NameFilterPanel.DefaultEmpty} meta={NameFilterPanel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-reportperiodfilterpanel">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Report Period Filter Panel</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">DailyPeriod</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ReportPeriodFilterPanel.DailyPeriod} meta={ReportPeriodFilterPanel} />
-    </div>
-  </div>
-    </div>
-  </div>
   </div>
 </div>
 
@@ -1825,7 +1667,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
 <div className="sb-gallery-category" id="ui-feedback-overlays">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Feedback & Overlays</h3>
-    <span className="sb-gallery-count">48</span>
+    <span className="sb-gallery-count">45</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
@@ -2188,26 +2030,15 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={DialogFooter.Default} meta={DialogFooter} />
     </div>
   </div>
-  <div className="sb-gallery-card" id="card-ui-emptystateemptystate">
+  <div className="sb-gallery-card" id="card-ui-emptystate">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Empty State (Empty State)</div>
+      <div className="sb-gallery-title">Empty State</div>
       <div className="sb-gallery-card-meta">
         <span className="sb-gallery-badge">Default</span>
       </div>
     </div>
     <div className="sb-gallery-story">
-      <Story of={EmptyStateEmptyState.Default} meta={EmptyStateEmptyState} />
-    </div>
-  </div>
-  <div className="sb-gallery-card" id="card-ui-emptystate2">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Empty State (Empty State)</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={EmptyState2.Default} meta={EmptyState2} />
+      <Story of={EmptyState.Default} meta={EmptyState} />
     </div>
   </div>
   <div className="sb-gallery-card" id="card-ui-filterfields">
@@ -2298,17 +2129,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={Overlay.Anchored} meta={Overlay} />
     </div>
   </div>
-  <div className="sb-gallery-card" id="card-ui-statussteps">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Status Steps</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">InitialStep</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={StatusSteps.InitialStep} meta={StatusSteps} />
-    </div>
-  </div>
   <div className="sb-gallery-card" id="card-ui-toast">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Toast</div>
@@ -2355,18 +2175,44 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
     </div>
   </div>
+  </div>
+</div>
+</section>
+
+<section className="sb-gallery-module" id="management-ui">
+  <div className="sb-gallery-module-header">
+    <h2>Management Ui</h2>
+    <span className="sb-gallery-count">2 components</span>
+  </div>
+
+<div className="sb-gallery-category" id="management-ui-forms-filters">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Forms & Filters</h3>
+    <span className="sb-gallery-count">2</span>
+  </div>
+  <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
-    <div className="sb-gallery-group-label">Full-width views</div>
     <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-detailsskeleton">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-management-ui-namefilterpanel">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Details Skeleton</div>
+      <div className="sb-gallery-title">Name Filter Panel</div>
       <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">Default</span>
+        <span className="sb-gallery-badge">DefaultEmpty</span>
       </div>
     </div>
     <div className="sb-gallery-story">
-      <Story of={DetailsSkeleton.Default} meta={DetailsSkeleton} />
+      <Story of={NameFilterPanel.DefaultEmpty} meta={NameFilterPanel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-management-ui-reportperiodfilterpanel">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Report Period Filter Panel</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">DailyPeriod</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ReportPeriodFilterPanel.DailyPeriod} meta={ReportPeriodFilterPanel} />
     </div>
   </div>
     </div>
@@ -2599,7 +2445,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
 <section className="sb-gallery-module" id="financial">
   <div className="sb-gallery-module-header">
     <h2>Financial</h2>
-    <span className="sb-gallery-count">4 components</span>
+    <span className="sb-gallery-count">7 components</span>
   </div>
 
 <div className="sb-gallery-category" id="financial-headers-navigation">
@@ -2632,6 +2478,65 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
     <div className="sb-gallery-story">
       <Story of={ReceivableHeader.Default} meta={ReceivableHeader} />
+    </div>
+  </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div className="sb-gallery-category" id="financial-lists-tables">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Lists & Tables</h3>
+    <span className="sb-gallery-count">1</span>
+  </div>
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-group">
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-financial-financialobligationlist">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Financial Obligation List</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">WithObligations</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={FinancialObligationList.WithObligations} meta={FinancialObligationList} />
+    </div>
+  </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div className="sb-gallery-category" id="financial-panels-cards">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Panels & Cards</h3>
+    <span className="sb-gallery-count">2</span>
+  </div>
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-group">
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-financial-financialobligationoverviewcard">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Financial Obligation Overview Card</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">PartialPayable</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={FinancialObligationOverviewCard.PartialPayable} meta={FinancialObligationOverviewCard} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-financial-settlementstab">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Settlements Tab</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">WithSettlements</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={SettlementsTab.WithSettlements} meta={SettlementsTab} />
     </div>
   </div>
     </div>
@@ -3349,6 +3254,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
 </div>
 </section>
 
-<p className="sb-hint">Total components rendered: 234.</p>
+<p className="sb-hint">Total components rendered: 223.</p>
 
 </div>

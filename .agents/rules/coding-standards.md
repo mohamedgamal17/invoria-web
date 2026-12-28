@@ -92,7 +92,7 @@ Maintain consistent import grouping separated by single empty lines:
 1. **Angular core imports**: `@angular/core`, `@angular/common`, `@angular/router`, etc.
 2. **RxJS imports**: `rxjs`, `rxjs/operators`
 3. **Third-party libraries**: `primeng/*`, `@ngrx/*`, `echarts/*`, `lucide-angular`
-4. **App Core & Shared imports**: `src/app/core/*`, `src/app/shared/*`
+4. **Workspace library imports**: `@invoria/core`, `@invoria/utils`, `@invoria/ui`, `@invoria/event-bus`
 5. **Feature-local imports**: Feature `services/`, `models/`, `components/`, `store/`
 
 ---

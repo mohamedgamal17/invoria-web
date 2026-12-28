@@ -9,7 +9,7 @@ This skill provides step-by-step instructions and conventions for authoring and 
 
 ## Hard Constraint: 100% Presentational Story Coverage
 
-Every presentational component (`modules/*/src/components/**/*.component.ts` and `modules/ui/src/ui/**/*.component.ts`) **must have a colocated `.stories.ts` file**. Smart container pages (`pages/`) and layout components (`layout/`) are exempt.
+Every presentational component (`modules/*/src/components/**/*.component.ts`, `modules/ui/src/**/*.component.ts`, and `modules/management-ui/src/shared/**/*.component.ts`) **must have a colocated `.stories.ts` file**. Smart container pages (`pages/`) and layout components (`layout/`) are exempt.
 
 Run coverage verification:
 
@@ -30,7 +30,7 @@ npm run check:stories
 
 Group stories by module and component name:
 
-- `@invoria/ui`: `UI/<ComponentName>` (e.g., `UI/KpiCard`, `UI/EmptyState`)
+- `@invoria/ui`: `UI/<ComponentName>` (e.g., `UI/StatCard`, `UI/EmptyState`, `UI/ConfirmDialog`)
 - Catalog: `Catalog/<ComponentName>` (e.g., `Catalog/ProductList`, `Catalog/ProductHeader`)
 - Customers: `Customers/<ComponentName>` (e.g., `Customers/CustomerList`)
 - Sales / Orders: `Sales/Orders/<ComponentName>` (e.g., `Sales/Orders/OrderList`)
@@ -85,15 +85,15 @@ If a component requires additional providers:
   ],
   ```
 
-- **Confirmation Service (`ConfirmationService`)**:
+- **Confirmation service (`IvConfirmDialogService`)**:
 
   ```typescript
   import { applicationConfig } from '@storybook/angular';
-  import { ConfirmationService } from 'primeng/api';
+  import { IvConfirmDialogService } from '@invoria/ui';
 
   decorators: [
     applicationConfig({
-      providers: [ConfirmationService],
+      providers: [{ provide: IvConfirmDialogService, useValue: { confirm: () => of(true) } }],
     }),
   ],
   ```

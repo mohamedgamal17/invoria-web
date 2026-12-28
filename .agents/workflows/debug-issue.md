@@ -15,7 +15,7 @@ This workflow guides the investigation and resolution of bugs, test failures, an
 2. **Inspect Related Reference Implementations**:
    - For NgRx store issues (actions, reducers, effects, URL adapters): Compare against `src/app/features/customers/store/`.
    - For Signals issues (`rxResource`, `linkedSignal`, reactivity loops): Compare against `src/app/features/orders/pages/` or `suppliers/`.
-   - For UI rendering or PrimeNG issues: Compare against `docs/architecture/design-consistency.md` and `src/app/shared/ui/`.
+   - For UI rendering or PrimeNG issues: Compare against `docs/architecture/design-consistency.md`, `@invoria/ui` (`modules/ui/src/`), and the feature-owned shared widgets.
    - For API failures: Check `src/app/features/<feature>/services/` and inspect wire JSON models in `models/` against `swagger.v1.json`.
 
 ---

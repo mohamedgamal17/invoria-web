@@ -15,9 +15,9 @@ NgRx feature store slices. Follow the reference implementation; do not invent ne
 | --- | --- |
 | Full paged-list slice (actions / reducer / selectors / effects / spec) | `src/app/features/customers/store/customer-details-orders/` |
 | URL adapter effect (`page` / `rows` / `tab` params → store) | `src/app/features/customers/store/customer-details-url/customer-details-url.effects.ts` |
-| Paging parse/normalize helpers | `src/app/shared/utils/pagination.service.ts` |
-| Request lifecycle helpers | `src/app/shared/models/async-request-state.ts`, `src/app/shared/models/load-status.ts` |
-| API paging types | `src/app/core/models/paging.ts` (`PagingInfo`) |
+| Paging parse/normalize helpers | `@invoria/utils` (`modules/utils/src/utils/pagination.service.ts`) |
+| Request lifecycle helpers | `@invoria/utils` (`modules/utils/src/models/async-request-state.ts`, `modules/utils/src/models/load-status.ts`) |
+| API paging types | `@invoria/core` (`modules/core/src/models/paging.ts`) |
 | Query-param contract + page size options | `docs/guides/frontend-list-conventions.md` |
 
 If the target feature needs a new paged list, scaffold it by mirroring

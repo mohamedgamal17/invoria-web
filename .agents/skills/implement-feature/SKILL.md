@@ -11,7 +11,7 @@ This skill provides step-by-step instructions for implementing new features in I
 Before introducing any new pattern, inspect existing implementations:
 - **Complex NgRx CRUD**: `src/app/features/customers/`
 - **Simple Signals State**: `src/app/features/orders/` and `src/app/features/suppliers/`
-- **Shared UI Primitives**: `src/app/shared/ui/`
+- **Shared UI Components**: `@invoria/ui` (`modules/ui/src/`), `modules/management-ui/src/shared/` (filters), and `modules/financial/src/components/` (financial widgets)
 - **Architecture Documentation**: `docs/architecture/overview.md` and `docs/architecture/component-design.md`
 
 ## Step 2: Choose State Management Pattern
@@ -41,7 +41,7 @@ In `src/app/features/<feature>/components/<name>/`:
 ## Step 6: Implement Smart Container Page
 In `src/app/features/<feature>/pages/<name>/`:
 - Wire URL write adapter (`page`, `pageSize`, `q` query params) with `router.navigate()`.
-- For destructive operations, inject `ConfirmDialogService` (never `<p-confirmDialog>`).
+- For destructive operations, inject `IvConfirmDialogService` from `@invoria/ui` (never `<p-confirmDialog>`).
 
 ## Step 7: Wire Lazy Routes
 In `src/app/features/<feature>/<feature>.routes.ts`:

@@ -6,7 +6,7 @@ Invoria Web uses [Storybook](https://storybook.js.org/) for component-driven UI 
 
 ## 1. Principles & Architectural Role
 
-1. **Isolation Verification**: Presentational components (`modules/*/src/components/` and `modules/ui/src/ui/`) must be renderable in complete isolation without dependencies on parent container pages, NgRx stores, or live backend APIs.
+1. **Isolation Verification**: Presentational components (`modules/*/src/components/`, `modules/ui/src/`, and `modules/management-ui/src/shared/`) must be renderable in complete isolation without dependencies on parent container pages, NgRx stores, or live backend APIs.
 2. **100% Coverage Enforced**: Every presentational component must have a colocated `.stories.ts` file. CI enforces this via `npm run check:stories`.
 3. **Smart Pages vs Presentational**:
    - **Presentational Components** (`components/`): Require stories. They take `input()` signals and emit `output()` events.
@@ -30,7 +30,7 @@ modules/catalog/src/components/product-list/
 
 | Module                        | Story Title Prefix                       | Example                                        |
 | ----------------------------- | ---------------------------------------- | ---------------------------------------------- | ---------------------------------- |
-| `@invoria/ui`                 | `UI/<Component>`                         | `UI/KpiCard`, `UI/EmptyState`                  |
+| `@invoria/ui`                 | `UI/<Component>`                         | `UI/StatCard`, `UI/EmptyState`, `UI/ConfirmDialog` |
 | Catalog                       | `Catalog/<Component>`                    | `Catalog/ProductList`, `Catalog/ProductHeader` |
 | Customers                     | `Customers/<Component>`                  | `Customers/CustomerList`                       |
 | Sales / Orders                | `Sales/Orders/<Component>`               | `Sales/Orders/OrderList`                       |
@@ -98,7 +98,7 @@ Global setup in `.storybook/preview.ts` automatically configures:
 - PrimeNG with Aura theme (`providePrimeNG({ theme: { preset: AuraInvoria } })`)
 - ECharts core (`provideEchartsCore(...)`)
 
-If a component uses routing or confirmation services:
+If a component uses routing or the confirmation service (`IvConfirmDialogService`):
 
 ```typescript
 import { applicationConfig } from '@storybook/angular';

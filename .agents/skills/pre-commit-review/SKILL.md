@@ -19,12 +19,12 @@ git diff --stat
    - [ ] No unauthorized cross-feature imports (only the 10 whitelist exceptions in `docs/architecture/overview.md §7`).
    - [ ] No barrel files in `models/`.
    - [ ] Create/update share one `<entity>-request.ts` when their request bodies are identical.
-   - [ ] Shared primitives extracted to `src/app/shared/`.
+   - [ ] Shared primitives extracted to `@invoria/ui`, `@invoria/utils`, `modules/management-ui/src/shared/`, or the owning shared feature module.
 2. **Component Design**:
    - [ ] External templates only (`templateUrl: './<name>.component.html'`). No inline `template:`.
    - [ ] Presentational components use Signal I/O (`input()`, `output()`) and do NOT inject API services, Router, or MessageService.
    - [ ] Reactive Forms only (no `[(ngModel)]`).
-   - [ ] Confirmation dialogs use `ConfirmDialogService` (no `<p-confirmDialog>`).
+   - [ ] Confirmation dialogs use `IvConfirmDialogService` from `@invoria/ui` (no `<p-confirmDialog>`).
 3. **UI & Styling**:
    - [ ] PrimeNG components used for interactive elements.
    - [ ] Semantic Tailwind tokens only (`bg-surface`, `text-foreground`, `text-success`, `text-danger`).

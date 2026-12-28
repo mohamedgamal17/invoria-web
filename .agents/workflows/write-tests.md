@@ -49,7 +49,7 @@ Map your test scenario to the appropriate layer:
 - Mock API services using `vi.fn().mockReturnValue(of(...))`. Never let tests make real network calls.
 - Back `ActivatedRoute` with a `BehaviorSubject(convertToParamMap({ page: '1', pageSize: '25' }))` so parameter changes can be pushed interactively.
 - Use `NO_ERRORS_SCHEMA` or override the page template (`TestBed.overrideComponent(..., { set: { template: '' } })`) when testing pure container logic to avoid coupling to presentational children.
-- Stub `ConfirmDialogService` with `{ confirm: vi.fn().mockReturnValue(of(true)) }`.
+- Stub `IvConfirmDialogService` with `{ confirm: vi.fn().mockReturnValue(of(true)) }`.
 
 ### 3. Strict Coding Conventions in Tests
 - **Ban Single-Character Identifiers**: Use descriptive names (`fixture`, `component`, `mockCustomerService`, `testRequest`, `error`).

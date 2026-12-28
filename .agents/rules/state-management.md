@@ -49,7 +49,7 @@ For features requiring NgRx (e.g. `customers`, `products`):
 ### 2. Standard Slice Files
 Each store module under `features/<feature>/store/<module-name>/` contains:
 - `actions.ts`: Export `<FEATURE>_ACTIONS` object (`as const`) with descriptive type tags: `'[<Feature> <Area>] <Action>'`.
-- `reducer.ts`: Pure reducer embedding the shared `AsyncRequestState` fragment (`status`, `error`, `failureNonce`) from `src/app/shared/models/async-request-state.ts`.
+- `reducer.ts`: Pure reducer embedding the shared `AsyncRequestState` fragment (`status`, `error`, `failureNonce`) from `@invoria/utils` (`modules/utils/src/models/async-request-state.ts`).
 - `selectors.ts`: Export `<module>Selectors` object, including derived selectors (`selectIsLoading`, `selectPaging`, `selectFirst`).
 - `effects.ts`: Async orchestration, API invocation, error toast forwarding.
 

@@ -15,13 +15,13 @@ These conventions apply to:
 
 Shared contracts live in:
 
-- [`src/app/core/models/api-response.ts`](../../src/app/core/models/api-response.ts) — `ApiResponse<T>` (`result`, `isSuccess`, `error`).
-- [`src/app/core/models/paging.ts`](../../src/app/core/models/paging.ts) — `Paging<T>`, `PagingInfo`.
-- [`src/app/core/models/entity.ts`](../../src/app/core/models/entity.ts) — `Entity` base fields (`id`, `createdAt`, `createdBy`, audit fields).
-- [`src/app/shared/models/pagination.ts`](../../src/app/shared/models/pagination.ts) — pagination UI contracts: `DEFAULT_PAGE_SIZE`, `DEFAULT_PAGE_SIZE_OPTIONS`, `PaginatorPageEvent`, `PageState`. Feature pages must import these instead of re-declaring `[25, 50, 100, 200]`; runtime paging helpers (`pageSizeFromQuery`, `normalizePageSize`, `pageIndexFromEvent`) live in [`pagination.service.ts`](../../src/app/shared/utils/pagination.service.ts) and take **numbers only** (parse helpers return concrete defaults: `0` for indices, `DEFAULT_PAGE_SIZE` for sizes).
-- [`src/app/shared/models/financial-obligation.ts`](../../src/app/shared/models/financial-obligation.ts) - shared payable/receivable contract: `FinancialObligation`, `FinancialObligationPartyRef`, `FinancialObligationSourceRef`.
-- [`src/app/shared/models/select-option.ts`](../../src/app/shared/models/select-option.ts) - `SelectOption<TValue>` used by filter panels; build arrays with [`buildSelectOptions`](../../src/app/shared/utils/select-options.ts).
-- `COMPACT_PAGE_SIZE` / `COMPACT_PAGE_SIZE_OPTIONS` in `shared/models/pagination.ts` - compact paging for metrics lists (`10`, `[5, 10, 20]`).
+- [`modules/core/src/models/api-response.ts`](../../modules/core/src/models/api-response.ts) — `ApiResponse<T>` (`result`, `isSuccess`, `error`).
+- [`modules/core/src/models/paging.ts`](../../modules/core/src/models/paging.ts) — `Paging<T>`, `PagingInfo`.
+- [`modules/core/src/models/entity.ts`](../../modules/core/src/models/entity.ts) — `Entity` base fields (`id`, `createdAt`, `createdBy`, audit fields).
+- [`@invoria/utils` (`modules/utils/src/models/pagination.ts`)](../../modules/utils/src/models/pagination.ts) — pagination UI contracts: `DEFAULT_PAGE_SIZE`, `DEFAULT_PAGE_SIZE_OPTIONS`, `PaginatorPageEvent`, `PageState`. Feature pages must import these instead of re-declaring `[25, 50, 100, 200]`; runtime paging helpers (`pageSizeFromQuery`, `normalizePageSize`, `pageIndexFromEvent`) live in [`pagination.service.ts`](../../modules/utils/src/utils/pagination.service.ts) and take **numbers only** (parse helpers return concrete defaults: `0` for indices, `DEFAULT_PAGE_SIZE` for sizes).
+- [`@invoria/utils` (`modules/utils/src/models/financial-obligation.ts`)](../../modules/utils/src/models/financial-obligation.ts) - shared payable/receivable contract: `FinancialObligation`, `FinancialObligationPartyRef`, `FinancialObligationSourceRef`.
+- [`@invoria/utils` (`modules/utils/src/models/select-option.ts`)](../../modules/utils/src/models/select-option.ts) - `SelectOption<TValue>` used by filter panels; build arrays with [`buildSelectOptions`](../../modules/utils/src/utils/select-options.ts).
+- `COMPACT_PAGE_SIZE` / `COMPACT_PAGE_SIZE_OPTIONS` in `@invoria/utils` (`modules/utils/src/models/pagination.ts`) - compact paging for metrics lists (`10`, `[5, 10, 20]`).
 
 ---
 
@@ -58,18 +58,18 @@ Optional convenience aliases (e.g. `Pick<Entity, 'name'>` for form drafts) may l
 
 ## Shared request bases
 
-- **Location**: `src/app/shared/requests/` for cross-feature query or body fragments.
-- **Example**: [`paging-query.request.ts`](../../src/app/shared/requests/paging-query.request.ts) defines `PagingQueryRequest` (`skip`, `length`). Feature list requests **extend** it (e.g. `ListCustomerRequest extends PagingQueryRequest`).
+- **Location**: `modules/utils/src/requests/` (`@invoria/utils`) for cross-feature query or body fragments.
+- **Example**: [`paging-query.request.ts`](../../modules/utils/src/requests/paging-query.request.ts) defines `PagingQueryRequest` (`skip`, `length`). Feature list requests **extend** it (e.g. `ListCustomerRequest extends PagingQueryRequest`).
 - **Constants**: For repeated fixed queries (e.g. autocomplete fetch window), export a named constant next to the list request type (e.g. `customerSearchListRequest`).
 
-Features may import from `shared/` per dependency rules in [Architecture overview](./overview.md).
+Features may import shared contracts from `@invoria/utils` per dependency rules in [Architecture overview](./overview.md).
 
 ---
 
 ## API services (`*-api.service.ts`)
 
 - **Injectable**: `providedIn: 'root'`.
-- **HTTP**: `inject(HttpClient)`; ensure [`provideHttpClient()`](../../src/app/app.config.ts) is registered in `app.config.ts`.
+- **HTTP**: `inject(HttpClient)`; ensure [`provideHttpClient()`](../../modules/shell/src/app/app.config.ts) is registered in `app.config.ts`.
 - **Base URL**: `environment.apiUrl` from [`src/environments/environment.ts`](../../src/environments/environment.ts), normalized so paths concatenate without double slashes.
 - **Method signatures**:
   - Accept **request interfaces** (`CreateXRequest`, `ListXRequest`, etc.), not ad-hoc `Pick` of entity fields.

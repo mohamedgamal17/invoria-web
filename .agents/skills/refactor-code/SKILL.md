@@ -9,7 +9,7 @@ This skill guides refactoring of components, services, or state modules in Invor
 
 ## Step 1: Inspect Target Code & Establish Test Baseline
 - Read target files and their callers/specs.
-- Inspect canonical references (`src/app/features/customers/`, `src/app/shared/ui/`).
+- Inspect canonical references (`modules/management-ui/src/pages/`, `@invoria/ui` / `modules/ui/src/`).
 - Run the existing test suite before making changes:
   ```bash
   npx ng test --watch=false --include="src/app/features/<feature>/**/*.spec.ts"
@@ -20,8 +20,8 @@ This skill guides refactoring of components, services, or state modules in Invor
 2. **External Templates**: Extract inline `template:` strings into sibling `.component.html` files.
 3. **Identifier Naming**: Replace single-character variables or arrow parameters (`i`, `c`, `q`, `e`, `v`, `m`) with role-descriptive names (`itemIndex`, `customer`, `query`, `error`, `periodValue`).
 4. **Semantic Tokens**: Replace hardcoded hex colors and Tailwind palette hues (`text-emerald-600`, `bg-red-500`) with semantic tokens (`text-success`, `text-danger`).
-5. **PrimeNG & Shared UI**: Replace custom HTML controls with PrimeNG primitives or shared components (`app-list-skeleton`, `app-confirm-dialog`).
-6. **Formatting**: Replace inline `Intl.NumberFormat` with `formatCurrency` or `formatNumber` from `src/app/shared/utils/format.ts`.
+5. **PrimeNG & Shared UI**: Replace custom HTML controls with `@invoria/ui` primitives (`<iv-skeleton>`, `<iv-table>`, `<iv-dialog>`, `<iv-confirm-dialog>`) or PrimeNG primitives where appropriate.
+6. **Formatting**: Replace inline `Intl.NumberFormat` with `formatCurrency` or `formatNumber` from `@invoria/utils`.
 
 ## Step 3: Verify Continuously
 ```bash

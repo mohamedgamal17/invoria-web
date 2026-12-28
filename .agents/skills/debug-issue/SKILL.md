@@ -9,7 +9,7 @@ This skill guides the systematic debugging and resolution of defects in Invoria 
 
 ## Step 1: Inspect Problem Context & Canonical Implementations
 - Examine error stack traces, network payloads, and test logs.
-- Inspect canonical reference code (`src/app/features/customers/store/` for NgRx, `src/app/features/orders/` for Signals, `src/app/shared/ui/` for UI).
+- Inspect canonical reference code (`modules/management-ui/src/pages/` for pages, `@invoria/ui` / `modules/ui/src/` for UI, `modules/financial/` for NgRx financial slices).
 - Check Swagger definition (`swagger.v1.json`) if the issue relates to API contracts or wire serialization.
 
 ## Step 2: Reproduce with a Targeted Test

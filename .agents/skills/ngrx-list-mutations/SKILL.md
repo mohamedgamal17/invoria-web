@@ -22,9 +22,9 @@ local-sync actions. Follow the reference implementation; do not invent new shape
 | Shared create/update request body                    | `src/app/features/customers/models/customer-request.ts`                                                                                                                   |
 | Form-page dispatch sites                             | `src/app/features/products/pages/product-form-page/product-form-page.component.ts`, `src/app/features/customers/pages/customer-form-page/customer-form-page.component.ts` |
 | Shell-scoped provider wiring                         | `src/app/features/products/products.routes.ts`, `src/app/features/customers/customers.routes.ts`                                                                          |
-| Global error presentation                            | `src/app/shared/store/app-error.effects.ts` (`APP_ERROR_ACTIONS.apiError`)                                                                                                |
-| Paging types                                         | `src/app/core/models/paging.ts` (`PagingInfo`)                                                                                                                            |
-| Request fragment                                     | `src/app/shared/models/async-request-state.ts` (`AsyncRequestState`, `startLoading`, `applyFailure`)                                                                      |
+| Global error presentation                            | `@invoria/utils` (`modules/utils/src/store/app-error.effects.ts`, `APP_ERROR_ACTIONS.apiError`)                                                                           |
+| Paging types                                         | `@invoria/core` (`modules/core/src/models/paging.ts`)                                                                                                                       |
+| Request fragment                                     | `@invoria/utils` (`modules/utils/src/models/async-request-state.ts` — `AsyncRequestState`, `startLoading`, `applyFailure`)                                               |
 | Paging conventions (page size options, URL contract) | `docs/guides/frontend-list-conventions.md`, skill `ngrx-page-state`                                                                                                              |
 
 ## 2. Action taxonomy

@@ -28,7 +28,7 @@ Verify that every modified file passes the repository rules:
 - [ ] No unauthorized cross-feature imports (only the 10 whitelist exceptions in `docs/architecture/overview.md §7` are permitted).
 - [ ] No barrel files added to `models/` (entities and requests must be imported from direct file paths).
 - [ ] Create/update share one `<entity>-request.ts` when their request bodies are identical.
-- [ ] Shared-before-duplicate: If a primitive is used across features, is it in `src/app/shared/`?
+- [ ] Shared-before-duplicate: If a primitive is used across features, is it in `@invoria/ui`, `@invoria/utils`, `modules/management-ui/src/shared/`, or the owning shared feature module?
 - [ ] No circular dependencies introduced.
 
 ### 2. Component Design & Templates
@@ -36,7 +36,7 @@ Verify that every modified file passes the repository rules:
 - [ ] Presentational components use Signal I/O (`input()`, `output()`, `model()`) without legacy `@Input()`/`@Output()`.
 - [ ] Presentational components **do not inject** API services, `Router`, `ActivatedRoute`, or `MessageService`.
 - [ ] Non-trivial forms use Reactive Forms (no `[(ngModel)]`, no in-place mutation).
-- [ ] Confirmation dialogs use `ConfirmDialogService` (no `<p-confirmDialog>` in feature templates).
+- [ ] Confirmation dialogs use `IvConfirmDialogService` from `@invoria/ui` (no `<p-confirmDialog>` in feature templates).
 
 ### 3. UI Design System & Styling
 - [ ] PrimeNG components used for interactive primitives (`p-table`, `p-dialog`, `p-button`, `p-tag`).
@@ -44,7 +44,7 @@ Verify that every modified file passes the repository rules:
 - [ ] **Zero raw palette hues** (`emerald`, `amber`, `red`, `blue`, etc.) in component markup.
 - [ ] No component-level `@keyframes` (shared animations live in `src/styles.css`).
 - [ ] Currency formatted via `formatCurrency()` with `DEFAULT_CURRENCY_CODE` (`'EGP'`). No hardcoded `'USD'` or `'EGP'`.
-- [ ] Shared UI primitives reused (`app-chart-card`, `app-kpi-card`, `app-list-skeleton`, `app-name-filter-panel`, `app-status-steps`, `app-settle-modal`, `app-autosearch`).
+- [ ] Shared UI components reused (`<iv-chart-card>`, `<iv-stat-card>`, `<iv-skeleton>`, `<iv-page-header>`, `<iv-empty-state>`, `<iv-autocomplete>`, `<iv-step-bar>`, management-ui filter panels, financial widgets).
 
 ### 4. Coding Conventions & Naming
 - [ ] **No single-character identifiers**: All variables, parameters, and arrow callbacks have at least 2 characters.

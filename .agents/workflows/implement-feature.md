@@ -19,7 +19,7 @@ Before writing any code, **inspect canonical implementations** in the repository
 2. **For API Services & Model Contracts**:
    - Inspect `src/app/features/customers/models/` and `src/app/features/customers/services/customers-api.service.ts`.
 3. **For Shared UI & Form Controls**:
-   - Inspect `src/app/shared/ui/` for available reusable components (`app-chart-card`, `app-kpi-card`, `app-list-skeleton`, `app-name-filter-panel`, `app-status-steps`, `app-autosearch`, `app-confirm-dialog`).
+   - Inspect `@invoria/ui` (`modules/ui/src/`) for available reusable components (`<iv-chart-card>`, `<iv-stat-card>`, `<iv-skeleton>`, `<iv-page-header>`, `<iv-empty-state>`, `<iv-autocomplete>`, `<iv-step-bar>`, `<iv-confirm-dialog>`), plus `modules/management-ui/src/shared/` and `modules/financial/src/components/` for feature-owned widgets.
 4. **For Documentation**:
    - Review `docs/architecture/overview.md` and `docs/architecture/component-design.md`.
 
@@ -36,9 +36,9 @@ Determine the state strategy based on feature complexity:
 ## Step 3: Define Domain Models & Request Contracts
 
 Create models under `src/app/features/<feature>/models/`:
-1. **Entity**: `<entity>.entity.ts` extending `Entity` from `src/app/core/models/entity.ts`. Wire properties must match backend JSON serialized names.
+1. **Entity**: `<entity>.entity.ts` extending `Entity` from `@invoria/core` (`modules/core/src/models/entity.ts`). Wire properties must match backend JSON serialized names.
 2. **Requests**: `[action]-[entity].request.ts` (e.g., `list-<entity>.request.ts`, `create-<entity>.request.ts`). When create and update accept the same body, use one shared `<entity>-request.ts` (e.g., `customer-request.ts`) instead of separate create/update files.
-   - List requests must extend `PagingQueryRequest` from `src/app/shared/requests/paging-query.request.ts`.
+   - List requests must extend `PagingQueryRequest` from `@invoria/utils` (`modules/utils/src/requests/paging-query.request.ts`).
 3. **Strict Constraint**: Do not introduce barrel files (e.g. `product.ts`) that re-export types. Consumers must import `*.entity.ts` and `*.request.ts` directly.
 
 ---
@@ -62,7 +62,7 @@ Create reusable visual components in `src/app/features/<feature>/components/<com
 - **Injection Ban**: Never inject API services, `Router`, `ActivatedRoute`, or `MessageService`.
 - **PrimeNG First**: Use `p-table`, `p-card`, `p-dialog`, `p-tag`, `p-button`.
 - **Semantic Tokens**: Use semantic Tailwind classes (`bg-surface`, `text-foreground`, `border-border`, `text-success`, `text-warning`, `text-danger`). Never use raw color palette hues.
-- **Reuse Shared Primitives**: Use `app-list-skeleton` for loading states, `app-name-filter-panel` for text filters, and `shared/utils/format.ts` for currency formatting.
+- **Reuse Shared Primitives**: Use `<iv-skeleton>` / `<iv-stat-card>` for loading states, `<app-name-filter-panel>` for text filters, and `@invoria/utils` (`formatCurrency`, `formatNumber`) for formatting.
 
 ---
 
@@ -72,7 +72,7 @@ Create `src/app/features/<feature>/pages/<page-name>/<page-name>.component.ts`:
 - Act as the container orchestrating state, modals, and URL query parameter writes (`page`, `pageSize`, `q`).
 - For Signals: bind route query parameters with `toSignal()`, create `rxResource()`, and handle failures via `presentApiError()`.
 - For NgRx: select state with `this.store.selectSignal()`, dispatch actions, and delegate URL changes via `router.navigate()`.
-- For destructive actions: inject `ConfirmDialogService` to prompt the user before dispatching mutations.
+- For destructive actions: inject `IvConfirmDialogService` from `@invoria/ui` to prompt the user before dispatching mutations.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: products-list-layout
-description: Use when working on the products catalog list page or product list component in src/app/features/products/ — URL query ownership, spacing rhythm (gap-8), the shared name-filter panel (`app-name-filter-panel`, `NameListFilters`) used by products/orders, and the clearFilters wiring contract.
+description: Use when working on the products catalog list page or product list component in modules/management-ui/src/pages/catalog/ — URL query ownership, spacing rhythm (gap-8), the shared name-filter panel (`app-name-filter-panel`, `NameListFilters`) used by products/orders, and the clearFilters wiring contract.
 compatibility: Invoria Web (Angular 21)
 ---
 
@@ -12,7 +12,7 @@ compatibility: Invoria Web (Angular 21)
 - **Vertical rhythm:** the products catalog page root `<section>` uses **`flex flex-col gap-8`**
   between breadcrumb, header, and list — aligned with `orders-page`.
 - **Filters:** use the shared **`NameFilterPanelComponent`**
-  (**`app-name-filter-panel`**, `shared/ui/name-filter-panel/`) between the header and
+  (**`app-name-filter-panel`**, `modules/management-ui/src/shared/name-filter-panel/`) between the header and
   **`ProductListComponent`**, passing **`label`** + **`inputId`** (`products-name-filter`) and
   binding **`[name]`** / **`[loading]`** with **`(filtersChange)`** / **`(clearFilters)`**;
   the page types its handler with the shared **`NameListFilters`** (`{ name }`). The panel

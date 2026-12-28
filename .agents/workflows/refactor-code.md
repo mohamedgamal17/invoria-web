@@ -14,7 +14,7 @@ This workflow provides a structured approach to refactoring code in Invoria Web 
 1. **Examine Target Code**: Carefully read the target files and all direct consumers (imports, template references, route definitions).
 2. **Review Canonical Reference**: Compare target code against canonical implementations:
    - For components: `src/app/features/customers/pages/` or `src/app/features/orders/pages/`.
-   - For UI primitives: `src/app/shared/ui/`.
+   - For UI primitives: `@invoria/ui` (`modules/ui/src/`), plus feature-owned shared widgets in `modules/management-ui/src/shared/` and `modules/financial/src/components/`.
 3. **Run Existing Test Suite**: Run the existing tests before modifying code to establish a clean baseline:
    ```bash
    npx ng test --watch=false --include="src/app/features/<feature>/**/*.spec.ts"
@@ -30,8 +30,8 @@ Audit target code for common legacy or non-compliant patterns:
 - **Inline Templates**: Extract inline `template:` strings into sibling `<component-name>.component.html` files.
 - **Identifier Naming Violations**: Identify single-character variables or arrow parameters (`i`, `c`, `q`, `e`, `v`, `m`) and replace them with role-descriptive names (`itemIndex`, `customer`, `query`, `error`, `periodValue`).
 - **Styling & Design Tokens**: Replace hardcoded hex/rgb colors or raw Tailwind palette hues (`text-emerald-600`, `bg-red-500`) with semantic tokens (`text-success`, `text-danger`, `bg-surface`).
-- **Custom Primitives**: Replace hand-rolled tables, loaders, or dialogs with PrimeNG components (`p-table`, `p-dialog`) or shared primitives (`app-list-skeleton`, `app-confirm-dialog`).
-- **Formatting**: Replace ad-hoc `Intl.NumberFormat` with `formatCurrency` or `formatNumber` from `src/app/shared/utils/format.ts`.
+- **Custom Primitives**: Replace hand-rolled tables, loaders, or dialogs with `@invoria/ui` primitives (`<iv-table>`, `<iv-skeleton>`, `<iv-dialog>`, `<iv-confirm-dialog>`) or PrimeNG components where appropriate.
+- **Formatting**: Replace ad-hoc `Intl.NumberFormat` with `formatCurrency` or `formatNumber` from `@invoria/utils`.
 
 ---
 
@@ -43,7 +43,7 @@ Execute refactoring in small, atomic steps:
    - Modernize reactivity using `signal()`, `computed()`, and `linkedSignal()`.
    - Remove redundant local flags and derive state reactively.
    - Refactor arrow callbacks to use descriptive identifiers.
-3. **Extract Shared Primitives**: If logic or markup is duplicated across features, extract it to `src/app/shared/` following the shared-before-duplicate principle.
+3. **Extract Shared Primitives**: If logic or markup is duplicated across features, extract it to `@invoria/ui`, `@invoria/utils`, `modules/management-ui/src/shared/`, or the owning shared feature module following the shared-before-duplicate principle.
 
 ---
 

@@ -20,7 +20,7 @@ Conventions for a *details page* store, using
 | Silent mutation sync (details reducer listens to mutations) | `product-details.reducer.ts` → `on(PRODUCT_MUTATIONS_ACTIONS.updateProductSuccess, ...)` |
 | Details-page child dialog/tab submit (validated UI intent → page dispatch → slice effect) | `src/app/features/orders/components/order-details-payment-tab/` + `src/app/features/orders/store/order-details/` (`recordPayment` lifecycle, `paymentRequest` + `paymentSuccessNonce`) |
 | Tab slug validation util | `src/app/features/products/utils/product-details-tab.ts` |
-| Request lifecycle helpers | `src/app/shared/models/async-request-state.ts`, `load-status.ts` |
+| Request lifecycle helpers | `@invoria/utils` (`modules/utils/src/models/async-request-state.ts`, `load-status.ts`) |
 | Paged-slice reducer/effect rules | the `ngrx-page-state` skill |
 
 ## 2. Hard rules

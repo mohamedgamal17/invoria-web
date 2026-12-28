@@ -30,6 +30,7 @@ const OVERLAY_BASES = new Set([
 
 const MODULE_ORDER = [
   'ui',
+  'management-ui',
   'catalog',
   'customers',
   'financial',
@@ -50,14 +51,13 @@ const CATEGORY_ORDER = [
 const FULL_WIDTH_BASES = new Set([
   'table',
   'navigation-menu',
-  'details-toolbar',
-  'details-skeleton',
-  'list-skeleton',
   'settlements-tab',
   'product-details-info-panel',
   'product-details-orders-panel',
   'financial-obligation-list',
   'financial-obligation-overview-card',
+  'name-filter-panel',
+  'report-period-filter-panel',
 ]);
 
 const COMPACT_BASES = new Set([
@@ -67,7 +67,6 @@ const COMPACT_BASES = new Set([
   'label',
   'skeleton',
   'float-label',
-  'autosearch',
 ]);
 
 function pascalWords(kebab) {
@@ -102,7 +101,7 @@ function classifyComponent(baseName) {
     baseName.startsWith('sidebar') ||
     baseName.startsWith('toolbar') ||
     baseName.startsWith('page-header') ||
-    baseName === 'details-toolbar' ||
+    baseName.startsWith('breadcrumb') ||
     baseName === 'tabs' ||
     baseName.startsWith('tab-') ||
     baseName === 'tab'
@@ -133,7 +132,8 @@ function classifyComponent(baseName) {
     baseName === 'float-label' ||
     baseName === 'label' ||
     baseName.startsWith('label-') ||
-    baseName === 'autosearch'
+    baseName.startsWith('name-filter-panel') ||
+    baseName.startsWith('report-period-filter-panel')
   ) {
     category = 'Forms & Filters';
   } else if (
@@ -146,10 +146,7 @@ function classifyComponent(baseName) {
     baseName.includes('-summary') ||
     baseName === 'card' ||
     baseName.startsWith('card-') ||
-    baseName.startsWith('stat-') ||
-    baseName === 'kpi-card' ||
-    baseName === 'surface-card' ||
-    baseName === 'error-card'
+    baseName.startsWith('stat-')
   ) {
     category = 'Panels & Cards';
   } else if (
@@ -316,7 +313,7 @@ function introText(moduleFilter) {
   if (moduleLabel) {
     return `# Component Gallery — ${moduleLabel}\n\nOrganized, responsive preview of every presentational component in the \`${moduleLabel}\` module. Wide tables, panels, headers, and forms span the full row for readability, while compact primitives adapt to a multi-column grid.`;
   }
-  return `# Component Gallery\n\nAn organized, responsive visual index of every presentational component in Invoria Web. Components are grouped by module and UI category, with full-width slots for tables, panels, headers, and forms.\n\nUse the Storybook sidebar to open any component's docs page (e.g. \`UI/KpiCard › Docs\`) and inspect every variant.`;
+  return `# Component Gallery\n\nAn organized, responsive visual index of every presentational component in Invoria Web. Components are grouped by module and UI category, with full-width slots for tables, panels, headers, and forms.\n\nUse the Storybook sidebar to open any component's docs page (e.g. \`UI/StatCard › Docs\`) and inspect every variant.`;
 }
 
 function renderCard(item, forceFull = false) {

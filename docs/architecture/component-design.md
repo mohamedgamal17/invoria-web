@@ -16,7 +16,7 @@ It complements [api-services-and-models.md](./api-services-and-models.md) for HT
 ## 1. Feature layout
 
 - **`pages/`** — Smart container (e.g. `customers-page`): store selector mapping, URL write glue, navigation. No data fetching, no local async state.
-- **`components/`** — Presentational UI: list/table, detail panels, tabs, dialogs. No feature service injection, no `Router`, no `MessageService`. Cross-feature primitives (filter panel, list skeleton, settle modal, status steps, KPI card, chart card) live in `shared/ui`.
+- **`components/`** — Presentational UI: list/table, detail panels, tabs, dialogs. No feature service injection, no `Router`, no `MessageService`. Design-system primitives and composable molecules live in `@invoria/ui` (`modules/ui`); feature-owned shared widgets live in `modules/financial/src/components/` and `modules/management-ui/src/shared/`.
 - **`utils/`** — Feature-local pure helpers (e.g. payables hydration); promote to `shared/utils` when a second feature needs them.
 - **`services/`** — `CustomersApiService`: `HttpClient` only, returns `Observable<ApiResponse<...>>`. Only effects inject it, never pages directly.
 - **`models/`** — `*.entity.ts` for domain types; `*.request.ts` for list/body shapes.
@@ -104,33 +104,32 @@ Follows `core/` `provideStore`/`provideRouterStore` plus **route-scoped state**:
 
 ### Shared primitives instead of per-feature copies
 
-Before adding markup to a feature `components/`, check `shared/ui/`. The shared set today:
+Before adding markup to a feature `components/`, check `@invoria/ui` and the feature-owned shared modules. The shared set today:
 
-| Primitive                                | Use it for                                                                                                                   |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `app-list-skeleton`                      | Any list/table/card loading state (`variant`, `count`, `columns`) — declare a `skeletonColumns` array in the list component. |
-| `app-name-filter-panel`                  | Single `name` filter on list pages (debounced, `NameListFilters`); pass `label` + `inputId`.                                 |
-| `app-status-steps`                       | Progress timelines (orders/returns use thin feature wrappers over it).                                                       |
-| `app-settle-modal`                       | Payable/receivable settlement dialog.                                                                                        |
-| `app-kpi-card`                           | KPI tiles (`tone` = `primary` \| `success` \| `warning` \| `danger`, semantic tokens only).                                  |
-| `app-chart-card`                         | Every chart (see the `charts` skill).                                                                                        |
-| `app-page-header`                        | Page header shell.                                                                                                           |
-| `app-details-toolbar`                    | Details back/title/description toolbar (titled card or back-only).                                                           |
-| `app-details-skeleton`                   | Standard details-page loading skeleton.                                                                                      |
-| `app-empty-state`                        | Shared empty state with icon, title, description, and projected actions.                                                     |
-| `app-financial-obligation-overview-card` | Payable/receivable overview card (party/source links, status, amounts, audit trail).                                         |
-| `app-financial-obligation-list`          | Payable/receivable paged list (mobile cards + desktop table) over `FinancialObligation`.                                     |
-| `app-report-period-filter-panel`         | Shared report-period selector (`ReportPeriodFilters`) for metrics pages.                                                     |
+| Primitive / Component                     | Location                                                                      | Use it for                                                                                                     |
+| ----------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `<iv-skeleton>`                           | `@invoria/ui`                                                                 | Any list/table/card/details loading placeholder (`rect`, `circle`, `text`; compose for multi-row layouts).     |
+| `<app-name-filter-panel>`                 | `modules/management-ui/src/shared/name-filter-panel/`                         | Single `name` filter on list pages (debounced, `NameListFilters`); pass `label` + `inputId`.                   |
+| `<iv-stepper>` / `<iv-step-bar>`          | `@invoria/ui`                                                                 | Interactive wizards (`<iv-stepper>`) and compact progress timelines (`<iv-step-bar>`; orders/returns wrappers). |
+| `<app-settle-modal>`                      | `@invoria/financial/components/settle-modal/`                                 | Payable/receivable settlement dialog.                                                                          |
+| `<iv-stat-card>`                          | `@invoria/ui`                                                                 | KPI tiles (`tone` = `neutral` \| `primary` \| `success` \| `warning` \| `danger`, semantic tokens only).      |
+| `<iv-chart-card>`                         | `@invoria/ui`                                                                 | Every chart (see the `charts` skill).                                                                          |
+| `<iv-page-header>`                        | `@invoria/ui`                                                                 | Page header shell with projected breadcrumb/eyebrow/title/description/actions.                                 |
+| `<iv-empty-state>`                        | `@invoria/ui`                                                                 | Shared empty state with media, title, description, and actions.                                                |
+| `<app-financial-obligation-overview-card>`| `@invoria/financial/components/financial-obligation-overview-card/`           | Payable/receivable overview card (party/source links, status, amounts, audit trail).                           |
+| `<app-financial-obligation-list>`         | `@invoria/financial/components/financial-obligation-list/`                    | Payable/receivable paged list (mobile cards + desktop table) over `FinancialObligation`.                       |
+| `<app-report-period-filter-panel>`        | `modules/management-ui/src/shared/report-period-filter-panel/`                | Shared report-period selector (`ReportPeriodFilters`) for metrics pages.                                       |
+| `<iv-confirm-dialog>` + `IvConfirmDialogService` | `@invoria/ui`                                                          | App-wide confirmations.                                                                                        |
 
-Products' list skeleton is the only sanctioned duplicate (different card/table layout). If a second feature needs the same markup, extract to `shared/ui` — do not copy.
+If a second feature needs the same markup, extract a composable `@invoria/ui` primitive or a feature-owned shared widget — do not copy.
 
 ### Shared form controls
 
-- Custom form controls implement **`ControlValueAccessor`** and are consumed with **`formControlName`** / **`[formControl]`** inside a `FormGroup`. Today that is `app-autosearch` (`shared/ui/autosearch`), which is presentational: suggestions arrive via `suggestions`, typing/open is delegated through the `search` output, and the **page** owns debounce, API calls, and the search cache.
+- Custom form controls implement **`ControlValueAccessor`** and are consumed with **`formControlName`** / **`[formControl]`** inside a `FormGroup`. Today those are the `<iv-*>` form controls from `@invoria/ui` (for example `<iv-autocomplete>`, `<iv-text-input>`, `<iv-number-input>`, `<iv-select>`). `<iv-autocomplete>` is presentational: suggestions arrive via inputs, typing/open is delegated through the search output, and the **page** owns debounce, API calls, and the search cache.
 - Keep a two-way `model()` only where a non-reactive consumer needs it; CVA callbacks (`onChange` / `onTouched`) drive the form, while `writeValue` keeps the model/UI in sync.
 - Never mix `ngModel` with `formControlName` in the same form. Dynamic collections are `FormArray<FormGroup<...>>`; row controls bind with `[formControl]` when a component (e.g. `p-table`) renders the rows.
 - The owning page injects the typed API services (documented cross-feature exceptions) and passes plain search results down — a form component never calls an API.
-- **Skeleton**: shared `app-list-skeleton`; parent drives **`loading`** from in-flight request state (`selectIsLoading`-derived `listLoading`, or `rxResource().isLoading()`), never from stale local patches.
+- **Skeleton**: shared `<iv-skeleton>`; parent drives **`loading`** from in-flight request state (`selectIsLoading`-derived `listLoading`, or `rxResource().isLoading()`), never from stale local patches.
 
 ---
 
@@ -163,12 +162,12 @@ Products' list skeleton is the only sanctioned duplicate (different card/table l
 | Details store modules     | `src/app/features/customers/store/customer-details/`, `store/customer-details-orders/`, `store/customer-details-url/` |
 | Feature route wiring      | `src/app/features/customers/customers.routes.ts`                                                                      |
 | List UI                   | `src/app/features/customers/components/customer-list/`                                                                |
-| Filter panel              | `src/app/shared/ui/name-filter-panel/name-filter-panel.component.ts` (shared)                                         |
+| Filter panel              | `modules/management-ui/src/shared/name-filter-panel/name-filter-panel.component.ts` (shared)                         |
 | Create/edit form          | `src/app/features/customers/pages/customer-form-page/` (page owns the form + submit)                                  |
-| List skeleton             | `src/app/shared/ui/list-skeleton/list-skeleton.component.ts` (shared)                                                 |
+| Loading skeleton          | `modules/ui/src/skeleton/skeleton.component.ts` (`<iv-skeleton>`, shared)                                            |
 | API                       | `src/app/features/customers/services/customers-api.service.ts`                                                        |
 | Models                    | `src/app/features/customers/models/`                                                                                  |
-| Global error presentation | `src/app/shared/store/app-error.effects.ts`                                                                           |
+| Global error presentation | `modules/utils/src/store/app-error.effects.ts` (`@invoria/utils`)                                                     |
 
 ---
 
@@ -186,8 +185,8 @@ Products' list skeleton is the only sanctioned duplicate (different card/table l
 Simple pages keep state **component-local** — no NgRx slice, no store injection:
 
 - **Fetch chain**: `toSignal(route.queryParamMap, { initialValue })` → `computed(listRequest)` → **`rxResource`** → **`linkedSignal`** for display state.
-- **Page size**: defaults/options import from [`shared/models/pagination.ts`](../../src/app/shared/models/pagination.ts) (`DEFAULT_PAGE_SIZE`, `DEFAULT_PAGE_SIZE_OPTIONS`) — never re-declare `[25, 50, 100, 200]`; 1-based `?page=` validated, fallback to default.
-- **Filters**: debounced using `SEARCH_DEBOUNCE_MS` from [`shared/models/debounce.ts`](../../src/app/shared/models/debounce.ts) — never re-declare a local `*_DEBOUNCE_MS` constant; the list/filter components emit `filtersChange` / `clearFilters`.
+- **Page size**: defaults/options import from [`@invoria/utils`](../../modules/utils/src/models/pagination.ts) (`DEFAULT_PAGE_SIZE`, `DEFAULT_PAGE_SIZE_OPTIONS`) — never re-declare `[25, 50, 100, 200]`; 1-based `?page=` validated, fallback to default.
+- **Filters**: debounced using `SEARCH_DEBOUNCE_MS` from [`@invoria/utils`](../../modules/utils/src/models/debounce.ts) — never re-declare a local `*_DEBOUNCE_MS` constant; the list/filter components emit `filtersChange` / `clearFilters`.
 - **Primary row action**: **View** (desktop table) / **View Details** (mobile cards) — [frontend-list-conventions.md](../guides/frontend-list-conventions.md).
 - **Errors**: `presentApiError()` from `core/http`; toasts via a **scoped `MessageService`** (`providers: [MessageService]` on the page component).
 - **Mutations**: navigate with `queryParamsHandling: 'merge'`; `window.scrollTo({ top: 0, behavior: 'smooth' })` on manual page change.
@@ -197,13 +196,13 @@ Reference implementations: [`orders-page`](../../src/app/features/orders/pages/o
 
 ---
 
-## 10. Confirmation dialogs (shared `ConfirmDialogService`)
+## 10. Confirmation dialogs (shared `IvConfirmDialogService`)
 
-Every destructive or state-changing confirmation goes through the shared confirm-dialog module — components never import `ConfirmDialogModule`, provide `ConfirmationService`, or render `<p-confirmDialog>` themselves:
+Every destructive or state-changing confirmation goes through the shared confirm-dialog module — components never provide `ConfirmationService` or render `<p-confirmDialog>` themselves:
 
-- **Host**: a single `<app-confirm-dialog />` in `app.html` ([`shared/ui/confirm-dialog/confirm-dialog.component.ts`](../../src/app/shared/ui/confirm-dialog/confirm-dialog.component.ts)) is the app-wide dialog. The root `app.config.ts` provides `ConfirmationService` (one instance app-wide, like `MessageService`). The host applies the app-standard dialog behavior: explicit accept/reject choice only — no Escape shortcut, close icon, or click-outside dismissal — and focus starts on the reject button so a hurried Enter cancels.
-- **API**: inject **`ConfirmDialogService`** ([`confirm-dialog.service.ts`](../../src/app/shared/ui/confirm-dialog/confirm-dialog.service.ts)) and call `confirm({ header, message, severity?, acceptLabel?, rejectLabel?, icon? })`, which resolves an **`Observable<boolean>`** — `true` on accept, `false` on reject or dismissal. Subscribe in the component; no `accept`/`reject` callbacks.
-- **Defaults live in the service, not call sites**: warning icon `pi pi-exclamation-triangle`, accept label `Confirm`, reject = `Cancel` / `severity: 'secondary'` / outlined. For destructive actions pass **`severity: 'danger'`** plus an explicit **`acceptLabel`** (e.g. `'Delete'`) — never legacy `acceptButtonStyleClass: 'p-button-danger'` strings.
-- **Specs**: stub the shared service — `{ provide: ConfirmDialogService, useValue: { confirm: vi.fn().mockReturnValue(of(true)) } }` — never the raw `ConfirmationService`.
+- **Host**: a single `<iv-confirm-dialog />` in `modules/shell/src/app/app.html` ([`confirm-dialog.component.ts`](../../modules/ui/src/confirm-dialog/confirm-dialog.component.ts)) is the app-wide dialog, built on `<iv-dialog>`/`<iv-button>` with zero PrimeNG dependencies. No `ConfirmationService` provider is needed. The host applies the app-standard dialog behavior: explicit accept/reject choice only — no Escape shortcut, close icon, or click-outside dismissal — and focus starts on the reject button so a hurried Enter cancels.
+- **API**: inject **`IvConfirmDialogService`** ([`confirm-dialog.service.ts`](../../modules/ui/src/confirm-dialog/confirm-dialog.service.ts)) from `@invoria/ui` and call `confirm({ header, message, severity?, acceptLabel?, rejectLabel?, icon? })`, which resolves an **`Observable<boolean>`** — `true` on accept, `false` on reject or dismissal. Subscribe in the component; no `accept`/`reject` callbacks.
+- **Defaults live in the service/host, not call sites**: default icon `AlertTriangle` (Lucide `IvIcon`), accept label `Confirm`, reject label `Cancel`. For destructive actions pass **`severity: 'danger'`** plus an explicit **`acceptLabel`** (e.g. `'Delete'`).
+- **Specs**: stub the shared service — `{ provide: IvConfirmDialogService, useValue: { confirm: vi.fn().mockReturnValue(of(true)) } }` — never the raw `ConfirmationService`.
 
-Reference implementation: [`product-details-page.deleteProduct()`](../../src/app/features/products/pages/product-details-page/product-details-page.component.ts).
+Reference implementation: [`product-details-page.deleteProduct()`](../../modules/management-ui/src/pages/catalog/product-details-page/product-details-page.component.ts).

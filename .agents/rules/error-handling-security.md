@@ -13,8 +13,8 @@ Invoria Web handles API errors through two standard pathways depending on the st
   - When `response.isSuccess === false` or an HTTP exception is caught:
   - Dispatch `<FEATURE>_ACTIONS.loadFailure({ error })` to update the slice's `AsyncRequestState`.
   - Dispatch `APP_ERROR_ACTIONS.apiError({ error })` to trigger global error presentation.
-- The global `AppErrorEffects` (`src/app/shared/store/app-error.effects.ts`) listens to `apiError` and displays an application-wide toast via `MessageService`, routing to error pages if critical.
-- Pure reducers apply `applyFailure(state, error)` from `src/app/shared/models/async-request-state.ts`, which increments `failureNonce` and clears `fetchedQuery`.
+- The global `AppErrorEffects` (`@invoria/utils`, `modules/utils/src/store/app-error.effects.ts`) listens to `apiError` and displays an application-wide toast via `MessageService`, routing to error pages if critical.
+- Pure reducers apply `applyFailure(state, error)` from `@invoria/utils` (`modules/utils/src/models/async-request-state.ts`), which increments `failureNonce` and clears `fetchedQuery`.
 
 ### 2. Signals Error Pathway (Simple State)
 - Signals pages provide `MessageService` in their component `providers` list:
@@ -24,7 +24,7 @@ Invoria Web handles API errors through two standard pathways depending on the st
     ...
   })
   ```
-- Catch and present API failures using `presentApiError(error, messageService)` from `src/app/core/http/present-api-error.ts`.
+- Catch and present API failures using `presentApiError(error, messageService)` from `@invoria/core` (`modules/core/src/http/api-error.presenter.ts`).
 - Never swallow exceptions silently in catch blocks or `subscribe({ error: () => {} })`.
 
 ---
@@ -60,7 +60,7 @@ export interface ApiResponse<T> {
    - **Never use `[innerHTML]`** with unsanitized user content. If raw HTML rendering is mandatory, pass it through Angular's `DomSanitizer.sanitize()`.
 2. **No Client-Side Secrets**:
    - Never store API keys, authentication secrets, private tokens, or credentials in client-side code, environment files, or repository commits.
-   - Authentication tokens must be managed via secure HTTP-only cookies or standard bearer interceptors in `src/app/core/http/`.
+   - Authentication tokens must be managed via secure HTTP-only cookies or standard bearer interceptors in `modules/core/src/http/`.
 3. **Environment Security**:
    - Dynamic environment generation is handled by `scripts/generate-production-env.mjs`.
    - Production builds require `API_URL` to be provided as an environment variable at build time. Never hardcode production API endpoints into source code.

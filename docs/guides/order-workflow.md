@@ -1,15 +1,16 @@
 # Order Workflow
 
-Source: `src/app/features/orders/components/order-progress/order-progress.component.ts` (thin wrapper over the shared
-`shared/ui/status-steps/status-steps.component.ts`)
-Actions: `src/app/features/orders/models/order-actions.ts`
-Statuses: `src/app/features/orders/models/order.entity.ts`
-Layout: `src/app/features/orders/pages/order-details-page/`
+Source: `modules/sales/src/orders/components/order-progress/order-progress.component.ts` (thin wrapper over the shared
+`@invoria/ui` `<iv-step-bar>`)
+Actions: `modules/sales/src/orders/models/order-actions.ts`
+Statuses: `modules/sales/src/orders/models/order.entity.ts`
+Layout: `modules/management-ui/src/pages/sales/orders/order-details-page/`
 
 > Rendering is shared: `app-order-progress` / `app-return-progress` only derive `steps` +
-> `activeIndex` from the entity status and pass them to `app-status-steps`. The
+> `activeIndex` from the entity status and pass them to `<iv-step-bar>` (`<iv-step-bar-item>` with
+> `<iv-step-bar-icon>`, `<iv-step-bar-label>`, and optional `<iv-step-bar-caption>`). The
 > `.pulse-beat` animation used for in-progress steps and primary page actions is a global
-> class/keyframe in `src/styles.css` — do not re-declare it per component.
+> class/keyframe in `modules/shell/src/styles.css` — do not re-declare it per component.
 
 ---
 
@@ -101,7 +102,7 @@ Available actions depend on `order.status` and `orderAllocated`.
 2. Accept
 3. Request Revision
 
-The highest-priority available action gets `.pulse-beat` animation (page header only); the stepper pulses through `app-status-steps`' `pulse` input when the active step is still in progress.
+The highest-priority available action gets `.pulse-beat` animation (page header only); the stepper pulses through `<iv-step-bar>`'s `pulse` input when the active step is still in progress.
 
 ---
 
@@ -110,10 +111,10 @@ The highest-priority available action gets `.pulse-beat` animation (page header 
 Components appear in this order:
 
 ```
-p-toast / p-confirmDialog
-[← Back to orders] button
+<iv-toast /> / <iv-confirm-dialog /> (shell hosts)
+[← Back to orders] <iv-button>
 ┌─────────────────────────────────────────┐
-│ page-header (eyebrowIcon="pi pi-receipt")│
+│ <iv-page-header>                        │
 │   eyebrow: "Order"                      │
 │   title: orderNumber                    │
 │   description: customerName + date      │
@@ -121,7 +122,7 @@ p-toast / p-confirmDialog
 └─────────────────────────────────────────┘
 order-progress (full-width, between header and summary)
 order-summary-card (status tag, progress bar, financial grid, allocation badge)
-p-tabs:
+<iv-tabs> / p-tabs:
   - Overview tab (no duplicate order-progress)
   - Line items tab
   - Payment & Returns tab (merged from former payment-tab + return-items-tab)
@@ -132,7 +133,7 @@ p-tabs:
 - `order-progress` lives only at page level, NOT inside the overview tab
 - `order-summary-card` does NOT repeat order number or customer name (they're in page-header)
 - Payment tab handles both recording payments and return items
-- Action buttons (`edit`, `accept`, `complete`, `cancel`) reside in page-header's `ng-content`
+- Action buttons (`edit`, `accept`, `complete`, `cancel`) reside in `<iv-page-header-actions>`
 
 ---
 
@@ -142,4 +143,4 @@ p-tabs:
 2. **Allocation as separate step**: sits between Processing and Completed; dynamic icon/label based on allocation state
 3. **Revision as hidden step**: only inserted into the array when order is in revision flow; otherwise skipped
 4. **Cancelled replaces Completed**: final step becomes "Cancelled" with danger styling when status is Cancelled
-5. **Duplicate removal**: order-progress and summary-card header info were removed from overview tab and summary-card respectively to avoid duplication with page-header
+5. **Duplicate removal**: order-progress and summary-card header info were removed from overview tab and summary-card respectively to avoid duplication with `<iv-page-header>`

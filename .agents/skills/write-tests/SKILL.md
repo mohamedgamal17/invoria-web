@@ -26,7 +26,7 @@ Before authoring tests, inspect established specs:
 - Mock all API services using `vi.fn().mockReturnValue(of(...))`.
 - Back `ActivatedRoute` with `new BehaviorSubject(convertToParamMap({ page: '1', pageSize: '25' }))` to push parameter changes.
 - Use `NO_ERRORS_SCHEMA` or override the page template (`template: ''`) to isolate container logic from child presentation components.
-- Stub `ConfirmDialogService` with `{ confirm: vi.fn().mockReturnValue(of(true)) }`.
+- Stub `IvConfirmDialogService` with `{ confirm: vi.fn().mockReturnValue(of(true)) }`.
 
 ### 3. Coding Rules in Tests
 - Enforce the ban on single-character identifiers in tests (`fixture`, `component`, `mockCustomerService`, `testRequest`, `error`).

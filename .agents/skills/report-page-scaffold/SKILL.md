@@ -17,37 +17,39 @@ Duplicate `order-sales-report-page` or `order-profit-report-page`.
 ## 2) Required files
 
 ```
-features/<domain>/models/<feat>-report.entity.ts                // {date, total*, period: ReportPeriod} — extend ReportOverview<T>
-features/<domain>/models/list-<feat>-report.request.ts          // {period: ReportPeriod} & PagingQueryRequest {skip,length}
-features/<domain>/services/<domain>-api.service.ts              // get<Feat>ReportOverview() + list<Feat>ReportMetrics(req) — Observable<ApiResponse<...>>
-features/<domain>/pages/order-<feat>-report-page/               // .ts + .html (smart page) — source of truth
-features/<domain>/pages/order-<feat>-metrics-page/              // table page — rxResource + URL queryParams (period/page/pageSize)
-features/<domain>/components/<feat>-metrics-filter-panel|list/  // presentational filter/table for metrics page
-shared/ui/chart-card/chart-card.component.ts|html               // shared ECharts wrapper (`app-chart-card`)
-shared/ui/kpi-card/kpi-card.component.ts|html                   // shared KPI display (`app-kpi-card`)
-shared/ui/page-header/page-header.component.ts                  // no controls projection for reports
-shared/utils/format.ts                                          // formatCurrency / formatNumber
-shared/models/currency.ts                                       // DEFAULT_CURRENCY_CODE = 'EGP'
+modules/management-ui/src/pages/<domain>/<area>/order-<feat>-report-page/   // .ts + .html (smart page) — source of truth
+modules/management-ui/src/pages/<domain>/<area>/order-<feat>-metrics-page/  // table page — rxResource + URL queryParams (period/page/pageSize)
+modules/management-ui/src/pages/<domain>/<area>/components/<feat>-metrics-filter-panel|list/
+modules/ui/src/chart-card/                                      // shared ECharts wrapper (`<iv-chart-card>`)
+modules/ui/src/stat-card/                                       // shared KPI display (`<iv-stat-card>`)
+modules/ui/src/page-header/                                     // composable header (no controls projection for reports)
+modules/utils/src/utils/format.ts                               // formatCurrency / formatNumber (`@invoria/utils`)
+modules/utils/src/models/currency.ts                            // DEFAULT_CURRENCY_CODE = 'EGP' (`@invoria/utils`)
 ```
 
 ## 3) Models and constants
 
-- `shared/models/report-period.ts`: `enum ReportPeriod { Daily=5, Monthly=10, Yearly=15, AllTime=20 }`, `REPORT_PERIOD_LABELS`, `REPORT_SERIES_PERIODS = [Daily, Monthly, Yearly]`
-- `shared/models/report-overview.ts`: `interface ReportOverview<T> { thisDay, thisMonth, thisYear, allTime: T }`
-- `shared/charts/echarts-presets.ts`: `ECHARTS_PALETTE`, `ECHARTS_GRID_COMPACT`, `formatPeriodLabel(iso, period)` — use for all period labels
-- `shared/requests/paging-query.request.ts`: `{skip,length}`
+- `@invoria/utils`: `enum ReportPeriod { Daily=5, Monthly=10, Yearly=15, AllTime=20 }`, `REPORT_PERIOD_LABELS`, `REPORT_SERIES_PERIODS = [Daily, Monthly, Yearly]`
+- `@invoria/utils`: `interface ReportOverview<T> { thisDay, thisMonth, thisYear, allTime: T }`
+- `@invoria/utils` (`modules/utils/src/charts/echarts-presets.ts`): `ECHARTS_PALETTE`, `ECHARTS_GRID_COMPACT`, `formatPeriodLabel(iso, period)` — use for all period labels
+- `@invoria/utils`: `PagingQueryRequest` `{skip,length}`
 
 ## 4) Component contract (TS)
 
 ```ts
-import { ChartCardComponent } from '../../../../shared/ui/chart-card/chart-card.component';
-import { KpiCardComponent } from '../../../../shared/ui/kpi-card/kpi-card.component';
-import { formatCurrency, formatNumber } from '../../../../shared/utils/format';
+import {
+  IV_CHART_CARD_COMPONENTS,
+  IV_EMPTY_STATE_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IV_SKELETON_COMPONENTS,
+  IV_STAT_CARD_COMPONENTS,
+} from '@invoria/ui';
+import { DEFAULT_CURRENCY_CODE, ECHARTS_GRID_COMPACT, ECHARTS_PALETTE, REPORT_SERIES_PERIODS, ReportPeriod, formatCurrency, formatNumber } from '@invoria/utils';
 
 @Component({
   selector: 'app-order-<feat>-report-page',
   standalone: true,
-  imports: [ToastModule, SkeletonModule, ButtonModule, ChartCardComponent, PageHeaderComponent, KpiCardComponent],
+  imports: [ToastModule, IV_CHART_CARD_COMPONENTS, IV_EMPTY_STATE_COMPONENTS, IV_PAGE_HEADER_COMPONENTS, IV_SKELETON_COMPONENTS, IV_STAT_CARD_COMPONENTS],
   providers: [MessageService],
   templateUrl: './...html'
 })
@@ -100,7 +102,7 @@ Rules: `length:14` fixed; cache only on `isSuccess && result`; **never cache err
 swallow duplicate in-flight via `metricsLoadingSet`. (Naming per `ts-naming-conventions`.)
 
 **Formatting is shared, not local**: expose `readonly formatCurrency = formatCurrency;` /
-`readonly formatNumber = formatNumber;` from `shared/utils/format.ts`. Do not write an inline
+`readonly formatNumber = formatNumber;` from `@invoria/utils`. Do not write an inline
 `new Intl.NumberFormat(...)`, do not pass a currency literal — `formatCurrency(value)` defaults
 to `DEFAULT_CURRENCY_CODE` (`EGP`).
 
@@ -109,36 +111,45 @@ to `DEFAULT_CURRENCY_CODE` (`EGP`).
 ```html
 <p-toast/>
 <section class="space-y-8">
-  <app-page-header title="X report" description="… Daily / Monthly / Yearly aggregation." eyebrow="Ordering · Reports" eyebrowIcon="pi pi-chart-bar|pi pi-chart-line" class="block" />
+  <iv-page-header>
+    <iv-page-header-title>X report</iv-page-header-title>
+    <iv-page-header-description>… Daily / Monthly / Yearly aggregation.</iv-page-header-description>
+    <iv-page-header-eyebrow>Ordering · Reports</iv-page-header-eyebrow>
+  </iv-page-header>
   <!-- Overview KPIs -->
   <section class="space-y-5">
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
-      <!-- 4× app-kpi-card [value]="kpi()!=null?formatCurrency(): '—'" [hint]="overview()? … " tone=primary|success|danger|warning [loading]=isOverviewLoading [icon]=* -->
+      <!-- 4× <iv-stat-card> with <iv-stat-label>, <iv-stat-value>, <iv-stat-trend>, <iv-stat-media>, <iv-stat-footer> -->
     </div>
   </section>
   <!-- Hints trio as KPI cards with temporal icons -->
   <section class="grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
-    <!-- 3× app-kpi-card title="Today|This month|This year" [value]="overview()?.thisDay|Month|Year.* ? formatCurrency(): '—'" [hint]="Gross·Returns / Revenue·Cost" tone=success|primary|warning [loading]=isOverviewLoading [icon]=todayIcon|monthIcon|yearIcon (Calendar|CalendarRange|Clock) -->
+    <!-- 3× <iv-stat-card> title="Today|This month|This year" value=… tone=success|primary|warning [loading]=isOverviewLoading -->
   </section>
-  <app-chart-card title="…" subtitle="Aggregation: +periodOptions.find(periodOption=>periodOption.value===selectedPeriod())!.label+' · Last 14 periods'" [options]=chartOptions [loading]=isMetricsLoading heightClass="h-[24rem]" [showPeriodSelector]=true [selectedPeriod]=selectedPeriod [periodOptions]=periodOptions (periodChange)=onPeriodChange>
-    <p-button label="View full metrics table" icon="pi pi-table" severity="secondary" [outlined]="true" (onClick)=goToMetrics />
-  </app-chart-card>
+  <iv-chart-card [options]="chartOptions()" [loading]="isMetricsLoading()" heightClass="h-[24rem]">
+    <iv-chart-header>
+      <iv-chart-title>…</iv-chart-title>
+      <iv-chart-description>Aggregation: … · Last 14 periods</iv-chart-description>
+      <iv-chart-actions>
+        <!-- report-period filter panel + <iv-button label="View full metrics table"> -->
+      </iv-chart-actions>
+    </iv-chart-header>
+    <iv-chart-empty>No metrics available for this period.</iv-chart-empty>
+  </iv-chart-card>
 </section>
 ```
 
 - Outer `space-y-8` (32px) between header/KPI/hints/chart. KPI wrappers `space-y-5`, grids `gap-5 sm:gap-6`.
-- `KpiCard` chrome `rounded-2xl border p-5 shadow-sm`, icon `h-14 w-14 rounded-2xl` tone classes.
-- `PageHeader` `invoria-gradient-surface rounded-2xl border border-border/80 px-5 py-6 sm:px-6 sm:py-7 gap-4 sm:gap-6`.
+- Use `<iv-stat-card>` tone semantics (`neutral|primary|success|warning|danger`) and token classes.
+- Use `<iv-page-header>` composition (`-breadcrumb`, `-eyebrow`, `-title`, `-description`, `-actions`); no controls projection for reports.
 
 ## 6) ChartCard contract
 
-`shared/ui/chart-card` (`host:{class:'block w-full'}`):
-`title!:string, subtitle?:string, options:EChartsCoreOption|null, loading:boolean, heightClass='h-72'→override 'h-[24rem]', showPeriodSelector:boolean, selectedPeriod:ReportPeriod|null, periodOptions, periodChange:Output<ReportPeriod>, emptyText:string, emptyOptions:computed (tooltip hidden, grid 16/16/16/36, xAxis category data:[], yAxis value dashed #f1f5f9)`.
-
-Template: header `rounded-xl border p-4` with `p-selectButton [allowEmpty]=false styleClass="text-sm"` + `<ng-content/>` for action + pulse dot; body `@if(loading){ div [class]='w-full '+heightClass() → p-skeleton h-full } @else { div echarts [options]="(options()??emptyOptions())!" }`.
+`@invoria/ui` `<iv-chart-card>` (`modules/ui/src/chart-card/`):
+inputs `options: EChartsCoreOption | null`, `loading: boolean`, `heightClass = 'h-72'` (override `'h-[24rem]'`). Compose `<iv-chart-header>` (`iv-chart-title`, `iv-chart-description`, `iv-chart-actions`) and `<iv-chart-empty>`; report pages render the shared `<app-report-period-filter-panel>` and action button in `<iv-chart-actions>`. The card renders a skeleton while loading and an empty state when `options` is null/empty.
 
 Rules: compute `EChartsCoreOption` in the page via `computed()`, type it `EChartsCoreOption`
-never `any`, use `ECHARTS_PALETTE` + `formatPeriodLabel`, never `import * as echarts`.
+never `any`, use `ECHARTS_PALETTE` + `formatPeriodLabel` from `@invoria/utils`, never `import * as echarts`.
 
 ## 7) Routing and sidebar
 
@@ -183,12 +194,12 @@ component is dumb `input(loading, rows, totalRecords) / output(pageChange)`.
 
 ## 10) Anti-patterns
 
-- Do not project `p-select`/`Refresh` into `app-page-header` — use `chart-card` header.
+- Do not project `p-select`/`Refresh` into `<iv-page-header>` — use `<iv-chart-card>` header/actions.
 - Do not `paths:'subset'` for reports (use `exact`).
 - Do not cache error/empty (retry must refetch).
 - Do not hardcode hex colors — use `ECHARTS_PALETTE`/`ECHARTS_GRID_COMPACT`.
 - Do not hardcode `'USD'`/`'EGP'` or build a local `Intl.NumberFormat` — use `formatCurrency`/`formatNumber` (`DEFAULT_CURRENCY_CODE` = EGP).
-- Do not use palette hues for KPI/delta text (`text-emerald-600` etc.) — `app-kpi-card` tones + `text-success` / `text-warning` / `text-danger`.
+- Do not use palette hues for KPI/delta text (`text-emerald-600` etc.) — `<iv-stat-card>` tones + `text-success` / `text-warning` / `text-danger`.
 - Do not register `provideEchartsCore` outside `app.config.ts`.
 
 ## 11) Quick start (e.g. new Completion report)

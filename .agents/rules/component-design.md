@@ -61,18 +61,18 @@ The application strictly separates orchestration from presentation:
   - Use `(ngSubmit)="onSubmit($event)"` with `event.preventDefault()` to stop browser reloads.
   - Set the primary submit action to `type="button"` with `(onClick)` or guard validation inline to prevent double-submits.
 - **Custom Form Controls**:
-  - Custom inputs (e.g., `app-autosearch`) must implement `ControlValueAccessor` (CVA).
+  - Custom inputs (e.g., `<iv-autocomplete>`, `<iv-text-input>`, `<iv-number-input>`, `<iv-select>`) must implement `ControlValueAccessor` (CVA).
   - Consume them cleanly with `formControlName` inside form groups.
 
 ---
 
-## 4. Confirmation Dialogs via `ConfirmDialogService`
+## 4. Confirmation Dialogs via `IvConfirmDialogService`
 
-- **Single Global Host**: A single `<app-confirm-dialog />` resides in `app.html` backed by root-provided `ConfirmationService`.
+- **Single Global Host**: A single `<iv-confirm-dialog />` resides in `modules/shell/src/app/app.html`. It is built on `<iv-dialog>`/`<iv-button>` (zero PrimeNG dependencies); no `ConfirmationService` provider is required.
 - **Prohibition**: Never render `<p-confirmDialog>` or inject `ConfirmationService` directly in feature components.
-- **Standard API**: Inject the shared `ConfirmDialogService` from `src/app/shared/ui/confirm-dialog/confirm-dialog.service.ts`:
+- **Standard API**: Inject the shared `IvConfirmDialogService` from `@invoria/ui`:
   ```ts
-  private readonly confirmDialogService = inject(ConfirmDialogService);
+  private readonly confirmDialogService = inject(IvConfirmDialogService);
 
   onDeleteCustomer(customer: Customer): void {
     this.confirmDialogService
@@ -92,4 +92,4 @@ The application strictly separates orchestration from presentation:
 - **Severity Guidelines**:
   - Destructive operations (delete, cancel): pass `severity: 'danger'` and explicit `acceptLabel: 'Delete'`.
   - Non-destructive confirmations: use default severity and labels.
-- **Unit Testing**: In specs, mock `ConfirmDialogService` with `{ confirm: vi.fn().mockReturnValue(of(true)) }`.
+- **Unit Testing**: In specs, mock `IvConfirmDialogService` with `{ confirm: vi.fn().mockReturnValue(of(true)) }`.
