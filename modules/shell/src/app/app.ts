@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
-import { ConfirmDialogComponent, IvToastComponent } from '@invoria/ui';
+import { IvConfirmDialogComponent, IvToastComponent } from '@invoria/ui';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, ConfirmDialogComponent, IvToastComponent],
+  imports: [RouterOutlet, IvConfirmDialogComponent, IvToastComponent],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
