@@ -39,15 +39,11 @@ iv-select,
   --iv-select-bg-hover: color-mix(in srgb, var(--iv-color-surface) 97%, var(--iv-color-foreground));
   --iv-select-readonly-bg: var(--iv-color-secondary-subtle);
   --iv-select-bg-disabled: var(--iv-color-secondary-subtle);
-  --iv-select-shadow: 0 1px 2px 0 color-mix(in srgb, var(--iv-color-foreground) 4%, transparent);
+  --iv-select-shadow: 0 1px 2px 0 color-mix(in srgb, var(--iv-color-foreground) 3%, transparent);
   --iv-select-fg: var(--iv-color-foreground);
   --iv-select-placeholder: color-mix(in srgb, var(--iv-color-muted-foreground) 70%, transparent);
-  --iv-select-border: var(--iv-color-border);
-  --iv-select-border-hover: color-mix(
-    in srgb,
-    var(--iv-color-border) 55%,
-    var(--iv-color-foreground)
-  );
+  --iv-select-border: color-mix(in srgb, var(--iv-color-foreground) 14%, transparent);
+  --iv-select-border-hover: color-mix(in srgb, var(--iv-color-foreground) 24%, transparent);
   --iv-select-border-focus: var(--iv-color-primary);
   --iv-select-border-width: var(--iv-border-width-thin);
 
@@ -71,7 +67,7 @@ iv-select,
   /* Chips / selected tags in multiple mode */
   --iv-select-chip-bg: var(--iv-color-secondary-subtle);
   --iv-select-chip-fg: var(--iv-color-foreground);
-  --iv-select-chip-border: var(--iv-color-border);
+  --iv-select-chip-border: var(--iv-color-border-outer);
   --iv-select-chip-radius: var(--iv-radius-sm);
   --iv-select-chip-remove-hover-bg: var(--iv-color-secondary-subtle-hover);
 

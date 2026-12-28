@@ -173,6 +173,11 @@
   }
 }
 
+:host-context(.dark) .iv-btn--secondary.iv-btn--solid {
+  --_btn-bg: var(--iv-color-surface-subtle);
+  --_btn-border: var(--iv-color-border);
+}
+
 @keyframes iv-btn-spin {
   to {
     transform: rotate(360deg);

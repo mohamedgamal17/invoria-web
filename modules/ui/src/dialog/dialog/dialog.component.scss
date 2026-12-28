@@ -136,7 +136,8 @@
   max-height: inherit;
   gap: 0;
   overflow: hidden;
-  border: var(--iv-border-width-thin) solid var(--iv-color-border);
+  border: var(--iv-border-width-thin) solid var(--iv-color-border-outer);
+  box-shadow: var(--iv-shadow-overlay);
   box-sizing: border-box;
 }
 
@@ -146,7 +147,7 @@
   justify-content: space-between;
   gap: var(--iv-space-3);
   padding: var(--iv-dialog-header-padding);
-  border-bottom: var(--iv-border-width-thin) solid var(--iv-color-border);
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-color-border-subtle);
   flex-shrink: 0;
 
   &--draggable {
@@ -222,7 +223,7 @@
   justify-content: flex-end;
   gap: var(--iv-space-2);
   padding: var(--iv-dialog-footer-padding);
-  border-top: var(--iv-border-width-thin) solid var(--iv-color-border);
+  border-top: var(--iv-border-width-thin) solid var(--iv-color-border-subtle);
   flex-shrink: 0;
 
   &:empty {

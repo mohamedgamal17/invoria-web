@@ -55,22 +55,22 @@
 
 .iv-alert--variant-subtle {
   background-color: var(--iv-alert-subtle-bg);
-  border-color: color-mix(in srgb, var(--iv-alert-accent) 26%, transparent);
+  border-color: color-mix(in srgb, var(--iv-alert-accent) 20%, transparent);
   color: var(--iv-color-foreground);
 }
 
 .iv-alert--severity-neutral.iv-alert--variant-subtle {
-  border-color: var(--iv-color-border);
+  border-color: var(--iv-color-border-outer);
 }
 
 .iv-alert--variant-outlined {
   background-color: var(--iv-color-surface);
-  border-color: color-mix(in srgb, var(--iv-alert-accent) 48%, transparent);
+  border-color: color-mix(in srgb, var(--iv-alert-accent) 40%, transparent);
   color: var(--iv-color-foreground);
 }
 
 .iv-alert--severity-neutral.iv-alert--variant-outlined {
-  border-color: var(--iv-color-border);
+  border-color: var(--iv-color-border-outer);
 }
 
 .iv-alert--variant-solid {

@@ -10,7 +10,7 @@
 
   /* Surface — default appearance */
   --iv-sidebar-bg: var(--iv-color-surface);
-  --iv-sidebar-border-color: var(--iv-color-border);
+  --iv-sidebar-border-color: var(--iv-color-border-subtle);
   --iv-sidebar-border-width: var(--iv-border-width-thin);
 
   /* Surface — inset */
@@ -18,9 +18,7 @@
 
   /* Surface — floating */
   --iv-sidebar-floating-radius: var(--iv-radius-lg);
-  --iv-sidebar-floating-shadow:
-    0 4px 12px -2px color-mix(in srgb, var(--iv-color-foreground) 10%, transparent),
-    0 2px 4px -2px color-mix(in srgb, var(--iv-color-foreground) 6%, transparent);
+  --iv-sidebar-floating-shadow: var(--iv-shadow-surface-md);
   --iv-sidebar-floating-margin: var(--iv-space-3);
   --iv-sidebar-floating-collapsed-width: 76px;
 

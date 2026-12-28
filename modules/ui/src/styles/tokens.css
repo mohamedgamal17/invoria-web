@@ -37,6 +37,14 @@
   --iv-color-secondary-subtle-hover: color-mix(in srgb, var(--iv-color-secondary) 18%, transparent);
 
   --iv-color-border: var(--c-border, #e2e8f0);
+  --iv-color-border-outer: var(
+    --c-border-outer,
+    color-mix(in srgb, var(--iv-color-foreground) 10%, var(--iv-color-border) 40%)
+  );
+  --iv-color-border-subtle: var(
+    --c-border-subtle,
+    color-mix(in srgb, var(--iv-color-foreground) 6%, transparent)
+  );
   --iv-color-foreground: var(--c-foreground, #0f172a);
   --iv-color-muted-foreground: var(--c-muted-foreground, #64748b);
   --iv-color-surface: var(--c-surface, #ffffff);
@@ -98,6 +106,17 @@
   --iv-focus-ring-width: 3px;
   --iv-opacity-disabled: 0.55;
   --iv-opacity-loading: 0.8;
+
+  /* Surface elevation shadows */
+  --iv-shadow-surface-sm:
+    0 1px 2px 0 color-mix(in srgb, var(--iv-color-foreground) 4%, transparent),
+    0 1px 3px 0 color-mix(in srgb, var(--iv-color-foreground) 3%, transparent);
+  --iv-shadow-surface-md:
+    0 4px 12px -2px color-mix(in srgb, var(--iv-color-foreground) 8%, transparent),
+    0 2px 4px -2px color-mix(in srgb, var(--iv-color-foreground) 5%, transparent);
+  --iv-shadow-overlay:
+    0 16px 36px -12px color-mix(in srgb, var(--iv-color-foreground) 18%, transparent),
+    0 4px 12px -4px color-mix(in srgb, var(--iv-color-foreground) 8%, transparent);
 }
 
 .dark {
@@ -126,6 +145,14 @@
   );
 
   --iv-color-border: var(--c-border, #3f3f46);
+  --iv-color-border-outer: var(
+    --c-border-outer,
+    color-mix(in srgb, var(--iv-color-foreground) 12%, var(--iv-color-border) 40%)
+  );
+  --iv-color-border-subtle: var(
+    --c-border-subtle,
+    color-mix(in srgb, var(--iv-color-foreground) 8%, transparent)
+  );
   --iv-color-foreground: var(--c-foreground, #f4f4f5);
   --iv-color-muted-foreground: var(--c-muted-foreground, #a1a1aa);
   --iv-color-surface: var(--c-surface, #18181b);
@@ -146,4 +173,15 @@
   --iv-color-info: var(--c-accent-2, #38bdf8);
   --iv-color-info-subtle: color-mix(in srgb, var(--iv-color-info) 16%, transparent);
   --iv-color-focus-ring: color-mix(in srgb, var(--c-focus, #38bdf8) 45%, transparent);
+
+  /* Dark mode surface elevation with subtle top-edge sheen */
+  --iv-shadow-surface-sm:
+    inset 0 1px 0 0 color-mix(in srgb, var(--iv-color-foreground) 5%, transparent),
+    0 1px 2px 0 rgb(0 0 0 / 0.24), 0 1px 3px 0 rgb(0 0 0 / 0.16);
+  --iv-shadow-surface-md:
+    inset 0 1px 0 0 color-mix(in srgb, var(--iv-color-foreground) 6%, transparent),
+    0 6px 16px -4px rgb(0 0 0 / 0.36), 0 2px 6px -2px rgb(0 0 0 / 0.22);
+  --iv-shadow-overlay:
+    inset 0 1px 0 0 color-mix(in srgb, var(--iv-color-foreground) 8%, transparent),
+    0 20px 44px -12px rgb(0 0 0 / 0.52), 0 6px 16px -4px rgb(0 0 0 / 0.32);
 }

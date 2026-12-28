@@ -52,7 +52,7 @@ iv-table {
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  border-bottom: 2px solid var(--iv-table-header-border);
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-table-header-border);
   white-space: nowrap;
 }
 

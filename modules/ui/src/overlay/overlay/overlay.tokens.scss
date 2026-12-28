@@ -13,11 +13,10 @@
   );
   --iv-overlay-panel-bg: var(--iv-color-surface);
   --iv-overlay-panel-fg: var(--iv-color-foreground);
-  --iv-overlay-panel-border: var(--iv-color-border);
+  --iv-overlay-panel-border: var(--iv-color-border-outer);
   --iv-overlay-panel-border-width: var(--iv-border-width-thin);
   --iv-overlay-panel-radius: var(--iv-radius-lg);
-  --iv-overlay-panel-shadow: 0 12px 32px -4px
-    color-mix(in srgb, var(--iv-color-foreground) 14%, transparent);
+  --iv-overlay-panel-shadow: var(--iv-shadow-overlay);
   --iv-overlay-panel-padding: var(--iv-space-4);
   --iv-overlay-transition-duration: var(--iv-duration-fast);
   --iv-overlay-transition-ease: var(--iv-ease-standard);

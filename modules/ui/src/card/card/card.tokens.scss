@@ -32,13 +32,11 @@
   /* Shared surface, border & motion */
   --iv-card-bg: var(--iv-color-surface);
   --iv-card-fg: var(--iv-color-foreground);
-  --iv-card-border-color: var(--iv-color-border);
+  --iv-card-border-color: var(--iv-color-border-outer);
   --iv-card-border-width: var(--iv-border-width-thin);
   --iv-card-filled-bg: var(--iv-color-secondary-subtle);
-  --iv-card-shadow-sm: 0 1px 2px 0 color-mix(in srgb, var(--iv-color-foreground) 6%, transparent);
-  --iv-card-shadow-md:
-    0 4px 12px -2px color-mix(in srgb, var(--iv-color-foreground) 10%, transparent),
-    0 2px 4px -2px color-mix(in srgb, var(--iv-color-foreground) 6%, transparent);
+  --iv-card-shadow-sm: var(--iv-shadow-surface-sm);
+  --iv-card-shadow-md: var(--iv-shadow-surface-md);
   --iv-card-transition-duration: var(--iv-duration-fast);
   --iv-card-transition-ease: var(--iv-ease-standard);
 }

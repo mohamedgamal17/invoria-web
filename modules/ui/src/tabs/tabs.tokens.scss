@@ -1,7 +1,7 @@
 /* Tabs tokens — derived from global @invoria/ui design tokens. */
 
 :host {
-  --iv-tabs-border-color: var(--iv-color-border);
+  --iv-tabs-border-color: var(--iv-color-border-subtle);
   --iv-tabs-active-color: var(--iv-color-primary);
   --iv-tabs-inactive-color: var(--iv-color-muted-foreground);
   --iv-tabs-hover-color: var(--iv-color-foreground);

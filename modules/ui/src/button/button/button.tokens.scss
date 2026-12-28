@@ -74,3 +74,7 @@
   --iv-btn-secondary-subtle-bg-hover: var(--iv-color-secondary-subtle);
   --iv-btn-secondary-subtle-bg-active: var(--iv-color-secondary-subtle-hover);
 }
+
+:host-context(.dark) {
+  --iv-btn-secondary-fg: var(--iv-color-foreground);
+}
