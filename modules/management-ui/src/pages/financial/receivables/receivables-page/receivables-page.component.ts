@@ -9,7 +9,7 @@ import {
 } from '@invoria/utils';
 import { receivablesListSelectors } from '@invoria/financial/receivables/store/receivables-list/receivables-list.selectors';
 import type { FinancialObligation } from '@invoria/utils';
-import { FinancialObligationListComponent } from '@invoria/ui';
+import { FinancialObligationListComponent } from '@invoria/financial/components/financial-obligation-list/financial-obligation-list.component';
 import { ReceivableHeaderComponent } from '@invoria/financial/receivables/components/receivable-header/receivable-header.component';
 import { ReceivablesFilterPanelComponent } from '@invoria/financial/receivables/components/receivables-filter-panel/receivables-filter-panel.component';
 import type { ReceivablesListFilters } from '@invoria/financial/receivables/models/receivables-list.filters';

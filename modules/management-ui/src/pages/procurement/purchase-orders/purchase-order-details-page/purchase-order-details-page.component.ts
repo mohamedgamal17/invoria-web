@@ -15,7 +15,7 @@ import { map } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { ArrowLeft, LucideAngularModule, Pencil, RotateCcw } from 'lucide-angular';
 import {
-  ConfirmDialogService,
+  IvConfirmDialogService,
   IV_ALERT_COMPONENTS,
   IV_BUTTON_COMPONENTS,
   IV_CARD_COMPONENTS,
@@ -23,7 +23,7 @@ import {
   IV_TABS_COMPONENTS,
   IV_TAG_COMPONENTS,
   IV_TOOLBAR_COMPONENTS,
-  type ConfirmDialogSeverity,
+  type IvConfirmDialogSeverity,
   type IvButtonVariant,
   type IvTabValue,
   type IvTagTone,
@@ -98,7 +98,7 @@ export class PurchaseOrderDetailsPageComponent {
   protected readonly retryIcon = RotateCcw;
 
   private readonly store = inject(Store);
-  private readonly confirmDialog = inject(ConfirmDialogService);
+  private readonly confirmDialog = inject(IvConfirmDialogService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly urlState = inject(UrlStateService);
@@ -253,7 +253,7 @@ export class PurchaseOrderDetailsPageComponent {
 
     const messages: Record<
       PurchaseOrderTransitionAction,
-      { header: string; message: string; severity?: ConfirmDialogSeverity } | null
+      { header: string; message: string; severity?: IvConfirmDialogSeverity } | null
     > = {
       submit: null,
       approve: null,

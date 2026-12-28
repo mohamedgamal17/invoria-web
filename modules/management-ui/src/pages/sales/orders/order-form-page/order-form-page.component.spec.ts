@@ -11,9 +11,9 @@ import {
   ordersListReducer,
 } from '@invoria/sales/orders/store/orders-list/orders-list.reducer';
 
-import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
+import { IvToastService } from '@invoria/ui';
 
 import { OrderFormPageComponent } from './order-form-page.component';
 import { OrdersApiService } from '@invoria/sales/orders/services/orders-api.service';
@@ -30,7 +30,7 @@ describe('OrderFormPageComponent', () => {
   let createOrder: ReturnType<typeof vi.fn>;
   let getOrder: ReturnType<typeof vi.fn>;
   let updateOrderItems: ReturnType<typeof vi.fn>;
-  let messageAdd: ReturnType<typeof vi.fn>;
+  let toastWarning: ReturnType<typeof vi.fn>;
   let navigate: ReturnType<typeof vi.fn>;
   let searchProducts: ReturnType<typeof vi.fn>;
   let searchCustomers: ReturnType<typeof vi.fn>;
@@ -87,7 +87,7 @@ describe('OrderFormPageComponent', () => {
         result: loadedOrder
       })
     );
-    messageAdd = vi.fn();
+    toastWarning = vi.fn();
     navigate = vi.fn().mockResolvedValue(true);
     searchProducts = vi.fn().mockReturnValue(of([]));
     searchCustomers = vi.fn().mockReturnValue(of([]));
@@ -106,7 +106,15 @@ describe('OrderFormPageComponent', () => {
     await TestBed.configureTestingModule({
       imports: [OrderFormPageComponent, NoopAnimationsModule],
       providers: [
-        { provide: MessageService, useValue: { add: messageAdd } },
+        {
+          provide: IvToastService,
+          useValue: {
+            success: vi.fn(),
+            warning: toastWarning,
+            error: vi.fn(),
+            info: vi.fn(),
+          },
+        },
         provideStore({}),
         provideState(ORDERS_LIST_FEATURE_KEY, ordersListReducer),
         {
@@ -221,11 +229,9 @@ describe('OrderFormPageComponent', () => {
       paymentType: PaymentType.Immediate,
       items: [{ id: 'line-1', productId: 'p1', quantity: 1, price: 10, product }]
     });
-    expect(messageAdd).toHaveBeenCalledWith(
-      expect.objectContaining({
-        severity: 'warn',
-        summary: 'Customer required'
-      })
+    expect(toastWarning).toHaveBeenCalledWith(
+      'Please search and select a customer.',
+      'Customer required'
     );
     expect(createOrder).not.toHaveBeenCalled();
   });

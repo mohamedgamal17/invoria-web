@@ -1,0 +1,50 @@
+<iv-filter-panel>
+  <iv-filter-header>
+    <div class="flex items-center gap-2 text-foreground">
+      <lucide-icon
+        [img]="filterIcon"
+        [size]="15"
+        class="text-muted-foreground"
+        aria-hidden="true"
+      />
+      <span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        Filters
+      </span>
+    </div>
+  </iv-filter-header>
+
+  <iv-filter-fields>
+    <div class="flex flex-col gap-1.5">
+      <iv-label [htmlFor]="inputId()" size="sm" [disabled]="loading()">
+        <iv-label-text>{{ label() }}</iv-label-text>
+      </iv-label>
+      <iv-text-input
+        [domId]="inputId()"
+        [value]="localName()"
+        (valueChange)="onNameInput($event)"
+        [clearable]="true"
+        [disabled]="loading()"
+        placeholder="Search by name..."
+      >
+        <iv-input-prefix>
+          <lucide-icon [img]="searchIcon" [size]="16" aria-hidden="true" />
+        </iv-input-prefix>
+      </iv-text-input>
+    </div>
+  </iv-filter-fields>
+
+  <iv-filter-actions>
+    <iv-button
+      variant="secondary"
+      appearance="ghost"
+      size="sm"
+      [disabled]="loading()"
+      (click)="onClear()"
+    >
+      <iv-button-icon>
+        <lucide-icon [img]="clearIcon" [size]="14" aria-hidden="true" />
+      </iv-button-icon>
+      <iv-button-label>Clear filters</iv-button-label>
+    </iv-button>
+  </iv-filter-actions>
+</iv-filter-panel>

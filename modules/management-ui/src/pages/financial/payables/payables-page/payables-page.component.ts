@@ -13,7 +13,7 @@ import {
 import { SuppliersApiService } from '@invoria/procurement';
 import { payablesListSelectors } from '@invoria/financial/payables/store/payables-list/payables-list.selectors';
 import type { FinancialObligation } from '@invoria/utils';
-import { FinancialObligationListComponent } from '@invoria/ui';
+import { FinancialObligationListComponent } from '@invoria/financial/components/financial-obligation-list/financial-obligation-list.component';
 import { PayableHeaderComponent } from '@invoria/financial/payables/components/payable-header/payable-header.component';
 import { PayablesFilterPanelComponent } from '@invoria/financial/payables/components/payables-filter-panel/payables-filter-panel.component';
 import type { PayablesListFilters } from '@invoria/financial/payables/models/payables-list.filters';

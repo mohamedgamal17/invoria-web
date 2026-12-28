@@ -12,7 +12,7 @@ import { map } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { ArrowLeft, LucideAngularModule, RotateCcw } from 'lucide-angular';
 import {
-  ConfirmDialogService,
+  IvConfirmDialogService,
   IV_ALERT_COMPONENTS,
   IV_BUTTON_COMPONENTS,
   IV_CARD_COMPONENTS,
@@ -82,7 +82,7 @@ export class ProductDetailsPageComponent {
   protected readonly retryIcon = RotateCcw;
   private readonly store = inject(Store);
   private readonly pagination = inject(PaginationService);
-  private readonly confirmDialog = inject(ConfirmDialogService);
+  private readonly confirmDialog = inject(IvConfirmDialogService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly urlState = inject(UrlStateService);

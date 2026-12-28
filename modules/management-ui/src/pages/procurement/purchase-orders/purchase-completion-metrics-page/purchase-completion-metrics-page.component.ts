@@ -9,8 +9,8 @@ import {
   IV_BUTTON_COMPONENTS,
   IV_PAGE_HEADER_COMPONENTS,
   IvToastService,
-  ReportPeriodFilterPanelComponent,
 } from '@invoria/ui';
+import { ReportPeriodFilterPanelComponent } from '../../../../shared/report-period-filter-panel/report-period-filter-panel.component';
 import { PurchaseOrdersApiService } from '@invoria/procurement/purchase-orders/services/purchase-orders-api.service';
 import { REPORT_SERIES_PERIODS, ReportPeriod } from '@invoria/utils';
 import type { PurchaseCompletionReportPeriod } from '@invoria/procurement/purchase-orders/models/purchase-order-report.entity';

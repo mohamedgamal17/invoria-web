@@ -12,7 +12,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, finalize, map, of, take } from 'rxjs';
 import { ArrowLeft, LucideAngularModule, RotateCcw } from 'lucide-angular';
 import {
-  ConfirmDialogService,
+  IvConfirmDialogService,
   IV_ALERT_COMPONENTS,
   IV_BUTTON_COMPONENTS,
   IV_PAGE_HEADER_COMPONENTS,
@@ -64,7 +64,7 @@ export class ReturnDetailsPageComponent {
   readonly currencyCode = DEFAULT_CURRENCY_CODE;
   private readonly returnsApi = inject(ReturnsApiService);
   private readonly returnActionFacade = inject(ReturnActionFacade);
-  private readonly confirmDialog = inject(ConfirmDialogService);
+  private readonly confirmDialog = inject(IvConfirmDialogService);
   private readonly toastService = inject(IvToastService);
   protected readonly backIcon = ArrowLeft;
   protected readonly retryIcon = RotateCcw;

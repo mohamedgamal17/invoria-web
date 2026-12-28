@@ -17,7 +17,7 @@ import { provideEffects } from '@ngrx/effects';
 
 import { MessageService } from 'primeng/api';
 
-import { ConfirmDialogService } from '@invoria/ui';
+import { IvConfirmDialogService } from '@invoria/ui';
 
 import {
   ORDERS_LIST_FEATURE_KEY,
@@ -118,7 +118,7 @@ describe('OrderDetailsPageComponent', () => {
       imports: [OrderDetailsPageComponent, NoopAnimationsModule],
       providers: [
         MessageService,
-        { provide: ConfirmDialogService, useValue: { confirm: vi.fn().mockReturnValue(of(true)) } },
+        { provide: IvConfirmDialogService, useValue: { confirm: vi.fn().mockReturnValue(of(true)) } },
         provideStore({}),
         provideState(ORDERS_LIST_FEATURE_KEY, ordersListReducer),
         provideState(ORDER_DETAILS_FEATURE_KEY, orderDetailsReducer),

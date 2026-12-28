@@ -6,7 +6,7 @@ import { of } from 'rxjs';
 import { Store, provideStore, provideState } from '@ngrx/store';
 import { MessageService } from 'primeng/api';
 
-import { ConfirmDialogService } from '@invoria/ui';
+import { IvConfirmDialogService } from '@invoria/ui';
 
 import { PurchaseOrderDetailsPageComponent } from './purchase-order-details-page.component';
 import type { PurchaseOrder } from '@invoria/procurement/purchase-orders/models/purchase-order.entity';
@@ -86,7 +86,7 @@ describe('PurchaseOrderDetailsPageComponent', () => {
       imports: [PurchaseOrderDetailsPageComponent, NoopAnimationsModule],
       providers: [
         MessageService,
-        { provide: ConfirmDialogService, useValue: { confirm: vi.fn().mockReturnValue(of(true)) } },
+        { provide: IvConfirmDialogService, useValue: { confirm: vi.fn().mockReturnValue(of(true)) } },
         provideStore({}),
         provideState(PURCHASE_ORDER_DETAILS_FEATURE_KEY, purchaseOrderDetailsReducer),
         provideState(PURCHASE_ORDERS_MUTATIONS_FEATURE_KEY, purchaseOrdersMutationsReducer),

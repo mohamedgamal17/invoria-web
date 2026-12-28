@@ -22,7 +22,7 @@ import {
   Wallet,
 } from 'lucide-angular';
 import {
-  ConfirmDialogService,
+  IvConfirmDialogService,
   IV_ALERT_COMPONENTS,
   IV_BUTTON_COMPONENTS,
   IV_DIALOG_COMPONENTS,
@@ -98,7 +98,7 @@ export class OrderDetailsPageComponent {
   readonly currencyCode = DEFAULT_CURRENCY_CODE;
   readonly tabs = OrderDetailsTab;
   private readonly store = inject(Store);
-  private readonly confirmDialog = inject(ConfirmDialogService);
+  private readonly confirmDialog = inject(IvConfirmDialogService);
   private readonly toastService = inject(IvToastService);
   protected readonly backIcon = ArrowLeft;
   protected readonly editIcon = Pencil;

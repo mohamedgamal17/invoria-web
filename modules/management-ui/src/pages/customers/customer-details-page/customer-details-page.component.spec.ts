@@ -13,7 +13,7 @@ import {
   routerNavigatedAction,
   routerReducer,
 } from '@ngrx/router-store';
-import { MessageService } from 'primeng/api';
+import { IvToastService } from '@invoria/ui';
 
 import { CustomerDetailsPageComponent } from './customer-details-page.component';
 import { CustomersApiService } from '@invoria/customers/services/customers-api.service';
@@ -160,7 +160,6 @@ function makeTestBed(
       CustomerDetailsUrlEffects,
       AppErrorEffects,
     ),
-    MessageService,
     { provide: CustomersApiService, useValue: { getCustomer } },
     { provide: OrdersApiService, useValue: { listOrders } },
     { provide: ActivatedRoute, useValue: route },
@@ -356,12 +355,12 @@ describe('CustomerDetailsPageComponent error presentation', () => {
       providers,
     }).compileComponents();
 
-    const addSpy = vi.spyOn(TestBed.inject(MessageService), 'add');
+    const toastErrorSpy = vi.spyOn(TestBed.inject(IvToastService), 'error');
     const fixture = TestBed.createComponent(CustomerDetailsPageComponent);
     const component = fixture.componentInstance;
     fixture.detectChanges();
 
-    expect(addSpy).toHaveBeenCalled();
+    expect(toastErrorSpy).toHaveBeenCalled();
     expect(component.customer()).toBeNull();
     expect(component.error()).toBeTruthy();
   });

@@ -10,8 +10,8 @@ import type { Product } from '@invoria/catalog/models/product.entity';
 import { ProductHeaderComponent } from '@invoria/catalog/components/product-header/product-header.component';
 import {
   NameFilterPanelComponent,
-  type NameListFilters
-} from '@invoria/ui';
+  type NameListFilters,
+} from '../../../shared/name-filter-panel/name-filter-panel.component';
 import { ProductListComponent } from '@invoria/catalog/components/product-list/product-list.component';
 import {
   ProductsBreadcrumbComponent,

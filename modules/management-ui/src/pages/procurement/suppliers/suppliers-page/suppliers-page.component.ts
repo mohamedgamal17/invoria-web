@@ -11,8 +11,8 @@ import { SupplierListComponent } from '@invoria/procurement/suppliers/components
 import { SupplierHeaderComponent } from '@invoria/procurement/suppliers/components/supplier-header/supplier-header.component';
 import {
   NameFilterPanelComponent,
-  type NameListFilters
-} from '@invoria/ui';
+  type NameListFilters,
+} from '../../../../shared/name-filter-panel/name-filter-panel.component';
 
 /**
  * Smart page (container) for the suppliers list. It owns only:
