@@ -16,9 +16,9 @@
   --t-radius-lg: 0.75rem; /* 12px */
   --t-radius-xl: 1rem; /* 16px */
 
-  --t-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.06), 0 1px 1px -1px rgb(0 0 0 / 0.06);
-  --t-shadow-md: 0 6px 16px -6px rgb(0 0 0 / 0.12), 0 2px 6px -2px rgb(0 0 0 / 0.08);
-  --t-shadow-lg: 0 18px 36px -18px rgb(0 0 0 / 0.22), 0 6px 16px -6px rgb(0 0 0 / 0.12);
+  --t-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04), 0 1px 3px 0 rgb(0 0 0 / 0.03);
+  --t-shadow-md: 0 4px 12px -2px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --t-shadow-lg: 0 16px 36px -12px rgb(0 0 0 / 0.16), 0 4px 12px -4px rgb(0 0 0 / 0.08);
 
   --t-duration-150: 150ms;
   --t-duration-200: 200ms;
@@ -103,8 +103,9 @@
   --t-tracking-widest: 0.1em;
   --t-tracking-caps: 0.16em; /* for uppercase labels */
 
-  /* NEW: Subtle border — normalized from /40, /50, /60 variants */
-  --c-border-subtle: color-mix(in srgb, var(--p-content-border-color), transparent 50%);
+  /* Outer & subtle borders — softer translucent hairlines for modern surfaces */
+  --c-border-outer: color-mix(in srgb, var(--p-text-color) 10%, var(--p-content-border-color) 40%);
+  --c-border-subtle: color-mix(in srgb, var(--p-text-color) 6%, transparent);
 
   /* Semantic letter-spacing */
   --ls-tight: var(--t-tracking-tight);
