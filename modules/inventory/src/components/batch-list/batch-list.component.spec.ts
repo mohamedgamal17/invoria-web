@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { formatCurrency } from '@invoria/utils';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { BatchState, type Batch } from '../../models/batch.entity';
 import { BatchListComponent } from './batch-list.component';
-import { Batch, BatchState } from '../models/batch.entity';
 
 describe('BatchListComponent', () => {
   let component: BatchListComponent;
@@ -14,12 +15,12 @@ describe('BatchListComponent', () => {
     quantity: 20,
     reservedQuantity: 5,
     state: BatchState.Active,
-    purchasePrice: 15
+    purchasePrice: 15,
   };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BatchListComponent]
+      imports: [BatchListComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(BatchListComponent);
@@ -46,12 +47,20 @@ describe('BatchListComponent', () => {
 
   it('should compute available quantity from quantity and reservedQuantity', () => {
     expect(component.getAvailableQuantity(mockBatch)).toBe(15);
-    expect(component.getAvailableQuantity({ ...mockBatch, quantity: 2, reservedQuantity: 5 })).toBe(0);
+    expect(component.getAvailableQuantity({ ...mockBatch, quantity: 2, reservedQuantity: 5 })).toBe(
+      0,
+    );
   });
 
-  it('should return correct severity for batch states', () => {
-    expect(component.getSeverity(BatchState.Active)).toBe('success');
-    expect(component.getSeverity(BatchState.Depleted)).toBe('secondary');
-    expect(component.getSeverity(BatchState.Disabled)).toBe('danger');
+  it('should return correct tag tone for batch states', () => {
+    expect(component.getTagTone(BatchState.Active)).toBe('success');
+    expect(component.getTagTone(BatchState.Depleted)).toBe('neutral');
+    expect(component.getTagTone(BatchState.Disabled)).toBe('danger');
+  });
+
+  it('should format purchase price using shared formatCurrency helper', () => {
+    expect(component.formatPrice(mockBatch.purchasePrice)).toBe(
+      formatCurrency(mockBatch.purchasePrice, component.currencyCode()),
+    );
   });
 });

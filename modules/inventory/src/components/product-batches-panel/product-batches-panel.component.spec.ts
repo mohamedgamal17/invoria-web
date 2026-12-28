@@ -1,8 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { BatchState, type Batch } from '../../models/batch.entity';
 import { ProductBatchesPanelComponent } from './product-batches-panel.component';
-import { Batch, BatchState } from '../models/batch.entity';
 
 describe('ProductBatchesPanelComponent', () => {
   let component: ProductBatchesPanelComponent;
@@ -15,12 +14,12 @@ describe('ProductBatchesPanelComponent', () => {
     quantity: 12,
     reservedQuantity: 2,
     state: BatchState.Active,
-    purchasePrice: 13
+    purchasePrice: 13,
   };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProductBatchesPanelComponent, NoopAnimationsModule]
+      imports: [ProductBatchesPanelComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProductBatchesPanelComponent);
@@ -41,14 +40,20 @@ describe('ProductBatchesPanelComponent', () => {
     expect(component.totalRecords()).toBe(1);
   });
 
-  it('should toggle between add and edit form states', () => {
+  it('should toggle between add and edit form states and update dialog title', () => {
+    const editSpy = vi.fn();
+    component.edit.subscribe(editSpy);
+
     component.openAddForm();
     expect(component.showForm()).toBe(true);
     expect(component.selectedBatch()).toBeNull();
+    expect(component.dialogTitle()).toBe('Add New Batch');
 
     component.openEditForm(mockBatch);
     expect(component.showForm()).toBe(true);
     expect(component.selectedBatch()).toEqual(mockBatch);
+    expect(component.dialogTitle()).toBe('Update Batch');
+    expect(editSpy).toHaveBeenCalledWith(mockBatch);
 
     component.closeForm();
     expect(component.showForm()).toBe(false);
@@ -63,7 +68,10 @@ describe('ProductBatchesPanelComponent', () => {
     component.selectedBatch.set(null);
     component.emitSave({ quantity: 5, purchasePrice: 20 });
 
-    expect(saveSpy).toHaveBeenCalledWith({ batch: null, payload: { quantity: 5, purchasePrice: 20 } });
+    expect(saveSpy).toHaveBeenCalledWith({
+      batch: null,
+      payload: { quantity: 5, purchasePrice: 20 },
+    });
   });
 
   it('should emit an update save event with the selected batch', () => {
@@ -73,7 +81,10 @@ describe('ProductBatchesPanelComponent', () => {
     component.selectedBatch.set(mockBatch);
     component.emitSave({ quantity: 9, purchasePrice: 11 });
 
-    expect(saveSpy).toHaveBeenCalledWith({ batch: mockBatch, payload: { quantity: 9, purchasePrice: 11 } });
+    expect(saveSpy).toHaveBeenCalledWith({
+      batch: mockBatch,
+      payload: { quantity: 9, purchasePrice: 11 },
+    });
   });
 
   it('should close the dialog after a loaded save round (triggered by the store)', () => {

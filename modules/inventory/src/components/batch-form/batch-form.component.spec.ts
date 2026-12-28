@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { BatchState, type Batch } from '../../models/batch.entity';
 import { BatchFormComponent } from './batch-form.component';
-import { Batch, BatchState } from '../models/batch.entity';
 
 describe('BatchFormComponent', () => {
   let component: BatchFormComponent;
@@ -14,12 +14,12 @@ describe('BatchFormComponent', () => {
     quantity: 10,
     reservedQuantity: 3,
     state: BatchState.Active,
-    purchasePrice: 20
+    purchasePrice: 20,
   };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BatchFormComponent]
+      imports: [BatchFormComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(BatchFormComponent);
@@ -31,6 +31,19 @@ describe('BatchFormComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should derive create vs edit mode accurately from batch input', () => {
+    expect(component.isEditMode()).toBe(false);
+    expect(component.submitLabel()).toBe('Create Batch');
+    expect(component.minQuantity()).toBe(1);
+
+    fixture.componentRef.setInput('batch', mockBatch);
+    fixture.detectChanges();
+
+    expect(component.isEditMode()).toBe(true);
+    expect(component.submitLabel()).toBe('Save Changes');
+    expect(component.minQuantity()).toBe(0);
+  });
+
   it('should emit form payload in create mode on submit', () => {
     const saveSpy = vi.spyOn(component.save, 'emit');
     component.batchForm.patchValue({ quantity: 8, purchasePrice: 14.5 });
@@ -39,7 +52,7 @@ describe('BatchFormComponent', () => {
 
     expect(saveSpy).toHaveBeenCalledWith({
       quantity: 8,
-      purchasePrice: 14.5
+      purchasePrice: 14.5,
     });
   });
 
@@ -50,29 +63,40 @@ describe('BatchFormComponent', () => {
     fixture.detectChanges();
     expect(component.batchForm.value.quantity).toBe(10);
     expect(component.batchForm.value.purchasePrice).toBe(20);
-    expect(component.batchForm.get('purchasePrice')?.enabled).toBe(true);
+    expect(component.batchForm.controls.purchasePrice.enabled).toBe(true);
 
     component.batchForm.patchValue({ quantity: 11, purchasePrice: 21.5 });
     component.submit();
 
     expect(saveSpy).toHaveBeenCalledWith({
       quantity: 11,
-      purchasePrice: 21.5
+      purchasePrice: 21.5,
     });
   });
 
   it('should enforce min quantity as 1 in create mode and 0 in edit mode', () => {
     component.batchForm.patchValue({ quantity: 0 });
-    component.batchForm.get('quantity')?.markAsTouched();
+    component.batchForm.controls.quantity.markAsTouched();
     fixture.detectChanges();
-    expect(component.batchForm.get('quantity')?.invalid).toBe(true);
+    expect(component.batchForm.controls.quantity.invalid).toBe(true);
 
     fixture.componentRef.setInput('batch', mockBatch);
     fixture.detectChanges();
     component.batchForm.patchValue({ quantity: 0 });
-    component.batchForm.get('quantity')?.markAsTouched();
+    component.batchForm.controls.quantity.markAsTouched();
     fixture.detectChanges();
-    expect(component.batchForm.get('quantity')?.valid).toBe(true);
+    expect(component.batchForm.controls.quantity.valid).toBe(true);
+  });
+
+  it('should mark controls touched and block emit when submitting invalid form', () => {
+    const saveSpy = vi.spyOn(component.save, 'emit');
+    component.batchForm.patchValue({ quantity: 0, purchasePrice: 0 });
+
+    component.submit();
+
+    expect(saveSpy).not.toHaveBeenCalled();
+    expect(component.batchForm.controls.quantity.touched).toBe(true);
+    expect(component.batchForm.controls.purchasePrice.touched).toBe(true);
   });
 
   it('should emit cancel via output', () => {
