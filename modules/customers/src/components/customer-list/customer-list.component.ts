@@ -9,7 +9,6 @@ import {
   IV_TABLE_COMPONENTS,
   IvPaginatorComponent,
   IvSkeletonComponent,
-  IvTooltipDirective,
   type IvPaginatorPageEvent,
 } from '@invoria/ui';
 import type { Customer } from '@invoria/customers/models/customer.entity';
@@ -27,7 +26,6 @@ import { DEFAULT_PAGE_SIZE_OPTIONS, type PaginatorPageEvent } from '@invoria/uti
     IV_TABLE_COMPONENTS,
     IvPaginatorComponent,
     IvSkeletonComponent,
-    IvTooltipDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './customer-list.component.html',
