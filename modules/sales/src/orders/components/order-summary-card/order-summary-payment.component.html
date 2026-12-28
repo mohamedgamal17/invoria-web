@@ -22,7 +22,7 @@
 </div>
 
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-  <div class="rounded-lg border border-border/60 bg-muted/20 p-3 space-y-1">
+  <div class="rounded-lg border border-border-subtle bg-muted/20 p-3 space-y-1">
     <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
       Amount Paid
     </div>
@@ -30,7 +30,7 @@
       {{ currencyCode() }} {{ order().amountPaid ?? 0 | number: '1.2-2' }}
     </div>
   </div>
-  <div class="rounded-lg border border-border/60 bg-muted/20 p-3 space-y-1">
+  <div class="rounded-lg border border-border-subtle bg-muted/20 p-3 space-y-1">
     <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
       Outstanding
     </div>

@@ -11,7 +11,7 @@
             </div>
             <iv-skeleton variant="text" width="4.5rem" height="1rem" />
           </div>
-          <div class="flex items-center justify-between pt-3 border-t border-border/50">
+          <div class="flex items-center justify-between pt-3 border-t border-border-subtle">
             <iv-skeleton variant="text" width="45%" height="0.75rem" />
             <iv-skeleton variant="rect" width="6.5rem" height="2.25rem" />
           </div>
@@ -40,7 +40,7 @@
             </span>
           </div>
         </div>
-        <div class="flex items-center justify-between pt-3 border-t border-border/50 gap-3">
+        <div class="flex items-center justify-between pt-3 border-t border-border-subtle gap-3">
           <span
             class="truncate max-w-[140px] text-xs text-muted-foreground font-mono"
             [ivTooltip]="invoice.customerId"
@@ -188,8 +188,6 @@
                   variant="primary"
                   appearance="solid"
                   size="sm"
-                  ivTooltip="View Invoice"
-                  tooltipPosition="top"
                   (click)="viewInvoice.emit(invoice)"
                 >
                   <iv-button-label>View</iv-button-label>

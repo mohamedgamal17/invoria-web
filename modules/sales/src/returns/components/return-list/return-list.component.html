@@ -1,4 +1,4 @@
-﻿<!-- Mobile View (Cards) -->
+<!-- Mobile View (Cards) -->
 <div class="block md:hidden space-y-4">
   @if (isListLoading()) {
     @for (rowIndex of skeletonRows(); track rowIndex) {
@@ -11,7 +11,7 @@
             </div>
             <iv-skeleton variant="rect" width="4.75rem" height="1.5rem" />
           </div>
-          <div class="flex justify-between items-center pt-3 border-t border-border/50">
+          <div class="flex justify-between items-center pt-3 border-t border-border-subtle">
             <div class="space-y-1.5">
               <iv-skeleton variant="text" width="2.5rem" height="0.7rem" />
               <iv-skeleton variant="text" width="5rem" height="1rem" />
@@ -47,7 +47,7 @@
             {{ returnStatusUserLabel(returnItem.status) }}
           </iv-tag>
         </div>
-        <div class="flex justify-between items-center pt-3 border-t border-border/50 gap-3">
+        <div class="flex justify-between items-center pt-3 border-t border-border-subtle gap-3">
           <div class="flex flex-col">
             <span
               class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider mb-0.5"

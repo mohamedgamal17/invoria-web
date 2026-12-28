@@ -9,7 +9,7 @@
             <iv-skeleton variant="text" width="70%" height="1.25rem" />
             <iv-skeleton variant="text" width="55%" height="0.9rem" />
           </div>
-          <div class="space-y-2 pt-3 border-t border-border/50">
+          <div class="space-y-2 pt-3 border-t border-border-subtle">
             <div class="flex items-center justify-between gap-2">
               <iv-skeleton variant="text" width="4rem" height="0.65rem" />
               <iv-skeleton variant="rect" width="6rem" height="1.4rem" />
@@ -23,7 +23,7 @@
               <iv-skeleton variant="text" width="5rem" height="0.95rem" />
             </div>
           </div>
-          <div class="flex justify-between items-center pt-3 border-t border-border/50">
+          <div class="flex justify-between items-center pt-3 border-t border-border-subtle">
             <iv-skeleton variant="text" width="5.5rem" height="1.25rem" />
             <iv-skeleton variant="rect" width="7rem" height="2.25rem" />
           </div>
@@ -64,7 +64,7 @@
           </div>
         </div>
 
-        <div class="mt-3 pt-3 border-t border-border/50 space-y-2.5">
+        <div class="mt-3 pt-3 border-t border-border-subtle space-y-2.5">
           <div class="flex items-start justify-between gap-3">
             <span
               class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider pt-1 shrink-0"
@@ -121,7 +121,7 @@
           </div>
         </div>
 
-        <div class="flex justify-between items-center pt-4 border-t border-border/50 mt-3 gap-3">
+        <div class="flex justify-between items-center pt-4 border-t border-border-subtle mt-3 gap-3">
           <div class="flex flex-col">
             <span
               class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider mb-0.5"
@@ -136,12 +136,7 @@
               }
             </span>
           </div>
-          <iv-button
-            variant="primary"
-            appearance="solid"
-            size="sm"
-            (click)="view.emit(order)"
-          >
+          <iv-button variant="primary" appearance="solid" size="sm" (click)="view.emit(order)">
             <iv-button-label>View Details</iv-button-label>
             <iv-button-icon>
               <lucide-icon [img]="arrowRightIcon" [size]="14" aria-hidden="true" />
@@ -238,7 +233,7 @@
             </iv-table-cell>
             <iv-table-cell align="right">
               <div class="flex justify-end gap-1">
-                <iv-skeleton variant="rect" width="2rem" height="2rem" />
+                <iv-skeleton variant="rect" width="4.75rem" height="2rem" />
               </div>
             </iv-table-cell>
           </iv-table-row>
@@ -308,17 +303,14 @@
             <iv-table-cell align="right">
               <div class="flex justify-end items-center gap-1">
                 <iv-button
-                  variant="secondary"
-                  appearance="ghost"
+                  variant="primary"
+                  appearance="solid"
                   size="sm"
-                  shape="pill"
-                  ariaLabel="View order"
-                  ivTooltip="View order"
-                  tooltipPosition="top"
                   (click)="view.emit(order)"
                 >
+                  <iv-button-label>View</iv-button-label>
                   <iv-button-icon>
-                    <lucide-icon [img]="chevronRightIcon" [size]="16" aria-hidden="true" />
+                    <lucide-icon [img]="arrowRightIcon" [size]="14" aria-hidden="true" />
                   </iv-button-icon>
                 </iv-button>
 

@@ -22,7 +22,7 @@
     }
 
     @if (hasOrderLines()) {
-      <div class="space-y-4 rounded-xl border border-border/60 bg-surface-2 p-4">
+      <div class="space-y-4 rounded-xl border border-border-subtle bg-surface-2 p-4">
         <div class="flex flex-col gap-1.5 min-w-0">
           <iv-label htmlFor="return-line-select" size="sm">
             <iv-label-text>Order line</iv-label-text>
@@ -44,7 +44,7 @@
         </div>
 
         @if (selectedLine()) {
-          <div class="flex flex-col gap-3 p-4 rounded-lg border border-border/50 bg-surface min-w-0">
+          <div class="flex flex-col gap-3 p-4 rounded-lg border border-border-subtle bg-surface min-w-0">
             <div class="flex flex-col gap-1.5 min-w-0">
               <div class="flex items-center justify-between gap-2">
                 <iv-label htmlFor="return-qty" size="sm">
@@ -88,7 +88,7 @@
           </div>
         }
 
-        <div class="flex flex-wrap gap-2 pt-2 border-t border-border/60">
+        <div class="flex flex-wrap gap-2 pt-2 border-t border-border-subtle">
           <iv-button
             variant="secondary"
             appearance="outline"

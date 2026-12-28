@@ -3,7 +3,6 @@ import { DatePipe, DecimalPipe, NgClass } from '@angular/common';
 import {
   ArrowRight,
   CheckCircle2,
-  ChevronRight,
   Clock,
   CreditCard,
   LucideAngularModule,
@@ -80,7 +79,6 @@ export class OrderListComponent {
   readonly clearFilters = output<void>();
 
   protected readonly arrowRightIcon = ArrowRight;
-  protected readonly chevronRightIcon = ChevronRight;
   protected readonly trashIcon = Trash2;
   protected readonly emptyIcon = ShoppingBag;
 
