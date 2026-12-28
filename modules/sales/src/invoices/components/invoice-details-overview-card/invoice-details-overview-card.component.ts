@@ -1,34 +1,45 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { CardModule } from 'primeng/card';
-import { DividerModule } from 'primeng/divider';
-import { TooltipModule } from 'primeng/tooltip';
-import { ButtonModule } from 'primeng/button';
+import {
+  Check,
+  Copy,
+  ExternalLink,
+  History,
+  Info,
+  LucideAngularModule,
+  Wallet,
+} from 'lucide-angular';
 
-import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
-import { SurfaceCardComponent } from '@invoria/ui';
-import { createClipboardNotifier } from '@invoria/utils';
+import { IV_BUTTON_COMPONENTS, IV_CARD_COMPONENTS, IvTooltipDirective } from '@invoria/ui';
+import { createClipboardNotifier, DEFAULT_CURRENCY_CODE } from '@invoria/utils';
 import type { Invoice } from '@invoria/sales/invoices/models/invoice.entity';
 
 @Component({
   selector: 'app-invoice-details-overview-card',
   standalone: true,
   imports: [
-    CommonModule,
+    DatePipe,
+    DecimalPipe,
     RouterLink,
-    CardModule,
-    DividerModule,
-    TooltipModule,
-    ButtonModule,
-    SurfaceCardComponent,
+    LucideAngularModule,
+    IV_BUTTON_COMPONENTS,
+    IV_CARD_COMPONENTS,
+    IvTooltipDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './invoice-details-overview-card.component.html',
 })
 export class InvoiceDetailsOverviewCardComponent {
-  invoice = input.required<Invoice>();
-  currencyCode = input<string>(DEFAULT_CURRENCY_CODE);
+  readonly invoice = input.required<Invoice>();
+  readonly currencyCode = input<string>(DEFAULT_CURRENCY_CODE);
+
+  protected readonly infoIcon = Info;
+  protected readonly walletIcon = Wallet;
+  protected readonly historyIcon = History;
+  protected readonly copyIcon = Copy;
+  protected readonly checkIcon = Check;
+  protected readonly externalLinkIcon = ExternalLink;
 
   private readonly clipboard = createClipboardNotifier();
   readonly copiedKey = this.clipboard.copiedKey;

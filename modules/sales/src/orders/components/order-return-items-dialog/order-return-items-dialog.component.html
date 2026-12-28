@@ -1,199 +1,220 @@
-<p-dialog
-  [header]="dialogHeader()"
+<iv-dialog
+  size="lg"
+  [ariaLabel]="dialogHeader()"
   [(visible)]="visible"
-  [modal]="true"
-  [dismissableMask]="true"
-  [draggable]="false"
-  [breakpoints]="{ '960px': '90vw', '641px': '95vw' }"
-  (onShow)="onDialogShow()"
-  (onHide)="onHide()"
-  styleClass="modern-dialog w-full max-w-[800px]"
+  (opened)="onDialogShow()"
+  (closed)="onHide()"
 >
-  <div class="flex flex-col gap-5 pt-2">
-    <p class="text-sm text-muted-foreground leading-relaxed">
+  <iv-dialog-header>
+    <iv-dialog-title>{{ dialogHeader() }}</iv-dialog-title>
+  </iv-dialog-header>
+
+  <iv-dialog-body>
+  <div class="flex flex-col gap-5">
+    <p class="text-sm text-muted-foreground leading-relaxed m-0">
       {{ helperText() }}
     </p>
 
     @if (formError()) {
-      <p class="text-sm text-destructive rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2" role="alert">
-        {{ formError() }}
-      </p>
+      <iv-alert severity="danger" variant="subtle">
+        <iv-alert-description>{{ formError() }}</iv-alert-description>
+      </iv-alert>
     }
 
     @if (hasOrderLines()) {
       <div class="space-y-4 rounded-xl border border-border/60 bg-surface-2 p-4">
         <div class="flex flex-col gap-1.5 min-w-0">
-          <label class="text-[10px] font-bold text-muted-foreground uppercase tracking-wider" for="return-line-select"
-            >Order line</label
-          >
-          <p-select
-            inputId="return-line-select"
-            [options]="lineOptions()"
-            optionLabel="productName"
-            [(ngModel)]="selectedLine"
-            (ngModelChange)="onLineChange($event)"
-            [filter]="true"
-            filterBy="productName"
-            placeholder="Search product name..."
-            appendTo="body"
-            [showClear]="true"
-            styleClass="w-full rounded-lg border-border bg-surface text-sm min-h-[2.5rem]"
+          <iv-label htmlFor="return-line-select" size="sm">
+            <iv-label-text>Order line</iv-label-text>
+          </iv-label>
+          <iv-select
+            domId="return-line-select"
+            [value]="selectedLine()"
+            [compareWith]="compareLineOptions"
+            (valueChange)="onLineChange($event)"
+            placeholder="Select order line..."
+            [clearable]="true"
             [disabled]="saving()"
           >
-            <ng-template #selecteditem let-option>
-              @if (option) {
-                <span class="text-sm font-medium text-foreground">{{ option.productName }}</span>
-              }
-            </ng-template>
-            <ng-template #item let-option>
-              <div class="flex flex-col gap-0.5 py-0.5 min-w-0">
-                <span class="text-sm font-medium text-foreground truncate">{{ option.productName }}</span>
-                <span class="text-xs text-muted-foreground">Ordered: {{ option.maxQuantity }}</span>
-              </div>
-            </ng-template>
-          </p-select>
+            <iv-select-placeholder>Select order line...</iv-select-placeholder>
+            @for (option of selectOptions(); track option.value.orderItemId) {
+              <iv-option [value]="option.value">{{ option.label }}</iv-option>
+            }
+          </iv-select>
         </div>
 
         @if (selectedLine()) {
           <div class="flex flex-col gap-3 p-4 rounded-lg border border-border/50 bg-surface min-w-0">
             <div class="flex flex-col gap-1.5 min-w-0">
               <div class="flex items-center justify-between gap-2">
-                <label class="text-[10px] font-bold text-muted-foreground uppercase tracking-wider" for="return-qty"
-                  >Return quantity</label
-                >
-                <p-button
-                  label="Max"
-                  [link]="true"
+                <iv-label htmlFor="return-qty" size="sm">
+                  <iv-label-text>Return quantity</iv-label-text>
+                </iv-label>
+                <iv-button
+                  variant="primary"
+                  appearance="link"
+                  size="xs"
                   type="button"
                   [disabled]="saving()"
-                  (onClick)="applyMaxQuantity()"
-                />
+                  (click)="applyMaxQuantity()"
+                >
+                  <iv-button-label>Max ({{ selectedLineMax() }})</iv-button-label>
+                </iv-button>
               </div>
-              <p-inputNumber
-                inputId="return-qty"
-                class="w-full"
-                [ngModel]="lineQuantity()"
-                (ngModelChange)="lineQuantity.set($event ?? 1)"
+              <iv-number-input
+                domId="return-qty"
+                mode="integer"
+                [value]="lineQuantity()"
+                (valueChange)="lineQuantity.set($event ?? 1)"
                 [min]="1"
                 [max]="selectedLineMax()"
-                [showButtons]="true"
-                buttonLayout="horizontal"
-                spinnerMode="horizontal"
-                incrementButtonIcon="pi pi-plus"
-                decrementButtonIcon="pi pi-minus"
-                styleClass="w-full return-dialog-qty-input"
+                [step]="1"
                 [disabled]="saving()"
               />
             </div>
-            <p-button
-              label="Add line"
-              icon="pi pi-plus"
+            <iv-button
+              variant="primary"
+              appearance="solid"
               type="button"
-              styleClass="w-full min-h-[2.5rem]"
+              [fullWidth]="true"
               [disabled]="saving()"
-              (onClick)="addLine()"
-            />
+              (click)="addLine()"
+            >
+              <iv-button-icon>
+                <lucide-icon [img]="plusIcon" [size]="15" aria-hidden="true" />
+              </iv-button-icon>
+              <iv-button-label>Add line</iv-button-label>
+            </iv-button>
           </div>
         }
 
-        <div class="flex flex-wrap gap-2 pt-1 border-t border-border/60">
-          <p-button
-            label="Add all lines (max qty)"
-            icon="pi pi-list"
+        <div class="flex flex-wrap gap-2 pt-2 border-t border-border/60">
+          <iv-button
+            variant="secondary"
+            appearance="outline"
+            size="sm"
             type="button"
-            severity="secondary"
-            [outlined]="true"
             [disabled]="saving()"
-            (onClick)="addAllLines()"
-          />
+            (click)="addAllLines()"
+          >
+            <iv-button-icon>
+              <lucide-icon [img]="listIcon" [size]="14" aria-hidden="true" />
+            </iv-button-icon>
+            <iv-button-label>Add all lines (max qty)</iv-button-label>
+          </iv-button>
         </div>
       </div>
     } @else {
-      <p class="text-sm text-muted-foreground">This order has no line items to return.</p>
+      <p class="text-sm text-muted-foreground m-0">This order has no line items to return.</p>
     }
 
     @if (draftLines().length > 0) {
-      <div class="rounded-xl border border-border/60 overflow-x-auto -mx-1">
-        <p-table [value]="draftLines()" styleClass="p-datatable-sm min-w-[36rem] w-full">
-          <ng-template pTemplate="header">
-            <tr>
-              <th class="px-3 py-2 text-left text-xs font-bold uppercase tracking-wider">Product</th>
-              <th class="px-3 py-2 text-right text-xs font-bold uppercase tracking-wider w-24">Ordered</th>
-              <th class="px-3 py-2 text-center text-xs font-bold uppercase tracking-wider w-32">Return qty</th>
-              <th class="px-3 py-2 text-center text-xs font-bold uppercase tracking-wider w-14">Remove</th>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="body" let-row>
-            <tr>
-              <td class="px-3 py-2 align-middle min-w-0">
+      <iv-table
+        [striped]="true"
+        [hoverable]="true"
+        [bordered]="true"
+        density="compact"
+        ariaLabel="Return draft lines"
+      >
+        <iv-table-header>
+          <iv-table-row>
+            <iv-table-head align="left">Product</iv-table-head>
+            <iv-table-head align="right">Ordered</iv-table-head>
+            <iv-table-head align="center">Return qty</iv-table-head>
+            <iv-table-head align="center">Remove</iv-table-head>
+          </iv-table-row>
+        </iv-table-header>
+        <iv-table-body>
+          @for (row of draftLines(); track row.orderItemId) {
+            <iv-table-row>
+              <iv-table-cell align="left">
                 <div class="min-w-0">
-                  <div class="text-sm font-medium text-foreground truncate">{{ row.productName }}</div>
+                  <div class="text-sm font-medium text-foreground truncate">
+                    {{ row.productName }}
+                  </div>
                   @if (showDraftLineHint(row)) {
-                    <div class="text-xs text-muted-foreground mt-0.5">Ordered: {{ row.maxQuantity }}</div>
+                    <div class="text-xs text-muted-foreground mt-0.5">
+                      Ordered: {{ row.maxQuantity }}
+                    </div>
                   }
                 </div>
-              </td>
-              <td class="px-3 py-2 text-sm text-right tabular-nums text-muted-foreground align-middle whitespace-nowrap">
+              </iv-table-cell>
+              <iv-table-cell align="right" styleClass="tabular-nums text-muted-foreground">
                 {{ row.maxQuantity }}
-              </td>
-              <td class="px-3 py-2 text-center align-middle whitespace-nowrap">
-                <div class="inline-flex items-center justify-center gap-1">
-                  <p-inputNumber
-                    [ngModel]="row.quantity"
-                    (ngModelChange)="updateDraftQuantity(row.orderItemId, $event)"
-                    [min]="1"
-                    [max]="row.maxQuantity"
-                    [showButtons]="false"
-                    styleClass="return-dialog-qty-input return-dialog-qty-input--compact"
-                    inputStyleClass="w-[4.5rem] text-center"
-                    [disabled]="saving()"
-                  />
-                  <p-button
-                    label="Max"
-                    [link]="true"
+              </iv-table-cell>
+              <iv-table-cell align="center">
+                <div class="inline-flex items-center justify-center gap-1.5">
+                  <div class="w-20">
+                    <iv-number-input
+                      mode="integer"
+                      size="sm"
+                      [value]="row.quantity"
+                      (valueChange)="updateDraftQuantity(row.orderItemId, $event)"
+                      [min]="1"
+                      [max]="row.maxQuantity"
+                      [step]="1"
+                      [disabled]="saving()"
+                    />
+                  </div>
+                  <iv-button
+                    variant="primary"
+                    appearance="link"
+                    size="xs"
                     type="button"
-                    styleClass="return-dialog-max-link shrink-0"
                     [disabled]="saving()"
-                    (onClick)="applyRowMax(row.orderItemId)"
-                  />
+                    (click)="applyRowMax(row.orderItemId)"
+                  >
+                    <iv-button-label>Max</iv-button-label>
+                  </iv-button>
                 </div>
-              </td>
-              <td class="px-3 py-2 text-center align-middle whitespace-nowrap">
-                <p-button
-                  icon="pi pi-trash"
-                  severity="danger"
-                  [text]="true"
-                  [rounded]="true"
+              </iv-table-cell>
+              <iv-table-cell align="center">
+                <iv-button
+                  variant="secondary"
+                  appearance="ghost"
+                  size="sm"
+                  shape="pill"
+                  styleClass="text-danger hover:bg-danger/10"
                   type="button"
+                  ariaLabel="Remove return line"
                   [disabled]="saving()"
-                  (onClick)="removeLine(row.orderItemId)"
-                />
-              </td>
-            </tr>
-          </ng-template>
-        </p-table>
-      </div>
+                  (click)="removeLine(row.orderItemId)"
+                >
+                  <iv-button-icon>
+                    <lucide-icon [img]="trashIcon" [size]="14" aria-hidden="true" />
+                  </iv-button-icon>
+                </iv-button>
+              </iv-table-cell>
+            </iv-table-row>
+          }
+        </iv-table-body>
+      </iv-table>
     }
-
-    <div class="flex items-center justify-end gap-3 pt-2 border-t border-border">
-      <p-button
-        label="Cancel"
-        type="button"
-        [text]="true"
-        styleClass="px-4 py-2 text-sm font-semibold text-muted-foreground"
-        [disabled]="saving()"
-        (onClick)="onCancel()"
-      />
-      <p-button
-        [label]="submitLabel()"
-        icon="pi pi-check"
-        type="button"
-        severity="warn"
-        [loading]="saving()"
-        [disabled]="saving() || !canSubmit()"
-        styleClass="px-6 py-2.5 text-sm font-bold rounded-lg"
-        (onClick)="onSubmit()"
-      />
-    </div>
   </div>
-</p-dialog>
+  </iv-dialog-body>
+
+  <iv-dialog-footer class="flex items-center justify-end gap-3">
+    <iv-button
+      variant="secondary"
+      appearance="ghost"
+      type="button"
+      [disabled]="saving()"
+      (click)="onCancel()"
+    >
+      <iv-button-label>Cancel</iv-button-label>
+    </iv-button>
+    <iv-button
+      variant="primary"
+      appearance="solid"
+      type="button"
+      [loading]="saving()"
+      [disabled]="saving() || !canSubmit()"
+      (click)="onSubmit()"
+    >
+      <iv-button-icon>
+        <lucide-icon [img]="checkIcon" [size]="15" aria-hidden="true" />
+      </iv-button-icon>
+      <iv-button-label>{{ submitLabel() }}</iv-button-label>
+    </iv-button>
+  </iv-dialog-footer>
+</iv-dialog>

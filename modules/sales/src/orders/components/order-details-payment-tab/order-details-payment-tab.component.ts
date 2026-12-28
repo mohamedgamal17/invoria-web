@@ -1,18 +1,21 @@
-import { CommonModule } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
-import { CardModule } from 'primeng/card';
-import { TableModule } from 'primeng/table';
-import { TagModule } from 'primeng/tag';
-
+import {
+  IV_CARD_COMPONENTS,
+  IV_PROGRESS_BAR_COMPONENTS,
+  IV_STAT_CARD_COMPONENTS,
+  IV_TABLE_COMPONENTS,
+  IV_TAG_COMPONENTS,
+  type IvTagTone,
+} from '@invoria/ui';
 import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
-
 import {
   PaymentStatus,
   PaymentType,
   paymentMethodLabel,
   paymentStatusLabel,
-  paymentTypeLabel
+  paymentTypeLabel,
 } from '@invoria/sales/orders/models/order-payment.enums';
 import type { UiOrder } from '@invoria/sales/orders/models/order-ui.model';
 
@@ -20,13 +23,16 @@ import type { UiOrder } from '@invoria/sales/orders/models/order-ui.model';
   selector: 'app-order-details-payment-tab',
   standalone: true,
   imports: [
-    CommonModule,
-    CardModule,
-    TableModule,
-    TagModule
+    DatePipe,
+    DecimalPipe,
+    IV_CARD_COMPONENTS,
+    IV_PROGRESS_BAR_COMPONENTS,
+    IV_STAT_CARD_COMPONENTS,
+    IV_TABLE_COMPONENTS,
+    IV_TAG_COMPONENTS,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './order-details-payment-tab.component.html'
+  templateUrl: './order-details-payment-tab.component.html',
 })
 export class OrderDetailsPaymentTabComponent {
   readonly order = input.required<UiOrder>();
@@ -34,13 +40,16 @@ export class OrderDetailsPaymentTabComponent {
 
   readonly paymentMethodLabel = paymentMethodLabel;
 
-  readonly Math = Math;
-
-  /** True when paid + outstanding matches total within a small tolerance. */
   readonly paidPercent = computed(() => {
     const order = this.order();
-    if (order.amountPaid == null || !Number.isFinite(order.netOfTotalOrderAmount) || order.netOfTotalOrderAmount <= 0) return null;
-    return (order.amountPaid / order.netOfTotalOrderAmount) * 100;
+    if (
+      order.amountPaid == null ||
+      !Number.isFinite(order.netOfTotalOrderAmount) ||
+      order.netOfTotalOrderAmount <= 0
+    ) {
+      return null;
+    }
+    return Math.min((order.amountPaid / order.netOfTotalOrderAmount) * 100, 100);
   });
 
   readonly paymentFiguresAligned = computed(() => {
@@ -48,9 +57,9 @@ export class OrderDetailsPaymentTabComponent {
     if (order.amountPaid == null || order.amountOutstanding == null) {
       return true;
     }
-    return Math.abs(
-      order.amountPaid + order.amountOutstanding - order.netOfTotalOrderAmount
-    ) <= 0.02;
+    return (
+      Math.abs(order.amountPaid + order.amountOutstanding - order.netOfTotalOrderAmount) <= 0.02
+    );
   });
 
   paymentTypeDisplay(type: PaymentType | undefined): string {
@@ -61,30 +70,26 @@ export class OrderDetailsPaymentTabComponent {
     return status !== undefined ? paymentStatusLabel(status) : '—';
   }
 
-  getPaymentStatusSeverity(
-    status: PaymentStatus | undefined
-  ): 'success' | 'secondary' | 'info' | 'warn' | 'danger' {
-    if (status === undefined) return 'secondary';
+  getPaymentStatusTone(status: PaymentStatus | undefined): IvTagTone {
     switch (status) {
       case PaymentStatus.Paid:
         return 'success';
       case PaymentStatus.Partial:
-        return 'warn';
+        return 'warning';
       case PaymentStatus.Unpaid:
       default:
-        return 'secondary';
+        return 'neutral';
     }
   }
 
-  getPaymentTypeSeverity(status: PaymentType | undefined): 'success' | 'secondary' | 'info' | 'warn' | 'danger' {
-    if (status === undefined) return 'secondary';
-    switch (status) {
+  getPaymentTypeTone(type: PaymentType | undefined): IvTagTone {
+    switch (type) {
       case PaymentType.Immediate:
         return 'info';
       case PaymentType.Debt:
-        return 'warn';
+        return 'warning';
       default:
-        return 'secondary';
+        return 'neutral';
     }
   }
 }

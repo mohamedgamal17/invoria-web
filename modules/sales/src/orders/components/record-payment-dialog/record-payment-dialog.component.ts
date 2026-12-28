@@ -1,5 +1,7 @@
-﻿import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component,
+﻿import { DecimalPipe } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
   OnChanges,
   OnInit,
   SimpleChanges,
@@ -9,31 +11,36 @@ import { ChangeDetectionStrategy, Component,
   input,
   model,
   output,
-  signal } from '@angular/core';
+  signal,
+} from '@angular/core';
 import {
   FormBuilder,
   NonNullableFormBuilder,
   ReactiveFormsModule,
   ValidatorFn,
-  Validators
+  Validators,
 } from '@angular/forms';
+import { Check, LucideAngularModule } from 'lucide-angular';
 
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { InputNumberModule } from 'primeng/inputnumber';
-import { MessageModule } from 'primeng/message';
-import { SelectModule } from 'primeng/select';
-
-import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
-import { boundedAmountValidator, MONEY_EPS } from '@invoria/utils';
+import {
+  IV_ALERT_COMPONENTS,
+  IV_BUTTON_COMPONENTS,
+  IV_DIALOG_COMPONENTS,
+  IV_INPUT_COMPONENTS,
+  IV_LABEL_COMPONENTS,
+  IV_LISTBOX_COMPONENTS,
+  IV_SELECT_COMPONENTS,
+  type IvSelectOption,
+} from '@invoria/ui';
+import { boundedAmountValidator, DEFAULT_CURRENCY_CODE, MONEY_EPS } from '@invoria/utils';
 import {
   OrderPaymentMethod,
   PaymentType,
-  paymentMethodLabel
+  paymentMethodLabel,
 } from '@invoria/sales/orders/models/order-payment.enums';
 import type {
   RecordOrderPaymentForm,
-  RecordOrderPaymentRequest
+  RecordOrderPaymentRequest,
 } from '@invoria/sales/orders/models/record-order-payment.request';
 import type { UiOrder } from '@invoria/sales/orders/models/order-ui.model';
 
@@ -41,16 +48,19 @@ import type { UiOrder } from '@invoria/sales/orders/models/order-ui.model';
   selector: 'app-record-payment-dialog',
   standalone: true,
   imports: [
-    CommonModule,
+    DecimalPipe,
     ReactiveFormsModule,
-    ButtonModule,
-    DialogModule,
-    InputNumberModule,
-    MessageModule,
-    SelectModule
+    LucideAngularModule,
+    IV_ALERT_COMPONENTS,
+    IV_BUTTON_COMPONENTS,
+    IV_DIALOG_COMPONENTS,
+    IV_INPUT_COMPONENTS,
+    IV_LABEL_COMPONENTS,
+    IV_LISTBOX_COMPONENTS,
+    IV_SELECT_COMPONENTS,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './record-payment-dialog.component.html'
+  templateUrl: './record-payment-dialog.component.html',
 })
 export class RecordPaymentDialogComponent implements OnChanges, OnInit {
   readonly order = input.required<UiOrder>();
@@ -64,14 +74,19 @@ export class RecordPaymentDialogComponent implements OnChanges, OnInit {
   /** Form-level error for edge cases that are not field errors (e.g. unknown payment type). */
   readonly formError = signal<string | null>(null);
 
+  protected readonly checkIcon = Check;
+
   /** Reactive dialog form, built once in ngOnInit; validators read the order for payment-type rules. */
   recordPaymentForm!: RecordOrderPaymentForm;
 
-  readonly paymentMethodOptions = [
+  readonly paymentMethodOptions: IvSelectOption<OrderPaymentMethod>[] = [
     { label: paymentMethodLabel(OrderPaymentMethod.Cash), value: OrderPaymentMethod.Cash },
-    { label: paymentMethodLabel(OrderPaymentMethod.BankTransfer), value: OrderPaymentMethod.BankTransfer },
+    {
+      label: paymentMethodLabel(OrderPaymentMethod.BankTransfer),
+      value: OrderPaymentMethod.BankTransfer,
+    },
     { label: paymentMethodLabel(OrderPaymentMethod.Cheque), value: OrderPaymentMethod.Cheque },
-    { label: paymentMethodLabel(OrderPaymentMethod.Other), value: OrderPaymentMethod.Other }
+    { label: paymentMethodLabel(OrderPaymentMethod.Other), value: OrderPaymentMethod.Other },
   ];
 
   readonly isImmediatePayment = computed(() => this.order().paymentType === PaymentType.Immediate);
@@ -79,26 +94,27 @@ export class RecordPaymentDialogComponent implements OnChanges, OnInit {
   /** Debt: outstanding above the money tolerance caps the payment; otherwise the cap is the order total. */
   readonly hasOutstandingBalance = computed(() => (this.order().amountOutstanding ?? 0) > MONEY_EPS);
 
-  /**
-   * Immediate — the full order total is the only allowed payment;
-   * Debt — up to the outstanding balance (order total once fully paid);
-   * unknown payment type — null, surfaced as a form-level error on submit.
-   */
-  private readonly amountRule = computed<{ min: number; max: number; initialAmount: number | null } | null>(() => {
+  private readonly amountRule = computed<{
+    min: number;
+    max: number;
+    initialAmount: number | null;
+  } | null>(() => {
     const order = this.order();
     switch (order.paymentType) {
       case PaymentType.Immediate:
         return {
           min: order.netOfTotalOrderAmount,
           max: order.netOfTotalOrderAmount,
-          initialAmount: order.netOfTotalOrderAmount
+          initialAmount: order.netOfTotalOrderAmount,
         };
       case PaymentType.Debt: {
-        const outstandingBalance = this.hasOutstandingBalance() ? (order.amountOutstanding ?? 0) : null;
+        const outstandingBalance = this.hasOutstandingBalance()
+          ? (order.amountOutstanding ?? 0)
+          : null;
         return {
           min: 0.01,
           max: outstandingBalance ?? order.netOfTotalOrderAmount,
-          initialAmount: outstandingBalance
+          initialAmount: outstandingBalance,
         };
       }
       default:
@@ -107,11 +123,11 @@ export class RecordPaymentDialogComponent implements OnChanges, OnInit {
   });
 
   readonly recordPaidAmountMax = computed(
-    () => this.amountRule()?.max ?? this.order().netOfTotalOrderAmount
+    () => this.amountRule()?.max ?? this.order().netOfTotalOrderAmount,
   );
 
   readonly recordPaidAmountMin = computed(
-    () => this.amountRule()?.min ?? this.order().netOfTotalOrderAmount
+    () => this.amountRule()?.min ?? this.order().netOfTotalOrderAmount,
   );
 
   private readonly formBuilder = inject(FormBuilder);
@@ -130,7 +146,6 @@ export class RecordPaymentDialogComponent implements OnChanges, OnInit {
     });
   }
 
-  /** Revalidate the amount whenever the order input changes (e.g. refreshed while the dialog is open). */
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['order'] && this.recordPaymentForm) {
       this.recordPaymentForm.controls.paidAmount.updateValueAndValidity();
@@ -141,11 +156,10 @@ export class RecordPaymentDialogComponent implements OnChanges, OnInit {
     this.recordPaymentForm = this.buildRecordPaymentForm(this.amountRule()?.initialAmount ?? null);
   }
 
-  /** Dialog reopened: reset the existing form with the current order's payment rule. */
   onDialogShow(): void {
     this.recordPaymentForm.reset({
       paidAmount: this.amountRule()?.initialAmount ?? null,
-      paymentMethod: OrderPaymentMethod.Cash
+      paymentMethod: OrderPaymentMethod.Cash,
     });
     this.formError.set(null);
   }
@@ -154,7 +168,6 @@ export class RecordPaymentDialogComponent implements OnChanges, OnInit {
     this.visible.set(false);
   }
 
-  /** UI validation only — no API here; the details page owns the recordPayment call. */
   submitPayment(): void {
     const order = this.order();
     if (order.paymentType !== PaymentType.Immediate && order.paymentType !== PaymentType.Debt) {
@@ -176,26 +189,21 @@ export class RecordPaymentDialogComponent implements OnChanges, OnInit {
     }
 
     this.paymentSubmit.emit({
-      paidAmount: paidAmount,
+      paidAmount,
       paymentMethod: rawValue.paymentMethod,
-      paidAt: null
+      paidAt: null,
     });
   }
 
   private buildRecordPaymentForm(initialAmount: number | null): RecordOrderPaymentForm {
     return this.formBuilder.group({
       paidAmount: this.formBuilder.control<number | null>(initialAmount, {
-        validators: [Validators.required, this.paymentAmountValidator()]
+        validators: [Validators.required, this.paymentAmountValidator()],
       }),
-      paymentMethod: this.nonNullableFormBuilder.control(OrderPaymentMethod.Cash)
+      paymentMethod: this.nonNullableFormBuilder.control(OrderPaymentMethod.Cash),
     });
   }
 
-  /**
-   * Payment-type amount rules on every value change, delegated to the shared
-   * bounded-amount validator: Immediate — exact order total; Debt — min/cap range;
-   * unknown payment type — null range disables the check.
-   */
   private paymentAmountValidator(): ValidatorFn {
     return boundedAmountValidator(() => {
       const rule = this.amountRule();

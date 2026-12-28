@@ -1,19 +1,31 @@
 ﻿import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { StatusStepsComponent } from '@invoria/ui';
+import {
+  BadgeCheck,
+  Ban,
+  CheckCircle2,
+  Clock,
+  Hourglass,
+  Loader2,
+  LucideAngularModule,
+  PenLine,
+  RefreshCw,
+  type LucideIconData,
+} from 'lucide-angular';
+import { IV_STEPPER_COMPONENTS, type IvStepState } from '@invoria/ui';
 import { OrderStatus } from '@invoria/sales/orders/models/order.entity';
 import { getOrderStatusUserLabel } from '@invoria/sales/orders/models/order-actions';
 
-type Step = {
+type OrderStep = {
   status: OrderStatus | 'allocation';
   label: string;
-  icon: string;
-  severity?: 'danger';
+  icon: LucideIconData;
+  state?: IvStepState;
 };
 
 @Component({
   selector: 'app-order-progress',
   standalone: true,
-  imports: [StatusStepsComponent],
+  imports: [LucideAngularModule, IV_STEPPER_COMPONENTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './order-progress.component.html',
   host: {
@@ -30,38 +42,37 @@ export class OrderProgressComponent {
     () => this.status() === OrderStatus.Processing && !this.orderAllocated(),
   );
 
-  readonly steps = computed(() => {
+  readonly steps = computed<OrderStep[]>(() => {
     const status = this.status();
     const allocated = this.orderAllocated();
-
     const showAllocating = status === OrderStatus.Processing && !allocated;
 
-    const lastStep: Step =
+    const lastStep: OrderStep =
       status === OrderStatus.Cancelled
         ? {
             status: OrderStatus.Cancelled,
             label: 'Cancelled',
-            icon: 'pi pi-ban',
-            severity: 'danger',
+            icon: Ban,
+            state: 'error',
           }
-        : { status: OrderStatus.Completed, label: 'Completed', icon: 'pi pi-check-circle' };
+        : { status: OrderStatus.Completed, label: 'Completed', icon: CheckCircle2 };
 
-    const steps: Step[] = [
-      { status: OrderStatus.Pending, label: 'Pending', icon: 'pi pi-clock' },
-      { status: OrderStatus.Processing, label: 'Processing', icon: 'pi pi-sync' },
+    const steps: OrderStep[] = [
+      { status: OrderStatus.Pending, label: 'Pending', icon: Clock },
+      { status: OrderStatus.Processing, label: 'Processing', icon: RefreshCw },
       {
         status: 'allocation',
         label: showAllocating ? 'Allocating' : 'Allocated',
-        icon: showAllocating ? 'pi pi-spinner pi-spin' : 'pi pi-verified',
+        icon: showAllocating ? Loader2 : BadgeCheck,
       },
       lastStep,
     ];
 
     if (status === OrderStatus.RevisionPending || status === OrderStatus.Revision) {
       steps.splice(1, 0, {
-        status: status,
+        status,
         label: 'Revision',
-        icon: status === OrderStatus.RevisionPending ? 'pi pi-hourglass' : 'pi pi-pen-to-square',
+        icon: status === OrderStatus.RevisionPending ? Hourglass : PenLine,
       });
     }
 
@@ -73,13 +84,11 @@ export class OrderProgressComponent {
     const stepList = this.steps();
 
     if (status === OrderStatus.Processing) {
-      const allocationIdx = stepList.findIndex((st) => st.status === 'allocation');
-      return allocationIdx >= 0 ? allocationIdx : 0;
+      const allocationIndex = stepList.findIndex((step) => step.status === 'allocation');
+      return allocationIndex >= 0 ? allocationIndex : 0;
     }
 
-    const idx = stepList.findIndex((st) => st.status === status);
-    if (idx >= 0) return idx;
-
-    return 0;
+    const matchIndex = stepList.findIndex((step) => step.status === status);
+    return matchIndex >= 0 ? matchIndex : 0;
   });
 }

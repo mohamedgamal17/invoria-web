@@ -1,6 +1,13 @@
-<app-status-steps
-  [steps]="steps()"
-  [activeIndex]="currentStepIndex()"
-  [pulse]="isAllocating()"
-  [caption]="showLabel() ? statusUserLabel() : ''"
-/>
+<iv-step-bar [activeIndex]="currentStepIndex()" [pulse]="isAllocating()">
+  @for (step of steps(); track step.label) {
+    <iv-step-bar-item [state]="step.state ?? null">
+      <iv-step-bar-icon>
+        <lucide-icon [img]="step.icon" [size]="14" aria-hidden="true" />
+      </iv-step-bar-icon>
+      <iv-step-bar-label>{{ step.label }}</iv-step-bar-label>
+    </iv-step-bar-item>
+  }
+  @if (showLabel()) {
+    <iv-step-bar-caption>{{ statusUserLabel() }}</iv-step-bar-caption>
+  }
+</iv-step-bar>

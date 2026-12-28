@@ -1,18 +1,28 @@
 ﻿import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { StatusStepsComponent } from '@invoria/ui';
-import { ReturnStatus, returnStatusUserLabel } from '@invoria/sales/returns/models/return-status.enum';
+import {
+  BadgeCheck,
+  Ban,
+  CheckCircle2,
+  Clock,
+  LucideAngularModule,
+  type LucideIconData,
+} from 'lucide-angular';
+import { IV_STEPPER_COMPONENTS, type IvStepState } from '@invoria/ui';
+import {
+  ReturnStatus,
+  returnStatusUserLabel,
+} from '@invoria/sales/returns/models/return-status.enum';
 
-type Step = {
-  status: ReturnStatus;
+type ReturnStep = {
   label: string;
-  icon: string;
-  severity?: 'danger';
+  icon: LucideIconData;
+  state?: IvStepState;
 };
 
 @Component({
   selector: 'app-return-progress',
   standalone: true,
-  imports: [StatusStepsComponent],
+  imports: [LucideAngularModule, IV_STEPPER_COMPONENTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './return-progress.component.html',
   host: {
@@ -24,32 +34,33 @@ export class ReturnProgressComponent {
   readonly showLabel = input(true);
   readonly returnStatusUserLabel = returnStatusUserLabel;
 
-  readonly steps = computed(() => {
-    const status = this.status();
+  readonly steps = computed<ReturnStep[]>(() => {
+    const isRejected = this.status() === ReturnStatus.Rejected;
 
-    const isRejected = status === ReturnStatus.Rejected;
-
-    const terminalStep: Step = isRejected
-      ? { status: ReturnStatus.Rejected, label: 'Rejected', icon: 'pi pi-ban', severity: 'danger' }
-      : { status: ReturnStatus.Completed, label: 'Completed', icon: 'pi pi-check-circle' };
+    const terminalStep: ReturnStep = isRejected
+      ? { label: 'Rejected', icon: Ban, state: 'error' }
+      : { label: 'Completed', icon: CheckCircle2 };
 
     return [
-      { status: ReturnStatus.Pending, label: 'Pending', icon: 'pi pi-clock' },
-      { status: ReturnStatus.Approved, label: 'Approved', icon: 'pi pi-verified' },
+      { label: 'Pending', icon: Clock },
+      { label: 'Approved', icon: BadgeCheck },
       terminalStep,
     ];
   });
 
   readonly currentStepIndex = computed(() => {
     const status = this.status();
-    const stepList = this.steps();
 
-    if (status === ReturnStatus.Rejected) {
-      return stepList.length - 1;
+    switch (status) {
+      case ReturnStatus.Pending:
+        return 0;
+      case ReturnStatus.Approved:
+        return 1;
+      case ReturnStatus.Completed:
+      case ReturnStatus.Rejected:
+        return 2;
+      default:
+        return 0;
     }
-
-    const idx = stepList.findIndex((st) => st.status === status);
-    if (idx >= 0) return idx;
-    return 0;
   });
 }

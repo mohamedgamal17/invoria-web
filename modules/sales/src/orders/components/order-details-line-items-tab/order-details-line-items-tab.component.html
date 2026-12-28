@@ -1,71 +1,93 @@
-<div class="space-y-5">
-  <p-card styleClass="border border-border" header="Line items">
-    @if (order().items.length) {
-      <div class="rounded-xl border border-border/60 overflow-x-auto -mx-1">
-        <p-table [value]="order().items" styleClass="p-datatable-sm min-w-[640px]">
-          <ng-template pTemplate="header">
-            <tr>
-              <th class="px-3 py-2 text-left text-xs font-bold uppercase tracking-wider w-12">#</th>
-              <th class="px-3 py-2 text-left text-xs font-bold uppercase tracking-wider">Product</th>
-              <th class="px-3 py-2 text-right text-xs font-bold uppercase tracking-wider">Qty</th>
-              <th class="px-3 py-2 text-right text-xs font-bold uppercase tracking-wider">Unit price</th>
-              <th class="px-3 py-2 text-right text-xs font-bold uppercase tracking-wider">Line total</th>
-              <th class="px-3 py-2 text-left text-xs font-bold uppercase tracking-wider">Reference</th>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="body" let-row let-index="rowIndex">
-            <tr>
-              <td class="px-3 py-2 text-sm tabular-nums text-muted-foreground">{{ index + 1 }}</td>
-              <td class="px-3 py-2 text-sm font-medium text-foreground break-all">
-                {{ row.product.name || row.productId }}
-              </td>
-              <td class="px-3 py-2 text-sm text-right tabular-nums">{{ row.quantity }}</td>
-              <td class="px-3 py-2 text-sm text-right tabular-nums">
-                {{ currencyCode() }} {{ row.price | number:'1.2-2' }}
-              </td>
-              <td class="px-3 py-2 text-sm text-right tabular-nums font-medium">
-                {{ currencyCode() }} {{ lineTotal(row) | number:'1.2-2' }}
-              </td>
-              <td
-                class="px-3 py-2 text-xs text-muted-foreground font-mono break-all max-w-[10rem]"
-                [title]="row.productId"
-              >
-                {{ row.productId }}
-              </td>
-            </tr>
-          </ng-template>
-        </p-table>
-      </div>
+<iv-card variant="default" padding="md">
+  <iv-card-header>
+    <iv-card-title>Line items</iv-card-title>
+  </iv-card-header>
 
-      <div
-        class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-lg border border-border/60 bg-muted/15 p-4 text-sm"
-      >
-        <div class="space-y-1">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Lines</div>
-          <div class="text-base font-semibold tabular-nums text-foreground">{{ itemCount(order()) }}</div>
+  <iv-card-body>
+    @if (order().items.length) {
+      <div class="space-y-5">
+        <iv-table
+          [striped]="true"
+          [hoverable]="true"
+          [bordered]="true"
+          density="compact"
+          ariaLabel="Order line items"
+        >
+          <iv-table-header>
+            <iv-table-row>
+              <iv-table-head align="left">#</iv-table-head>
+              <iv-table-head align="left">Product</iv-table-head>
+              <iv-table-head align="right">Qty</iv-table-head>
+              <iv-table-head align="right">Unit price</iv-table-head>
+              <iv-table-head align="right">Line total</iv-table-head>
+              <iv-table-head align="left">Reference</iv-table-head>
+            </iv-table-row>
+          </iv-table-header>
+
+          <iv-table-body>
+            @for (row of order().items; track row.id; let rowIndex = $index) {
+              <iv-table-row>
+                <iv-table-cell align="left" styleClass="tabular-nums text-muted-foreground">
+                  {{ rowIndex + 1 }}
+                </iv-table-cell>
+                <iv-table-cell align="left" styleClass="font-medium text-foreground break-all">
+                  {{ row.product.name || row.productId }}
+                </iv-table-cell>
+                <iv-table-cell align="right" styleClass="tabular-nums">
+                  {{ row.quantity }}
+                </iv-table-cell>
+                <iv-table-cell align="right" styleClass="tabular-nums">
+                  {{ currencyCode() }} {{ row.price | number: '1.2-2' }}
+                </iv-table-cell>
+                <iv-table-cell align="right" styleClass="tabular-nums font-medium text-foreground">
+                  {{ currencyCode() }} {{ lineTotal(row) | number: '1.2-2' }}
+                </iv-table-cell>
+                <iv-table-cell
+                  align="left"
+                  styleClass="text-xs text-muted-foreground font-mono break-all max-w-[10rem]"
+                >
+                  <span [title]="row.productId">{{ row.productId }}</span>
+                </iv-table-cell>
+              </iv-table-row>
+            }
+          </iv-table-body>
+        </iv-table>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <iv-stat-card tone="neutral">
+            <iv-stat-label>Lines</iv-stat-label>
+            <iv-stat-value class="tabular-nums">{{ itemCount(order()) }}</iv-stat-value>
+          </iv-stat-card>
+          <iv-stat-card tone="neutral">
+            <iv-stat-label>Subtotal (from items)</iv-stat-label>
+            <iv-stat-value class="tabular-nums">
+              {{ currencyCode() }} {{ subtotal(order()) | number: '1.2-2' }}
+            </iv-stat-value>
+          </iv-stat-card>
+          <iv-stat-card tone="primary">
+            <iv-stat-label>Net total</iv-stat-label>
+            <iv-stat-value class="tabular-nums">
+              {{ currencyCode() }} {{ order().netOfTotalOrderAmount | number: '1.2-2' }}
+            </iv-stat-value>
+          </iv-stat-card>
         </div>
-        <div class="space-y-1">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Subtotal (from items)</div>
-          <div class="text-base font-semibold tabular-nums text-foreground">
-            {{ currencyCode() }} {{ subtotal(order()) | number:'1.2-2' }}
-          </div>
-        </div>
-        <div class="space-y-1">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Net total</div>
-          <div class="text-base font-bold tabular-nums text-foreground">
-            {{ currencyCode() }} {{ order().netOfTotalOrderAmount | number:'1.2-2' }}
-          </div>
-        </div>
+
+        @if (subtotalDiffersFromTotal(order())) {
+          <p class="text-xs text-muted-foreground leading-relaxed m-0">
+            <span class="font-semibold text-foreground">Note:</span>
+            Subtotal from line items may differ from the net total if the server applies
+            adjustments, returns, or rounding. Use the net total as the authoritative amount.
+          </p>
+        }
       </div>
-      @if (subtotalDiffersFromTotal(order())) {
-        <p class="mt-3 text-xs text-muted-foreground leading-relaxed">
-          <span class="font-semibold text-foreground">Note:</span>
-          Subtotal from line items may differ from the net total if the server applies adjustments, returns, or
-          rounding. Use the net total as the authoritative amount.
-        </p>
-      }
     } @else {
-      <p class="text-sm text-muted-foreground">No line items.</p>
+      <iv-empty-state variant="default" size="sm">
+        <iv-empty-media>
+          <lucide-icon [img]="inboxIcon" [size]="24" aria-hidden="true" />
+        </iv-empty-media>
+        <iv-empty-title>No line items</iv-empty-title>
+        <iv-empty-description>This order has no line items.</iv-empty-description>
+      </iv-empty-state>
     }
-  </p-card>
-</div>
+  </iv-card-body>
+</iv-card>

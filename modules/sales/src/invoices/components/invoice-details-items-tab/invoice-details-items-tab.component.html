@@ -1,79 +1,96 @@
-<app-surface-card tone="neutral">
-  @if (hasItems()) {
-    <p-table
-      [value]="items()"
-      dataKey="orderItemId"
-      [rowHover]="true"
-      [stripedRows]="true"
-      styleClass="p-datatable-sm"
-    >
-      <ng-template pTemplate="caption">
-        <div class="flex items-center gap-2 px-2 py-3">
-          <i class="pi pi-list text-accent text-xs"></i>
-          <span class="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-            Line Items ({{ items().length }})
-          </span>
-        </div>
-      </ng-template>
+@if (hasItems()) {
+  <iv-table
+    [striped]="true"
+    [hoverable]="true"
+    [bordered]="true"
+    ariaLabel="Invoice line items"
+  >
+    <iv-table-caption>
+      <div class="flex items-center gap-2">
+        <lucide-icon [img]="listIcon" [size]="14" class="text-primary" aria-hidden="true" />
+        <span class="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          Line Items ({{ items().length }})
+        </span>
+      </div>
+    </iv-table-caption>
 
-      <ng-template pTemplate="header">
-        <tr>
-          <th class="px-4 py-5 font-bold uppercase tracking-wider">Order Item ID</th>
-          <th class="px-4 py-5 font-bold uppercase tracking-wider">Product ID</th>
-          <th class="px-4 py-5 font-bold uppercase tracking-wider text-right">Quantity</th>
-          <th class="px-4 py-5 font-bold uppercase tracking-wider text-right">Unit Price</th>
-          <th class="px-4 py-5 font-bold uppercase tracking-wider text-right">Line Total</th>
-        </tr>
-      </ng-template>
+    <iv-table-header>
+      <iv-table-row>
+        <iv-table-head align="left">Order Item ID</iv-table-head>
+        <iv-table-head align="left">Product ID</iv-table-head>
+        <iv-table-head align="right">Quantity</iv-table-head>
+        <iv-table-head align="right">Unit Price</iv-table-head>
+        <iv-table-head align="right">Line Total</iv-table-head>
+      </iv-table-row>
+    </iv-table-header>
 
-      <ng-template pTemplate="body" let-item>
-        <tr>
-          <td class="px-4 py-5">
+    <iv-table-body>
+      @for (item of items(); track item.orderItemId) {
+        <iv-table-row>
+          <iv-table-cell align="left">
             <span class="text-sm font-mono text-foreground">{{ item.orderItemId }}</span>
-          </td>
-          <td class="px-4 py-5">
+          </iv-table-cell>
+          <iv-table-cell align="left">
             <a
               [routerLink]="['/products', item.productId]"
-              class="text-sm font-mono text-primary hover:text-primary-emphasis hover:underline transition-colors inline-flex items-center gap-1"
+              class="text-sm font-mono text-primary hover:underline transition-colors inline-flex items-center gap-1"
             >
-              {{ item.productId }}
-              <i class="pi pi-external-link text-xs"></i>
+              <span>{{ item.productId }}</span>
+              <lucide-icon [img]="externalLinkIcon" [size]="12" aria-hidden="true" />
             </a>
-          </td>
-          <td class="px-4 py-5 text-right">
-            <span class="text-sm font-semibold tabular-nums">{{ item.quantity }}</span>
-          </td>
-          <td class="px-4 py-5 text-right">
-            <span class="text-sm tabular-nums">{{ currencyCode() }} {{ item.price | number:'1.2-2' }}</span>
-          </td>
-          <td class="px-4 py-5 text-right">
-            <span class="text-sm font-semibold tabular-nums">{{ currencyCode() }} {{ item.lineTotal | number:'1.2-2' }}</span>
-          </td>
-        </tr>
-      </ng-template>
+          </iv-table-cell>
+          <iv-table-cell align="right">
+            <span class="text-sm font-semibold tabular-nums text-foreground">{{
+              item.quantity
+            }}</span>
+          </iv-table-cell>
+          <iv-table-cell align="right">
+            <span class="text-sm tabular-nums text-foreground">
+              {{ currencyCode() }} {{ item.price | number: '1.2-2' }}
+            </span>
+          </iv-table-cell>
+          <iv-table-cell align="right">
+            <span class="text-sm font-semibold tabular-nums text-foreground">
+              {{ currencyCode() }} {{ item.lineTotal | number: '1.2-2' }}
+            </span>
+          </iv-table-cell>
+        </iv-table-row>
+      }
+    </iv-table-body>
 
-      <ng-template pTemplate="summary">
-        <div class="flex items-center justify-end gap-8 px-2 py-3 border-t border-border/40">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider">Total Items</span>
-            <span class="text-sm font-bold tabular-nums text-foreground">{{ items().length }}</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider">Total Quantity</span>
-            <span class="text-sm font-bold tabular-nums text-foreground">{{ totalQuantity() }}</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider">Grand Total</span>
-            <span class="text-sm font-bold tabular-nums text-accent">{{ currencyCode() }} {{ totalAmount() | number:'1.2-2' }}</span>
-          </div>
+    <iv-table-footer>
+      <div class="flex flex-wrap items-center justify-end gap-8 py-1">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+            Total Items
+          </span>
+          <span class="text-sm font-bold tabular-nums text-foreground">{{ items().length }}</span>
         </div>
-      </ng-template>
-    </p-table>
-  } @else {
-    <div class="flex flex-col items-center gap-3 py-12">
-      <i class="pi pi-inbox text-4xl text-muted-foreground opacity-20"></i>
-      <div class="text-base font-medium text-foreground">No line items</div>
-      <p class="text-sm text-muted-foreground">This invoice has no items.</p>
-    </div>
-  }
-</app-surface-card>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+            Total Quantity
+          </span>
+          <span class="text-sm font-bold tabular-nums text-foreground">{{ totalQuantity() }}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+            Grand Total
+          </span>
+          <span class="text-sm font-bold tabular-nums text-primary">
+            {{ currencyCode() }} {{ totalAmount() | number: '1.2-2' }}
+          </span>
+        </div>
+      </div>
+    </iv-table-footer>
+  </iv-table>
+} @else {
+  <iv-card variant="default" padding="md">
+    <iv-empty-state variant="default" size="md">
+      <iv-empty-media>
+        <lucide-icon [img]="inboxIcon" [size]="28" aria-hidden="true" />
+      </iv-empty-media>
+      <iv-empty-title>No line items</iv-empty-title>
+      <iv-empty-description>This invoice has no items.</iv-empty-description>
+    </iv-empty-state>
+  </iv-card>
+}

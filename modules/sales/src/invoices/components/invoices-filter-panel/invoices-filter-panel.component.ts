@@ -1,37 +1,40 @@
-import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
+import { Filter, LucideAngularModule, Receipt, Users, X } from 'lucide-angular';
 
+import {
+  IV_BUTTON_COMPONENTS,
+  IV_FILTER_PANEL_COMPONENTS,
+  IV_INPUT_COMPONENTS,
+  IV_LABEL_COMPONENTS,
+} from '@invoria/ui';
 import { createDebouncedInput } from '@invoria/utils';
-import { SurfaceCardComponent } from '@invoria/ui';
 import type { InvoicesListFilters } from '@invoria/sales/invoices/models/invoices-list.filters';
 
 @Component({
   selector: 'app-invoices-filter-panel',
   standalone: true,
   imports: [
-    CommonModule,
-    FormsModule,
-    ButtonModule,
-    IconFieldModule,
-    InputIconModule,
-    InputTextModule,
-    SurfaceCardComponent,
+    LucideAngularModule,
+    IV_BUTTON_COMPONENTS,
+    IV_FILTER_PANEL_COMPONENTS,
+    IV_INPUT_COMPONENTS,
+    IV_LABEL_COMPONENTS,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './invoices-filter-panel.component.html',
 })
 export class InvoicesFilterPanelComponent {
-  customerId = input<string>('');
-  orderId = input<string>('');
-  loading = input(false);
+  readonly customerId = input<string>('');
+  readonly orderId = input<string>('');
+  readonly loading = input(false);
 
-  filtersChange = output<InvoicesListFilters>();
-  clearFilters = output<void>();
+  readonly filtersChange = output<InvoicesListFilters>();
+  readonly clearFilters = output<void>();
+
+  protected readonly filterIcon = Filter;
+  protected readonly clearIcon = X;
+  protected readonly usersIcon = Users;
+  protected readonly receiptIcon = Receipt;
 
   private readonly debouncedCustomerId = createDebouncedInput(this.customerId, (value) =>
     this.emitFilters({ customerId: value }),

@@ -1,9 +1,13 @@
-import { CommonModule } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Inbox, LucideAngularModule } from 'lucide-angular';
 
-import { CardModule } from 'primeng/card';
-import { TableModule } from 'primeng/table';
-
+import {
+  IV_CARD_COMPONENTS,
+  IV_EMPTY_STATE_COMPONENTS,
+  IV_STAT_CARD_COMPONENTS,
+  IV_TABLE_COMPONENTS,
+} from '@invoria/ui';
 import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
 import type { OrderItem } from '@invoria/sales/orders/models/order.entity';
 import type { UiOrder } from '@invoria/sales/orders/models/order-ui.model';
@@ -11,13 +15,22 @@ import type { UiOrder } from '@invoria/sales/orders/models/order-ui.model';
 @Component({
   selector: 'app-order-details-line-items-tab',
   standalone: true,
-  imports: [CommonModule, CardModule, TableModule],
+  imports: [
+    DecimalPipe,
+    LucideAngularModule,
+    IV_CARD_COMPONENTS,
+    IV_EMPTY_STATE_COMPONENTS,
+    IV_STAT_CARD_COMPONENTS,
+    IV_TABLE_COMPONENTS,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './order-details-line-items-tab.component.html'
+  templateUrl: './order-details-line-items-tab.component.html',
 })
 export class OrderDetailsLineItemsTabComponent {
   readonly order = input.required<UiOrder>();
   readonly currencyCode = input<string>(DEFAULT_CURRENCY_CODE);
+
+  protected readonly inboxIcon = Inbox;
 
   lineTotal(item: OrderItem): number {
     return item.price * item.quantity;

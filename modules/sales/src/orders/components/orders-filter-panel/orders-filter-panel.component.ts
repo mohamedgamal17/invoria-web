@@ -1,17 +1,16 @@
-import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
-import { SelectModule } from 'primeng/select';
+import { Filter, LucideAngularModule, Search, X } from 'lucide-angular';
 
-import type { SelectOption } from '@invoria/utils';
-import { SurfaceCardComponent } from '@invoria/ui';
-import { createDebouncedInput } from '@invoria/utils';
-import { numericEnumValues } from '@invoria/utils';
-import { buildSelectOptions } from '@invoria/utils';
+import {
+  IV_BUTTON_COMPONENTS,
+  IV_FILTER_PANEL_COMPONENTS,
+  IV_INPUT_COMPONENTS,
+  IV_LABEL_COMPONENTS,
+  IV_LISTBOX_COMPONENTS,
+  IV_SELECT_COMPONENTS,
+  type IvSelectOption,
+} from '@invoria/ui';
+import { buildSelectOptions, createDebouncedInput, numericEnumValues } from '@invoria/utils';
 import { getOrderStatusLabel } from '@invoria/sales/orders/models/order-actions';
 import { OrderStatus } from '@invoria/sales/orders/models/order.entity';
 import {
@@ -26,27 +25,30 @@ import type { OrdersListFilters } from '@invoria/sales/orders/models/orders-list
   selector: 'app-orders-filter-panel',
   standalone: true,
   imports: [
-    CommonModule,
-    FormsModule,
-    ButtonModule,
-    IconFieldModule,
-    InputIconModule,
-    InputTextModule,
-    SelectModule,
-    SurfaceCardComponent,
+    LucideAngularModule,
+    IV_BUTTON_COMPONENTS,
+    IV_FILTER_PANEL_COMPONENTS,
+    IV_INPUT_COMPONENTS,
+    IV_LABEL_COMPONENTS,
+    IV_LISTBOX_COMPONENTS,
+    IV_SELECT_COMPONENTS,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './orders-filter-panel.component.html',
 })
 export class OrdersFilterPanelComponent {
-  orderNumber = input<string>('');
-  status = input<number | null>(null);
-  paymentStatus = input<number | null>(null);
-  paymentType = input<number | null>(null);
-  loading = input(false);
+  readonly orderNumber = input<string>('');
+  readonly status = input<number | null>(null);
+  readonly paymentStatus = input<number | null>(null);
+  readonly paymentType = input<number | null>(null);
+  readonly loading = input(false);
 
-  filtersChange = output<OrdersListFilters>();
-  clearFilters = output<void>();
+  readonly filtersChange = output<OrdersListFilters>();
+  readonly clearFilters = output<void>();
+
+  protected readonly filterIcon = Filter;
+  protected readonly clearIcon = X;
+  protected readonly searchIcon = Search;
 
   private readonly debouncedOrderNumber = createDebouncedInput(this.orderNumber, (value) =>
     this.emitFilters({ orderNumber: value }),
@@ -54,19 +56,19 @@ export class OrdersFilterPanelComponent {
 
   readonly localOrderNumber = this.debouncedOrderNumber.value;
 
-  readonly statusOptions: SelectOption<number | null>[] = buildSelectOptions(
+  readonly statusOptions: IvSelectOption<number | null>[] = buildSelectOptions(
     numericEnumValues(OrderStatus),
     getOrderStatusLabel,
     { label: 'All statuses', value: null },
   );
 
-  readonly paymentStatusOptions: SelectOption<number | null>[] = buildSelectOptions(
+  readonly paymentStatusOptions: IvSelectOption<number | null>[] = buildSelectOptions(
     numericEnumValues(PaymentStatus),
     paymentStatusLabel,
     { label: 'All payment statuses', value: null },
   );
 
-  readonly paymentTypeOptions: SelectOption<number | null>[] = buildSelectOptions(
+  readonly paymentTypeOptions: IvSelectOption<number | null>[] = buildSelectOptions(
     numericEnumValues(PaymentType),
     paymentTypeLabel,
     { label: 'All payment types', value: null },
@@ -76,16 +78,19 @@ export class OrdersFilterPanelComponent {
     this.debouncedOrderNumber.set(value);
   }
 
-  onStatusChange(value: number | null | undefined): void {
-    this.emitFilters({ status: value ?? null });
+  onStatusChange(value: number | readonly number[] | null | undefined): void {
+    const singleValue = Array.isArray(value) ? (value[0] ?? null) : (value as number | null);
+    this.emitFilters({ status: singleValue ?? null });
   }
 
-  onPaymentStatusChange(value: number | null | undefined): void {
-    this.emitFilters({ paymentStatus: value ?? null });
+  onPaymentStatusChange(value: number | readonly number[] | null | undefined): void {
+    const singleValue = Array.isArray(value) ? (value[0] ?? null) : (value as number | null);
+    this.emitFilters({ paymentStatus: singleValue ?? null });
   }
 
-  onPaymentTypeChange(value: number | null | undefined): void {
-    this.emitFilters({ paymentType: value ?? null });
+  onPaymentTypeChange(value: number | readonly number[] | null | undefined): void {
+    const singleValue = Array.isArray(value) ? (value[0] ?? null) : (value as number | null);
+    this.emitFilters({ paymentType: singleValue ?? null });
   }
 
   onClear(): void {

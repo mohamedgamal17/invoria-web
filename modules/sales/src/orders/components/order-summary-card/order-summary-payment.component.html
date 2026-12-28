@@ -1,16 +1,24 @@
 <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-3">Payment</div>
 
 <div class="flex flex-wrap items-center gap-2 mb-3">
-  <p-tag
-    [value]="paymentTypeDisplay(order().paymentType)"
-    [severity]="getPaymentTypeSeverity(order().paymentType)"
-    styleClass="px-2 py-0.5 text-[10px] uppercase font-bold tracking-tight rounded-md"
-  />
-  <p-tag
-    [value]="paymentStatusDisplay(order().paymentStatus)"
-    [severity]="getPaymentStatusSeverity(order().paymentStatus)"
-    styleClass="px-2 py-0.5 text-[10px] uppercase font-bold tracking-tight rounded-md"
-  />
+  <iv-tag
+    [tone]="getPaymentTypeTone(order().paymentType)"
+    variant="subtle"
+    size="xs"
+    rounded="pill"
+  >
+    <iv-tag-dot />
+    {{ paymentTypeDisplay(order().paymentType) }}
+  </iv-tag>
+  <iv-tag
+    [tone]="getPaymentStatusTone(order().paymentStatus)"
+    variant="subtle"
+    size="xs"
+    rounded="pill"
+  >
+    <iv-tag-dot />
+    {{ paymentStatusDisplay(order().paymentStatus) }}
+  </iv-tag>
 </div>
 
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -28,7 +36,7 @@
     </div>
     <div
       class="text-lg font-bold tabular-nums"
-      [class.text-warn]="(order().amountOutstanding ?? 0) > 0"
+      [class.text-warning]="(order().amountOutstanding ?? 0) > 0"
       [class.text-muted-foreground]="!order().amountOutstanding"
     >
       {{ currencyCode() }} {{ order().amountOutstanding ?? 0 | number: '1.2-2' }}
@@ -36,19 +44,17 @@
   </div>
 </div>
 
-@if (paidPercent() !== null) {
-  <div class="mt-3">
-    <div class="flex justify-between text-xs text-muted-foreground mb-1">
+@if (paidPercent(); as progress) {
+  <div class="mt-3 space-y-1.5">
+    <div class="flex justify-between text-xs text-muted-foreground">
       <span>Payment progress</span>
-      <span>{{ paidPercent()!.toFixed(0) }}%</span>
+      <span class="tabular-nums">{{ progress.toFixed(0) }}%</span>
     </div>
-    <div class="h-2 bg-border/40 rounded-full overflow-hidden">
-      <div
-        class="h-full rounded-full transition-all duration-500"
-        [class.bg-success]="paidPercent()! < 100"
-        [class.bg-primary]="paidPercent()! >= 100"
-        [style.width.%]="Math.min(paidPercent()!, 100)"
-      ></div>
-    </div>
+    <iv-progress-bar
+      [value]="progress"
+      [tone]="progress >= 100 ? 'primary' : 'success'"
+      size="sm"
+      ariaLabel="Payment progress"
+    />
   </div>
 }

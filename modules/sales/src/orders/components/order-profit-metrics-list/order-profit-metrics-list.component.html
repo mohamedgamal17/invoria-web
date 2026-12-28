@@ -1,191 +1,246 @@
 <!-- Mobile View (Cards) -->
 <div class="block md:hidden space-y-4">
   @if (loading()) {
-    @for (_ of skeletonRows(); track _) {
-      <div class="rounded-xl border border-border bg-surface p-4 shadow-sm">
-        <div class="space-y-2 mb-3">
+    @for (rowIndex of skeletonRows(); track rowIndex) {
+      <iv-card variant="default" padding="md">
+        <div class="space-y-3">
           <div class="space-y-1.5">
-            <p-skeleton height="0.65rem" width="4rem"></p-skeleton>
-            <p-skeleton height="1.25rem" width="70%"></p-skeleton>
+            <iv-skeleton variant="text" width="4rem" height="0.65rem" />
+            <iv-skeleton variant="text" width="70%" height="1.15rem" />
+            <iv-skeleton variant="text" width="50%" height="0.85rem" />
           </div>
-          <div class="space-y-1.5">
-            <p-skeleton height="0.65rem" width="3.5rem"></p-skeleton>
-            <p-skeleton height="0.9rem" width="60%"></p-skeleton>
+          <div class="space-y-2 pt-3 border-t border-border/50">
+            @for (lineIndex of [0, 1, 2, 3]; track lineIndex) {
+              <div class="flex items-center justify-between gap-2">
+                <iv-skeleton variant="text" width="4.5rem" height="0.65rem" />
+                <iv-skeleton variant="text" width="5.5rem" height="1rem" />
+              </div>
+            }
           </div>
         </div>
-        <div class="space-y-2.5 pt-3 border-t border-border/50">
-          @for (__ of [1,2,3,4]; track __) {
-            <div class="flex items-center justify-between gap-2">
-              <p-skeleton height="0.65rem" width="4.5rem"></p-skeleton>
-              <p-skeleton height="1.1rem" width="6rem" shape="rectangle"></p-skeleton>
-            </div>
-          }
-        </div>
-      </div>
+      </iv-card>
     }
   } @else if (rows().length > 0) {
     @for (row of rows(); track row.date) {
-      <div class="rounded-xl border border-border bg-surface p-4 shadow-sm hover:border-primary/30 transition-all active:scale-[0.98]">
+      <iv-card variant="default" padding="md">
         <div class="flex flex-col min-w-0 gap-2">
           <div class="min-w-0">
-            <span class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">Period</span>
-            <span class="block truncate text-base font-bold text-foreground mt-0.5">{{ formatPeriod(row.date) }}</span>
+            <span class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">
+              Period
+            </span>
+            <span class="block truncate text-base font-bold text-foreground mt-0.5">
+              {{ formatPeriod(row.date) }}
+            </span>
           </div>
           <div class="min-w-0">
-            <span class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">Date</span>
-            <span class="block text-xs text-muted-foreground mt-0.5">{{ row.date | date:'mediumDate' }}</span>
+            <span class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">
+              Date
+            </span>
+            <span class="block text-xs text-muted-foreground mt-0.5">
+              {{ row.date | date: 'mediumDate' }}
+            </span>
           </div>
         </div>
 
         <div class="mt-3 pt-3 border-t border-border/50 space-y-2.5">
           <div class="flex items-center justify-between gap-3">
-            <span class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider shrink-0">Revenue</span>
-            <span class="text-sm font-bold text-foreground tabular-nums">{{ currencyCode() }} {{ row.totalRevenue | number:'1.2-2' }}</span>
+            <span
+              class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider shrink-0"
+            >
+              Revenue
+            </span>
+            <span class="text-sm font-bold text-foreground tabular-nums">
+              {{ currencyCode() }} {{ row.totalRevenue | number: '1.2-2' }}
+            </span>
           </div>
           <div class="flex items-center justify-between gap-3">
-            <span class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider shrink-0">Cost</span>
-            <span class="text-sm font-medium text-foreground tabular-nums">{{ currencyCode() }} {{ row.totalCost | number:'1.2-2' }}</span>
+            <span
+              class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider shrink-0"
+            >
+              Cost
+            </span>
+            <span class="text-sm font-medium text-foreground tabular-nums">
+              {{ currencyCode() }} {{ row.totalCost | number: '1.2-2' }}
+            </span>
           </div>
           <div class="flex items-center justify-between gap-3">
-            <span class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider shrink-0">Profit</span>
-            <span class="text-sm font-semibold tabular-nums text-success">{{ currencyCode() }} {{ row.totalProfit | number:'1.2-2' }}</span>
+            <span
+              class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider shrink-0"
+            >
+              Profit
+            </span>
+            <span class="text-sm font-semibold tabular-nums text-success">
+              {{ currencyCode() }} {{ row.totalProfit | number: '1.2-2' }}
+            </span>
           </div>
           <div class="flex items-center justify-between gap-3">
-            <span class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider shrink-0">Returns</span>
-            <span class="text-sm font-semibold tabular-nums text-danger">{{ currencyCode() }} {{ row.totalReturnAmount | number:'1.2-2' }}</span>
+            <span
+              class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider shrink-0"
+            >
+              Returns
+            </span>
+            <span class="text-sm font-semibold tabular-nums text-danger">
+              {{ currencyCode() }} {{ row.totalReturnAmount | number: '1.2-2' }}
+            </span>
           </div>
         </div>
-      </div>
+      </iv-card>
     }
   } @else {
-    <app-empty-state
-      title="No profit data for this aggregation."
-      description="Try another period (Daily / Monthly / Yearly) or adjust paging."
-    >
-      <p-button label="Clear filters" [link]="true" (onClick)="clearFilters.emit()" />
-    </app-empty-state>
+    <iv-empty-state variant="card" size="md">
+      <iv-empty-media>
+        <lucide-icon [img]="inboxIcon" [size]="28" aria-hidden="true" />
+      </iv-empty-media>
+      <iv-empty-title>No profit data for this aggregation.</iv-empty-title>
+      <iv-empty-description>
+        Try another period (Daily / Monthly / Yearly) or adjust paging.
+      </iv-empty-description>
+      <iv-empty-actions>
+        <iv-button variant="primary" appearance="link" size="sm" (click)="clearFilters.emit()">
+          <iv-button-label>Clear filters</iv-button-label>
+        </iv-button>
+      </iv-empty-actions>
+    </iv-empty-state>
   }
 
   <!-- Mobile Pagination -->
-  <div class="mt-8 pb-4 flex flex-col items-center gap-4">
-    <div class="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] bg-muted/30 px-3 py-1 rounded-full border border-border/50">
-      Displaying {{ rows().length }} of {{ totalRecords() }} periods
-    </div>
-    <p-paginator
+  <div class="pt-2 pb-4">
+    <iv-paginator
       [first]="first()"
       [rows]="pageSize()"
       [totalRecords]="totalRecords()"
       [rowsPerPageOptions]="pageSizeOptions()"
-      (onPageChange)="pageChange.emit($event)"
-      styleClass="bg-transparent border-none"
-      dropdownAppendTo="body"
-      template="FirstPageLink PreviousPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown"
+      [showSummary]="false"
+      (pageChange)="onPageChange($event)"
     />
   </div>
 </div>
 
 <!-- Desktop Table View -->
-<app-surface-card tone="neutral" class="hidden md:block overflow-visible">
-  <p-table
-    #dt
-    [value]="rows()"
-    dataKey="date"
-    [lazy]="true"
-    [paginator]="true"
-    [rows]="pageSize()"
-    [first]="first()"
-    [totalRecords]="totalRecords()"
-    [rowsPerPageOptions]="pageSizeOptions()"
-    (onPage)="pageChange.emit($event)"
+<div class="hidden md:block">
+  <iv-table
+    [striped]="true"
+    [hoverable]="true"
+    [bordered]="true"
     [loading]="loading()"
-    [showLoader]="false"
-    [rowHover]="true"
-    [stripedRows]="true"
-    styleClass="p-datatable-sm"
+    ariaLabel="Order profit metrics"
   >
-    <!-- Table caption -->
-    <ng-template pTemplate="caption">
-      <div class="flex flex-col sm:flex-row justify-end items-center gap-4 px-2 py-3">
-        <div class="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+    <iv-table-caption>
+      <div class="flex justify-end items-center">
+        <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider">
           Displaying {{ rows().length }} of {{ totalRecords() }} periods
-        </div>
+        </span>
       </div>
-    </ng-template>
+    </iv-table-caption>
 
-    <!-- Table Header -->
-    <ng-template pTemplate="header">
-      <tr>
-        <th class="px-4 py-5 font-bold uppercase tracking-wider">Period</th>
-        <th class="px-4 py-5 font-bold uppercase tracking-wider">Date</th>
-        <th class="px-4 py-5 font-bold uppercase tracking-wider text-right">Revenue</th>
-        <th class="px-4 py-5 font-bold uppercase tracking-wider text-right">Cost</th>
-        <th class="px-4 py-5 font-bold uppercase tracking-wider text-right">Profit</th>
-        <th class="px-4 py-5 font-bold uppercase tracking-wider text-right">Returns</th>
-      </tr>
-    </ng-template>
+    <iv-table-header>
+      <iv-table-row>
+        <iv-table-head align="left">Period</iv-table-head>
+        <iv-table-head align="left">Date</iv-table-head>
+        <iv-table-head align="right">Revenue</iv-table-head>
+        <iv-table-head align="right">Cost</iv-table-head>
+        <iv-table-head align="right">Profit</iv-table-head>
+        <iv-table-head align="right">Returns</iv-table-head>
+      </iv-table-row>
+    </iv-table-header>
 
-    <!-- Table Body -->
-    <ng-template pTemplate="body" let-row>
-      <tr>
-        <td class="px-4 py-5">
-          <span class="text-sm font-semibold text-foreground">{{ formatPeriod(row.date) }}</span>
-        </td>
-        <td class="px-4 py-5">
-          <span class="text-sm text-muted-foreground">{{ row.date | date:'mediumDate' }}</span>
-        </td>
-        <td class="px-4 py-5 text-right">
-          <span class="text-sm font-bold text-foreground tabular-nums">{{ currencyCode() }} {{ row.totalRevenue | number:'1.2-2' }}</span>
-        </td>
-        <td class="px-4 py-5 text-right">
-          <span class="text-sm font-medium text-foreground tabular-nums">{{ currencyCode() }} {{ row.totalCost | number:'1.2-2' }}</span>
-        </td>
-        <td class="px-4 py-5 text-right">
-          <span class="text-sm font-semibold tabular-nums text-success">{{ currencyCode() }} {{ row.totalProfit | number:'1.2-2' }}</span>
-        </td>
-        <td class="px-4 py-5 text-right">
-          <span class="text-sm font-semibold tabular-nums text-danger">{{ currencyCode() }} {{ row.totalReturnAmount | number:'1.2-2' }}</span>
-        </td>
-      </tr>
-    </ng-template>
-
-    <!-- Skeleton Loading State -->
-    <ng-template pTemplate="loadingbody">
-      @for (_ of skeletonRows(); track _) {
-        <tr>
-          <td class="px-4 py-5">
-            <p-skeleton height="1.1rem" width="70%"></p-skeleton>
-          </td>
-          <td class="px-4 py-5">
-            <p-skeleton height="1.1rem" width="60%"></p-skeleton>
-          </td>
-          <td class="px-4 py-5">
-            <p-skeleton height="1.1rem" width="5rem" styleClass="ml-auto"></p-skeleton>
-          </td>
-          <td class="px-4 py-5">
-            <p-skeleton height="1.1rem" width="5rem" styleClass="ml-auto"></p-skeleton>
-          </td>
-          <td class="px-4 py-5">
-            <p-skeleton height="1.1rem" width="5rem" styleClass="ml-auto"></p-skeleton>
-          </td>
-          <td class="px-4 py-5">
-            <p-skeleton height="1.1rem" width="5rem" styleClass="ml-auto"></p-skeleton>
-          </td>
-        </tr>
+    <iv-table-body>
+      @if (loading()) {
+        @for (rowIndex of skeletonRows(); track rowIndex) {
+          <iv-table-row>
+            <iv-table-cell align="left">
+              <iv-skeleton variant="text" width="70%" height="1rem" />
+            </iv-table-cell>
+            <iv-table-cell align="left">
+              <iv-skeleton variant="text" width="60%" height="1rem" />
+            </iv-table-cell>
+            <iv-table-cell align="right">
+              <div class="flex justify-end">
+                <iv-skeleton variant="text" width="5rem" height="1rem" />
+              </div>
+            </iv-table-cell>
+            <iv-table-cell align="right">
+              <div class="flex justify-end">
+                <iv-skeleton variant="text" width="5rem" height="1rem" />
+              </div>
+            </iv-table-cell>
+            <iv-table-cell align="right">
+              <div class="flex justify-end">
+                <iv-skeleton variant="text" width="5rem" height="1rem" />
+              </div>
+            </iv-table-cell>
+            <iv-table-cell align="right">
+              <div class="flex justify-end">
+                <iv-skeleton variant="text" width="5rem" height="1rem" />
+              </div>
+            </iv-table-cell>
+          </iv-table-row>
+        }
+      } @else {
+        @for (row of rows(); track row.date) {
+          <iv-table-row>
+            <iv-table-cell align="left">
+              <span class="text-sm font-semibold text-foreground">{{
+                formatPeriod(row.date)
+              }}</span>
+            </iv-table-cell>
+            <iv-table-cell align="left">
+              <span class="text-sm text-muted-foreground">{{
+                row.date | date: 'mediumDate'
+              }}</span>
+            </iv-table-cell>
+            <iv-table-cell align="right">
+              <span class="text-sm font-bold text-foreground tabular-nums">
+                {{ currencyCode() }} {{ row.totalRevenue | number: '1.2-2' }}
+              </span>
+            </iv-table-cell>
+            <iv-table-cell align="right">
+              <span class="text-sm font-medium text-foreground tabular-nums">
+                {{ currencyCode() }} {{ row.totalCost | number: '1.2-2' }}
+              </span>
+            </iv-table-cell>
+            <iv-table-cell align="right">
+              <span class="text-sm font-semibold tabular-nums text-success">
+                {{ currencyCode() }} {{ row.totalProfit | number: '1.2-2' }}
+              </span>
+            </iv-table-cell>
+            <iv-table-cell align="right">
+              <span class="text-sm font-semibold tabular-nums text-danger">
+                {{ currencyCode() }} {{ row.totalReturnAmount | number: '1.2-2' }}
+              </span>
+            </iv-table-cell>
+          </iv-table-row>
+        }
       }
-    </ng-template>
+    </iv-table-body>
 
-    <!-- Empty Message -->
-    <ng-template pTemplate="emptymessage">
-      <tr>
-        <td colspan="6" class="px-4 py-12 text-center">
-          <div class="flex flex-col items-center gap-3">
-            <i class="pi pi-inbox text-4xl text-muted-foreground opacity-20"></i>
-            <div class="text-base font-medium text-foreground">No profit data for this aggregation.</div>
-            <p class="text-sm text-muted-foreground">Try another period (Daily / Monthly / Yearly) or adjust paging.</p>
-            <p-button label="Clear filters" [link]="true" (onClick)="clearFilters.emit()" />
-          </div>
-        </td>
-      </tr>
-    </ng-template>
-  </p-table>
-</app-surface-card>
+    @if (!loading() && rows().length === 0) {
+      <iv-table-empty>
+        <iv-empty-state variant="default" size="md">
+          <iv-empty-media>
+            <lucide-icon [img]="inboxIcon" [size]="32" aria-hidden="true" />
+          </iv-empty-media>
+          <iv-empty-title>No profit data for this aggregation.</iv-empty-title>
+          <iv-empty-description>
+            Try another period (Daily / Monthly / Yearly) or adjust paging.
+          </iv-empty-description>
+          <iv-empty-actions>
+            <iv-button variant="primary" appearance="link" size="sm" (click)="clearFilters.emit()">
+              <iv-button-label>Clear filters</iv-button-label>
+            </iv-button>
+          </iv-empty-actions>
+        </iv-empty-state>
+      </iv-table-empty>
+    }
+
+    <iv-table-footer>
+      <iv-paginator
+        [first]="first()"
+        [rows]="pageSize()"
+        [totalRecords]="totalRecords()"
+        [rowsPerPageOptions]="pageSizeOptions()"
+        (pageChange)="onPageChange($event)"
+      />
+    </iv-table-footer>
+  </iv-table>
+</div>

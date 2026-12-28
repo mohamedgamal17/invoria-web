@@ -1,9 +1,8 @@
-﻿import { CommonModule } from '@angular/common';
+﻿import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { TagModule } from 'primeng/tag';
 
+import { IV_PROGRESS_BAR_COMPONENTS, IV_TAG_COMPONENTS, type IvTagTone } from '@invoria/ui';
 import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
-
 import {
   PaymentStatus,
   PaymentType,
@@ -15,15 +14,13 @@ import type { UiOrder } from '@invoria/sales/orders/models/order-ui.model';
 @Component({
   selector: 'app-order-summary-payment',
   standalone: true,
-  imports: [CommonModule, TagModule],
+  imports: [DecimalPipe, IV_PROGRESS_BAR_COMPONENTS, IV_TAG_COMPONENTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './order-summary-payment.component.html',
 })
 export class OrderSummaryPaymentComponent {
   readonly order = input.required<UiOrder>();
   readonly currencyCode = input<string>(DEFAULT_CURRENCY_CODE);
-
-  readonly Math = Math;
 
   paymentTypeDisplay(type: PaymentType | undefined): string {
     return type !== undefined ? paymentTypeLabel(type) : '—';
@@ -42,35 +39,29 @@ export class OrderSummaryPaymentComponent {
     ) {
       return null;
     }
-    return (order.amountPaid / order.netOfTotalOrderAmount) * 100;
+    return Math.min((order.amountPaid / order.netOfTotalOrderAmount) * 100, 100);
   });
 
-  getPaymentStatusSeverity(
-    status: PaymentStatus | undefined,
-  ): 'success' | 'secondary' | 'info' | 'warn' | 'danger' {
-    if (status === undefined) return 'secondary';
+  getPaymentStatusTone(status: PaymentStatus | undefined): IvTagTone {
     switch (status) {
       case PaymentStatus.Paid:
         return 'success';
       case PaymentStatus.Partial:
-        return 'warn';
+        return 'warning';
       case PaymentStatus.Unpaid:
       default:
-        return 'secondary';
+        return 'neutral';
     }
   }
 
-  getPaymentTypeSeverity(
-    type: PaymentType | undefined,
-  ): 'success' | 'secondary' | 'info' | 'warn' | 'danger' {
-    if (type === undefined) return 'secondary';
+  getPaymentTypeTone(type: PaymentType | undefined): IvTagTone {
     switch (type) {
       case PaymentType.Immediate:
         return 'info';
       case PaymentType.Debt:
-        return 'warn';
+        return 'warning';
       default:
-        return 'secondary';
+        return 'neutral';
     }
   }
 }

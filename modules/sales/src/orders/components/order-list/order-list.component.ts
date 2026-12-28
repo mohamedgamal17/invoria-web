@@ -1,78 +1,101 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { TableModule } from 'primeng/table';
-import { ButtonModule } from 'primeng/button';
-import { TagModule } from 'primeng/tag';
-import { TooltipModule } from 'primeng/tooltip';
-import { PaginatorModule } from 'primeng/paginator';
-import { SkeletonModule } from 'primeng/skeleton';
-import { EmptyStateComponent } from '@invoria/ui';
+import { DatePipe, DecimalPipe, NgClass } from '@angular/common';
 import {
-  ListSkeletonComponent,
-  type ListSkeletonColumn,
+  ArrowRight,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  CreditCard,
+  LucideAngularModule,
+  Minus,
+  ShoppingBag,
+  Trash2,
+  Wallet,
+  XCircle,
+  Zap,
+  type LucideIconData,
+} from 'lucide-angular';
+
+import {
+  IV_BUTTON_COMPONENTS,
+  IV_CARD_COMPONENTS,
+  IV_EMPTY_STATE_COMPONENTS,
+  IV_TABLE_COMPONENTS,
+  IV_TAG_COMPONENTS,
+  IvPaginatorComponent,
+  IvSkeletonComponent,
+  IvTooltipDirective,
+  type IvPaginatorPageEvent,
+  type IvTagTone,
 } from '@invoria/ui';
-import { SurfaceCardComponent } from '@invoria/ui';
-import { type PaginatorPageEvent } from '@invoria/utils';
+import { DEFAULT_CURRENCY_CODE, type PaginatorPageEvent } from '@invoria/utils';
 import type { UiOrder } from '@invoria/sales/orders/models/order-ui.model';
 import { OrderStatus } from '@invoria/sales/orders/models/order.entity';
-import { getOrderStatusLabel, getOrderStatusUserLabel } from '@invoria/sales/orders/models/order-actions';
+import {
+  getOrderStatusLabel,
+  getOrderStatusUserLabel,
+} from '@invoria/sales/orders/models/order-actions';
 import {
   PaymentStatus,
   PaymentType,
   paymentStatusLabel,
   paymentTypeLabel,
 } from '@invoria/sales/orders/models/order-payment.enums';
-import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
 
 @Component({
   selector: 'app-order-list',
   standalone: true,
   imports: [
-    CommonModule,
-    TableModule,
-    ButtonModule,
-    TagModule,
-    TooltipModule,
-    PaginatorModule,
-    SkeletonModule,
-    EmptyStateComponent,
-    ListSkeletonComponent,
-    SurfaceCardComponent,
+    DatePipe,
+    DecimalPipe,
+    NgClass,
+    LucideAngularModule,
+    IV_BUTTON_COMPONENTS,
+    IV_CARD_COMPONENTS,
+    IV_EMPTY_STATE_COMPONENTS,
+    IV_TABLE_COMPONENTS,
+    IV_TAG_COMPONENTS,
+    IvPaginatorComponent,
+    IvSkeletonComponent,
+    IvTooltipDirective,
   ],
   templateUrl: './order-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrderListComponent {
   protected readonly currencyCode = signal(DEFAULT_CURRENCY_CODE);
-  /** Expose enum to templates (e.g. delete button visibility). */
   readonly OrderStatus = OrderStatus;
 
-  orders = input<UiOrder[]>([]);
-  totalRecords = input(0);
-  first = input(0);
-  pageSize = input(10);
-  pageSizeOptions = input([5, 10, 20]);
-  loading = input(false);
-  /** When false, delete actions are hidden (no backend delete for orders yet). */
-  showDelete = input(false);
-  pageChange = output<PaginatorPageEvent>();
-  view = output<UiOrder>();
-  delete = output<UiOrder>();
-  clearFilters = output<void>();
+  readonly orders = input<UiOrder[]>([]);
+  readonly totalRecords = input(0);
+  readonly first = input(0);
+  readonly pageSize = input(10);
+  readonly pageSizeOptions = input([5, 10, 20]);
+  readonly loading = input(false);
+  readonly showDelete = input(false);
 
-  readonly skeletonColumns: ListSkeletonColumn[] = [
-    { width: '60%', lines: 2 },
-    { width: '70%' },
-    { width: '5rem' },
-    { width: '5rem' },
-    { width: '4.5rem' },
-    { width: '4rem', align: 'right' },
-    { width: '', actions: 2, align: 'right' },
-  ];
+  readonly pageChange = output<PaginatorPageEvent>();
+  readonly view = output<UiOrder>();
+  readonly delete = output<UiOrder>();
+  readonly clearFilters = output<void>();
 
-  readonly skeletonRows = computed(() =>
-    Array.from({ length: this.pageSize() }, (_, index) => index),
-  );
+  protected readonly arrowRightIcon = ArrowRight;
+  protected readonly chevronRightIcon = ChevronRight;
+  protected readonly trashIcon = Trash2;
+  protected readonly emptyIcon = ShoppingBag;
+
+  readonly skeletonRows = computed(() => {
+    const count = Math.min(Math.max(this.pageSize(), 3), 8);
+    return Array.from({ length: count }, (_, rowIndex) => rowIndex);
+  });
+
+  protected onPageChange(event: IvPaginatorPageEvent): void {
+    this.pageChange.emit({
+      first: event.first,
+      rows: event.rows,
+      page: event.page,
+    });
+  }
 
   getOrderStatusSeverity(
     status: OrderStatus,
@@ -92,6 +115,17 @@ export class OrderListComponent {
       default:
         return 'secondary';
     }
+  }
+
+  orderStatusTone(status: OrderStatus): IvTagTone {
+    const severity = this.getOrderStatusSeverity(status);
+    if (severity === 'warn') {
+      return 'warning';
+    }
+    if (severity === 'success' || severity === 'info' || severity === 'danger') {
+      return severity;
+    }
+    return 'neutral';
   }
 
   statusLabel(status: OrderStatus): string {
@@ -115,51 +149,19 @@ export class OrderListComponent {
     return status !== undefined ? paymentStatusLabel(status) : '—';
   }
 
-  getPaymentStatusSeverity(
-    status: PaymentStatus | undefined,
-  ): 'success' | 'secondary' | 'info' | 'warn' | 'danger' | 'contrast' | undefined {
-    if (status === undefined) return 'secondary';
+  getPaymentStatusIconData(status: PaymentStatus | undefined): LucideIconData {
+    if (status === undefined) return Minus;
     switch (status) {
       case PaymentStatus.Paid:
-        return 'success';
+        return CheckCircle2;
       case PaymentStatus.Partial:
-        return 'warn';
-      case PaymentStatus.Unpaid:
-        return 'danger';
-      default:
-        return 'secondary';
-    }
-  }
-
-  getPaymentTypeSeverity(
-    type: PaymentType | undefined,
-  ): 'success' | 'secondary' | 'info' | 'warn' | 'danger' | 'contrast' | undefined {
-    if (type === undefined) return 'secondary';
-    switch (type) {
-      case PaymentType.Immediate:
-        return 'info';
-      case PaymentType.Debt:
-        return 'warn';
-      default:
-        return 'secondary';
-    }
-  }
-
-  /** Icon for payment status inline display — uses existing PrimeIcons (no new library). */
-  getPaymentStatusIcon(status: PaymentStatus | undefined): string {
-    if (status === undefined) return 'pi pi-minus';
-    switch (status) {
-      case PaymentStatus.Paid:
-        return 'pi pi-check-circle';
-      case PaymentStatus.Partial:
-        return 'pi pi-clock';
+        return Clock;
       case PaymentStatus.Unpaid:
       default:
-        return 'pi pi-times-circle';
+        return XCircle;
     }
   }
 
-  /** Tailwind text class for payment status — reuses existing --c-* tokens via text-* utilities. */
   getPaymentStatusTextClass(status: PaymentStatus | undefined): string {
     if (status === undefined) return 'text-muted-foreground';
     switch (status) {
@@ -174,20 +176,18 @@ export class OrderListComponent {
     }
   }
 
-  /** Icon for payment type plain-text display — secondary text, not status/badge classes. */
-  getPaymentTypeIcon(type: PaymentType | undefined): string {
-    if (type === undefined) return 'pi pi-minus';
+  getPaymentTypeIconData(type: PaymentType | undefined): LucideIconData {
+    if (type === undefined) return Minus;
     switch (type) {
       case PaymentType.Immediate:
-        return 'pi pi-bolt';
+        return Zap;
       case PaymentType.Debt:
-        return 'pi pi-credit-card';
+        return CreditCard;
       default:
-        return 'pi pi-wallet';
+        return Wallet;
     }
   }
 
-  /** Tailwind text class for payment type — reuses existing --c-* tokens via text-* utilities. Immediate=primary (sky), Debt=warning (amber). */
   getPaymentTypeTextClass(type: PaymentType | undefined): string {
     if (type === undefined) return 'text-muted-foreground';
     switch (type) {

@@ -1,38 +1,51 @@
-import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
-import { SelectModule } from 'primeng/select';
+import { Filter, LucideAngularModule, X } from 'lucide-angular';
 
-import type { SelectOption } from '@invoria/utils';
-import { SurfaceCardComponent } from '@invoria/ui';
-import { numericEnumValues } from '@invoria/utils';
-import { buildSelectOptions } from '@invoria/utils';
+import {
+  IV_BUTTON_COMPONENTS,
+  IV_FILTER_PANEL_COMPONENTS,
+  IV_LABEL_COMPONENTS,
+  IV_LISTBOX_COMPONENTS,
+  IV_SELECT_COMPONENTS,
+  type IvSelectOption,
+} from '@invoria/ui';
+import { buildSelectOptions, numericEnumValues } from '@invoria/utils';
 import { ReturnType, returnTypeLabel } from '@invoria/sales/returns/models/return-type.enum';
 import type { ReturnsListFilters } from '@invoria/sales/returns/models/returns-list.filters';
 
 @Component({
   selector: 'app-returns-filter-panel',
   standalone: true,
-  imports: [CommonModule, FormsModule, ButtonModule, SelectModule, SurfaceCardComponent],
+  imports: [
+    LucideAngularModule,
+    IV_BUTTON_COMPONENTS,
+    IV_FILTER_PANEL_COMPONENTS,
+    IV_LABEL_COMPONENTS,
+    IV_LISTBOX_COMPONENTS,
+    IV_SELECT_COMPONENTS,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './returns-filter-panel.component.html',
 })
 export class ReturnsFilterPanelComponent {
-  type = input<number | null>(null);
-  loading = input(false);
+  readonly type = input<number | null>(null);
+  readonly loading = input(false);
 
-  filtersChange = output<ReturnsListFilters>();
-  clearFilters = output<void>();
+  readonly filtersChange = output<ReturnsListFilters>();
+  readonly clearFilters = output<void>();
 
-  readonly typeOptions: SelectOption<number | null>[] = buildSelectOptions(
+  protected readonly filterIcon = Filter;
+  protected readonly clearIcon = X;
+
+  readonly typeOptions: IvSelectOption<number | null>[] = buildSelectOptions(
     numericEnumValues(ReturnType),
     returnTypeLabel,
     { label: 'All types', value: null },
   );
 
-  onTypeChange(value: number | null | undefined): void {
-    this.filtersChange.emit({ type: value ?? null });
+  onTypeChange(value: number | readonly number[] | null | undefined): void {
+    const singleValue = Array.isArray(value) ? (value[0] ?? null) : (value as number | null);
+    this.filtersChange.emit({ type: singleValue ?? null });
   }
 
   onClear(): void {

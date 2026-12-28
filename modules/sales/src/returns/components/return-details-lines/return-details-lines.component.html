@@ -1,51 +1,61 @@
-<p-card styleClass="border border-border">
+<iv-card variant="default" padding="md">
   <div class="mb-4 flex flex-col gap-1 border-b border-border pb-4">
     <span class="text-xs font-bold uppercase tracking-widest text-primary">Return Lines</span>
     <p class="m-0 text-sm text-muted-foreground">Products included in this return.</p>
   </div>
 
-  <p-table
-    [value]="returnLines()"
-    dataKey="id"
-    [rowHover]="true"
-    [stripedRows]="true"
-    styleClass="p-datatable-sm"
+  <iv-table
+    [striped]="true"
+    [hoverable]="true"
+    [bordered]="true"
+    density="compact"
+    ariaLabel="Return lines"
   >
-    <ng-template pTemplate="header">
-      <tr>
-        <th class="px-4 py-4 font-bold uppercase tracking-wider">Product</th>
-        <th class="px-4 py-4 font-bold uppercase tracking-wider text-center">Quantity</th>
-        <th class="px-4 py-4 font-bold uppercase tracking-wider text-right">Price</th>
-      </tr>
-    </ng-template>
+    <iv-table-header>
+      <iv-table-row>
+        <iv-table-head align="left">Product</iv-table-head>
+        <iv-table-head align="center">Quantity</iv-table-head>
+        <iv-table-head align="right">Price</iv-table-head>
+      </iv-table-row>
+    </iv-table-header>
 
-    <ng-template pTemplate="body" let-line>
-      <tr>
-        <td class="px-4 py-4">
-          <div class="flex flex-col min-w-0">
-            <span class="truncate text-sm font-semibold text-foreground">
-              {{ line.product?.name ?? 'Unknown Product' }}
+    <iv-table-body>
+      @for (line of returnLines(); track line.id) {
+        <iv-table-row>
+          <iv-table-cell align="left">
+            <div class="flex flex-col min-w-0">
+              <span class="truncate text-sm font-semibold text-foreground">
+                {{ line.product?.name ?? 'Unknown Product' }}
+              </span>
+              <span class="text-xs text-muted-foreground font-mono">
+                {{ line.productId | slice: -8 }}
+              </span>
+            </div>
+          </iv-table-cell>
+          <iv-table-cell align="center">
+            <span class="text-sm font-semibold tabular-nums text-foreground">
+              {{ line.quantity }}
             </span>
-            <span class="text-xs text-muted-foreground font-mono">{{ line.productId | slice:-8 }}</span>
-          </div>
-        </td>
-        <td class="px-4 py-4 text-center">
-          <span class="text-sm font-semibold tabular-nums text-foreground">{{ line.quantity }}</span>
-        </td>
-        <td class="px-4 py-4 text-right">
-          <span class="text-sm font-semibold tabular-nums text-foreground">
-            {{ currencyCode() }} {{ line.product?.price | number:'1.2-2' }}
-          </span>
-        </td>
-      </tr>
-    </ng-template>
+          </iv-table-cell>
+          <iv-table-cell align="right">
+            <span class="text-sm font-semibold tabular-nums text-foreground">
+              {{ currencyCode() }} {{ line.product?.price | number: '1.2-2' }}
+            </span>
+          </iv-table-cell>
+        </iv-table-row>
+      }
+    </iv-table-body>
 
-    <ng-template pTemplate="emptymessage">
-      <tr>
-        <td colspan="3" class="px-4 py-8 text-center text-sm text-muted-foreground">
-          No return lines.
-        </td>
-      </tr>
-    </ng-template>
-  </p-table>
-</p-card>
+    @if (returnLines().length === 0) {
+      <iv-table-empty>
+        <iv-empty-state variant="default" size="sm">
+          <iv-empty-media>
+            <lucide-icon [img]="inboxIcon" [size]="24" aria-hidden="true" />
+          </iv-empty-media>
+          <iv-empty-title>No return lines</iv-empty-title>
+          <iv-empty-description>This return has no product lines.</iv-empty-description>
+        </iv-empty-state>
+      </iv-table-empty>
+    }
+  </iv-table>
+</iv-card>

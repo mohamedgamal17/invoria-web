@@ -1,37 +1,46 @@
-﻿import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component,
+﻿import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
   DestroyRef,
   effect,
   inject,
   input,
   output,
   signal,
-  untracked } from '@angular/core';
+  untracked,
+} from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import {
   FormBuilder,
   FormControl,
   FormGroup,
   ReactiveFormsModule,
-  Validators
+  Validators,
 } from '@angular/forms';
 import { map, startWith } from 'rxjs';
-import { ButtonModule } from 'primeng/button';
-import { InputNumberModule } from 'primeng/inputnumber';
-import { SelectModule } from 'primeng/select';
-import { StepperModule } from 'primeng/stepper';
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'primeng/tabs';
-import { TableModule } from 'primeng/table';
+import { ArrowLeft, ArrowRight, Check, LucideAngularModule, Plus, Trash2 } from 'lucide-angular';
 
-import { AutosearchComponent } from '@invoria/ui';
-import { SurfaceCardComponent } from '@invoria/ui';
+import {
+  IV_ALERT_COMPONENTS,
+  IV_AUTOCOMPLETE_COMPONENTS,
+  IV_BUTTON_COMPONENTS,
+  IV_CARD_COMPONENTS,
+  IV_INPUT_COMPONENTS,
+  IV_LABEL_COMPONENTS,
+  IV_LISTBOX_COMPONENTS,
+  IV_SELECT_COMPONENTS,
+  IV_STEPPER_COMPONENTS,
+  IV_TABLE_COMPONENTS,
+  IV_TABS_COMPONENTS,
+  type IvSelectOption,
+} from '@invoria/ui';
 import type { Customer } from '@invoria/customers';
 import type { Product } from '@invoria/catalog';
 import type { OrderItem } from '@invoria/sales/orders/models/order.entity';
 import { PaymentType, paymentTypeLabel } from '@invoria/sales/orders/models/order-payment.enums';
 import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
 
-/** PrimeNG stepper uses 1-based step indices: 1 Details, 2 Line items */
 type OrderFormStepperStep = 1 | 2;
 type OrderFormEditTab = 0 | 1;
 
@@ -54,51 +63,54 @@ export interface OrderFormSubmitEvent {
   selector: 'app-order-form',
   standalone: true,
   imports: [
-    CommonModule,
+    DecimalPipe,
+    NgTemplateOutlet,
     ReactiveFormsModule,
-    ButtonModule,
-    InputNumberModule,
-    TableModule,
-    SelectModule,
-    StepperModule,
-    Tabs,
-    TabList,
-    Tab,
-    TabPanels,
-    TabPanel,
-    AutosearchComponent,
-    SurfaceCardComponent
+    LucideAngularModule,
+    IV_ALERT_COMPONENTS,
+    IV_AUTOCOMPLETE_COMPONENTS,
+    IV_BUTTON_COMPONENTS,
+    IV_CARD_COMPONENTS,
+    IV_INPUT_COMPONENTS,
+    IV_LABEL_COMPONENTS,
+    IV_LISTBOX_COMPONENTS,
+    IV_SELECT_COMPONENTS,
+    IV_STEPPER_COMPONENTS,
+    IV_TABLE_COMPONENTS,
+    IV_TABS_COMPONENTS,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './order-form.component.html'
+  templateUrl: './order-form.component.html',
 })
 export class OrderFormComponent {
   protected readonly currencyCode = signal(DEFAULT_CURRENCY_CODE);
   private readonly formBuilder = inject(FormBuilder);
   private readonly destroyRef = inject(DestroyRef);
 
-  mode = input<'create' | 'edit'>('create');
-  orderNumber = input('');
-  /** Display-only order total (server value on edit, live sum of the lines on create). */
-  totalAmount = input(0);
-  saving = input(false);
+  protected readonly plusIcon = Plus;
+  protected readonly trashIcon = Trash2;
+  protected readonly arrowRightIcon = ArrowRight;
+  protected readonly arrowLeftIcon = ArrowLeft;
+  protected readonly checkIcon = Check;
 
-  /** Customer suggestions come from the page (it owns debounce + API). */
-  customers = input<Customer[]>([]);
-  isCustomerLoading = input(false);
+  readonly mode = input<'create' | 'edit'>('create');
+  readonly orderNumber = input('');
+  readonly totalAmount = input(0);
+  readonly saving = input(false);
 
-  /** Product suggestions come from the page (it owns debounce + API + cache). */
-  products = input<Product[]>([]);
-  isProductLoading = input(false);
+  readonly customers = input<Customer[]>([]);
+  readonly isCustomerLoading = input(false);
 
-  /** Seed values for edit mode; the form is the single source of truth afterwards. */
-  initialCustomer = input<Customer | null>(null);
-  initialPaymentType = input<PaymentType>(PaymentType.Immediate);
-  initialItems = input<OrderItem[]>([]);
+  readonly products = input<Product[]>([]);
+  readonly isProductLoading = input(false);
 
-  readonly paymentTypeOptions: { label: string; value: PaymentType }[] = [
+  readonly initialCustomer = input<Customer | null>(null);
+  readonly initialPaymentType = input<PaymentType>(PaymentType.Immediate);
+  readonly initialItems = input<OrderItem[]>([]);
+
+  readonly paymentTypeOptions: IvSelectOption<PaymentType>[] = [
     { label: paymentTypeLabel(PaymentType.Immediate), value: PaymentType.Immediate },
-    { label: paymentTypeLabel(PaymentType.Debt), value: PaymentType.Debt }
+    { label: paymentTypeLabel(PaymentType.Debt), value: PaymentType.Debt },
   ];
 
   readonly paymentTypeLabel = paymentTypeLabel;
@@ -113,44 +125,43 @@ export class OrderFormComponent {
     product: this.formBuilder.control<Product | null>(null),
     quantity: this.formBuilder.nonNullable.control(1, [Validators.min(1)]),
     price: this.formBuilder.nonNullable.control(0, [Validators.min(0)]),
-    items: this.formBuilder.array<OrderLineItemFormGroup>([])
+    items: this.formBuilder.array<OrderLineItemFormGroup>([]),
   });
 
   private readonly itemsValue = toSignal(
     this.orderForm.controls.items.valueChanges.pipe(
-      startWith(this.orderForm.controls.items.getRawValue())
+      startWith(this.orderForm.controls.items.getRawValue()),
     ),
-    { initialValue: this.orderForm.controls.items.getRawValue() }
+    { initialValue: this.orderForm.controls.items.getRawValue() },
   );
 
   private readonly customerValue = toSignal(this.orderForm.controls.customer.valueChanges, {
-    initialValue: this.orderForm.controls.customer.value
+    initialValue: this.orderForm.controls.customer.value,
   });
 
   readonly totalItemsCount = toSignal(
     this.orderForm.controls.items.valueChanges.pipe(
       startWith(this.orderForm.controls.items.getRawValue()),
       map((lineItems) =>
-        lineItems.reduce((total, lineItem) => total + (lineItem.quantity ?? 0), 0)
-      )
+        lineItems.reduce((total, lineItem) => total + (lineItem.quantity ?? 0), 0),
+      ),
     ),
-    { initialValue: 0 }
+    { initialValue: 0 },
   );
 
-  submit = output<OrderFormSubmitEvent>();
-  cancel = output<void>();
-
-  searchCustomers = output<{ query: string }>();
-  searchProducts = output<{ query: string }>();
+  readonly submit = output<OrderFormSubmitEvent>();
+  readonly cancel = output<void>();
+  readonly searchCustomers = output<{ query: string }>();
+  readonly searchProducts = output<{ query: string }>();
+  readonly itemsChange = output<OrderItem[]>();
 
   constructor() {
     this.syncInitialCustomer();
     this.syncInitialPaymentType();
     this.syncInitialItems();
 
-    // Live total: the page owns the display value, the form reports its lines.
-    this.orderForm.controls.items
-      .valueChanges.pipe(takeUntilDestroyed(this.destroyRef))
+    this.orderForm.controls.items.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => this.itemsChange.emit(this.currentItems()));
 
     effect(() => {
@@ -191,18 +202,20 @@ export class OrderFormComponent {
     });
   }
 
-  readonly itemsChange = output<OrderItem[]>();
-
   lineItemTotal(lineItemGroup: OrderLineItemFormGroup): number {
     return lineItemGroup.controls.price.value * lineItemGroup.controls.quantity.value;
   }
 
-  onProductSelect(product: Product): void {
-    if (!product?.id) {
+  compareById = <TItem extends { id: string }>(left: TItem | null, right: TItem | null): boolean =>
+    left?.id === right?.id;
+
+  onProductSelect(product: Product | readonly Product[] | null): void {
+    const selectedProduct = Array.isArray(product) ? null : (product as Product | null);
+    if (!selectedProduct?.id) {
       return;
     }
     this.orderForm.controls.quantity.setValue(1);
-    this.orderForm.controls.price.setValue(product.price);
+    this.orderForm.controls.price.setValue(selectedProduct.price);
   }
 
   clearProductSelection(): void {
@@ -216,9 +229,8 @@ export class OrderFormComponent {
     if (!product) {
       return;
     }
-    const quantity = this.orderForm.controls.quantity.value > 0
-      ? this.orderForm.controls.quantity.value
-      : 1;
+    const quantity =
+      this.orderForm.controls.quantity.value > 0 ? this.orderForm.controls.quantity.value : 1;
 
     const items = this.orderForm.controls.items;
     const existingIndex = items
@@ -235,9 +247,9 @@ export class OrderFormComponent {
           product: this.formBuilder.nonNullable.control(product),
           quantity: this.formBuilder.nonNullable.control(quantity, [Validators.min(1)]),
           price: this.formBuilder.nonNullable.control(this.orderForm.controls.price.value, [
-            Validators.min(0)
-          ])
-        })
+            Validators.min(0),
+          ]),
+        }),
       );
     }
 
@@ -248,13 +260,13 @@ export class OrderFormComponent {
     this.orderForm.controls.items.removeAt(index);
   }
 
-  onStepperValueChange(value: number | undefined): void {
+  onStepperValueChange(value: string | number | undefined): void {
     if (value === 1 || value === 2) {
-      this.activeStep.set(value as OrderFormStepperStep);
+      this.activeStep.set(value);
     }
   }
 
-  goToDetailsNext(activateCallback: (step: number) => void): void {
+  goToDetailsNext(activateStep: (step: string | number) => void): void {
     this.orderForm.controls.customer.markAsTouched();
     const error = this.validateDetailsStep();
     if (error) {
@@ -263,10 +275,11 @@ export class OrderFormComponent {
     }
     this.stepError.set(null);
     this.activeStep.set(2);
-    activateCallback(2);
+    activateStep(2);
   }
 
-  goToItemsNext(activateCallback: (step: number) => void): void {
+  goToItemsNext(activateStep: (step: string | number) => void): void {
+    void activateStep;
     this.orderForm.controls.items.markAsTouched();
     const error = this.validateItemsStep();
     if (error) {
@@ -279,13 +292,13 @@ export class OrderFormComponent {
     }
   }
 
-  stepBack(activateCallback: (step: number) => void, target: OrderFormStepperStep): void {
+  stepBack(activateStep: (step: string | number) => void, target: OrderFormStepperStep): void {
     this.stepError.set(null);
     this.activeStep.set(target);
-    activateCallback(target);
+    activateStep(target);
   }
 
-  onEditTabChange(value: string | number | undefined): void {
+  onEditTabChange(value: string | number | null | undefined): void {
     if (value === 0 || value === 1) {
       this.activeTab.set(value);
       this.stepError.set(null);
@@ -316,7 +329,7 @@ export class OrderFormComponent {
     return {
       customerId: this.orderForm.controls.customer.value?.id?.trim() ?? '',
       paymentType: this.orderForm.controls.paymentType.value,
-      items: this.currentItems()
+      items: this.currentItems(),
     };
   }
 
@@ -343,7 +356,6 @@ export class OrderFormComponent {
     return null;
   }
 
-  /** Seeds the customer control from the page (edit load). */
   private syncInitialCustomer(): void {
     effect(() => {
       const initialCustomer = this.initialCustomer();
@@ -358,7 +370,6 @@ export class OrderFormComponent {
     });
   }
 
-  /** Seeds the payment type from the page (edit load). */
   private syncInitialPaymentType(): void {
     effect(() => {
       const initialPaymentType = this.initialPaymentType();
@@ -370,7 +381,6 @@ export class OrderFormComponent {
     });
   }
 
-  /** Seeds the line items from the page (edit load) without clobbering later user edits. */
   private syncInitialItems(): void {
     effect(() => {
       const initialItems = this.initialItems();
@@ -394,7 +404,7 @@ export class OrderFormComponent {
       productId: this.formBuilder.nonNullable.control(item.productId),
       product: this.formBuilder.nonNullable.control(item.product),
       quantity: this.formBuilder.nonNullable.control(item.quantity, [Validators.min(1)]),
-      price: this.formBuilder.nonNullable.control(item.price, [Validators.min(0)])
+      price: this.formBuilder.nonNullable.control(item.price, [Validators.min(0)]),
     });
   }
 

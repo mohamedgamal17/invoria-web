@@ -1,103 +1,130 @@
 <div class="space-y-5">
-  <p-card styleClass="border border-border" header="Payment summary">
-    <div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-      <div class="flex flex-wrap items-center gap-2">
-        <p-tag
-          [value]="paymentTypeDisplay(order().paymentType)"
-          [severity]="getPaymentTypeSeverity(order().paymentType)"
-          styleClass="px-2 py-1 text-[10px] uppercase font-bold tracking-tight rounded-md border border-border shrink-0"
-        />
-        <p-tag
-          [value]="paymentStatusDisplay(order().paymentStatus)"
-          [severity]="getPaymentStatusSeverity(order().paymentStatus)"
-          styleClass="px-2 py-1 text-[10px] uppercase font-bold tracking-tight rounded-md border border-border shrink-0"
-        />
-      </div>
-    </div>
+  <iv-card variant="default" padding="md">
+    <iv-card-header>
+      <iv-card-title>Payment summary</iv-card-title>
+    </iv-card-header>
 
-    <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-border/60 pt-6">
-      <div class="rounded-lg border border-border/60 bg-surface-2/40 p-4 space-y-1.5">
-        <div class="flex items-center gap-1.5">
-          <i class="pi pi-receipt text-xs text-muted-foreground"></i>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Net total</span>
+    <iv-card-body>
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <iv-tag
+            [tone]="getPaymentTypeTone(order().paymentType)"
+            variant="subtle"
+            size="xs"
+            rounded="pill"
+          >
+            <iv-tag-dot />
+            {{ paymentTypeDisplay(order().paymentType) }}
+          </iv-tag>
+          <iv-tag
+            [tone]="getPaymentStatusTone(order().paymentStatus)"
+            variant="subtle"
+            size="xs"
+            rounded="pill"
+          >
+            <iv-tag-dot />
+            {{ paymentStatusDisplay(order().paymentStatus) }}
+          </iv-tag>
         </div>
-        <div class="text-lg font-bold tabular-nums text-foreground">
-          {{ currencyCode() }} {{ order().netOfTotalOrderAmount | number:'1.2-2' }}
-        </div>
-        <div class="text-[10px] text-muted-foreground/70">Final order value after returns</div>
-      </div>
 
-      <div class="rounded-lg border border-success/15 bg-success/5 p-4 space-y-1.5">
-        <div class="flex items-center gap-1.5">
-          <i class="pi pi-check-circle text-xs text-success"></i>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-success">Amount paid</span>
-        </div>
-        <div class="text-lg font-bold tabular-nums text-success">
-          @if (order().amountPaid !== undefined && order().amountPaid !== null) {
-            {{ currencyCode() }} {{ order().amountPaid | number:'1.2-2' }}
-          } @else { — }
-        </div>
-        <div class="text-[10px] text-success/70">Total received from customer</div>
-      </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-border/60 pt-5">
+          <iv-stat-card tone="neutral">
+            <iv-stat-label>Net total</iv-stat-label>
+            <iv-stat-value class="tabular-nums">
+              {{ currencyCode() }} {{ order().netOfTotalOrderAmount | number: '1.2-2' }}
+            </iv-stat-value>
+            <iv-stat-footer>
+              <span class="text-xs text-muted-foreground">Final order value after returns</span>
+            </iv-stat-footer>
+          </iv-stat-card>
 
-      <div class="rounded-lg border border-warning/15 bg-warning/5 p-4 space-y-1.5">
-        <div class="flex items-center gap-1.5">
-          <i class="pi pi-exclamation-triangle text-xs text-warning"></i>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-warning">Outstanding</span>
-        </div>
-        <div class="text-lg font-bold tabular-nums text-warning">
-          @if (order().amountOutstanding !== undefined && order().amountOutstanding !== null) {
-            {{ currencyCode() }} {{ order().amountOutstanding | number:'1.2-2' }}
-          } @else { — }
-        </div>
-        <div class="text-[10px] text-warning/70">Remaining balance due</div>
-      </div>
-    </div>
+          <iv-stat-card tone="success">
+            <iv-stat-label>Amount paid</iv-stat-label>
+            <iv-stat-value class="tabular-nums">
+              @if (order().amountPaid !== undefined && order().amountPaid !== null) {
+                {{ currencyCode() }} {{ order().amountPaid | number: '1.2-2' }}
+              } @else {
+                —
+              }
+            </iv-stat-value>
+            <iv-stat-footer>
+              <span class="text-xs text-muted-foreground">Total received from customer</span>
+            </iv-stat-footer>
+          </iv-stat-card>
 
-    @if (paidPercent() !== null) {
-      <div class="mt-4">
-        <div class="flex justify-between text-xs text-muted-foreground mb-1">
-          <span>Payment progress</span>
-          <span>{{ paidPercent()!.toFixed(0) }}%</span>
+          <iv-stat-card tone="warning">
+            <iv-stat-label>Outstanding</iv-stat-label>
+            <iv-stat-value class="tabular-nums">
+              @if (order().amountOutstanding !== undefined && order().amountOutstanding !== null) {
+                {{ currencyCode() }} {{ order().amountOutstanding | number: '1.2-2' }}
+              } @else {
+                —
+              }
+            </iv-stat-value>
+            <iv-stat-footer>
+              <span class="text-xs text-muted-foreground">Remaining balance due</span>
+            </iv-stat-footer>
+          </iv-stat-card>
         </div>
-        <div class="h-2 bg-border/40 rounded-full overflow-hidden">
-          <div
-            class="h-full rounded-full transition-all duration-500"
-            [class.bg-success]="paidPercent()! < 100"
-            [class.bg-primary]="paidPercent()! >= 100"
-            [style.width.%]="Math.min(paidPercent()!, 100)"
-          ></div>
-        </div>
-      </div>
-    }
-  </p-card>
 
-  <p-card styleClass="border border-border" header="Payment history">
-    @if ((order().payments?.length ?? 0) > 0) {
-      <div class="rounded-xl border border-border/60 overflow-x-auto -mx-1">
-        <p-table [value]="order().payments!" styleClass="p-datatable-sm min-w-[520px]">
-          <ng-template pTemplate="header">
-            <tr>
-              <th class="px-3 py-2 text-left text-xs font-bold uppercase tracking-wider">Paid amount</th>
-              <th class="px-3 py-2 text-left text-xs font-bold uppercase tracking-wider">Method</th>
-              <th class="px-3 py-2 text-left text-xs font-bold uppercase tracking-wider">Paid at</th>
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="body" let-row>
-            <tr>
-              <td class="px-3 py-2 text-sm tabular-nums font-medium text-foreground">
-                {{ currencyCode() }} {{ row.paidAmount | number:'1.2-2' }}
-              </td>
-              <td class="px-3 py-2 text-sm text-foreground">{{ paymentMethodLabel(row.paymentMethod) }}</td>
-              <td class="px-3 py-2 text-sm text-muted-foreground">{{ row.paidAt | date: 'medium' }}</td>
-            </tr>
-          </ng-template>
-        </p-table>
+        @if (paidPercent(); as progress) {
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs text-muted-foreground">
+              <span>Payment progress</span>
+              <span class="tabular-nums">{{ progress.toFixed(0) }}%</span>
+            </div>
+            <iv-progress-bar
+              [value]="progress"
+              [tone]="progress >= 100 ? 'primary' : 'success'"
+              size="sm"
+              ariaLabel="Payment progress"
+            />
+          </div>
+        }
       </div>
-    } @else {
-      <p class="text-sm text-muted-foreground">No payments recorded yet.</p>
-    }
-  </p-card>
+    </iv-card-body>
+  </iv-card>
 
+  <iv-card variant="default" padding="md">
+    <iv-card-header>
+      <iv-card-title>Payment history</iv-card-title>
+    </iv-card-header>
+
+    <iv-card-body>
+      @if ((order().payments?.length ?? 0) > 0) {
+        <iv-table
+          [striped]="true"
+          [hoverable]="true"
+          [bordered]="true"
+          density="compact"
+          ariaLabel="Payment history"
+        >
+          <iv-table-header>
+            <iv-table-row>
+              <iv-table-head align="left">Paid amount</iv-table-head>
+              <iv-table-head align="left">Method</iv-table-head>
+              <iv-table-head align="left">Paid at</iv-table-head>
+            </iv-table-row>
+          </iv-table-header>
+          <iv-table-body>
+            @for (row of order().payments!; track row.paidAt) {
+              <iv-table-row>
+                <iv-table-cell align="left" styleClass="tabular-nums font-medium text-foreground">
+                  {{ currencyCode() }} {{ row.paidAmount | number: '1.2-2' }}
+                </iv-table-cell>
+                <iv-table-cell align="left" styleClass="text-foreground">
+                  {{ paymentMethodLabel(row.paymentMethod) }}
+                </iv-table-cell>
+                <iv-table-cell align="left" styleClass="text-muted-foreground">
+                  {{ row.paidAt | date: 'medium' }}
+                </iv-table-cell>
+              </iv-table-row>
+            }
+          </iv-table-body>
+        </iv-table>
+      } @else {
+        <p class="text-sm text-muted-foreground m-0">No payments recorded yet.</p>
+      }
+    </iv-card-body>
+  </iv-card>
 </div>
-
