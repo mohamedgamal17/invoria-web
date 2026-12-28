@@ -1,14 +1,14 @@
 # @invoria/inventory
 
-Inventory domain module managing product batches, stock tracking, expiration dates, and batch mutations.
+Inventory domain module managing product batches, stock tracking, and batch mutations. Built on composable `@invoria/ui` primitives (`<iv-*>`) with Lucide icons and semantic design tokens.
 
 ## Components
 
-- `ProductBatchesPanelComponent`: Embedded panel for displaying and adding batches to a product.
-- `BatchFormComponent`: Form for creating or modifying a batch (lot number, expiration date, quantity, cost).
-- `BatchListComponent`: Table displaying current batches with status indicators.
+- `ProductBatchesPanelComponent`: Presentational panel combining `<iv-toolbar>`, `BatchListComponent`, and a modal `<iv-dialog>` wrapping `BatchFormComponent`.
+- `BatchFormComponent`: Reactive form built with `<iv-label>`, `<iv-number-input>`, `<iv-alert>`, `<iv-divider>`, and `<iv-button>` for creating or updating a batch (`quantity`, `purchasePrice`).
+- `BatchListComponent`: Responsive batch list built with composable `<iv-table>`, `<iv-tag>`, `<iv-card>` (mobile), `<iv-skeleton>`, `<iv-empty-state>`, and `<iv-paginator>`.
 
 ## Services & Models
 
 - `BatchesApiService`: API endpoints for listing, creating, and updating batches (`/batches`).
-- `Batch`: Entity representing a discrete inventory batch.
+- `Batch`: Entity representing a discrete inventory batch (`productId`, `quantity`, `reservedQuantity`, `state`, `purchasePrice`).
