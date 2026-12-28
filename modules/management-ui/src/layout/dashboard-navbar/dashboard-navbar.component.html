@@ -1,59 +1,66 @@
 <header class="sticky top-0 z-30 border-b border-border/80 bg-surface/85 backdrop-blur">
   <div class="mx-auto flex h-14 w-full max-w-7xl items-center gap-2 px-4 md:px-6">
-    <button
-      type="button"
-      class="nav-icon-btn md:hidden"
-      aria-label="Open navigation menu"
+    <iv-button
+      variant="secondary"
+      appearance="ghost"
+      size="sm"
+      shape="rounded"
+      styleClass="md:hidden"
+      ariaLabel="Open navigation menu"
       (click)="menuClick.emit()"
     >
-      <lucide-icon [img]="menuIcon" class="size-5" aria-hidden="true" />
-    </button>
+      <iv-button-icon>
+        <lucide-icon [img]="menuIcon" [size]="18" aria-hidden="true" />
+      </iv-button-icon>
+    </iv-button>
 
-    <button
-      type="button"
-      class="nav-icon-btn hidden md:inline-flex"
-      [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+    <iv-button
+      variant="secondary"
+      appearance="ghost"
+      size="sm"
+      shape="rounded"
+      styleClass="hidden md:inline-flex"
+      [ariaLabel]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
       [attr.aria-pressed]="collapsed()"
       (click)="collapseToggle.emit()"
     >
-      <lucide-icon
-        [img]="collapsed() ? panelLeftOpenIcon : panelLeftCloseIcon"
-        class="size-5"
-        aria-hidden="true"
-      />
-    </button>
+      <iv-button-icon>
+        <lucide-icon
+          [img]="collapsed() ? panelLeftOpenIcon : panelLeftCloseIcon"
+          [size]="18"
+          aria-hidden="true"
+        />
+      </iv-button-icon>
+    </iv-button>
 
     <div class="flex-1"></div>
 
-    <button
-      type="button"
-      class="nav-icon-btn"
-      [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+    <iv-button
+      variant="secondary"
+      appearance="ghost"
+      size="sm"
+      shape="rounded"
+      [ariaLabel]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
       (click)="theme.toggleDark()"
     >
-      <lucide-icon
-        [img]="theme.isDark() ? sunIcon : moonIcon"
-        class="size-5 transition-transform duration-200"
-        aria-hidden="true"
-      />
-    </button>
-
-    <p-menu
-      #userMenu
-      [popup]="true"
-      [model]="userMenuItems"
-      appendTo="body"
-      (onShow)="isUserMenuVisible.set(true)"
-      (onHide)="isUserMenuVisible.set(false)"
-    />
+      <iv-button-icon>
+        <lucide-icon
+          [img]="theme.isDark() ? sunIcon : moonIcon"
+          [size]="18"
+          class="transition-transform duration-200"
+          aria-hidden="true"
+        />
+      </iv-button-icon>
+    </iv-button>
 
     <button
+      #userMenuTrigger
       type="button"
       class="nav-user-btn"
       aria-haspopup="menu"
       [attr.aria-expanded]="isUserMenuVisible()"
       aria-label="Open user menu"
-      (click)="userMenu.toggle($event)"
+      (click)="userMenu.toggle(userMenuTrigger)"
     >
       <span
         class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground shadow-sm shadow-primary/25"
@@ -72,5 +79,35 @@
         aria-hidden="true"
       />
     </button>
+
+    <iv-menu
+      #userMenu
+      [(open)]="isUserMenuVisible"
+      [anchor]="userMenuTrigger"
+      placement="bottom-end"
+      [offset]="8"
+      ariaLabel="User menu"
+    >
+      <iv-menu-label>{{ user.name }}</iv-menu-label>
+      <iv-menu-item>
+        <iv-item-media>
+          <lucide-icon [img]="userIcon" [size]="15" aria-hidden="true" />
+        </iv-item-media>
+        <iv-item-title>Profile</iv-item-title>
+      </iv-menu-item>
+      <iv-menu-item>
+        <iv-item-media>
+          <lucide-icon [img]="settingsIcon" [size]="15" aria-hidden="true" />
+        </iv-item-media>
+        <iv-item-title>Settings</iv-item-title>
+      </iv-menu-item>
+      <iv-menu-separator />
+      <iv-menu-item styleClass="text-danger">
+        <iv-item-media>
+          <lucide-icon [img]="logOutIcon" [size]="15" aria-hidden="true" />
+        </iv-item-media>
+        <iv-item-title>Log out</iv-item-title>
+      </iv-menu-item>
+    </iv-menu>
   </div>
 </header>

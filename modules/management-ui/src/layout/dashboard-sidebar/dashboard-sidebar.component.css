@@ -15,12 +15,12 @@ aside {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: var(--p-content-border-color);
+  background: var(--c-border);
   border-radius: 999px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: var(--p-text-muted-color);
+  background: var(--c-muted-foreground);
 }
 
 .nav-link {
@@ -33,26 +33,26 @@ aside {
   padding: 0.625rem 0.75rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--p-text-muted-color);
+  color: var(--c-muted-foreground);
   cursor: pointer;
   transition:
-    background-color var(--t-duration-150) var(--t-ease-standard),
-    color var(--t-duration-150) var(--t-ease-standard);
+    background-color var(--m-duration-150) var(--m-ease-standard),
+    color var(--m-duration-150) var(--m-ease-standard);
 }
 
 .nav-link:hover {
-  background-color: var(--p-content-hover-background);
-  color: var(--p-text-color);
+  background-color: var(--c-muted);
+  color: var(--c-foreground);
 }
 
 .nav-link:focus-visible {
-  outline: 2px solid var(--p-focus-ring-color, var(--p-primary-color));
+  outline: 2px solid var(--c-focus);
   outline-offset: 2px;
 }
 
 .nav-link.active {
-  background-color: var(--p-highlight-background);
-  color: var(--p-primary-color);
+  background-color: color-mix(in srgb, var(--c-primary) 12%, transparent);
+  color: var(--c-primary);
   font-weight: 600;
 }
 
@@ -67,10 +67,10 @@ aside {
   scale: 1 0.3;
   opacity: 0;
   border-radius: 0 999px 999px 0;
-  background: var(--p-primary-color);
+  background: var(--c-primary);
   transition:
-    opacity var(--t-duration-200) var(--t-ease-standard),
-    scale var(--t-duration-200) var(--t-ease-standard);
+    opacity var(--m-duration-200) var(--m-ease-standard),
+    scale var(--m-duration-200) var(--m-ease-standard);
 }
 
 .nav-link.active::before {
@@ -90,23 +90,23 @@ aside {
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--p-text-muted-color);
+  color: var(--c-muted-foreground);
   cursor: pointer;
   transition:
-    background-color var(--t-duration-150) var(--t-ease-standard),
-    color var(--t-duration-150) var(--t-ease-standard);
+    background-color var(--m-duration-150) var(--m-ease-standard),
+    color var(--m-duration-150) var(--m-ease-standard);
 }
 
 .group-header:hover {
-  background-color: var(--p-content-hover-background);
-  color: var(--p-text-color);
+  background-color: var(--c-muted);
+  color: var(--c-foreground);
 }
 
 .group-header:focus-visible {
-  outline: 2px solid var(--p-focus-ring-color, var(--p-primary-color));
+  outline: 2px solid var(--c-focus);
   outline-offset: 2px;
 }
 
 .group-header.active {
-  color: var(--p-primary-color);
+  color: var(--c-primary);
 }

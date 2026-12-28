@@ -18,8 +18,7 @@ import {
 } from '@angular/router';
 import { filter } from 'rxjs';
 import { ChevronDown, LucideAngularModule } from 'lucide-angular';
-import { RippleModule } from 'primeng/ripple';
-import { TooltipModule } from 'primeng/tooltip';
+import { IvTooltipDirective } from '@invoria/ui';
 import type { ModuleNavEntry, ModuleNavItem, ModuleNavGroup } from '@invoria/core';
 import { MANAGEMENT_NAV_ENTRIES } from '../navigation.config';
 
@@ -29,7 +28,7 @@ type SidebarEntry = ModuleNavEntry;
 
 @Component({
   selector: 'app-dashboard-sidebar',
-  imports: [RouterLink, RouterLinkActive, LucideAngularModule, TooltipModule, RippleModule],
+  imports: [RouterLink, RouterLinkActive, LucideAngularModule, IvTooltipDirective],
   templateUrl: './dashboard-sidebar.component.html',
   styleUrls: ['./dashboard-sidebar.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
