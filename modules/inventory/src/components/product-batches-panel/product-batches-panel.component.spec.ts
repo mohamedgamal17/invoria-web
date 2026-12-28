@@ -38,6 +38,11 @@ describe('ProductBatchesPanelComponent', () => {
 
     expect(component.batches().length).toBe(1);
     expect(component.totalRecords()).toBe(1);
+    expect(component.totalLabel()).toBe('1 batch');
+
+    fixture.componentRef.setInput('totalRecords', 4);
+    fixture.detectChanges();
+    expect(component.totalLabel()).toBe('4 batches');
   });
 
   it('should toggle between add and edit form states and update dialog title', () => {

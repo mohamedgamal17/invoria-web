@@ -104,4 +104,29 @@ describe('BatchFormComponent', () => {
     component.cancel.emit();
     expect(cancelSpy).toHaveBeenCalled();
   });
+
+  it('should keep controls disabled when batch changes while loading', () => {
+    fixture.componentRef.setInput('loading', true);
+    fixture.detectChanges();
+
+    expect(component.batchForm.controls.quantity.disabled).toBe(true);
+    expect(component.batchForm.controls.purchasePrice.disabled).toBe(true);
+
+    fixture.componentRef.setInput('batch', mockBatch);
+    fixture.detectChanges();
+
+    expect(component.batchForm.controls.quantity.disabled).toBe(true);
+    expect(component.batchForm.controls.purchasePrice.disabled).toBe(true);
+  });
+
+  it('should update estimatedTotalCost reactively on batch change and user input', () => {
+    expect(component.estimatedTotalCost()).toBe(1);
+
+    fixture.componentRef.setInput('batch', mockBatch);
+    fixture.detectChanges();
+    expect(component.estimatedTotalCost()).toBe(200);
+
+    component.batchForm.patchValue({ quantity: 5, purchasePrice: 12.5 });
+    expect(component.estimatedTotalCost()).toBe(62.5);
+  });
 });
