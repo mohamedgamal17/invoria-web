@@ -13,7 +13,7 @@
         </span>
       </div>
       <div class="grid gap-3">
-        <div class="flex items-center justify-between gap-2 border-b border-border/50 pb-2.5">
+        <div class="flex items-center justify-between gap-2 border-b border-border-subtle pb-2.5">
           <span class="text-xs font-medium text-muted-foreground">{{ entityLabel() }} ID</span>
           <div class="flex items-center gap-1.5">
             <span class="font-mono text-sm font-semibold text-foreground">
@@ -38,7 +38,7 @@
           </div>
         </div>
 
-        <div class="flex items-center justify-between gap-2 border-b border-border/50 pb-2.5">
+        <div class="flex items-center justify-between gap-2 border-b border-border-subtle pb-2.5">
           <span class="text-xs font-medium text-muted-foreground">{{ partyLabel() }}</span>
           <div class="flex items-center gap-1.5">
             <a
@@ -68,7 +68,7 @@
           </div>
         </div>
 
-        <div class="flex items-center justify-between gap-2 border-b border-border/50 pb-2.5">
+        <div class="flex items-center justify-between gap-2 border-b border-border-subtle pb-2.5">
           <span class="text-xs font-medium text-muted-foreground">{{ sourceLabel() }}</span>
           <div class="flex items-center gap-1.5">
             <a
@@ -128,7 +128,7 @@
         </span>
       </div>
       <div class="grid gap-3">
-        <div class="flex items-center justify-between border-b border-border/50 pb-2.5">
+        <div class="flex items-center justify-between border-b border-border-subtle pb-2.5">
           <span class="text-xs font-medium text-muted-foreground">Amount</span>
           <span class="text-sm font-semibold tabular-nums text-foreground">
             {{ currencyCode() }} {{ obligation().amount | number: '1.2-2' }}

@@ -12,7 +12,7 @@
             <iv-skeleton variant="rect" width="6rem" height="1.4rem" />
           </div>
         </div>
-        <div class="flex items-center justify-between gap-3 border-t border-border/60 pt-3">
+        <div class="flex items-center justify-between gap-3 border-t border-border-subtle pt-3">
           <div class="flex min-w-0 flex-col gap-1.5">
             <iv-skeleton variant="text" width="8rem" height="0.75rem" />
             <iv-skeleton variant="text" width="6rem" height="0.75rem" />
@@ -37,14 +37,19 @@
             <span class="text-sm font-semibold tabular-nums text-foreground">
               {{ currencyCode() }} {{ obligation.amount | number: '1.2-2' }}
             </span>
-            <iv-tag [tone]="statusTone(obligation.status)" variant="subtle" size="xs" rounded="pill">
+            <iv-tag
+              [tone]="statusTone(obligation.status)"
+              variant="subtle"
+              size="xs"
+              rounded="pill"
+            >
               <iv-tag-dot />
               {{ statusLabel(obligation.status) }}
             </iv-tag>
           </div>
         </div>
 
-        <div class="flex items-center justify-between gap-3 border-t border-border/60 pt-3">
+        <div class="flex items-center justify-between gap-3 border-t border-border-subtle pt-3">
           <div class="flex min-w-0 flex-col gap-0.5 text-xs text-muted-foreground">
             @if (obligation.party) {
               <span class="truncate font-medium text-foreground" [title]="obligation.party.id">
@@ -87,12 +92,7 @@
       <iv-empty-title>No {{ entityPlural() }} found</iv-empty-title>
       <iv-empty-description>Try adjusting your filters.</iv-empty-description>
       <iv-empty-actions>
-        <iv-button
-          variant="primary"
-          appearance="link"
-          size="sm"
-          (click)="clearFilters.emit()"
-        >
+        <iv-button variant="primary" appearance="link" size="sm" (click)="clearFilters.emit()">
           <iv-button-label>Clear Filters</iv-button-label>
         </iv-button>
       </iv-empty-actions>
@@ -137,7 +137,7 @@
         <iv-table-head align="right">Outstanding</iv-table-head>
         <iv-table-head align="left">Status</iv-table-head>
         <iv-table-head align="left">Date</iv-table-head>
-        <iv-table-head align="right">View</iv-table-head>
+        <iv-table-head align="right">Actions</iv-table-head>
       </iv-table-row>
     </iv-table-header>
 
@@ -167,7 +167,9 @@
               <iv-skeleton variant="text" width="5.5rem" height="0.85rem" />
             </iv-table-cell>
             <iv-table-cell align="right">
-              <iv-skeleton variant="rect" width="6.5rem" height="2rem" />
+              <div class="flex justify-end">
+                <iv-skeleton variant="rect" width="4.75rem" height="2rem" />
+              </div>
             </iv-table-cell>
           </iv-table-row>
         }
@@ -215,7 +217,12 @@
               </span>
             </iv-table-cell>
             <iv-table-cell align="left">
-              <iv-tag [tone]="statusTone(obligation.status)" variant="subtle" size="xs" rounded="pill">
+              <iv-tag
+                [tone]="statusTone(obligation.status)"
+                variant="subtle"
+                size="xs"
+                rounded="pill"
+              >
                 <iv-tag-dot />
                 {{ statusLabel(obligation.status) }}
               </iv-tag>
@@ -227,12 +234,12 @@
             </iv-table-cell>
             <iv-table-cell align="right">
               <iv-button
-                variant="secondary"
-                appearance="outline"
-                size="xs"
+                variant="primary"
+                appearance="solid"
+                size="sm"
                 (click)="viewObligation.emit(obligation)"
               >
-                <iv-button-label>{{ viewLabel() }}</iv-button-label>
+                <iv-button-label>View</iv-button-label>
                 <iv-button-icon>
                   <lucide-icon [img]="arrowRightIcon" [size]="14" aria-hidden="true" />
                 </iv-button-icon>
@@ -252,12 +259,7 @@
           <iv-empty-title>No {{ entityPlural() }} found</iv-empty-title>
           <iv-empty-description>Try adjusting your filters.</iv-empty-description>
           <iv-empty-actions>
-            <iv-button
-              variant="primary"
-              appearance="link"
-              size="sm"
-              (click)="clearFilters.emit()"
-            >
+            <iv-button variant="primary" appearance="link" size="sm" (click)="clearFilters.emit()">
               <iv-button-label>Clear Filters</iv-button-label>
             </iv-button>
           </iv-empty-actions>
