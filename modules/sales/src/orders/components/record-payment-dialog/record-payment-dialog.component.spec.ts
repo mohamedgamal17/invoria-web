@@ -8,6 +8,10 @@ import { OrderPaymentMethod, PaymentType } from '@invoria/sales/orders/models/or
 import type { UiOrder } from '@invoria/sales/orders/models/order-ui.model';
 import { OrderStatus } from '@invoria/sales/orders/models/order.entity';
 
+function getRenderedDialogText(): string {
+  return document.body.querySelector('.iv-dialog-panel')?.textContent ?? '';
+}
+
 function buildOrder(overrides: Partial<UiOrder>): UiOrder {
   return {
     id: 'order-1',
@@ -93,7 +97,7 @@ describe('RecordPaymentDialogComponent', () => {
 
       expect(component.recordPaymentForm.controls.paidAmount.invalid).toBe(true);
       expect(component.recordPaymentForm.controls.paidAmount.hasError('amountMismatch')).toBe(true);
-      expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      expect(getRenderedDialogText()).toContain(
         'Immediate payment must equal the full order total.'
       );
       expect(emissions.length).toBe(0);
@@ -122,7 +126,7 @@ describe('RecordPaymentDialogComponent', () => {
       fixture.detectChanges();
       expect(component.recordPaymentForm.controls.paidAmount.invalid).toBe(true);
       expect(component.recordPaymentForm.controls.paidAmount.hasError('max')).toBe(true);
-      const renderedErrorText = (fixture.nativeElement as HTMLElement).textContent ?? '';
+      const renderedErrorText = getRenderedDialogText();
       expect(renderedErrorText).toContain('Amount must be between');
       expect(renderedErrorText).toContain('300.00');
       expect(emissions.length).toBe(0);

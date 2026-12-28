@@ -12,4 +12,4 @@ Complete sales pipeline: orders, invoicing, returns, and sales/profit reporting.
 ## Strict Restrictions
 - NEVER import directly from `@invoria/customers`, `@invoria/catalog`, or other domain modules.
 - Any customer or product lookups must use queries via `ServiceBus` from `@invoria/event-bus`.
-- All analytics charts must use `AppChartCardComponent` and tokens from `@invoria/utils`.
+- All analytics charts must use `<iv-chart-card>` (`IV_CHART_CARD_COMPONENTS` from `@invoria/ui`) and tokens from `@invoria/utils`.
