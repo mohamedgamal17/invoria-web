@@ -1,0 +1,105 @@
+@if (hasSettlements()) {
+  <iv-card variant="outlined" padding="md">
+    <div class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <lucide-icon
+            [img]="listIcon"
+            [size]="16"
+            class="text-primary"
+            aria-hidden="true"
+          ></lucide-icon>
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Settlements ({{ safeSettlements().length }})
+          </span>
+        </div>
+        @if (outstandingAmount() > 0) {
+          <iv-button
+            variant="primary"
+            appearance="solid"
+            size="sm"
+            (click)="settleRequest.emit()"
+          >
+            <iv-button-icon>
+              <lucide-icon [img]="checkIcon" [size]="14" aria-hidden="true" />
+            </iv-button-icon>
+            <iv-button-label>Record Settlement</iv-button-label>
+          </iv-button>
+        }
+      </div>
+
+      <iv-table [striped]="true" [hoverable]="true" [bordered]="true" ariaLabel="Settlements">
+        <iv-table-header>
+          <iv-table-row>
+            <iv-table-head align="left">Settlement ID</iv-table-head>
+            <iv-table-head align="right">Amount</iv-table-head>
+            <iv-table-head align="left">Settled At</iv-table-head>
+          </iv-table-row>
+        </iv-table-header>
+        <iv-table-body>
+          @for (settlement of safeSettlements(); track settlement.id) {
+            <iv-table-row>
+              <iv-table-cell align="left">
+                <span class="font-mono text-sm text-foreground">{{ settlement.id }}</span>
+              </iv-table-cell>
+              <iv-table-cell align="right">
+                <span class="text-sm font-semibold tabular-nums text-foreground">
+                  {{ currencyCode() }} {{ settlement.amount | number: '1.2-2' }}
+                </span>
+              </iv-table-cell>
+              <iv-table-cell align="left">
+                <span class="text-sm text-muted-foreground">
+                  {{ settlement.settledAt | date: 'medium' }}
+                </span>
+              </iv-table-cell>
+            </iv-table-row>
+          }
+        </iv-table-body>
+      </iv-table>
+
+      <div
+        class="flex flex-wrap items-center justify-end gap-6 border-t border-border/60 pt-3 text-sm"
+      >
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            Total Settlements
+          </span>
+          <span class="font-bold tabular-nums text-foreground">
+            {{ safeSettlements().length }}
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            Total Settled
+          </span>
+          <span class="font-bold tabular-nums text-primary">
+            {{ currencyCode() }} {{ totalSettled() | number: '1.2-2' }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </iv-card>
+} @else {
+  <iv-empty-state variant="card" size="md">
+    <iv-empty-media>
+      <lucide-icon [img]="emptyIcon" [size]="28" aria-hidden="true" />
+    </iv-empty-media>
+    <iv-empty-title>No settlements</iv-empty-title>
+    <iv-empty-description>This {{ entityName() }} has no settlements yet.</iv-empty-description>
+    @if (outstandingAmount() > 0) {
+      <iv-empty-actions>
+        <iv-button
+          variant="primary"
+          appearance="solid"
+          size="sm"
+          (click)="settleRequest.emit()"
+        >
+          <iv-button-icon>
+            <lucide-icon [img]="checkIcon" [size]="14" aria-hidden="true" />
+          </iv-button-icon>
+          <iv-button-label>Record Settlement</iv-button-label>
+        </iv-button>
+      </iv-empty-actions>
+    }
+  </iv-empty-state>
+}

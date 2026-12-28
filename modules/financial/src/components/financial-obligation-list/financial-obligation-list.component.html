@@ -1,0 +1,279 @@
+<div class="block space-y-4 md:hidden">
+  @if (isListLoading()) {
+    @for (rowIndex of skeletonRows(); track rowIndex) {
+      <iv-card variant="outlined" padding="md">
+        <div class="mb-4 flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-2">
+            <iv-skeleton variant="text" width="7rem" height="0.9rem" />
+            <iv-skeleton variant="text" width="4.5rem" height="0.7rem" />
+          </div>
+          <div class="flex flex-col items-end gap-2">
+            <iv-skeleton variant="text" width="5.5rem" height="0.9rem" />
+            <iv-skeleton variant="rect" width="6rem" height="1.4rem" />
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-3 border-t border-border/60 pt-3">
+          <div class="flex min-w-0 flex-col gap-1.5">
+            <iv-skeleton variant="text" width="8rem" height="0.75rem" />
+            <iv-skeleton variant="text" width="6rem" height="0.75rem" />
+          </div>
+          <iv-skeleton variant="rect" width="6.5rem" height="2rem" />
+        </div>
+      </iv-card>
+    }
+  } @else if (obligations().length > 0) {
+    @for (obligation of obligations(); track obligation.id) {
+      <iv-card variant="outlined" padding="md">
+        <div class="mb-4 flex items-start justify-between gap-3">
+          <div class="flex min-w-0 flex-col">
+            <span class="truncate font-mono text-sm font-semibold text-foreground">
+              {{ obligation.id | slice: 0 : 8 }}...
+            </span>
+            <span class="mt-0.5 text-xs text-muted-foreground">
+              {{ obligation.createdAt | date: 'shortDate' }}
+            </span>
+          </div>
+          <div class="flex shrink-0 flex-col items-end gap-2">
+            <span class="text-sm font-semibold tabular-nums text-foreground">
+              {{ currencyCode() }} {{ obligation.amount | number: '1.2-2' }}
+            </span>
+            <iv-tag [tone]="statusTone(obligation.status)" variant="subtle" size="xs" rounded="pill">
+              <iv-tag-dot />
+              {{ statusLabel(obligation.status) }}
+            </iv-tag>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 border-t border-border/60 pt-3">
+          <div class="flex min-w-0 flex-col gap-0.5 text-xs text-muted-foreground">
+            @if (obligation.party) {
+              <span class="truncate font-medium text-foreground" [title]="obligation.party.id">
+                {{ obligation.party.name }}
+              </span>
+            } @else {
+              <span class="truncate" [title]="obligation.partyId">
+                {{ partyLabel() }}: {{ obligation.partyId | slice: 0 : 8 }}...
+              </span>
+            }
+            @if (obligation.source) {
+              <span class="truncate" [title]="obligation.source.id">
+                {{ sourceLabel() }}: {{ sourceDisplay(obligation) }}
+              </span>
+            } @else {
+              <span class="truncate" [title]="obligation.sourceId">
+                {{ sourceLabel() }}: {{ obligation.sourceId | slice: 0 : 8 }}...
+              </span>
+            }
+          </div>
+          <iv-button
+            variant="primary"
+            appearance="solid"
+            size="sm"
+            (click)="viewObligation.emit(obligation)"
+          >
+            <iv-button-label>{{ viewLabel() }}</iv-button-label>
+            <iv-button-icon>
+              <lucide-icon [img]="arrowRightIcon" [size]="14" aria-hidden="true" />
+            </iv-button-icon>
+          </iv-button>
+        </div>
+      </iv-card>
+    }
+  } @else {
+    <iv-empty-state variant="card" size="md">
+      <iv-empty-media>
+        <lucide-icon [img]="fileIcon" [size]="28" aria-hidden="true" />
+      </iv-empty-media>
+      <iv-empty-title>No {{ entityPlural() }} found</iv-empty-title>
+      <iv-empty-description>Try adjusting your filters.</iv-empty-description>
+      <iv-empty-actions>
+        <iv-button
+          variant="primary"
+          appearance="link"
+          size="sm"
+          (click)="clearFilters.emit()"
+        >
+          <iv-button-label>Clear Filters</iv-button-label>
+        </iv-button>
+      </iv-empty-actions>
+    </iv-empty-state>
+  }
+
+  <div class="mt-6 pb-2">
+    <iv-paginator
+      [first]="first()"
+      [rows]="pageSize()"
+      [totalRecords]="totalRecords()"
+      [rowsPerPageOptions]="pageSizeOptions()"
+      [showSummary]="false"
+      [disabled]="isListLoading()"
+      (pageChange)="onPageChange($event)"
+    />
+  </div>
+</div>
+
+<div class="hidden md:block">
+  <iv-table
+    [striped]="true"
+    [hoverable]="true"
+    [bordered]="true"
+    [loading]="isListLoading()"
+    [ariaLabel]="'Financial ' + entityPlural()"
+  >
+    <iv-table-caption>
+      <div class="flex justify-end items-center">
+        <span class="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          Displaying {{ obligations().length }} of {{ totalRecords() }} {{ entityPlural() }}
+        </span>
+      </div>
+    </iv-table-caption>
+
+    <iv-table-header>
+      <iv-table-row>
+        <iv-table-head align="left">ID</iv-table-head>
+        <iv-table-head align="left">{{ partyLabel() }}</iv-table-head>
+        <iv-table-head align="left">{{ sourceLabel() }}</iv-table-head>
+        <iv-table-head align="right">Amount</iv-table-head>
+        <iv-table-head align="right">Outstanding</iv-table-head>
+        <iv-table-head align="left">Status</iv-table-head>
+        <iv-table-head align="left">Date</iv-table-head>
+        <iv-table-head align="right">View</iv-table-head>
+      </iv-table-row>
+    </iv-table-header>
+
+    <iv-table-body>
+      @if (isListLoading()) {
+        @for (rowIndex of skeletonRows(); track rowIndex) {
+          <iv-table-row>
+            <iv-table-cell align="left">
+              <iv-skeleton variant="text" width="5rem" height="0.85rem" />
+            </iv-table-cell>
+            <iv-table-cell align="left">
+              <iv-skeleton variant="text" width="8rem" height="0.85rem" />
+            </iv-table-cell>
+            <iv-table-cell align="left">
+              <iv-skeleton variant="text" width="6rem" height="0.85rem" />
+            </iv-table-cell>
+            <iv-table-cell align="right">
+              <iv-skeleton variant="text" width="5rem" height="0.85rem" />
+            </iv-table-cell>
+            <iv-table-cell align="right">
+              <iv-skeleton variant="text" width="5rem" height="0.85rem" />
+            </iv-table-cell>
+            <iv-table-cell align="left">
+              <iv-skeleton variant="rect" width="6rem" height="1.4rem" />
+            </iv-table-cell>
+            <iv-table-cell align="left">
+              <iv-skeleton variant="text" width="5.5rem" height="0.85rem" />
+            </iv-table-cell>
+            <iv-table-cell align="right">
+              <iv-skeleton variant="rect" width="6.5rem" height="2rem" />
+            </iv-table-cell>
+          </iv-table-row>
+        }
+      } @else if (obligations().length > 0) {
+        @for (obligation of obligations(); track obligation.id) {
+          <iv-table-row>
+            <iv-table-cell align="left">
+              <span class="font-mono text-sm font-semibold text-foreground">
+                {{ obligation.id | slice: 0 : 8 }}...
+              </span>
+            </iv-table-cell>
+            <iv-table-cell align="left">
+              @if (obligation.party) {
+                <span
+                  class="inline-block max-w-[180px] truncate text-sm font-medium text-foreground"
+                  [title]="obligation.party.id"
+                >
+                  {{ obligation.party.name }}
+                </span>
+              } @else {
+                <span class="font-mono text-xs text-muted-foreground">
+                  {{ obligation.partyId | slice: 0 : 12 }}...
+                </span>
+              }
+            </iv-table-cell>
+            <iv-table-cell align="left">
+              @if (obligation.source) {
+                <span class="font-mono text-xs text-foreground" [title]="obligation.source.id">
+                  {{ sourceDisplay(obligation) }}
+                </span>
+              } @else {
+                <span class="font-mono text-xs text-muted-foreground">
+                  {{ obligation.sourceId | slice: 0 : 12 }}...
+                </span>
+              }
+            </iv-table-cell>
+            <iv-table-cell align="right">
+              <span class="text-sm font-semibold tabular-nums">
+                {{ currencyCode() }} {{ obligation.amount | number: '1.2-2' }}
+              </span>
+            </iv-table-cell>
+            <iv-table-cell align="right">
+              <span class="text-sm font-semibold tabular-nums">
+                {{ currencyCode() }} {{ obligation.outstandingAmount | number: '1.2-2' }}
+              </span>
+            </iv-table-cell>
+            <iv-table-cell align="left">
+              <iv-tag [tone]="statusTone(obligation.status)" variant="subtle" size="xs" rounded="pill">
+                <iv-tag-dot />
+                {{ statusLabel(obligation.status) }}
+              </iv-tag>
+            </iv-table-cell>
+            <iv-table-cell align="left">
+              <span class="text-sm text-muted-foreground">
+                {{ obligation.createdAt | date: 'mediumDate' }}
+              </span>
+            </iv-table-cell>
+            <iv-table-cell align="right">
+              <iv-button
+                variant="secondary"
+                appearance="outline"
+                size="xs"
+                (click)="viewObligation.emit(obligation)"
+              >
+                <iv-button-label>{{ viewLabel() }}</iv-button-label>
+                <iv-button-icon>
+                  <lucide-icon [img]="arrowRightIcon" [size]="14" aria-hidden="true" />
+                </iv-button-icon>
+              </iv-button>
+            </iv-table-cell>
+          </iv-table-row>
+        }
+      }
+    </iv-table-body>
+
+    @if (!isListLoading() && obligations().length === 0) {
+      <iv-table-empty>
+        <iv-empty-state variant="default" size="md">
+          <iv-empty-media>
+            <lucide-icon [img]="fileIcon" [size]="32" aria-hidden="true" />
+          </iv-empty-media>
+          <iv-empty-title>No {{ entityPlural() }} found</iv-empty-title>
+          <iv-empty-description>Try adjusting your filters.</iv-empty-description>
+          <iv-empty-actions>
+            <iv-button
+              variant="primary"
+              appearance="link"
+              size="sm"
+              (click)="clearFilters.emit()"
+            >
+              <iv-button-label>Clear Filters</iv-button-label>
+            </iv-button>
+          </iv-empty-actions>
+        </iv-empty-state>
+      </iv-table-empty>
+    }
+
+    <iv-table-footer>
+      <iv-paginator
+        [first]="first()"
+        [rows]="pageSize()"
+        [totalRecords]="totalRecords()"
+        [rowsPerPageOptions]="pageSizeOptions()"
+        [disabled]="isListLoading()"
+        (pageChange)="onPageChange($event)"
+      />
+    </iv-table-footer>
+  </iv-table>
+</div>
