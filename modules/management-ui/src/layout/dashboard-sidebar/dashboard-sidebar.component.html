@@ -1,10 +1,10 @@
 <aside
-  class="sticky top-0 z-20 flex h-dvh shrink-0 flex-col overflow-hidden border-r border-border/80 bg-surface-2 transition-all duration-300 ease-in-out"
+  class="sticky top-0 z-20 flex h-dvh shrink-0 flex-col overflow-hidden border-r border-border-outer bg-surface-2 transition-all duration-300 ease-in-out"
   [class.w-64]="!collapsed()"
   [class.w-20]="collapsed()"
 >
   <div
-    class="flex h-14 shrink-0 items-center gap-3 border-b border-border/60 px-4 transition-all duration-300"
+    class="flex h-14 shrink-0 items-center gap-3 border-b border-border-subtle px-4 transition-all duration-300"
     [class.justify-center]="collapsed()"
     [class.px-0]="collapsed()"
   >
@@ -66,7 +66,7 @@
               <span class="whitespace-nowrap">{{ entry.label }}</span>
             </a>
           } @else {
-            <div class="mt-3 border-t border-border/50 pt-3 first:mt-0 first:border-t-0 first:pt-0">
+            <div class="mt-3 border-t border-border-subtle pt-3 first:mt-0 first:border-t-0 first:pt-0">
               <button
                 type="button"
                 class="group-header"
@@ -114,7 +114,7 @@
     }
   </div>
 
-  <div class="shrink-0 border-t border-border/60 bg-surface/40 p-3 backdrop-blur-sm">
+  <div class="shrink-0 border-t border-border-subtle bg-surface/40 p-3 backdrop-blur-sm">
     <div
       class="flex items-center rounded-xl p-1.5 transition-colors duration-200 hover:bg-muted"
       [class.justify-center]="collapsed()"
