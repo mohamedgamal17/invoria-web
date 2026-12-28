@@ -5,6 +5,7 @@ import { catchError, map, of } from 'rxjs';
 
 import { Store } from '@ngrx/store';
 
+import { IV_PAGE_HEADER_COMPONENTS } from '@invoria/ui';
 import { PaginationService } from '@invoria/utils';
 import {
   DEFAULT_PAGE_SIZE_OPTIONS,
@@ -14,7 +15,6 @@ import { SuppliersApiService } from '@invoria/procurement';
 import { payablesListSelectors } from '@invoria/financial/payables/store/payables-list/payables-list.selectors';
 import type { FinancialObligation } from '@invoria/utils';
 import { FinancialObligationListComponent } from '@invoria/financial/components/financial-obligation-list/financial-obligation-list.component';
-import { PayableHeaderComponent } from '@invoria/financial/payables/components/payable-header/payable-header.component';
 import { PayablesFilterPanelComponent } from '@invoria/financial/payables/components/payables-filter-panel/payables-filter-panel.component';
 import type { PayablesListFilters } from '@invoria/financial/payables/models/payables-list.filters';
 
@@ -36,7 +36,7 @@ const SUPPLIER_OPTIONS_PAGE_SIZE = 200;
   selector: 'app-payables-page',
   standalone: true,
   imports: [
-    PayableHeaderComponent,
+    ...IV_PAGE_HEADER_COMPONENTS,
     PayablesFilterPanelComponent,
     FinancialObligationListComponent,
   ],

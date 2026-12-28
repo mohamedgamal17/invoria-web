@@ -4,13 +4,11 @@ import * as PurchaseOrderDetailsHistoryTab from '../../../../modules/procurement
 import * as PurchaseOrderDetailsLinesTab from '../../../../modules/procurement/src/purchase-orders/components/purchase-order-details-lines-tab/purchase-order-details-lines-tab.component.stories';
 import * as PurchaseOrderDetailsOverviewTab from '../../../../modules/procurement/src/purchase-orders/components/purchase-order-details-overview-tab/purchase-order-details-overview-tab.component.stories';
 import * as PurchaseOrderForm from '../../../../modules/procurement/src/purchase-orders/components/purchase-order-form/purchase-order-form.component.stories';
-import * as PurchaseOrderHeader from '../../../../modules/procurement/src/purchase-orders/components/purchase-order-header/purchase-order-header.component.stories';
 import * as PurchaseOrderList from '../../../../modules/procurement/src/purchase-orders/components/purchase-order-list/purchase-order-list.component.stories';
 import * as PurchaseOrdersFilterPanel from '../../../../modules/procurement/src/purchase-orders/components/purchase-orders-filter-panel/purchase-orders-filter-panel.component.stories';
 import * as PurchaseSalesMetricsList from '../../../../modules/procurement/src/purchase-orders/components/purchase-sales-metrics-list/purchase-sales-metrics-list.component.stories';
 import * as SupplierDetailsProfile from '../../../../modules/procurement/src/suppliers/components/supplier-details-profile/supplier-details-profile.component.stories';
 import * as SupplierDetailsPurchaseOrdersTab from '../../../../modules/procurement/src/suppliers/components/supplier-details-purchase-orders-tab/supplier-details-purchase-orders-tab.component.stories';
-import * as SupplierHeader from '../../../../modules/procurement/src/suppliers/components/supplier-header/supplier-header.component.stories';
 import * as SupplierList from '../../../../modules/procurement/src/suppliers/components/supplier-list/supplier-list.component.stories';
 
 <Meta title="Gallery/Overview" />
@@ -22,13 +20,12 @@ import * as SupplierList from '../../../../modules/procurement/src/suppliers/com
 Organized, responsive preview of every presentational component in the `Procurement` module. Wide tables, panels, headers, and forms span the full row for readability, while compact primitives adapt to a multi-column grid.
 
 <div className="sb-gallery-stats">
-  <span className="sb-gallery-count">13 components</span>
-  <span className="sb-gallery-count">4 categories</span>
+  <span className="sb-gallery-count">11 components</span>
+  <span className="sb-gallery-count">3 categories</span>
   <span className="sb-gallery-count">2 sub-features</span>
 </div>
 
 <ul className="sb-gallery-toc">
-  <li><a href="#procurement-headers-navigation">Headers & Navigation <span className="sb-gallery-count">2</span></a></li>
   <li><a href="#procurement-lists-tables">Lists & Tables <span className="sb-gallery-count">4</span></a></li>
   <li><a href="#procurement-panels-cards">Panels & Cards <span className="sb-gallery-count">5</span></a></li>
   <li><a href="#procurement-forms-filters">Forms & Filters <span className="sb-gallery-count">2</span></a></li>
@@ -37,45 +34,8 @@ Organized, responsive preview of every presentational component in the `Procurem
 <section className="sb-gallery-module" id="procurement">
   <div className="sb-gallery-module-header">
     <h2>Procurement</h2>
-    <span className="sb-gallery-count">13 components</span>
+    <span className="sb-gallery-count">11 components</span>
   </div>
-
-<div className="sb-gallery-category" id="procurement-headers-navigation">
-  <div className="sb-gallery-category-header">
-    <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
-    <span className="sb-gallery-count">2</span>
-  </div>
-  <div className="sb-gallery-category-body">
-  <div className="sb-gallery-group">
-    <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-procurement-purchaseorderheader">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Purchase Order Header</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-subfeature">Purchase Orders</span>
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={PurchaseOrderHeader.Default} meta={PurchaseOrderHeader} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-procurement-supplierheader">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Supplier Header</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-subfeature">Suppliers</span>
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={SupplierHeader.Default} meta={SupplierHeader} />
-    </div>
-  </div>
-    </div>
-  </div>
-  </div>
-</div>
 
 <div className="sb-gallery-category" id="procurement-lists-tables">
   <div className="sb-gallery-category-header">
@@ -249,6 +209,6 @@ Organized, responsive preview of every presentational component in the `Procurem
 </div>
 </section>
 
-<p className="sb-hint">Total components rendered: 13.</p>
+<p className="sb-hint">Total components rendered: 11.</p>
 
 </div>

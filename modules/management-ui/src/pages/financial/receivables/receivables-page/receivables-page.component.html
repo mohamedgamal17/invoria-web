@@ -1,5 +1,11 @@
 <section class="flex flex-col gap-8">
-  <app-receivable-header />
+  <iv-page-header variant="card">
+    <iv-page-header-eyebrow>Financial</iv-page-header-eyebrow>
+    <iv-page-header-title>Receivables</iv-page-header-title>
+    <iv-page-header-description>
+      View and manage your receivable records.
+    </iv-page-header-description>
+  </iv-page-header>
 
   <app-receivables-filter-panel
     [partyId]="partyIdFilter()"

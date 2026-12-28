@@ -1,9 +1,7 @@
 import { Meta, Story } from '@storybook/addon-docs/blocks';
 import * as FinancialObligationList from '../../../../modules/financial/src/components/financial-obligation-list/financial-obligation-list.component.stories';
 import * as FinancialObligationOverviewCard from '../../../../modules/financial/src/components/financial-obligation-overview-card/financial-obligation-overview-card.component.stories';
-import * as PayableHeader from '../../../../modules/financial/src/payables/components/payable-header/payable-header.component.stories';
 import * as PayablesFilterPanel from '../../../../modules/financial/src/payables/components/payables-filter-panel/payables-filter-panel.component.stories';
-import * as ReceivableHeader from '../../../../modules/financial/src/receivables/components/receivable-header/receivable-header.component.stories';
 import * as ReceivablesFilterPanel from '../../../../modules/financial/src/receivables/components/receivables-filter-panel/receivables-filter-panel.component.stories';
 import * as SettlementsTab from '../../../../modules/financial/src/components/settlements-tab/settlements-tab.component.stories';
 
@@ -16,13 +14,12 @@ import * as SettlementsTab from '../../../../modules/financial/src/components/se
 Organized, responsive preview of every presentational component in the `Financial` module. Wide tables, panels, headers, and forms span the full row for readability, while compact primitives adapt to a multi-column grid.
 
 <div className="sb-gallery-stats">
-  <span className="sb-gallery-count">7 components</span>
-  <span className="sb-gallery-count">4 categories</span>
+  <span className="sb-gallery-count">5 components</span>
+  <span className="sb-gallery-count">3 categories</span>
   <span className="sb-gallery-count">2 sub-features</span>
 </div>
 
 <ul className="sb-gallery-toc">
-  <li><a href="#financial-headers-navigation">Headers & Navigation <span className="sb-gallery-count">2</span></a></li>
   <li><a href="#financial-lists-tables">Lists & Tables <span className="sb-gallery-count">1</span></a></li>
   <li><a href="#financial-panels-cards">Panels & Cards <span className="sb-gallery-count">2</span></a></li>
   <li><a href="#financial-forms-filters">Forms & Filters <span className="sb-gallery-count">2</span></a></li>
@@ -31,45 +28,8 @@ Organized, responsive preview of every presentational component in the `Financia
 <section className="sb-gallery-module" id="financial">
   <div className="sb-gallery-module-header">
     <h2>Financial</h2>
-    <span className="sb-gallery-count">7 components</span>
+    <span className="sb-gallery-count">5 components</span>
   </div>
-
-<div className="sb-gallery-category" id="financial-headers-navigation">
-  <div className="sb-gallery-category-header">
-    <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
-    <span className="sb-gallery-count">2</span>
-  </div>
-  <div className="sb-gallery-category-body">
-  <div className="sb-gallery-group">
-    <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-financial-payableheader">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Payable Header</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-subfeature">Payables</span>
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={PayableHeader.Default} meta={PayableHeader} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-financial-receivableheader">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Receivable Header</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-subfeature">Receivables</span>
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ReceivableHeader.Default} meta={ReceivableHeader} />
-    </div>
-  </div>
-    </div>
-  </div>
-  </div>
-</div>
 
 <div className="sb-gallery-category" id="financial-lists-tables">
   <div className="sb-gallery-category-header">
@@ -168,6 +128,6 @@ Organized, responsive preview of every presentational component in the `Financia
 </div>
 </section>
 
-<p className="sb-hint">Total components rendered: 7.</p>
+<p className="sb-hint">Total components rendered: 5.</p>
 
 </div>

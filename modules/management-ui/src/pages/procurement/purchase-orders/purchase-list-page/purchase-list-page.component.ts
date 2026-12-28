@@ -3,9 +3,10 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { Store } from '@ngrx/store';
+import { LucideAngularModule, Plus } from 'lucide-angular';
 
+import { IV_BUTTON_COMPONENTS, IV_PAGE_HEADER_COMPONENTS } from '@invoria/ui';
 import type { PurchaseOrder } from '@invoria/procurement/purchase-orders/models/purchase-order.entity';
-import { PurchaseOrderHeaderComponent } from '@invoria/procurement/purchase-orders/components/purchase-order-header/purchase-order-header.component';
 import { PurchaseOrderListComponent } from '@invoria/procurement/purchase-orders/components/purchase-order-list/purchase-order-list.component';
 import { PurchaseOrdersFilterPanelComponent } from '@invoria/procurement/purchase-orders/components/purchase-orders-filter-panel/purchase-orders-filter-panel.component';
 import type { PurchaseOrdersListFilters } from '@invoria/procurement/purchase-orders/models/purchase-orders-list.filters';
@@ -21,7 +22,9 @@ import { purchaseOrdersListSelectors } from '@invoria/procurement/purchase-order
   standalone: true,
   imports: [
     CommonModule,
-    PurchaseOrderHeaderComponent,
+    ...IV_PAGE_HEADER_COMPONENTS,
+    ...IV_BUTTON_COMPONENTS,
+    LucideAngularModule,
     PurchaseOrdersFilterPanelComponent,
     PurchaseOrderListComponent,
   ],
@@ -39,6 +42,7 @@ import { purchaseOrdersListSelectors } from '@invoria/procurement/purchase-order
  * (global `AppErrorEffects` toast).
  */
 export class PurchaseListPageComponent {
+  protected readonly plusIcon = Plus;
   readonly pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS;
 
   private readonly store = inject(Store);

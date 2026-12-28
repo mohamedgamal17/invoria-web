@@ -4,7 +4,7 @@ import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
 
-import { IvToastService } from '@invoria/ui';
+import { IV_PAGE_HEADER_COMPONENTS, IvToastService } from '@invoria/ui';
 
 import type { PagingInfo } from '@invoria/core';
 import { presentApiError } from '@invoria/core';
@@ -18,7 +18,6 @@ import { ReturnsApiService } from '@invoria/sales/returns/services/returns-api.s
 import type { Return } from '@invoria/sales/returns/models/return.entity';
 import type { ListReturnRequest } from '@invoria/sales/returns/models/list-return.request';
 import { ReturnType } from '@invoria/sales/returns/models/return-type.enum';
-import { ReturnHeaderComponent } from '@invoria/sales/returns/components/return-header/return-header.component';
 import { ReturnsFilterPanelComponent } from '@invoria/sales/returns/components/returns-filter-panel/returns-filter-panel.component';
 import type { ReturnsListFilters } from '@invoria/sales/returns/models/returns-list.filters';
 import { ReturnListComponent } from '@invoria/sales/returns/components/return-list/return-list.component';
@@ -34,7 +33,7 @@ const EMPTY_RETURNS_TUPLE: [Return[], PagingInfo] = [[], { length: 0, skip: 0, t
   standalone: true,
   imports: [
     CommonModule,
-    ReturnHeaderComponent,
+    ...IV_PAGE_HEADER_COMPONENTS,
     ReturnsFilterPanelComponent,
     ReturnListComponent,
   ],

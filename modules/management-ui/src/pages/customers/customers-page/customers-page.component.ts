@@ -3,12 +3,14 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { Store } from '@ngrx/store';
 
+import { LucideAngularModule, Plus } from 'lucide-angular';
+
+import { IV_BUTTON_COMPONENTS, IV_PAGE_HEADER_COMPONENTS } from '@invoria/ui';
 import { PaginationService } from '@invoria/utils';
 import { DEFAULT_PAGE_SIZE_OPTIONS, type PaginatorPageEvent } from '@invoria/utils';
 import { customersListSelectors } from '@invoria/customers/store/customers-list/customers-list.selectors';
 import type { Customer } from '@invoria/customers/models/customer.entity';
 import { CustomerListComponent } from '@invoria/customers/components/customer-list/customer-list.component';
-import { CustomerHeaderComponent } from '@invoria/customers/components/customer-header/customer-header.component';
 import {
   CustomerFilterPanelComponent,
   type CustomerListFilters,
@@ -28,7 +30,9 @@ import {
   selector: 'app-customers-page',
   standalone: true,
   imports: [
-    CustomerHeaderComponent,
+    ...IV_PAGE_HEADER_COMPONENTS,
+    ...IV_BUTTON_COMPONENTS,
+    LucideAngularModule,
     CustomerListComponent,
     CustomerFilterPanelComponent,
   ],
@@ -36,6 +40,7 @@ import {
   templateUrl: './customers-page.component.html',
 })
 export class CustomersPageComponent {
+  protected readonly plusIcon = Plus;
   readonly pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS;
 
   private readonly store = inject(Store);

@@ -3,9 +3,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { Store } from '@ngrx/store';
 
+import { IV_PAGE_HEADER_COMPONENTS } from '@invoria/ui';
 import { type Invoice } from '@invoria/sales/invoices/models/invoice.entity';
 import { InvoiceListComponent } from '@invoria/sales/invoices/components/invoice-list/invoice-list.component';
-import { InvoiceHeaderComponent } from '@invoria/sales/invoices/components/invoice-header/invoice-header.component';
 import { InvoicesFilterPanelComponent } from '@invoria/sales/invoices/components/invoices-filter-panel/invoices-filter-panel.component';
 import type { InvoicesListFilters } from '@invoria/sales/invoices/models/invoices-list.filters';
 import {
@@ -29,7 +29,7 @@ import { invoicesListSelectors } from '@invoria/sales/invoices/store/invoices-li
 @Component({
   selector: 'app-invoices-page',
   standalone: true,
-  imports: [InvoiceHeaderComponent, InvoicesFilterPanelComponent, InvoiceListComponent],
+  imports: [...IV_PAGE_HEADER_COMPONENTS, InvoicesFilterPanelComponent, InvoiceListComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './invoices-page.component.html',
 })

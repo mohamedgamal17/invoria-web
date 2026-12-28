@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, untracked } from '@angular/
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 
+import { IV_PAGE_HEADER_COMPONENTS } from '@invoria/ui';
 import { PaginationService } from '@invoria/utils';
 import {
   DEFAULT_PAGE_SIZE_OPTIONS,
@@ -10,7 +11,6 @@ import {
 import { receivablesListSelectors } from '@invoria/financial/receivables/store/receivables-list/receivables-list.selectors';
 import type { FinancialObligation } from '@invoria/utils';
 import { FinancialObligationListComponent } from '@invoria/financial/components/financial-obligation-list/financial-obligation-list.component';
-import { ReceivableHeaderComponent } from '@invoria/financial/receivables/components/receivable-header/receivable-header.component';
 import { ReceivablesFilterPanelComponent } from '@invoria/financial/receivables/components/receivables-filter-panel/receivables-filter-panel.component';
 import type { ReceivablesListFilters } from '@invoria/financial/receivables/models/receivables-list.filters';
 
@@ -29,7 +29,7 @@ import type { ReceivablesListFilters } from '@invoria/financial/receivables/mode
   selector: 'app-receivables-page',
   standalone: true,
   imports: [
-    ReceivableHeaderComponent,
+    ...IV_PAGE_HEADER_COMPONENTS,
     ReceivablesFilterPanelComponent,
     FinancialObligationListComponent,
   ],

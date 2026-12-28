@@ -2,13 +2,14 @@ import { ChangeDetectionStrategy, Component, inject, untracked } from '@angular/
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { Store } from '@ngrx/store';
+import { LucideAngularModule, Plus } from 'lucide-angular';
 
+import { IV_BUTTON_COMPONENTS, IV_PAGE_HEADER_COMPONENTS } from '@invoria/ui';
 import { PaginationService } from '@invoria/utils';
 import { DEFAULT_PAGE_SIZE_OPTIONS, type PaginatorPageEvent } from '@invoria/utils';
 import { suppliersListSelectors } from '@invoria/procurement/suppliers/store/suppliers-list/suppliers-list.selectors';
 import type { Supplier } from '@invoria/procurement/suppliers/models/supplier.entity';
 import { SupplierListComponent } from '@invoria/procurement/suppliers/components/supplier-list/supplier-list.component';
-import { SupplierHeaderComponent } from '@invoria/procurement/suppliers/components/supplier-header/supplier-header.component';
 import {
   NameFilterPanelComponent,
   type NameListFilters,
@@ -28,14 +29,17 @@ import {
   selector: 'app-suppliers-page',
   standalone: true,
   imports: [
-    SupplierHeaderComponent,
+    ...IV_PAGE_HEADER_COMPONENTS,
+    ...IV_BUTTON_COMPONENTS,
+    LucideAngularModule,
     SupplierListComponent,
-    NameFilterPanelComponent
+    NameFilterPanelComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './suppliers-page.component.html',
 })
 export class SuppliersPageComponent {
+  protected readonly plusIcon = Plus;
   readonly pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS;
 
   private readonly store = inject(Store);

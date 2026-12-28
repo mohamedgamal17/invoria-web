@@ -1,7 +1,21 @@
 <section class="flex flex-col gap-8">
   <app-products-breadcrumb [items]="breadcrumbItems" />
 
-  <app-product-header (create)="goToCreate()" />
+  <iv-page-header variant="card">
+    <iv-page-header-eyebrow>Catalog operations</iv-page-header-eyebrow>
+    <iv-page-header-title>Product Catalog</iv-page-header-title>
+    <iv-page-header-description>
+      Manage your product inventory and pricing from a central dashboard.
+    </iv-page-header-description>
+    <iv-page-header-actions>
+      <iv-button variant="primary" appearance="solid" (click)="goToCreate()">
+        <iv-button-icon>
+          <lucide-icon [img]="plusIcon" [size]="16" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>Create Product</iv-button-label>
+      </iv-button>
+    </iv-page-header-actions>
+  </iv-page-header>
 
   <app-name-filter-panel
     [name]="nameFilter()"

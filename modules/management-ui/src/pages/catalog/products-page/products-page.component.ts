@@ -3,11 +3,13 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { Store } from '@ngrx/store';
 
+import { LucideAngularModule, Plus } from 'lucide-angular';
+
+import { IV_BUTTON_COMPONENTS, IV_PAGE_HEADER_COMPONENTS } from '@invoria/ui';
 import { PaginationService } from '@invoria/utils';
 import { DEFAULT_PAGE_SIZE_OPTIONS, type PaginatorPageEvent } from '@invoria/utils';
 import { productsListSelectors } from '@invoria/catalog/store/products-list/products-list.selectors';
 import type { Product } from '@invoria/catalog/models/product.entity';
-import { ProductHeaderComponent } from '@invoria/catalog/components/product-header/product-header.component';
 import {
   NameFilterPanelComponent,
   type NameListFilters,
@@ -32,15 +34,18 @@ import {
   selector: 'app-products-page',
   standalone: true,
   imports: [
-    ProductHeaderComponent,
+    ...IV_PAGE_HEADER_COMPONENTS,
+    ...IV_BUTTON_COMPONENTS,
+    LucideAngularModule,
     ProductListComponent,
     ProductsBreadcrumbComponent,
-    NameFilterPanelComponent
+    NameFilterPanelComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './products-page.component.html',
 })
 export class ProductsPageComponent {
+  protected readonly plusIcon = Plus;
   readonly pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS;
   readonly breadcrumbItems: ProductsBreadcrumbItem[] = [{ label: 'Products' }];
 

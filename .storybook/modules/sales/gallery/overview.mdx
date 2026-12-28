@@ -1,14 +1,12 @@
 import { Meta, Story } from '@storybook/addon-docs/blocks';
 import * as InvoiceDetailsItemsTab from '../../../../modules/sales/src/invoices/components/invoice-details-items-tab/invoice-details-items-tab.component.stories';
 import * as InvoiceDetailsOverviewCard from '../../../../modules/sales/src/invoices/components/invoice-details-overview-card/invoice-details-overview-card.component.stories';
-import * as InvoiceHeader from '../../../../modules/sales/src/invoices/components/invoice-header/invoice-header.component.stories';
 import * as InvoiceList from '../../../../modules/sales/src/invoices/components/invoice-list/invoice-list.component.stories';
 import * as InvoicesFilterPanel from '../../../../modules/sales/src/invoices/components/invoices-filter-panel/invoices-filter-panel.component.stories';
 import * as OrderDetailsLineItemsTab from '../../../../modules/sales/src/orders/components/order-details-line-items-tab/order-details-line-items-tab.component.stories';
 import * as OrderDetailsPaymentTab from '../../../../modules/sales/src/orders/components/order-details-payment-tab/order-details-payment-tab.component.stories';
 import * as OrderDetailsReturnItemsTab from '../../../../modules/sales/src/orders/components/order-details-return-items-tab/order-details-return-items-tab.component.stories';
 import * as OrderForm from '../../../../modules/sales/src/orders/components/order-form/order-form.component.stories';
-import * as OrderHeader from '../../../../modules/sales/src/orders/components/order-header/order-header.component.stories';
 import * as OrderList from '../../../../modules/sales/src/orders/components/order-list/order-list.component.stories';
 import * as OrderProfitMetricsList from '../../../../modules/sales/src/orders/components/order-profit-metrics-list/order-profit-metrics-list.component.stories';
 import * as OrderProgress from '../../../../modules/sales/src/orders/components/order-progress/order-progress.component.stories';
@@ -20,7 +18,6 @@ import * as OrderSummaryReferences from '../../../../modules/sales/src/orders/co
 import * as OrdersFilterPanel from '../../../../modules/sales/src/orders/components/orders-filter-panel/orders-filter-panel.component.stories';
 import * as ReturnDetailsInfo from '../../../../modules/sales/src/returns/components/return-details-info/return-details-info.component.stories';
 import * as ReturnDetailsLines from '../../../../modules/sales/src/returns/components/return-details-lines/return-details-lines.component.stories';
-import * as ReturnHeader from '../../../../modules/sales/src/returns/components/return-header/return-header.component.stories';
 import * as ReturnList from '../../../../modules/sales/src/returns/components/return-list/return-list.component.stories';
 import * as ReturnProgress from '../../../../modules/sales/src/returns/components/return-progress/return-progress.component.stories';
 import * as ReturnsFilterPanel from '../../../../modules/sales/src/returns/components/returns-filter-panel/returns-filter-panel.component.stories';
@@ -34,13 +31,12 @@ import * as ReturnsFilterPanel from '../../../../modules/sales/src/returns/compo
 Organized, responsive preview of every presentational component in the `Sales` module. Wide tables, panels, headers, and forms span the full row for readability, while compact primitives adapt to a multi-column grid.
 
 <div className="sb-gallery-stats">
-  <span className="sb-gallery-count">25 components</span>
-  <span className="sb-gallery-count">5 categories</span>
+  <span className="sb-gallery-count">22 components</span>
+  <span className="sb-gallery-count">4 categories</span>
   <span className="sb-gallery-count">3 sub-features</span>
 </div>
 
 <ul className="sb-gallery-toc">
-  <li><a href="#sales-headers-navigation">Headers & Navigation <span className="sb-gallery-count">3</span></a></li>
   <li><a href="#sales-lists-tables">Lists & Tables <span className="sb-gallery-count">5</span></a></li>
   <li><a href="#sales-panels-cards">Panels & Cards <span className="sb-gallery-count">11</span></a></li>
   <li><a href="#sales-forms-filters">Forms & Filters <span className="sb-gallery-count">4</span></a></li>
@@ -50,57 +46,8 @@ Organized, responsive preview of every presentational component in the `Sales` m
 <section className="sb-gallery-module" id="sales">
   <div className="sb-gallery-module-header">
     <h2>Sales</h2>
-    <span className="sb-gallery-count">25 components</span>
+    <span className="sb-gallery-count">22 components</span>
   </div>
-
-<div className="sb-gallery-category" id="sales-headers-navigation">
-  <div className="sb-gallery-category-header">
-    <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
-    <span className="sb-gallery-count">3</span>
-  </div>
-  <div className="sb-gallery-category-body">
-  <div className="sb-gallery-group">
-    <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-invoiceheader">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Invoice Header</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-subfeature">Invoices</span>
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={InvoiceHeader.Default} meta={InvoiceHeader} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-orderheader">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Order Header</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-subfeature">Orders</span>
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={OrderHeader.Default} meta={OrderHeader} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-returnheader">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Return Header</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-subfeature">Returns</span>
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ReturnHeader.Default} meta={ReturnHeader} />
-    </div>
-  </div>
-    </div>
-  </div>
-  </div>
-</div>
 
 <div className="sb-gallery-category" id="sales-lists-tables">
   <div className="sb-gallery-category-header">
@@ -425,6 +372,6 @@ Organized, responsive preview of every presentational component in the `Sales` m
 </div>
 </section>
 
-<p className="sb-hint">Total components rendered: 25.</p>
+<p className="sb-hint">Total components rendered: 22.</p>
 
 </div>

@@ -1,14 +1,18 @@
 /* Table component tokens — derived from global @invoria/ui design tokens. */
 
-:host {
+iv-table {
   --iv-table-bg: var(--iv-color-surface);
-  --iv-table-border: color-mix(in srgb, var(--iv-color-foreground) 12%, var(--iv-color-border));
-  --iv-table-cell-border: color-mix(in srgb, var(--iv-color-foreground) 8%, var(--iv-color-border));
+  --iv-table-border: color-mix(in srgb, var(--iv-color-foreground) 24%, var(--iv-color-border));
+  --iv-table-cell-border: color-mix(
+    in srgb,
+    var(--iv-color-foreground) 16%,
+    var(--iv-color-border)
+  );
   --iv-table-radius: var(--iv-radius-lg);
   --iv-table-header-bg: color-mix(in srgb, var(--iv-color-foreground) 6%, var(--iv-color-surface));
   --iv-table-header-border: color-mix(
     in srgb,
-    var(--iv-color-foreground) 18%,
+    var(--iv-color-foreground) 32%,
     var(--iv-color-border)
   );
   --iv-table-header-color: color-mix(

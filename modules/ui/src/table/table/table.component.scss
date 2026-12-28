@@ -1,6 +1,6 @@
 @use './table.tokens';
 
-:host {
+iv-table {
   display: block;
 }
 
@@ -54,11 +54,6 @@
   text-transform: uppercase;
   border-bottom: 2px solid var(--iv-table-header-border);
   white-space: nowrap;
-}
-
-.iv-table-shell--bordered .iv-table__head:not(:last-child),
-.iv-table-shell--bordered .iv-table__cell:not(:last-child) {
-  border-right: var(--iv-border-width-thin) solid var(--iv-table-cell-border);
 }
 
 .iv-table__body .iv-table__row {

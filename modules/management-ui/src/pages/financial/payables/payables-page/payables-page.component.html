@@ -1,5 +1,9 @@
 <section class="flex flex-col gap-8">
-  <app-payable-header />
+  <iv-page-header variant="card">
+    <iv-page-header-eyebrow>Financial</iv-page-header-eyebrow>
+    <iv-page-header-title>Payables</iv-page-header-title>
+    <iv-page-header-description>View and manage your payable records.</iv-page-header-description>
+  </iv-page-header>
 
   <app-payables-filter-panel
     [suppliers]="suppliersResource.value()"

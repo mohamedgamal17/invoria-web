@@ -1,5 +1,9 @@
 <section class="flex flex-col gap-8">
-  <app-invoice-header />
+  <iv-page-header variant="card">
+    <iv-page-header-eyebrow>Invoicing</iv-page-header-eyebrow>
+    <iv-page-header-title>Invoices</iv-page-header-title>
+    <iv-page-header-description>View and manage your invoice records.</iv-page-header-description>
+  </iv-page-header>
 
   <app-invoices-filter-panel
     [customerId]="customerIdFromRoute()"

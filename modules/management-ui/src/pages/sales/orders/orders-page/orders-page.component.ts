@@ -2,7 +2,9 @@ import { ChangeDetectionStrategy, Component, inject, untracked } from '@angular/
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { Store } from '@ngrx/store';
+import { LucideAngularModule, Plus } from 'lucide-angular';
 
+import { IV_BUTTON_COMPONENTS, IV_PAGE_HEADER_COMPONENTS } from '@invoria/ui';
 import { PaginationService } from '@invoria/utils';
 import {
   DEFAULT_PAGE_SIZE_OPTIONS,
@@ -10,7 +12,6 @@ import {
 } from '@invoria/utils';
 import { ordersListSelectors } from '@invoria/sales/orders/store/orders-list/orders-list.selectors';
 import type { UiOrder } from '@invoria/sales/orders/models/order-ui.model';
-import { OrderHeaderComponent } from '@invoria/sales/orders/components/order-header/order-header.component';
 import { OrdersFilterPanelComponent } from '@invoria/sales/orders/components/orders-filter-panel/orders-filter-panel.component';
 import type { OrdersListFilters } from '@invoria/sales/orders/models/orders-list.filters';
 import { OrderListComponent } from '@invoria/sales/orders/components/order-list/order-list.component';
@@ -18,11 +19,18 @@ import { OrderListComponent } from '@invoria/sales/orders/components/order-list/
 @Component({
   selector: 'app-orders-page',
   standalone: true,
-  imports: [OrderHeaderComponent, OrdersFilterPanelComponent, OrderListComponent],
+  imports: [
+    ...IV_PAGE_HEADER_COMPONENTS,
+    ...IV_BUTTON_COMPONENTS,
+    LucideAngularModule,
+    OrdersFilterPanelComponent,
+    OrderListComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './orders-page.component.html',
 })
 export class OrdersPageComponent {
+  protected readonly plusIcon = Plus;
   readonly pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS;
 
   private readonly store = inject(Store);
