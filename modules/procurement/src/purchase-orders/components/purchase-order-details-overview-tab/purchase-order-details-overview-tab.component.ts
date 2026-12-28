@@ -1,16 +1,15 @@
 import { CommonModule, formatDate } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, input, LOCALE_ID } from '@angular/core';
-
-import { CardModule } from 'primeng/card';
+import { IV_CARD_COMPONENTS } from '@invoria/ui';
 
 import type { PurchaseOrder } from '@invoria/procurement/purchase-orders/models/purchase-order.entity';
 
 @Component({
   selector: 'app-purchase-order-details-overview-tab',
   standalone: true,
-  imports: [CommonModule, CardModule],
+  imports: [CommonModule, IV_CARD_COMPONENTS],
   templateUrl: './purchase-order-details-overview-tab.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PurchaseOrderDetailsOverviewTabComponent {
   private readonly locale = inject(LOCALE_ID);

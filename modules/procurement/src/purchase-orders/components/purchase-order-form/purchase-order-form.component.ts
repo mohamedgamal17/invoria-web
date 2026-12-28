@@ -9,15 +9,22 @@ import {
 } from '@angular/forms';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map, startWith } from 'rxjs';
-import { ButtonModule } from 'primeng/button';
-import { InputNumberModule } from 'primeng/inputnumber';
-import { StepperModule } from 'primeng/stepper';
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'primeng/tabs';
-import { TableModule } from 'primeng/table';
-
+import { ArrowLeft, ArrowRight, Check, LucideAngularModule, Plus, Trash2 } from 'lucide-angular';
+import {
+  IV_ALERT_COMPONENTS,
+  IV_AUTOCOMPLETE_COMPONENTS,
+  IV_BUTTON_COMPONENTS,
+  IV_CARD_COMPONENTS,
+  IV_INPUT_COMPONENTS,
+  IV_LABEL_COMPONENTS,
+  IV_LISTBOX_COMPONENTS,
+  IV_STEPPER_COMPONENTS,
+  IV_TABLE_COMPONENTS,
+  IV_TABS_COMPONENTS,
+  type IvStepValue,
+  type IvTabValue,
+} from '@invoria/ui';
 import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
-import { AutosearchComponent } from '@invoria/ui';
-import { SurfaceCardComponent } from '@invoria/ui';
 import type { Product } from '@invoria/catalog';
 import type { SupplierChoice } from '@invoria/procurement/suppliers/models/supplier.entity';
 import type { PurchaseOrderSupplierRef } from '@invoria/procurement/purchase-orders/models/purchase-order.entity';
@@ -46,17 +53,17 @@ export interface PurchaseOrderFormSubmitEvent {
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    ButtonModule,
-    InputNumberModule,
-    StepperModule,
-    Tabs,
-    TabList,
-    Tab,
-    TabPanel,
-    TabPanels,
-    TableModule,
-    AutosearchComponent,
-    SurfaceCardComponent,
+    LucideAngularModule,
+    IV_ALERT_COMPONENTS,
+    IV_AUTOCOMPLETE_COMPONENTS,
+    IV_BUTTON_COMPONENTS,
+    IV_CARD_COMPONENTS,
+    IV_INPUT_COMPONENTS,
+    IV_LABEL_COMPONENTS,
+    IV_LISTBOX_COMPONENTS,
+    IV_STEPPER_COMPONENTS,
+    IV_TABLE_COMPONENTS,
+    IV_TABS_COMPONENTS,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './purchase-order-form.component.html',
@@ -65,6 +72,11 @@ export class PurchaseOrderFormComponent {
   private readonly formBuilder = inject(FormBuilder);
 
   readonly currencyCode = signal(DEFAULT_CURRENCY_CODE);
+  protected readonly plusIcon = Plus;
+  protected readonly trashIcon = Trash2;
+  protected readonly arrowRightIcon = ArrowRight;
+  protected readonly arrowLeftIcon = ArrowLeft;
+  protected readonly checkIcon = Check;
   mode = input<'create' | 'edit'>('create');
   purchaseNumber = input('');
   saving = input(false);
@@ -166,9 +178,24 @@ export class PurchaseOrderFormComponent {
     this.stepError.set(null);
   }
 
-  onProductSelect(product: Product): void {
+  compareById(left: { id?: string } | null | undefined, right: { id?: string } | null | undefined): boolean {
+    if (left === right) {
+      return true;
+    }
+    if (!left || !right) {
+      return false;
+    }
+    return left.id === right.id;
+  }
+
+  onProductSelect(product: unknown): void {
+    const selected = product && !Array.isArray(product) ? (product as Product) : null;
+    if (!selected) {
+      this.clearProductSelection();
+      return;
+    }
     this.purchaseOrderForm.controls.quantity.setValue(1);
-    this.purchaseOrderForm.controls.unitPrice.setValue(product.price > 0 ? product.price : 0.01);
+    this.purchaseOrderForm.controls.unitPrice.setValue(selected.price > 0 ? selected.price : 0.01);
   }
 
   clearProductSelection(): void {
@@ -215,7 +242,7 @@ export class PurchaseOrderFormComponent {
     this.purchaseOrderForm.controls.items.removeAt(index);
   }
 
-  onStepperValueChange(value: number | undefined): void {
+  onStepperValueChange(value: IvStepValue | undefined): void {
     if (value !== 1 && value !== 2 && value !== 3) {
       return;
     }
@@ -245,7 +272,7 @@ export class PurchaseOrderFormComponent {
     this.activeStep.set(value);
   }
 
-  goToDetailsNext(activateCallback: (step: number) => void): void {
+  goToDetailsNext(activateStep: (step: IvStepValue) => void): void {
     const error = this.validateDetailsStep();
     if (error) {
       this.stepError.set(error);
@@ -253,10 +280,10 @@ export class PurchaseOrderFormComponent {
     }
     this.stepError.set(null);
     this.activeStep.set(2);
-    activateCallback(2);
+    activateStep(2);
   }
 
-  goToItemsNext(activateCallback: (step: number) => void): void {
+  goToItemsNext(activateStep: (step: IvStepValue) => void): void {
     const error = this.validateItemsStep();
     if (error) {
       this.stepError.set(error);
@@ -264,16 +291,16 @@ export class PurchaseOrderFormComponent {
     }
     this.stepError.set(null);
     this.activeStep.set(3);
-    activateCallback(3);
+    activateStep(3);
   }
 
-  stepBack(activateCallback: (step: number) => void, target: PurchaseOrderFormStepperStep): void {
+  stepBack(activateStep: (step: IvStepValue) => void, target: PurchaseOrderFormStepperStep): void {
     this.stepError.set(null);
     this.activeStep.set(target);
-    activateCallback(target);
+    activateStep(target);
   }
 
-  onEditTabChange(value: string | number | undefined): void {
+  onEditTabChange(value: IvTabValue | null | undefined): void {
     if (value === 0 || value === 1) {
       this.activeTab.set(value);
       this.stepError.set(null);

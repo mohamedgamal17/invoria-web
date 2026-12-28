@@ -1,72 +1,77 @@
-<p-card styleClass="border border-border h-fit lg:sticky lg:top-4" header="Overview">
-  <div class="flex flex-col gap-6 text-sm">
-    <section class="rounded-xl border border-border/60 bg-surface-2/25 p-4 space-y-2">
-      <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Supplier identity</div>
-      <div class="font-semibold text-base text-foreground break-all">{{ supplierLine() }}</div>
-    </section>
+<iv-card variant="default" padding="lg" styleClass="h-fit lg:sticky lg:top-4">
+  <iv-card-header>
+    <iv-card-title>Overview</iv-card-title>
+  </iv-card-header>
+  <iv-card-body>
+    <div class="flex flex-col gap-6 text-sm">
+      <section class="rounded-xl border border-border/60 bg-surface-2/25 p-4 space-y-2">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Supplier identity</div>
+        <div class="font-semibold text-base text-foreground break-all">{{ supplierLine() }}</div>
+      </section>
 
-    <section class="space-y-3">
-      <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Schedule</div>
-      <div class="grid gap-3 sm:grid-cols-3">
-        <div class="rounded-lg border border-border/60 bg-surface-2/20 p-3">
-          <div class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Completed</div>
-          <div class="mt-1 text-sm font-semibold text-foreground">{{ formatDateOrDash(purchaseOrder().completedDate) }}</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="space-y-3">
-      <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Audit</div>
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-lg border border-border/60 bg-surface-2/20 p-3">
-          <div class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Created at</div>
-          <div class="mt-1 text-sm font-semibold text-foreground">{{ formatDateOrDash(purchaseOrder().createdAt) }}</div>
-        </div>
-        <div class="rounded-lg border border-border/60 bg-surface-2/20 p-3">
-          <div class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Created by</div>
-          <div class="mt-1 text-sm font-semibold text-foreground break-words">{{ purchaseOrder().createdBy || '—' }}</div>
-        </div>
-        <div class="rounded-lg border border-border/60 bg-surface-2/20 p-3">
-          <div class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Last modified at</div>
-          <div class="mt-1 text-sm font-semibold text-foreground">{{ formatDateOrDash(purchaseOrder().lastModifiedAt) }}</div>
-        </div>
-        <div class="rounded-lg border border-border/60 bg-surface-2/20 p-3">
-          <div class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Last modified by</div>
-          <div class="mt-1 text-sm font-semibold text-foreground break-words">{{ purchaseOrder().lastModifiedBy || '—' }}</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="space-y-3">
-      <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Financial summary</div>
-      <div class="grid gap-3 sm:grid-cols-2">
-        <div class="rounded-lg border border-border/60 bg-surface p-3">
-          <div class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Subtotal</div>
-          <div class="mt-1 text-base font-semibold tabular-nums text-foreground">
-            {{ purchaseOrder().subTotal | currency: currencyCode() : 'symbol-narrow' }}
+      <section class="space-y-3">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Schedule</div>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="rounded-lg border border-border/60 bg-surface-2/20 p-3">
+            <div class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Completed</div>
+            <div class="mt-1 text-sm font-semibold text-foreground">{{ formatDateOrDash(purchaseOrder().completedDate) }}</div>
           </div>
         </div>
-        <div class="rounded-lg border border-primary/30 bg-primary/5 p-3">
-          <div class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Total</div>
-          <div class="mt-1 text-lg font-black tabular-nums text-foreground">
-            {{ purchaseOrder().totalAmount | currency: currencyCode() : 'symbol-narrow' }}
+      </section>
+
+      <section class="space-y-3">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Audit</div>
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-lg border border-border/60 bg-surface-2/20 p-3">
+            <div class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Created at</div>
+            <div class="mt-1 text-sm font-semibold text-foreground">{{ formatDateOrDash(purchaseOrder().createdAt) }}</div>
+          </div>
+          <div class="rounded-lg border border-border/60 bg-surface-2/20 p-3">
+            <div class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Created by</div>
+            <div class="mt-1 text-sm font-semibold text-foreground break-words">{{ purchaseOrder().createdBy || '—' }}</div>
+          </div>
+          <div class="rounded-lg border border-border/60 bg-surface-2/20 p-3">
+            <div class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Last modified at</div>
+            <div class="mt-1 text-sm font-semibold text-foreground">{{ formatDateOrDash(purchaseOrder().lastModifiedAt) }}</div>
+          </div>
+          <div class="rounded-lg border border-border/60 bg-surface-2/20 p-3">
+            <div class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Last modified by</div>
+            <div class="mt-1 text-sm font-semibold text-foreground break-words">{{ purchaseOrder().lastModifiedBy || '—' }}</div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="space-y-2">
-      <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Reference</div>
-      <div class="rounded-xl border border-border/60 bg-surface-2/20 p-3 space-y-2 text-xs text-muted-foreground font-mono">
-        <div class="break-all">
-          <span class="font-sans font-medium text-muted-foreground">PO id:</span>
-          {{ purchaseOrder().id }}
+      <section class="space-y-3">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Financial summary</div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="rounded-lg border border-border/60 bg-surface p-3">
+            <div class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Subtotal</div>
+            <div class="mt-1 text-base font-semibold tabular-nums text-foreground">
+              {{ purchaseOrder().subTotal | currency: currencyCode() : 'symbol-narrow' }}
+            </div>
+          </div>
+          <div class="rounded-lg border border-primary/30 bg-primary/5 p-3">
+            <div class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Total</div>
+            <div class="mt-1 text-lg font-black tabular-nums text-foreground">
+              {{ purchaseOrder().totalAmount | currency: currencyCode() : 'symbol-narrow' }}
+            </div>
+          </div>
         </div>
-        <div class="break-all">
-          <span class="font-sans font-medium text-muted-foreground">Supplier id:</span>
-          {{ purchaseOrder().supplierId }}
+      </section>
+
+      <section class="space-y-2">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Reference</div>
+        <div class="rounded-xl border border-border/60 bg-surface-2/20 p-3 space-y-2 text-xs text-muted-foreground font-mono">
+          <div class="break-all">
+            <span class="font-sans font-medium text-muted-foreground">PO id:</span>
+            {{ purchaseOrder().id }}
+          </div>
+          <div class="break-all">
+            <span class="font-sans font-medium text-muted-foreground">Supplier id:</span>
+            {{ purchaseOrder().supplierId }}
+          </div>
         </div>
-      </div>
-    </section>
-  </div>
-</p-card>
+      </section>
+    </div>
+  </iv-card-body>
+</iv-card>

@@ -1,62 +1,63 @@
-<div class="rounded-xl border border-border bg-surface shadow-sm overflow-x-auto">
-  <p-table
-    [value]="purchaseOrder().purchaseOrderItems ?? []"
-    dataKey="id"
-    [rowHover]="true"
-    [stripedRows]="true"
-    styleClass="p-datatable-sm min-w-[560px]"
-  >
-    <ng-template pTemplate="caption">
-      <div class="flex flex-col sm:flex-row justify-end items-center gap-2 px-2 py-3">
-        <div class="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-          Displaying {{ purchaseOrder().purchaseOrderItems?.length ?? 0 }} line items
-        </div>
-      </div>
-    </ng-template>
+<iv-table [striped]="true" [hoverable]="true" [bordered]="true" ariaLabel="Purchase order line items">
+  <iv-table-caption>
+    <div class="flex justify-end items-center">
+      <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+        Displaying {{ purchaseOrder().purchaseOrderItems?.length ?? 0 }} line items
+      </span>
+    </div>
+  </iv-table-caption>
 
-    <ng-template pTemplate="header">
-      <tr>
-        <th class="px-4 py-5 text-left font-bold uppercase tracking-wider w-14">#</th>
-        <th class="px-4 py-5 text-left font-bold uppercase tracking-wider">Product</th>
-        <th class="px-4 py-5 text-right font-bold uppercase tracking-wider">Qty</th>
-        <th class="px-4 py-5 text-right font-bold uppercase tracking-wider">Unit price</th>
-        <th class="px-4 py-5 text-right font-bold uppercase tracking-wider">Line total</th>
-        <th class="px-4 py-5 text-left font-bold uppercase tracking-wider">Reference</th>
-      </tr>
-    </ng-template>
+  <iv-table-header>
+    <iv-table-row>
+      <iv-table-head align="left" styleClass="w-14">#</iv-table-head>
+      <iv-table-head align="left">Product</iv-table-head>
+      <iv-table-head align="right">Qty</iv-table-head>
+      <iv-table-head align="right">Unit price</iv-table-head>
+      <iv-table-head align="right">Line total</iv-table-head>
+      <iv-table-head align="left">Reference</iv-table-head>
+    </iv-table-row>
+  </iv-table-header>
 
-    <ng-template pTemplate="body" let-row let-index="rowIndex">
-      <tr>
-        <td class="px-4 py-5 text-sm tabular-nums text-muted-foreground">{{ index + 1 }}</td>
-        <td class="px-4 py-5">
+  <iv-table-body>
+    @for (row of purchaseOrder().purchaseOrderItems ?? []; track row.id; let index = $index) {
+      <iv-table-row>
+        <iv-table-cell align="left">
+          <span class="text-sm tabular-nums text-muted-foreground">{{ index + 1 }}</span>
+        </iv-table-cell>
+        <iv-table-cell align="left">
           <span class="text-sm font-semibold text-foreground break-all">{{ lineLabel()(row) }}</span>
-        </td>
-        <td class="px-4 py-5 text-sm text-right tabular-nums text-foreground">{{ row.quantity }}</td>
-        <td class="px-4 py-5 text-sm text-right tabular-nums text-muted-foreground">
-          {{ currencyCode() }} {{ row.unitPrice | number:'1.2-2' }}
-        </td>
-        <td class="px-4 py-5 text-right text-sm font-bold tabular-nums text-foreground">
-          {{ currencyCode() }} {{ row.lineTotal | number:'1.2-2' }}
-        </td>
-        <td
-          class="px-4 py-5 text-xs text-muted-foreground font-mono break-all max-w-[10rem]"
-          [title]="row.id"
-        >
-          {{ row.id }}
-        </td>
-      </tr>
-    </ng-template>
+        </iv-table-cell>
+        <iv-table-cell align="right">
+          <span class="text-sm tabular-nums text-foreground">{{ row.quantity }}</span>
+        </iv-table-cell>
+        <iv-table-cell align="right">
+          <span class="text-sm tabular-nums text-muted-foreground">
+            {{ currencyCode() }} {{ row.unitPrice | number: '1.2-2' }}
+          </span>
+        </iv-table-cell>
+        <iv-table-cell align="right">
+          <span class="text-sm font-bold tabular-nums text-foreground">
+            {{ currencyCode() }} {{ row.lineTotal | number: '1.2-2' }}
+          </span>
+        </iv-table-cell>
+        <iv-table-cell align="left">
+          <span class="text-xs text-muted-foreground font-mono break-all max-w-[10rem]" [title]="row.id">
+            {{ row.id }}
+          </span>
+        </iv-table-cell>
+      </iv-table-row>
+    }
+  </iv-table-body>
 
-    <ng-template pTemplate="emptymessage">
-      <tr>
-        <td colspan="6" class="px-4 py-12 text-center">
-          <div class="flex flex-col items-center gap-3">
-            <i class="pi pi-inbox text-4xl text-muted-foreground opacity-20"></i>
-            <div class="text-base font-medium text-foreground">No line items</div>
-            <p class="text-sm text-muted-foreground">Add lines when editing this purchase order.</p>
-          </div>
-        </td>
-      </tr>
-    </ng-template>
-  </p-table>
-</div>
+  @if ((purchaseOrder().purchaseOrderItems?.length ?? 0) === 0) {
+    <iv-table-empty>
+      <iv-empty-state variant="default" size="md">
+        <iv-empty-media>
+          <lucide-icon [img]="inboxIcon" [size]="32" aria-hidden="true" />
+        </iv-empty-media>
+        <iv-empty-title>No line items</iv-empty-title>
+        <iv-empty-description>Add lines when editing this purchase order.</iv-empty-description>
+      </iv-empty-state>
+    </iv-table-empty>
+  }
+</iv-table>

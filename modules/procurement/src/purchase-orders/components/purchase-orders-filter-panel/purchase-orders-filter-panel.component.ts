@@ -1,17 +1,21 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
-import { SelectModule } from 'primeng/select';
+import { Filter, LucideAngularModule, Search, X } from 'lucide-angular';
 
-import type { SelectOption } from '@invoria/utils';
-import { SurfaceCardComponent } from '@invoria/ui';
-import { createDebouncedInput } from '@invoria/utils';
-import { numericEnumValues } from '@invoria/utils';
-import { buildSelectOptions } from '@invoria/utils';
+import {
+  IV_BUTTON_COMPONENTS,
+  IV_FILTER_PANEL_COMPONENTS,
+  IV_INPUT_COMPONENTS,
+  IV_LABEL_COMPONENTS,
+  IV_LISTBOX_COMPONENTS,
+  IV_SELECT_COMPONENTS,
+} from '@invoria/ui';
+import {
+  buildSelectOptions,
+  createDebouncedInput,
+  numericEnumValues,
+  type SelectOption,
+} from '@invoria/utils';
 import { PurchaseState } from '@invoria/procurement/purchase-orders/enums/purchase-state.enum';
 import type { PurchaseOrdersListFilters } from '@invoria/procurement/purchase-orders/models/purchase-orders-list.filters';
 import { purchaseStateLabel } from '@invoria/procurement/purchase-orders/models/purchase-state.display';
@@ -21,13 +25,13 @@ import { purchaseStateLabel } from '@invoria/procurement/purchase-orders/models/
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule,
-    ButtonModule,
-    IconFieldModule,
-    InputIconModule,
-    InputTextModule,
-    SelectModule,
-    SurfaceCardComponent,
+    LucideAngularModule,
+    IV_BUTTON_COMPONENTS,
+    IV_FILTER_PANEL_COMPONENTS,
+    IV_INPUT_COMPONENTS,
+    IV_LABEL_COMPONENTS,
+    IV_LISTBOX_COMPONENTS,
+    IV_SELECT_COMPONENTS,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './purchase-orders-filter-panel.component.html',
@@ -39,6 +43,10 @@ export class PurchaseOrdersFilterPanelComponent {
 
   filtersChange = output<PurchaseOrdersListFilters>();
   clearFilters = output<void>();
+
+  protected readonly filterIcon = Filter;
+  protected readonly clearIcon = X;
+  protected readonly searchIcon = Search;
 
   private readonly debouncedPurchaseNumber = createDebouncedInput(this.purchaseNumber, (value) =>
     this.emitFilters({ purchaseNumber: value }),
@@ -56,8 +64,9 @@ export class PurchaseOrdersFilterPanelComponent {
     this.debouncedPurchaseNumber.set(value);
   }
 
-  onStatusChange(value: number | null | undefined): void {
-    this.emitFilters({ status: value ?? null });
+  onStatusChange(value: number | readonly number[] | null | undefined): void {
+    const normalized = Array.isArray(value) ? (value[0] ?? null) : (value ?? null);
+    this.emitFilters({ status: normalized });
   }
 
   onClear(): void {

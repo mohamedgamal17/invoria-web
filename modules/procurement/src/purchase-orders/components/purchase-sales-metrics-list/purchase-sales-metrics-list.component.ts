@@ -1,33 +1,37 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import { Inbox, LucideAngularModule } from 'lucide-angular';
 
-import { ButtonModule } from 'primeng/button';
-import { PaginatorModule } from 'primeng/paginator';
-import { SkeletonModule } from 'primeng/skeleton';
-import { TableModule } from 'primeng/table';
-
-import { EmptyStateComponent } from '@invoria/ui';
-import { SurfaceCardComponent } from '@invoria/ui';
+import {
+  IV_BUTTON_COMPONENTS,
+  IV_CARD_COMPONENTS,
+  IV_EMPTY_STATE_COMPONENTS,
+  IV_PAGINATOR_COMPONENTS,
+  IV_SKELETON_COMPONENTS,
+  IV_TABLE_COMPONENTS,
+  type IvPaginatorPageEvent,
+} from '@invoria/ui';
 import {
   COMPACT_PAGE_SIZE_OPTIONS,
+  DEFAULT_CURRENCY_CODE,
+  formatPeriodLabel,
+  ReportPeriod,
   type PaginatorPageEvent,
 } from '@invoria/utils';
 import type { PurchaseSalesReportPeriod } from '@invoria/procurement/purchase-orders/models/purchase-order-report.entity';
-import { ReportPeriod } from '@invoria/utils';
-import { formatPeriodLabel } from '@invoria/utils';
-import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
 
 @Component({
   selector: 'app-purchase-sales-metrics-list',
   standalone: true,
   imports: [
     CommonModule,
-    TableModule,
-    ButtonModule,
-    PaginatorModule,
-    SkeletonModule,
-    EmptyStateComponent,
-    SurfaceCardComponent,
+    LucideAngularModule,
+    IV_BUTTON_COMPONENTS,
+    IV_CARD_COMPONENTS,
+    IV_EMPTY_STATE_COMPONENTS,
+    IV_PAGINATOR_COMPONENTS,
+    IV_SKELETON_COMPONENTS,
+    IV_TABLE_COMPONENTS,
   ],
   templateUrl: './purchase-sales-metrics-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -47,11 +51,22 @@ export class PurchaseSalesMetricsListComponent {
   pageChange = output<PaginatorPageEvent>();
   clearFilters = output<void>();
 
+  protected readonly inboxIcon = Inbox;
+
   readonly skeletonRows = computed(() =>
     Array.from({ length: this.pageSize() }, (_, index) => index),
   );
 
   formatPeriod(dateIso: string): string {
     return formatPeriodLabel(dateIso, this.selectedPeriod());
+  }
+
+  protected onPageChange(event: IvPaginatorPageEvent): void {
+    this.pageChange.emit({
+      first: event.first,
+      rows: event.rows,
+      page: event.page,
+      pageCount: event.pageCount,
+    });
   }
 }

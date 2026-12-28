@@ -1,11 +1,11 @@
 ﻿import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { PageHeaderComponent } from '@invoria/ui';
+import { LucideAngularModule, Plus } from 'lucide-angular';
+import { IV_BUTTON_COMPONENTS, IV_PAGE_HEADER_COMPONENTS } from '@invoria/ui';
 
 @Component({
   selector: 'app-supplier-header',
   standalone: true,
-  imports: [ButtonModule, PageHeaderComponent],
+  imports: [LucideAngularModule, IV_BUTTON_COMPONENTS, IV_PAGE_HEADER_COMPONENTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './supplier-header.component.html',
 })
@@ -14,4 +14,6 @@ export class SupplierHeaderComponent {
   description = input('Manage procurement suppliers, codes, and contact details.');
   eyebrow = input('Procurement');
   create = output<void>();
+
+  protected readonly plusIcon = Plus;
 }

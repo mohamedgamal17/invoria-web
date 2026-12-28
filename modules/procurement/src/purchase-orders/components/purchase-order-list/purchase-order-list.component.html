@@ -1,93 +1,136 @@
-<div class="rounded-xl border border-border bg-surface shadow-sm overflow-x-auto">
-  <p-table
-    [value]="purchaseOrders()"
-    dataKey="id"
-    [lazy]="true"
-    [paginator]="true"
-    [rows]="pageSize()"
-    [first]="first()"
-    [totalRecords]="totalRecords()"
-    [rowsPerPageOptions]="pageSizeOptions()"
-    (onPage)="pageChange.emit($event)"
-    [loading]="loading()"
-    [showLoader]="false"
-    [rowHover]="true"
-    [stripedRows]="true"
-    styleClass="p-datatable-sm min-w-[640px]"
-  >
-    <ng-template pTemplate="caption">
-      <div class="flex flex-col sm:flex-row justify-end items-center gap-2 px-2 py-3">
-        <div class="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-          Displaying {{ purchaseOrders().length }} of {{ totalRecords() }} purchase orders
-        </div>
-      </div>
-    </ng-template>
+<iv-table
+  [striped]="true"
+  [hoverable]="true"
+  [bordered]="true"
+  [loading]="loading()"
+  ariaLabel="Purchase orders"
+>
+  <iv-table-caption>
+    <div class="flex justify-end items-center">
+      <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+        Displaying {{ purchaseOrders().length }} of {{ totalRecords() }} purchase orders
+      </span>
+    </div>
+  </iv-table-caption>
 
-    <ng-template pTemplate="header">
-      <tr>
-        <th class="px-4 py-5 font-bold uppercase tracking-wider">PO number</th>
-        @if (showSupplierColumn()) {
-          <th class="px-4 py-5 font-bold uppercase tracking-wider">Supplier</th>
-        }
-        <th class="px-4 py-5 font-bold uppercase tracking-wider">State</th>
-        <th class="px-4 py-5 font-bold uppercase tracking-wider">Created</th>
-        <th class="px-4 py-5 font-bold uppercase tracking-wider text-right">Total</th>
-        <th class="px-4 py-5 font-bold uppercase tracking-wider text-right">Actions</th>
-      </tr>
-    </ng-template>
+  <iv-table-header>
+    <iv-table-row>
+      <iv-table-head align="left">PO number</iv-table-head>
+      @if (showSupplierColumn()) {
+        <iv-table-head align="left">Supplier</iv-table-head>
+      }
+      <iv-table-head align="left">State</iv-table-head>
+      <iv-table-head align="left">Created</iv-table-head>
+      <iv-table-head align="right">Total</iv-table-head>
+      <iv-table-head align="right">Actions</iv-table-head>
+    </iv-table-row>
+  </iv-table-header>
 
-    <ng-template pTemplate="body" let-row>
-      <tr>
-        <td class="px-4 py-5">
-          <span class="text-sm font-semibold text-foreground">{{ row.purchaseNumber }}</span>
-        </td>
-        @if (showSupplierColumn()) {
-          <td class="px-4 py-5">
-            <span class="text-sm text-foreground">{{ supplierDisplay(row) }}</span>
-          </td>
-        }
-        <td class="px-4 py-5">
-          <p-tag
-            [value]="stateLabel(row.state)"
-            [severity]="stateSeverity(row.state)"
-            styleClass="px-2 py-1 text-[10px] uppercase font-bold tracking-tight rounded-md border border-border"
-          />
-        </td>
-        <td class="px-4 py-5 text-sm text-muted-foreground">
-          @if (row.createdAt) {
-            {{ row.createdAt | date: 'mediumDate' }}
-          } @else {
-            —
+  <iv-table-body>
+    @if (loading()) {
+      @for (rowIndex of skeletonRows(); track rowIndex) {
+        <iv-table-row>
+          <iv-table-cell align="left">
+            <iv-skeleton variant="text" width="55%" height="0.95rem" />
+          </iv-table-cell>
+          @if (showSupplierColumn()) {
+            <iv-table-cell align="left">
+              <iv-skeleton variant="text" width="65%" height="0.95rem" />
+            </iv-table-cell>
           }
-        </td>
-        <td class="px-4 py-5 text-right text-sm font-bold tabular-nums text-foreground">
-          {{ currencyCode() }} {{ row.totalAmount | number: '1.2-2' }}
-        </td>
-        <td class="px-4 py-5 text-right">
-          <p-button
-            label="View"
-            icon="pi pi-arrow-right"
-            size="small"
-            styleClass="h-8 px-3"
-            (onClick)="view.emit(row)"
-          />
-        </td>
-      </tr>
-    </ng-template>
+          <iv-table-cell align="left">
+            <iv-skeleton variant="rect" width="4.5rem" height="1.4rem" />
+          </iv-table-cell>
+          <iv-table-cell align="left">
+            <iv-skeleton variant="text" width="4.5rem" height="0.95rem" />
+          </iv-table-cell>
+          <iv-table-cell align="right">
+            <div class="flex justify-end">
+              <iv-skeleton variant="text" width="4.5rem" height="0.95rem" />
+            </div>
+          </iv-table-cell>
+          <iv-table-cell align="right">
+            <div class="flex justify-end">
+              <iv-skeleton variant="rect" width="2rem" height="2rem" />
+            </div>
+          </iv-table-cell>
+        </iv-table-row>
+      }
+    } @else {
+      @for (row of purchaseOrders(); track row.id) {
+        <iv-table-row>
+          <iv-table-cell align="left">
+            <span class="text-sm font-semibold text-foreground">{{ row.purchaseNumber }}</span>
+          </iv-table-cell>
+          @if (showSupplierColumn()) {
+            <iv-table-cell align="left">
+              <span class="text-sm text-foreground">{{ supplierDisplay(row) }}</span>
+            </iv-table-cell>
+          }
+          <iv-table-cell align="left">
+            <iv-tag [tone]="stateTone(row.state)" variant="subtle" size="xs" rounded="pill">
+              <iv-tag-dot />
+              {{ stateLabel(row.state) }}
+            </iv-tag>
+          </iv-table-cell>
+          <iv-table-cell align="left">
+            <span class="text-sm text-muted-foreground">
+              @if (row.createdAt) {
+                {{ row.createdAt | date: 'mediumDate' }}
+              } @else {
+                —
+              }
+            </span>
+          </iv-table-cell>
+          <iv-table-cell align="right">
+            <span class="text-sm font-bold tabular-nums text-foreground">
+              {{ currencyCode() }} {{ row.totalAmount | number: '1.2-2' }}
+            </span>
+          </iv-table-cell>
+          <iv-table-cell align="right">
+            <div class="flex justify-end items-center">
+              <iv-button
+                variant="secondary"
+                appearance="ghost"
+                size="sm"
+                shape="pill"
+                ariaLabel="View purchase order"
+                ivTooltip="View purchase order"
+                tooltipPosition="top"
+                (click)="view.emit(row)"
+              >
+                <iv-button-icon>
+                  <lucide-icon [img]="chevronRightIcon" [size]="16" aria-hidden="true" />
+                </iv-button-icon>
+              </iv-button>
+            </div>
+          </iv-table-cell>
+        </iv-table-row>
+      }
+    }
+  </iv-table-body>
 
-    <ng-template pTemplate="loadingbody">
-      <app-list-skeleton variant="table" [count]="pageSize()" [columns]="skeletonColumns()" />
-    </ng-template>
+  @if (!loading() && purchaseOrders().length === 0) {
+    <iv-table-empty>
+      <iv-empty-state variant="default" size="md">
+        <iv-empty-media>
+          <lucide-icon [img]="inboxIcon" [size]="32" aria-hidden="true" />
+        </iv-empty-media>
+        <iv-empty-title>No purchase orders found</iv-empty-title>
+        <iv-empty-description>
+          Purchase orders will appear here when available.
+        </iv-empty-description>
+      </iv-empty-state>
+    </iv-table-empty>
+  }
 
-    <ng-template pTemplate="emptymessage">
-      <tr>
-        <td [attr.colspan]="tableColspan()" class="px-4 py-12 text-center">
-          <app-empty-state
-            title="No purchase orders found"
-            description="Purchase orders will appear here when available."
-          />
-        </td>
-      </tr>
-    </ng-template>
-  </p-table>
-</div>
+  <iv-table-footer>
+    <iv-paginator
+      [first]="first()"
+      [rows]="pageSize()"
+      [totalRecords]="totalRecords()"
+      [rowsPerPageOptions]="pageSizeOptions()"
+      (pageChange)="onPageChange($event)"
+    />
+  </iv-table-footer>
+</iv-table>

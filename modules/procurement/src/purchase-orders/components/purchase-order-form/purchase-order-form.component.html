@@ -1,195 +1,219 @@
 <form [formGroup]="purchaseOrderForm" (ngSubmit)="formSubmit($event)" class="space-y-6">
   @if (stepError()) {
-    <p
-      class="text-sm text-destructive rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2"
-      role="alert"
-    >
-      {{ stepError() }}
-    </p>
+    <iv-alert severity="danger" variant="subtle">
+      <iv-alert-description>{{ stepError() }}</iv-alert-description>
+    </iv-alert>
   }
 
   <ng-template #detailsBody>
-    <app-surface-card tone="neutral">
+    <iv-card variant="default" padding="md">
       <div class="space-y-6">
-        <div class="flex flex-col gap-1.5 sm:col-span-2">
-          <span class="text-xs font-bold text-muted-foreground uppercase tracking-wider"
-            >Supplier</span
-          >
-          <app-autosearch
-            [formControl]="purchaseOrderForm.controls.supplier"
-            [suggestions]="suppliers()"
-            controlName="poFormSupplier"
+        <div class="flex flex-col gap-1.5 min-w-0">
+          <iv-label htmlFor="po-form-supplier" size="sm" [required]="mode() === 'create'">
+            <iv-label-text>Supplier</iv-label-text>
+          </iv-label>
+          <iv-autocomplete
+            domId="po-form-supplier"
+            formControlName="supplier"
+            [compareWith]="compareById"
+            [clearable]="true"
             placeholder="Search and select supplier..."
-            removeIcon="pi pi-user-minus"
-            removeSeverity="danger"
             (search)="searchSuppliers.emit($event)"
-            (select)="onSupplierSelect()"
-            (clear)="onSupplierCleared()"
-          />
+            (valueChange)="onSupplierSelect()"
+            (cleared)="onSupplierCleared()"
+          >
+            @if (purchaseOrderForm.controls.supplier.value; as selectedSupplier) {
+              <iv-autocomplete-selected>
+                <span class="truncate text-sm">{{ selectedSupplier.name }}</span>
+              </iv-autocomplete-selected>
+            }
+            @for (supplier of suppliers(); track supplier.id) {
+              <iv-option [value]="supplier">{{ supplier.name }}</iv-option>
+            }
+            <iv-autocomplete-empty>No suppliers found</iv-autocomplete-empty>
+          </iv-autocomplete>
         </div>
       </div>
-    </app-surface-card>
+    </iv-card>
   </ng-template>
 
   <ng-template #itemsBody>
-    <app-surface-card tone="neutral">
+    <iv-card variant="default" padding="md">
       <div class="space-y-4">
-        <h3 class="text-sm font-bold text-foreground uppercase tracking-wider">
+        <h3 class="text-sm font-bold text-foreground uppercase tracking-wider m-0">
           Purchase order items
         </h3>
         <div class="space-y-4 bg-surface-2 p-4 rounded-xl border border-border/50">
           <div class="flex flex-col gap-1.5">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase tracking-wider"
-              >Search product</label
-            >
-            <app-autosearch
-              [formControl]="purchaseOrderForm.controls.product"
-              [suggestions]="products()"
-              controlName="poFormProduct"
+            <iv-label htmlFor="po-form-product" size="sm">
+              <iv-label-text>Search product</iv-label-text>
+            </iv-label>
+            <iv-autocomplete
+              domId="po-form-product"
+              formControlName="product"
+              [loading]="isProductLoading()"
+              [compareWith]="compareById"
+              [clearable]="true"
               placeholder="Start typing product name..."
               (search)="searchProducts.emit($event)"
-              (select)="onProductSelect($event)"
-              (clear)="clearProductSelection()"
-            />
+              (valueChange)="onProductSelect($event)"
+              (cleared)="clearProductSelection()"
+            >
+              @if (purchaseOrderForm.controls.product.value; as selectedProduct) {
+                <iv-autocomplete-selected>
+                  <span class="truncate text-sm">{{ selectedProduct.name }}</span>
+                </iv-autocomplete-selected>
+              }
+              @for (product of products(); track product.id) {
+                <iv-option [value]="product">{{ product.name }}</iv-option>
+              }
+              <iv-autocomplete-empty>No products found</iv-autocomplete-empty>
+            </iv-autocomplete>
           </div>
 
-          @if (purchaseOrderForm.controls.product.value; as selectedProduct) {
-            <div class="space-y-4 p-4 bg-surface rounded-lg border border-border">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="min-w-0 flex flex-col gap-2">
-                  <label
-                    class="text-[10px] font-bold text-muted-foreground uppercase tracking-wider"
-                    >Quantity</label
-                  >
-                  <p-inputNumber
-                    formControlName="quantity"
-                    [min]="1"
-                    [showButtons]="true"
-                    buttonLayout="horizontal"
-                    spinnerMode="horizontal"
-                    incrementButtonIcon="pi pi-plus"
-                    decrementButtonIcon="pi pi-minus"
-                    styleClass="w-full block"
-                    inputStyleClass="w-full min-w-0 tabular-nums"
-                  />
-                </div>
-                <div class="min-w-0 flex flex-col gap-2">
-                  <label
-                    class="text-[10px] font-bold text-muted-foreground uppercase tracking-wider"
-                    >Unit price</label
-                  >
-                  <p-inputNumber
-                    formControlName="unitPrice"
-                    [min]="0.01"
-                    mode="decimal"
-                    [minFractionDigits]="2"
-                    [maxFractionDigits]="2"
-                    styleClass="w-full block"
-                    inputStyleClass="w-full min-w-0 tabular-nums"
-                  />
-                </div>
+          @if (purchaseOrderForm.controls.product.value) {
+            <div
+              class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end p-4 bg-surface rounded-lg border border-border"
+            >
+              <div class="md:col-span-4 flex flex-col gap-1.5">
+                <iv-label htmlFor="po-form-qty" size="sm">
+                  <iv-label-text>Quantity</iv-label-text>
+                </iv-label>
+                <iv-number-input
+                  domId="po-form-qty"
+                  formControlName="quantity"
+                  mode="integer"
+                  [min]="1"
+                  [step]="1"
+                />
               </div>
-              <div class="flex flex-col sm:flex-row sm:items-end gap-4">
-                <div class="sm:shrink-0">
-                  <p-button
-                    label="Add item"
-                    icon="pi pi-plus"
-                    styleClass="w-full sm:w-auto"
-                    (onClick)="addItem()"
-                    type="button"
-                    [disabled]="saving()"
-                  />
-                </div>
+              <div class="md:col-span-4 flex flex-col gap-1.5">
+                <iv-label htmlFor="po-form-unit-price" size="sm">
+                  <iv-label-text>Unit price</iv-label-text>
+                </iv-label>
+                <iv-number-input
+                  domId="po-form-unit-price"
+                  formControlName="unitPrice"
+                  mode="decimal"
+                  [min]="0.01"
+                />
+              </div>
+              <div class="md:col-span-4">
+                <iv-button
+                  variant="primary"
+                  appearance="solid"
+                  type="button"
+                  styleClass="w-full"
+                  [disabled]="saving()"
+                  (click)="addItem()"
+                >
+                  <iv-button-icon>
+                    <lucide-icon [img]="plusIcon" [size]="15" aria-hidden="true" />
+                  </iv-button-icon>
+                  <iv-button-label>Add item</iv-button-label>
+                </iv-button>
               </div>
             </div>
           }
         </div>
 
-        <div class="overflow-x-auto -mx-1 px-1 max-w-full">
-          <p-table [value]="draftItems()" styleClass="p-datatable-sm min-w-[40rem] sm:min-w-0">
-            <ng-template pTemplate="header">
-              <tr>
-                <th>Product</th>
-                <th class="text-center">Qty</th>
-                <th class="text-right">Unit price</th>
-                <th class="text-right">Total</th>
-                <th class="text-right">Action</th>
-              </tr>
-            </ng-template>
-            <ng-template pTemplate="body" let-index="rowIndex">
-              <tr [formGroup]="lineGroup(index)">
-                <td>{{ lineGroup(index).controls.productName.value }}</td>
-                <td class="text-center">
-                  <p-inputNumber formControlName="quantity" [min]="1" />
-                </td>
-                <td class="text-right">
-                  <p-inputNumber
+        <iv-table [striped]="true" [bordered]="true" ariaLabel="Purchase order line items">
+          <iv-table-header>
+            <iv-table-row>
+              <iv-table-head align="left">Product</iv-table-head>
+              <iv-table-head align="center">Qty</iv-table-head>
+              <iv-table-head align="right">Unit price</iv-table-head>
+              <iv-table-head align="right">Total</iv-table-head>
+              <iv-table-head align="right">Action</iv-table-head>
+            </iv-table-row>
+          </iv-table-header>
+          <iv-table-body>
+            @for (lineItemControl of purchaseOrderForm.controls.items.controls; track $index; let rowIndex = $index) {
+              <iv-table-row [formGroup]="lineGroup(rowIndex)">
+                <iv-table-cell align="left">
+                  <span class="text-sm font-medium text-foreground">
+                    {{ lineGroup(rowIndex).controls.productName.value }}
+                  </span>
+                </iv-table-cell>
+                <iv-table-cell align="center">
+                  <iv-number-input
+                    formControlName="quantity"
+                    mode="integer"
+                    [min]="1"
+                    [step]="1"
+                  />
+                </iv-table-cell>
+                <iv-table-cell align="right">
+                  <iv-number-input
                     formControlName="unitPrice"
-                    [min]="0.01"
                     mode="decimal"
-                    [minFractionDigits]="2"
-                    [maxFractionDigits]="2"
+                    [min]="0.01"
                   />
-                </td>
-                <td class="text-right tabular-nums">
-                  {{ currencyCode() }} {{ lineTotal(lineGroup(index)) | number: '1.2-2' }}
-                </td>
-                <td class="text-right">
-                  <p-button
-                    icon="pi pi-trash"
-                    [text]="true"
-                    [rounded]="true"
-                    severity="danger"
-                    (onClick)="removeItem(index)"
+                </iv-table-cell>
+                <iv-table-cell align="right">
+                  <span class="text-sm font-semibold tabular-nums text-foreground">
+                    {{ currencyCode() }} {{ lineTotal(lineGroup(rowIndex)) | number: '1.2-2' }}
+                  </span>
+                </iv-table-cell>
+                <iv-table-cell align="right">
+                  <iv-button
+                    variant="secondary"
+                    appearance="ghost"
+                    size="sm"
+                    shape="pill"
                     type="button"
+                    styleClass="text-danger hover:bg-danger/10"
                     [disabled]="saving()"
-                  />
-                </td>
-              </tr>
-            </ng-template>
-            <ng-template pTemplate="emptymessage">
-              <tr>
-                <td colspan="5" class="py-8 text-center text-muted-foreground">
-                  No items added yet.
-                </td>
-              </tr>
-            </ng-template>
-            <ng-template pTemplate="footer">
-              <tr>
-                <td colspan="3" class="text-right">
-                  Subtotal
-                  <span class="text-xs text-muted-foreground">({{ totalItemsCount() }} items)</span>
-                </td>
-                <td colspan="2" class="text-right font-bold tabular-nums">
-                  {{ currencyCode() }} {{ subTotal() | number: '1.2-2' }}
-                </td>
-              </tr>
-            </ng-template>
-          </p-table>
-        </div>
+                    ariaLabel="Remove item"
+                    (click)="removeItem(rowIndex)"
+                  >
+                    <iv-button-icon>
+                      <lucide-icon [img]="trashIcon" [size]="15" aria-hidden="true" />
+                    </iv-button-icon>
+                  </iv-button>
+                </iv-table-cell>
+              </iv-table-row>
+            }
+          </iv-table-body>
+          @if (purchaseOrderForm.controls.items.controls.length === 0) {
+            <iv-table-empty>
+              <div class="py-6 text-center text-sm text-muted-foreground">No items added yet.</div>
+            </iv-table-empty>
+          }
+          <iv-table-footer>
+            <div class="flex items-center justify-end gap-4 py-1">
+              <span class="text-sm text-muted-foreground">
+                Subtotal <span class="text-xs">({{ totalItemsCount() }} items)</span>
+              </span>
+              <span class="text-base font-bold tabular-nums text-foreground">
+                {{ currencyCode() }} {{ subTotal() | number: '1.2-2' }}
+              </span>
+            </div>
+          </iv-table-footer>
+        </iv-table>
       </div>
-    </app-surface-card>
+    </iv-card>
   </ng-template>
 
   <ng-template #reviewBody>
-    <app-surface-card tone="neutral">
+    <iv-card variant="default" padding="md">
       <div class="space-y-6">
-        <h3 class="text-sm font-bold text-foreground uppercase tracking-wider">
+        <h3 class="text-sm font-bold text-foreground uppercase tracking-wider m-0">
           Review purchase order
         </h3>
         @if (purchaseNumber()) {
           <div class="text-sm">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground"
-              >PO number</span
-            >
+            <span class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+              PO number
+            </span>
             <div class="font-semibold text-foreground mt-1">{{ purchaseNumber() }}</div>
           </div>
         }
         <div class="grid gap-4 sm:grid-cols-2">
           <div class="text-sm">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground"
-              >Supplier</span
-            >
+            <span class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+              Supplier
+            </span>
             <div class="font-medium text-foreground mt-1">{{ reviewSupplierDisplay() }}</div>
           </div>
         </div>
@@ -198,183 +222,186 @@
           <h4 class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-3">
             Line items
           </h4>
-          <div class="rounded-lg border border-border overflow-x-auto">
-            <table class="w-full text-sm min-w-[24rem]">
-              <thead
-                class="bg-surface-2 text-left text-[10px] font-bold uppercase tracking-wider text-muted-foreground"
-              >
-                <tr>
-                  <th class="px-3 py-2">Product</th>
-                  <th class="px-3 py-2 text-center">Qty</th>
-                  <th class="px-3 py-2 text-right">Unit price</th>
-                  <th class="px-3 py-2 text-right">Total</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (lineItem of draftItems(); track $index) {
-                  <tr class="border-t border-border/60">
-                    <td class="px-3 py-2.5">{{ lineItem.productName }}</td>
-                    <td class="px-3 py-2.5 text-center tabular-nums">{{ lineItem.quantity }}</td>
-                    <td class="px-3 py-2.5 text-right tabular-nums">
+          <iv-table [bordered]="true" ariaLabel="Purchase order review items">
+            <iv-table-header>
+              <iv-table-row>
+                <iv-table-head align="left">Product</iv-table-head>
+                <iv-table-head align="center">Qty</iv-table-head>
+                <iv-table-head align="right">Unit price</iv-table-head>
+                <iv-table-head align="right">Total</iv-table-head>
+              </iv-table-row>
+            </iv-table-header>
+            <iv-table-body>
+              @for (lineItem of draftItems(); track $index) {
+                <iv-table-row>
+                  <iv-table-cell align="left">{{ lineItem.productName }}</iv-table-cell>
+                  <iv-table-cell align="center">
+                    <span class="tabular-nums">{{ lineItem.quantity }}</span>
+                  </iv-table-cell>
+                  <iv-table-cell align="right">
+                    <span class="tabular-nums">
                       {{ currencyCode() }} {{ lineItem.unitPrice | number: '1.2-2' }}
-                    </td>
-                    <td class="px-3 py-2.5 text-right tabular-nums font-medium">
+                    </span>
+                  </iv-table-cell>
+                  <iv-table-cell align="right">
+                    <span class="tabular-nums font-medium">
                       {{ currencyCode() }} {{ lineItem.unitPrice * lineItem.quantity | number: '1.2-2' }}
-                    </td>
-                  </tr>
-                }
-              </tbody>
-              <tfoot class="bg-surface-2 border-t border-border">
-                <tr>
-                  <td
-                    colspan="3"
-                    class="px-3 py-3 text-right text-xs font-bold uppercase tracking-wider text-muted-foreground"
-                  >
-                    Total ({{ totalItemsCount() }} items)
-                  </td>
-                  <td class="px-3 py-3 text-right font-bold tabular-nums">
-                    {{ currencyCode() }} {{ subTotal() | number: '1.2-2' }}
-                  </td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
+                    </span>
+                  </iv-table-cell>
+                </iv-table-row>
+              }
+            </iv-table-body>
+            <iv-table-footer>
+              <div class="flex items-center justify-end gap-4 py-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  Total ({{ totalItemsCount() }} items)
+                </span>
+                <span class="text-base font-bold tabular-nums text-foreground">
+                  {{ currencyCode() }} {{ subTotal() | number: '1.2-2' }}
+                </span>
+              </div>
+            </iv-table-footer>
+          </iv-table>
         </div>
       </div>
-    </app-surface-card>
-  </ng-template>
-
-  <ng-template #poDetailsStep let-activateCallback="activateCallback">
-    <ng-container *ngTemplateOutlet="detailsBody" />
-    <div class="flex flex-wrap items-center justify-between gap-3 pt-6">
-      <p-button
-        label="Cancel"
-        type="button"
-        [text]="true"
-        [disabled]="saving()"
-        (onClick)="cancel.emit()"
-      />
-      <p-button
-        label="Next"
-        type="button"
-        icon="pi pi-arrow-right"
-        iconPos="right"
-        [disabled]="saving()"
-        (onClick)="goToDetailsNext(activateCallback)"
-      />
-    </div>
-  </ng-template>
-
-  <ng-template #poItemsStep let-activateCallback="activateCallback">
-    <ng-container *ngTemplateOutlet="itemsBody" />
-    <div class="flex flex-wrap items-center justify-between gap-3 pt-6">
-      <p-button
-        label="Back"
-        type="button"
-        [text]="true"
-        [disabled]="saving()"
-        icon="pi pi-arrow-left"
-        (onClick)="stepBack(activateCallback, 1)"
-      />
-      <p-button
-        label="Next"
-        type="button"
-        icon="pi pi-arrow-right"
-        iconPos="right"
-        [disabled]="saving()"
-        (onClick)="goToItemsNext(activateCallback)"
-      />
-    </div>
-  </ng-template>
-
-  <ng-template #poReviewStep let-activateCallback="activateCallback">
-    <ng-container *ngTemplateOutlet="reviewBody" />
-    <div class="flex flex-wrap items-center justify-between gap-3 pt-6">
-      <p-button
-        label="Back"
-        type="button"
-        [text]="true"
-        [disabled]="saving()"
-        icon="pi pi-arrow-left"
-        (onClick)="stepBack(activateCallback, 2)"
-      />
-      <p-button
-        label="Create purchase order"
-        type="submit"
-        [disabled]="saving()"
-        [loading]="saving()"
-      />
-    </div>
+    </iv-card>
   </ng-template>
 
   @if (mode() === 'edit') {
-    <p-tabs [value]="activeTab()" (valueChange)="onEditTabChange($event)">
-      <p-tablist>
-        <p-tab [value]="0">Details</p-tab>
-        <p-tab [value]="1">Line items</p-tab>
-      </p-tablist>
-      <p-tabpanels>
-        <p-tabpanel [value]="0">
-          <ng-container *ngTemplateOutlet="detailsBody" />
-        </p-tabpanel>
-        <p-tabpanel [value]="1">
-          <ng-container *ngTemplateOutlet="itemsBody" />
-        </p-tabpanel>
-      </p-tabpanels>
-    </p-tabs>
+    <iv-tabs [value]="activeTab()" (valueChange)="onEditTabChange($event)">
+      <iv-tab-list>
+        <iv-tab [value]="0">Details</iv-tab>
+        <iv-tab [value]="1">Line items</iv-tab>
+      </iv-tab-list>
+      <iv-tab-panel [value]="0">
+        <ng-container *ngTemplateOutlet="detailsBody" />
+      </iv-tab-panel>
+      <iv-tab-panel [value]="1">
+        <ng-container *ngTemplateOutlet="itemsBody" />
+      </iv-tab-panel>
+    </iv-tabs>
     <div class="flex flex-wrap items-center justify-end gap-3 pt-6 border-t border-border mt-6">
-      <p-button
-        label="Cancel"
+      <iv-button
+        variant="secondary"
+        appearance="ghost"
         type="button"
-        [text]="true"
         [disabled]="saving()"
-        (onClick)="cancel.emit()"
-      />
-      <p-button label="Save changes" type="submit" [disabled]="saving()" [loading]="saving()" />
+        (click)="cancel.emit()"
+      >
+        <iv-button-label>Cancel</iv-button-label>
+      </iv-button>
+      <iv-button
+        variant="primary"
+        appearance="solid"
+        type="submit"
+        [disabled]="saving()"
+        [loading]="saving()"
+      >
+        <iv-button-label>Save changes</iv-button-label>
+      </iv-button>
     </div>
   } @else {
-    <div class="w-full min-w-0 overflow-x-auto [scrollbar-width:thin] md:overflow-x-visible">
-      <p-stepper
-        [value]="activeStep()"
-        (valueChange)="onStepperValueChange($event)"
-        class="w-full min-w-0"
-      >
-        <p-step-item [value]="1">
-          <p-step>Details</p-step>
-          <p-step-panel>
-            <ng-template #content let-activateCallback="activateCallback">
-              <ng-container
-                [ngTemplateOutlet]="poDetailsStep"
-                [ngTemplateOutletContext]="{ activateCallback: activateCallback }"
-              />
-            </ng-template>
-          </p-step-panel>
-        </p-step-item>
+    <iv-stepper
+      [activeStep]="activeStep()"
+      (activeStepChange)="onStepperValueChange($event)"
+      [linear]="true"
+    >
+      <iv-step [value]="1" label="Details" />
+      <iv-step [value]="2" label="Line items" />
+      <iv-step [value]="3" label="Review" />
 
-        <p-step-item [value]="2">
-          <p-step>Line items</p-step>
-          <p-step-panel>
-            <ng-template #content let-activateCallback="activateCallback">
-              <ng-container
-                [ngTemplateOutlet]="poItemsStep"
-                [ngTemplateOutletContext]="{ activateCallback: activateCallback }"
-              />
-            </ng-template>
-          </p-step-panel>
-        </p-step-item>
+      <iv-step-panel [value]="1">
+        <ng-template #content let-activateStep="activateStep">
+          <ng-container *ngTemplateOutlet="detailsBody" />
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-6">
+            <iv-button
+              variant="secondary"
+              appearance="ghost"
+              type="button"
+              [disabled]="saving()"
+              (click)="cancel.emit()"
+            >
+              <iv-button-label>Cancel</iv-button-label>
+            </iv-button>
+            <iv-button
+              variant="primary"
+              appearance="solid"
+              type="button"
+              [disabled]="saving()"
+              (click)="goToDetailsNext(activateStep)"
+            >
+              <iv-button-label>Next</iv-button-label>
+              <iv-button-icon>
+                <lucide-icon [img]="arrowRightIcon" [size]="15" aria-hidden="true" />
+              </iv-button-icon>
+            </iv-button>
+          </div>
+        </ng-template>
+      </iv-step-panel>
 
-        <p-step-item [value]="3">
-          <p-step>Review</p-step>
-          <p-step-panel>
-            <ng-template #content let-activateCallback="activateCallback">
-              <ng-container
-                [ngTemplateOutlet]="poReviewStep"
-                [ngTemplateOutletContext]="{ activateCallback: activateCallback }"
-              />
-            </ng-template>
-          </p-step-panel>
-        </p-step-item>
-      </p-stepper>
-    </div>
+      <iv-step-panel [value]="2">
+        <ng-template #content let-activateStep="activateStep">
+          <ng-container *ngTemplateOutlet="itemsBody" />
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-6">
+            <iv-button
+              variant="secondary"
+              appearance="ghost"
+              type="button"
+              [disabled]="saving()"
+              (click)="stepBack(activateStep, 1)"
+            >
+              <iv-button-icon>
+                <lucide-icon [img]="arrowLeftIcon" [size]="15" aria-hidden="true" />
+              </iv-button-icon>
+              <iv-button-label>Back</iv-button-label>
+            </iv-button>
+            <iv-button
+              variant="primary"
+              appearance="solid"
+              type="button"
+              [disabled]="saving()"
+              (click)="goToItemsNext(activateStep)"
+            >
+              <iv-button-label>Next</iv-button-label>
+              <iv-button-icon>
+                <lucide-icon [img]="arrowRightIcon" [size]="15" aria-hidden="true" />
+              </iv-button-icon>
+            </iv-button>
+          </div>
+        </ng-template>
+      </iv-step-panel>
+
+      <iv-step-panel [value]="3">
+        <ng-template #content let-activateStep="activateStep">
+          <ng-container *ngTemplateOutlet="reviewBody" />
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-6">
+            <iv-button
+              variant="secondary"
+              appearance="ghost"
+              type="button"
+              [disabled]="saving()"
+              (click)="stepBack(activateStep, 2)"
+            >
+              <iv-button-icon>
+                <lucide-icon [img]="arrowLeftIcon" [size]="15" aria-hidden="true" />
+              </iv-button-icon>
+              <iv-button-label>Back</iv-button-label>
+            </iv-button>
+            <iv-button
+              variant="primary"
+              appearance="solid"
+              type="submit"
+              [disabled]="saving()"
+              [loading]="saving()"
+            >
+              <iv-button-icon>
+                <lucide-icon [img]="checkIcon" [size]="15" aria-hidden="true" />
+              </iv-button-icon>
+              <iv-button-label>Create purchase order</iv-button-label>
+            </iv-button>
+          </div>
+        </ng-template>
+      </iv-step-panel>
+    </iv-stepper>
   }
 </form>

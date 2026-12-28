@@ -1,21 +1,27 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { TableModule } from 'primeng/table';
-import { ButtonModule } from 'primeng/button';
-import { TagModule } from 'primeng/tag';
-import { PaginatorModule } from 'primeng/paginator';
+import { ChevronRight, Inbox, LucideAngularModule } from 'lucide-angular';
 
 import type { PurchaseOrder } from '@invoria/procurement/purchase-orders/models/purchase-order.entity';
-import { purchaseStateLabel, purchaseStateSeverity } from '@invoria/procurement/purchase-orders/models/purchase-state.display';
 import {
+  purchaseStateLabel,
+  purchaseStateSeverity,
+} from '@invoria/procurement/purchase-orders/models/purchase-state.display';
+import {
+  DEFAULT_CURRENCY_CODE,
   DEFAULT_PAGE_SIZE_OPTIONS,
   type PaginatorPageEvent,
 } from '@invoria/utils';
-import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
-import { EmptyStateComponent } from '@invoria/ui';
 import {
-  ListSkeletonComponent,
-  type ListSkeletonColumn,
+  IV_BUTTON_COMPONENTS,
+  IV_EMPTY_STATE_COMPONENTS,
+  IV_PAGINATOR_COMPONENTS,
+  IV_SKELETON_COMPONENTS,
+  IV_TABLE_COMPONENTS,
+  IV_TAG_COMPONENTS,
+  IvTooltipDirective,
+  type IvPaginatorPageEvent,
+  type IvTagTone,
 } from '@invoria/ui';
 
 @Component({
@@ -23,12 +29,14 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    TableModule,
-    ButtonModule,
-    TagModule,
-    PaginatorModule,
-    EmptyStateComponent,
-    ListSkeletonComponent,
+    LucideAngularModule,
+    IV_BUTTON_COMPONENTS,
+    IV_EMPTY_STATE_COMPONENTS,
+    IV_PAGINATOR_COMPONENTS,
+    IV_SKELETON_COMPONENTS,
+    IV_TABLE_COMPONENTS,
+    IV_TAG_COMPONENTS,
+    IvTooltipDirective,
   ],
   templateUrl: './purchase-order-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,22 +52,18 @@ export class PurchaseOrderListComponent {
   /** When false, hides the supplier column (e.g. supplier-scoped embedded lists). */
   showSupplierColumn = input(true);
 
-  readonly tableColspan = computed(() => (this.showSupplierColumn() ? 6 : 5));
-
   pageChange = output<PaginatorPageEvent>();
   view = output<PurchaseOrder>();
 
   readonly stateLabel = purchaseStateLabel;
   readonly stateSeverity = purchaseStateSeverity;
 
-  readonly skeletonColumns = computed<ListSkeletonColumn[]>(() => [
-    { width: '40%' },
-    ...(this.showSupplierColumn() ? [{ width: '55%' }] : []),
-    { width: '4.5rem' },
-    { width: '5rem' },
-    { width: '4rem', align: 'right' as const },
-    { width: '', actions: 1, align: 'right' as const },
-  ]);
+  protected readonly chevronRightIcon = ChevronRight;
+  protected readonly inboxIcon = Inbox;
+
+  readonly skeletonRows = computed(() =>
+    Array.from({ length: Math.min(this.pageSize(), 10) }, (_, index) => index),
+  );
 
   supplierDisplay(row: PurchaseOrder): string {
     const name = row.supplier?.name?.trim();
@@ -67,5 +71,29 @@ export class PurchaseOrderListComponent {
       return name;
     }
     return row.supplierId;
+  }
+
+  protected stateTone(state: PurchaseOrder['state']): IvTagTone {
+    switch (this.stateSeverity(state)) {
+      case 'success':
+        return 'success';
+      case 'info':
+        return 'info';
+      case 'warn':
+        return 'warning';
+      case 'danger':
+        return 'danger';
+      default:
+        return 'neutral';
+    }
+  }
+
+  protected onPageChange(event: IvPaginatorPageEvent): void {
+    this.pageChange.emit({
+      first: event.first,
+      rows: event.rows,
+      page: event.page,
+      pageCount: event.pageCount,
+    });
   }
 }
