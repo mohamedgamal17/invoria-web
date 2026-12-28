@@ -163,16 +163,16 @@ function classifyComponent(baseName) {
   }
 
   let layout = 'default';
-  if (baseName.endsWith('-filter-panel')) {
-    layout = 'default';
-  } else if (
+  if (
     FULL_WIDTH_BASES.has(baseName) ||
     baseName.endsWith('-list') ||
     baseName.endsWith('-metrics-list') ||
     baseName.endsWith('-panel') ||
     baseName.endsWith('-tab') ||
     baseName.endsWith('-form') ||
-    baseName.endsWith('-header')
+    baseName.endsWith('-header') ||
+    baseName.endsWith('-lines') ||
+    baseName.endsWith('-progress')
   ) {
     layout = 'full';
   } else if (
@@ -353,13 +353,25 @@ function renderGroup(label, className, cardsMarkup, showLabel) {
   return `  <div className="sb-gallery-group">\n${labelMarkup}    <div className="${className}">\n${cardsMarkup}\n    </div>\n  </div>`;
 }
 
+function compareBySubfeatureAndTitle(firstItem, secondItem) {
+  const subfeatureCompare = (firstItem.subfeature || '').localeCompare(secondItem.subfeature || '');
+  if (subfeatureCompare !== 0) {
+    return subfeatureCompare;
+  }
+  return firstItem.displayTitle.localeCompare(secondItem.displayTitle);
+}
+
 function renderCategorySection(categoryName, categoryItems, sectionPrefix) {
   const anchorId = `${sectionPrefix}-${slugify(categoryName)}`;
-  const compactItems = categoryItems.filter((item) => item.layout === 'compact');
-  const rawDefaultItems = categoryItems.filter(
-    (item) => item.layout === 'default' || item.layout === 'wide',
-  );
-  const fullItems = categoryItems.filter((item) => item.layout === 'full');
+  const compactItems = categoryItems
+    .filter((item) => item.layout === 'compact')
+    .sort(compareBySubfeatureAndTitle);
+  const rawDefaultItems = categoryItems
+    .filter((item) => item.layout === 'default' || item.layout === 'wide')
+    .sort(compareBySubfeatureAndTitle);
+  const fullItems = categoryItems
+    .filter((item) => item.layout === 'full')
+    .sort(compareBySubfeatureAndTitle);
 
   // Avoid wrapping a single default-width card inside a 2-column grid.
   const gridItems = rawDefaultItems.length > 1 ? rawDefaultItems : [];

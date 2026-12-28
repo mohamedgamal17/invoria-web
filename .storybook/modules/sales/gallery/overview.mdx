@@ -256,18 +256,6 @@ Organized, responsive preview of every presentational component in the `Sales` m
       <Story of={ReturnDetailsInfo.Completed} meta={ReturnDetailsInfo} />
     </div>
   </div>
-  <div className="sb-gallery-card" id="card-sales-returndetailslines">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Return Details Lines</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-subfeature">Returns</span>
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ReturnDetailsLines.Default} meta={ReturnDetailsLines} />
-    </div>
-  </div>
     </div>
   </div>
   <div className="sb-gallery-group">
@@ -321,6 +309,18 @@ Organized, responsive preview of every presentational component in the `Sales` m
       <Story of={OrderDetailsReturnItemsTab.WithReturns} meta={OrderDetailsReturnItemsTab} />
     </div>
   </div>
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-returndetailslines">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Return Details Lines</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-subfeature">Returns</span>
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ReturnDetailsLines.Default} meta={ReturnDetailsLines} />
+    </div>
+  </div>
     </div>
   </div>
   </div>
@@ -333,9 +333,8 @@ Organized, responsive preview of every presentational component in the `Sales` m
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
-    <div className="sb-gallery-group-label">Standard cards</div>
-    <div className="sb-gallery-grid">
-  <div className="sb-gallery-card" id="card-sales-invoicesfilterpanel">
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-invoicesfilterpanel">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Invoices Filter Panel</div>
       <div className="sb-gallery-card-meta">
@@ -347,7 +346,19 @@ Organized, responsive preview of every presentational component in the `Sales` m
       <Story of={InvoicesFilterPanel.DefaultEmpty} meta={InvoicesFilterPanel} />
     </div>
   </div>
-  <div className="sb-gallery-card" id="card-sales-ordersfilterpanel">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-orderform">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Form</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-subfeature">Orders</span>
+        <span className="sb-gallery-badge">CreateMode</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderForm.CreateMode} meta={OrderForm} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-ordersfilterpanel">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Orders Filter Panel</div>
       <div className="sb-gallery-card-meta">
@@ -359,7 +370,7 @@ Organized, responsive preview of every presentational component in the `Sales` m
       <Story of={OrdersFilterPanel.DefaultEmpty} meta={OrdersFilterPanel} />
     </div>
   </div>
-  <div className="sb-gallery-card" id="card-sales-returnsfilterpanel">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-returnsfilterpanel">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Returns Filter Panel</div>
       <div className="sb-gallery-card-meta">
@@ -369,23 +380,6 @@ Organized, responsive preview of every presentational component in the `Sales` m
     </div>
     <div className="sb-gallery-story">
       <Story of={ReturnsFilterPanel.Default} meta={ReturnsFilterPanel} />
-    </div>
-  </div>
-    </div>
-  </div>
-  <div className="sb-gallery-group">
-    <div className="sb-gallery-group-label">Full-width views</div>
-    <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-orderform">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Order Form</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-subfeature">Orders</span>
-        <span className="sb-gallery-badge">CreateMode</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={OrderForm.CreateMode} meta={OrderForm} />
     </div>
   </div>
     </div>
@@ -400,8 +394,8 @@ Organized, responsive preview of every presentational component in the `Sales` m
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
-    <div className="sb-gallery-grid">
-  <div className="sb-gallery-card" id="card-sales-orderprogress">
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-orderprogress">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Order Progress</div>
       <div className="sb-gallery-card-meta">
@@ -413,7 +407,7 @@ Organized, responsive preview of every presentational component in the `Sales` m
       <Story of={OrderProgress.PendingOrder} meta={OrderProgress} />
     </div>
   </div>
-  <div className="sb-gallery-card" id="card-sales-returnprogress">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-returnprogress">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Return Progress</div>
       <div className="sb-gallery-card-meta">

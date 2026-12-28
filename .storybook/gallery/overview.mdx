@@ -1430,17 +1430,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={Listbox.Default} meta={Listbox} />
     </div>
   </div>
-  <div className="sb-gallery-card" id="card-ui-namefilterpanel">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Name Filter Panel</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">DefaultEmpty</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={NameFilterPanel.DefaultEmpty} meta={NameFilterPanel} />
-    </div>
-  </div>
   <div className="sb-gallery-card" id="card-ui-numberinput">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Number Input</div>
@@ -1496,17 +1485,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={RadioOption.Default} meta={RadioOption} />
     </div>
   </div>
-  <div className="sb-gallery-card" id="card-ui-reportperiodfilterpanel">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Report Period Filter Panel</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">DailyPeriod</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ReportPeriodFilterPanel.DailyPeriod} meta={ReportPeriodFilterPanel} />
-    </div>
-  </div>
   <div className="sb-gallery-card" id="card-ui-select">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Select</div>
@@ -1560,6 +1538,33 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
     <div className="sb-gallery-story">
       <Story of={TextInput.Default} meta={TextInput} />
+    </div>
+  </div>
+    </div>
+  </div>
+  <div className="sb-gallery-group">
+    <div className="sb-gallery-group-label">Full-width views</div>
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-namefilterpanel">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Name Filter Panel</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">DefaultEmpty</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={NameFilterPanel.DefaultEmpty} meta={NameFilterPanel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-reportperiodfilterpanel">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Report Period Filter Panel</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">DailyPeriod</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ReportPeriodFilterPanel.DailyPeriod} meta={ReportPeriodFilterPanel} />
     </div>
   </div>
     </div>
@@ -2641,8 +2646,8 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
-    <div className="sb-gallery-grid">
-  <div className="sb-gallery-card" id="card-financial-payablesfilterpanel">
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-financial-payablesfilterpanel">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Payables Filter Panel</div>
       <div className="sb-gallery-card-meta">
@@ -2654,7 +2659,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={PayablesFilterPanel.DefaultEmpty} meta={PayablesFilterPanel} />
     </div>
   </div>
-  <div className="sb-gallery-card" id="card-financial-receivablesfilterpanel">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-financial-receivablesfilterpanel">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Receivables Filter Panel</div>
       <div className="sb-gallery-card-meta">
@@ -2936,18 +2941,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
     <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-procurement-purchaseordersfilterpanel">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Purchase Orders Filter Panel</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-subfeature">Purchase Orders</span>
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={PurchaseOrdersFilterPanel.Default} meta={PurchaseOrdersFilterPanel} />
-    </div>
-  </div>
   <div className="sb-gallery-card sb-gallery-card--full" id="card-procurement-purchaseorderform">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Purchase Order Form</div>
@@ -2958,6 +2951,18 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
     <div className="sb-gallery-story">
       <Story of={PurchaseOrderForm.CreateMode} meta={PurchaseOrderForm} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-procurement-purchaseordersfilterpanel">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Purchase Orders Filter Panel</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-subfeature">Purchase Orders</span>
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PurchaseOrdersFilterPanel.Default} meta={PurchaseOrdersFilterPanel} />
     </div>
   </div>
     </div>
@@ -3175,18 +3180,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={ReturnDetailsInfo.Completed} meta={ReturnDetailsInfo} />
     </div>
   </div>
-  <div className="sb-gallery-card" id="card-sales-returndetailslines">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Return Details Lines</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-subfeature">Returns</span>
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ReturnDetailsLines.Default} meta={ReturnDetailsLines} />
-    </div>
-  </div>
     </div>
   </div>
   <div className="sb-gallery-group">
@@ -3240,6 +3233,18 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={OrderDetailsReturnItemsTab.WithReturns} meta={OrderDetailsReturnItemsTab} />
     </div>
   </div>
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-returndetailslines">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Return Details Lines</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-subfeature">Returns</span>
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ReturnDetailsLines.Default} meta={ReturnDetailsLines} />
+    </div>
+  </div>
     </div>
   </div>
   </div>
@@ -3252,9 +3257,8 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
-    <div className="sb-gallery-group-label">Standard cards</div>
-    <div className="sb-gallery-grid">
-  <div className="sb-gallery-card" id="card-sales-invoicesfilterpanel">
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-invoicesfilterpanel">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Invoices Filter Panel</div>
       <div className="sb-gallery-card-meta">
@@ -3266,7 +3270,19 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={InvoicesFilterPanel.DefaultEmpty} meta={InvoicesFilterPanel} />
     </div>
   </div>
-  <div className="sb-gallery-card" id="card-sales-ordersfilterpanel">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-orderform">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Form</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-subfeature">Orders</span>
+        <span className="sb-gallery-badge">CreateMode</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderForm.CreateMode} meta={OrderForm} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-ordersfilterpanel">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Orders Filter Panel</div>
       <div className="sb-gallery-card-meta">
@@ -3278,7 +3294,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={OrdersFilterPanel.DefaultEmpty} meta={OrdersFilterPanel} />
     </div>
   </div>
-  <div className="sb-gallery-card" id="card-sales-returnsfilterpanel">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-returnsfilterpanel">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Returns Filter Panel</div>
       <div className="sb-gallery-card-meta">
@@ -3288,23 +3304,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
     <div className="sb-gallery-story">
       <Story of={ReturnsFilterPanel.Default} meta={ReturnsFilterPanel} />
-    </div>
-  </div>
-    </div>
-  </div>
-  <div className="sb-gallery-group">
-    <div className="sb-gallery-group-label">Full-width views</div>
-    <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-orderform">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Order Form</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-subfeature">Orders</span>
-        <span className="sb-gallery-badge">CreateMode</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={OrderForm.CreateMode} meta={OrderForm} />
     </div>
   </div>
     </div>
@@ -3319,8 +3318,8 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
-    <div className="sb-gallery-grid">
-  <div className="sb-gallery-card" id="card-sales-orderprogress">
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-orderprogress">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Order Progress</div>
       <div className="sb-gallery-card-meta">
@@ -3332,7 +3331,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={OrderProgress.PendingOrder} meta={OrderProgress} />
     </div>
   </div>
-  <div className="sb-gallery-card" id="card-sales-returnprogress">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-sales-returnprogress">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Return Progress</div>
       <div className="sb-gallery-card-meta">
