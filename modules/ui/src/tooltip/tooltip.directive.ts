@@ -10,6 +10,7 @@ import {
   inject,
   input,
   type OutputRefSubscription,
+  signal,
   TemplateRef,
 } from '@angular/core';
 import { createOverlayDelayController } from '../overlay';
@@ -34,7 +35,7 @@ const TOOLTIP_OFFSET_PX = 8;
     '(mouseleave)': 'onPointerLeave()',
     '(focusin)': 'onFocusIn()',
     '(focusout)': 'onFocusOut()',
-    '[attr.aria-describedby]': 'activeTooltipId',
+    '[attr.aria-describedby]': 'activeTooltipId()',
   },
 })
 export class IvTooltipDirective {
@@ -54,7 +55,7 @@ export class IvTooltipDirective {
   private componentRef: ComponentRef<IvTooltipComponent> | null = null;
   private closedSubscription: OutputRefSubscription | null = null;
 
-  protected activeTooltipId: string | null = null;
+  protected readonly activeTooltipId = signal<string | null>(null);
 
   constructor() {
     effect(() => {
@@ -154,21 +155,25 @@ export class IvTooltipDirective {
 
       this.closedSubscription = ref.instance.closed.subscribe(() => {
         this.delayController.clear();
-        this.hideNow();
+        queueMicrotask(() => {
+          if (this.componentRef === ref) {
+            this.hideNow();
+          }
+        });
       });
 
       this.applicationRef.attachView(ref.hostView);
       ref.changeDetectorRef.detectChanges();
 
       this.componentRef = ref;
-      this.activeTooltipId = this.tooltipDomId;
+      this.activeTooltipId.set(this.tooltipDomId);
     }
   }
 
   private hideNow(): void {
     this.closedSubscription?.unsubscribe();
     this.closedSubscription = null;
-    this.activeTooltipId = null;
+    this.activeTooltipId.set(null);
 
     if (this.componentRef) {
       this.componentRef.setInput('open', false);

@@ -4,7 +4,7 @@ import { IvTreeItemBadgeComponent } from './tree-item-badge';
 import { IvTreeItemIconComponent } from './tree-item-icon';
 import { IvTreeItemLabelComponent } from './tree-item-label';
 
-export { IvTreeComponent, type IvTreeGap } from './tree';
+export { IvTreeComponent, type IvTreeConnectorAppearance, type IvTreeGap } from './tree';
 export {
   IvTreeItemComponent,
   TREE_ITEM_ICON_SIZE,

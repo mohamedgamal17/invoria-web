@@ -13,7 +13,7 @@ import {
   IvButtonComponent,
   IvSelectComponent,
   type IvSelectOption,
-  EmptyStateComponent,
+  IV_EMPTY_STATE_COMPONENTS,
 } from '@invoria/ui';
 ```
 
@@ -51,13 +51,13 @@ import { IvButtonComponent, IvTextInputComponent } from '@invoria/ui';
 <iv-button [icon]="saveIcon" text="Save" />
 ```
 
-Some `<app-*>` composite components (such as `app-empty-state` and `app-status-steps`) use PrimeIcons CSS class strings (`'pi pi-inbox'`), while `app-kpi-card` uses `LucideIconData`. Check each component doc for the exact icon type.
+All `<iv-*>` components use Lucide icon data via the shared `IvIcon` type (`LucideIconData` from `lucide-angular`) — do not pass PrimeIcons CSS class strings.
 
 ---
 
 ## 4. Forms & Value Binding
 
-Every `<iv-*>` form primitive (`iv-text-input`, `iv-number-input`, `iv-select`) and `app-autosearch` implements Angular's `ControlValueAccessor` **and** exposes a Signal `model()`.
+Every `<iv-*>` form control (`iv-text-input`, `iv-number-input`, `iv-select`, `iv-autocomplete`, `iv-checkbox`, `iv-radio-group`) implements Angular's `ControlValueAccessor` **and** exposes a Signal `model()`.
 
 ### Option A: Reactive Forms (`formControlName` / `[formControl]`)
 
@@ -91,7 +91,7 @@ When contributing to `@invoria/ui`:
 
 - Components must remain **purely presentational** (no feature API services, `Router`, or `ActivatedRoute` injections).
 - Use `ChangeDetectionStrategy.OnPush` and external HTML templates (`templateUrl`).
-- Never use hardcoded hex/rgb colors or raw Tailwind palette classes (`bg-red-500`, `text-emerald-600`). Use `--iv-*` tokens for `<iv-*>` SCSS or semantic Tailwind classes (`bg-surface`, `text-foreground`, `text-danger`) for `<app-*>` templates.
+- Never use hardcoded hex/rgb colors or raw Tailwind palette classes (`bg-red-500`, `text-emerald-600`). Use `--iv-*` tokens for `<iv-*>` SCSS or semantic Tailwind classes (`bg-surface`, `text-foreground`, `text-danger`) in feature templates.
 - Every presentational component must have a colocated `*.component.stories.ts` file.
 
 ---
@@ -121,4 +121,4 @@ npm run storybook:workspace -- @invoria/ui
 - [Shared API (Inputs, Outputs & Types)](./shared-api.md)
 - [Design Tokens](./design-tokens.md)
 - [Primitives Catalog (`<iv-*>`)](./primitives/README.md)
-- [Composite Components Catalog (`<app-*>`)](./composite/README.md)
+- [Molecules & Organisms Catalog (`<iv-*>`)](./components/README.md)

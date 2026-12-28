@@ -1,15 +1,17 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { IvLabelComponent } from '../label';
+import { IV_LABEL_COMPONENTS } from '../label';
 import { IvFloatLabelComponent } from './index';
 
 @Component({
   standalone: true,
-  imports: [IvFloatLabelComponent, IvLabelComponent],
+  imports: [IvFloatLabelComponent, ...IV_LABEL_COMPONENTS],
   template: `
     <iv-float-label variant="on" styleClass="custom-float">
       <input id="email-field" type="text" />
-      <iv-label htmlFor="email-field" text="Email" />
+      <iv-label htmlFor="email-field">
+        <iv-label-text>Email</iv-label-text>
+      </iv-label>
     </iv-float-label>
   `,
 })

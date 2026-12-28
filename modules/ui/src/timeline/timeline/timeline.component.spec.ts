@@ -1,84 +1,84 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { IvTimelineItemComponent } from '../timeline-item/timeline-item.component';
-import { IvTimelineComponent } from './timeline.component';
-
-interface AuditEvent {
-  readonly status: string;
-  readonly timestamp: string;
-  readonly note: string;
-}
+import { IV_TIMELINE_COMPONENTS } from '../index';
 
 @Component({
   standalone: true,
-  imports: [IvTimelineComponent],
+  imports: [...IV_TIMELINE_COMPONENTS],
   template: `
-    <iv-timeline [items]="events" align="alternate">
-      <ng-template #opposite let-event>
-        <span class="event-time">{{ event.timestamp }}</span>
-      </ng-template>
-      <ng-template #marker let-event>
-        <span class="event-marker">{{ event.status }}</span>
-      </ng-template>
-      <ng-template #content let-event>
-        <p class="event-note">{{ event.note }}</p>
-      </ng-template>
+    <iv-timeline align="alternate">
+      <iv-timeline-item>
+        <iv-timeline-opposite>
+          <span class="event-time">09:00</span>
+        </iv-timeline-opposite>
+        <iv-timeline-marker>
+          <span class="event-marker">Draft</span>
+        </iv-timeline-marker>
+        <iv-timeline-content>
+          <p class="event-note">Created purchase order</p>
+        </iv-timeline-content>
+      </iv-timeline-item>
+      <iv-timeline-item>
+        <iv-timeline-opposite>
+          <span class="event-time">10:30</span>
+        </iv-timeline-opposite>
+        <iv-timeline-marker>
+          <span class="event-marker">Approved</span>
+        </iv-timeline-marker>
+        <iv-timeline-content>
+          <p class="event-note">Approved by manager</p>
+        </iv-timeline-content>
+      </iv-timeline-item>
     </iv-timeline>
   `,
 })
-class DataTimelineHostComponent {
-  readonly events: readonly AuditEvent[] = [
-    { status: 'Draft', timestamp: '09:00', note: 'Created purchase order' },
-    { status: 'Approved', timestamp: '10:30', note: 'Approved by manager' },
-  ];
-}
+class CustomTimelineHostComponent {}
 
 @Component({
   standalone: true,
-  imports: [IvTimelineComponent, IvTimelineItemComponent],
+  imports: [...IV_TIMELINE_COMPONENTS],
   template: `
     <iv-timeline>
       <iv-timeline-item>
-        <span ivTimelineOpposite>Step 1</span>
         <div>Ordered</div>
       </iv-timeline-item>
-      <iv-timeline-item [last]="true">
-        <span ivTimelineOpposite>Step 2</span>
+      <iv-timeline-item>
         <div>Received</div>
       </iv-timeline-item>
     </iv-timeline>
   `,
 })
-class DeclarativeTimelineHostComponent {}
+class DefaultMarkerTimelineHostComponent {}
 
 describe('IvTimelineComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DataTimelineHostComponent, DeclarativeTimelineHostComponent],
+      imports: [CustomTimelineHostComponent, DefaultMarkerTimelineHostComponent],
     }).compileComponents();
   });
 
-  it('renders data-driven items with custom marker, opposite, and content templates', () => {
-    const fixture: ComponentFixture<DataTimelineHostComponent> = TestBed.createComponent(
-      DataTimelineHostComponent,
+  it('renders custom opposite, marker, and content slots with connectors between items', () => {
+    const fixture: ComponentFixture<CustomTimelineHostComponent> = TestBed.createComponent(
+      CustomTimelineHostComponent,
     );
     fixture.detectChanges();
 
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelectorAll('.iv-timeline__event').length).toBe(2);
-    expect(root.querySelectorAll('.iv-timeline__connector').length).toBe(1);
-    expect(root.querySelector('.event-marker')?.textContent).toBe('Draft');
-    expect(root.querySelector('.event-note')?.textContent).toBe('Created purchase order');
+    expect(root.querySelectorAll('.iv-timeline-item').length).toBe(2);
+    expect(root.querySelectorAll('.iv-timeline-item__connector').length).toBe(1);
+    expect(root.querySelector('.event-marker')?.textContent?.trim()).toBe('Draft');
+    expect(root.querySelector('.event-note')?.textContent?.trim()).toBe('Created purchase order');
+    expect(root.querySelectorAll('.event-time').length).toBe(2);
   });
 
-  it('renders declarative iv-timeline-item children', () => {
-    const fixture: ComponentFixture<DeclarativeTimelineHostComponent> = TestBed.createComponent(
-      DeclarativeTimelineHostComponent,
-    );
+  it('renders declarative iv-timeline-item children with default marker dots', () => {
+    const fixture: ComponentFixture<DefaultMarkerTimelineHostComponent> =
+      TestBed.createComponent(DefaultMarkerTimelineHostComponent);
     fixture.detectChanges();
 
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelectorAll('iv-timeline-item').length).toBe(2);
+    expect(root.querySelectorAll('.iv-timeline-item__dot').length).toBe(2);
     expect(root.querySelectorAll('.iv-timeline-item__connector').length).toBe(1);
   });
 });

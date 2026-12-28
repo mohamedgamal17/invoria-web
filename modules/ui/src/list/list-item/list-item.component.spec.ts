@@ -1,35 +1,45 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Bell, Home, Settings } from 'lucide-angular';
-import { IvListComponent, type IvListDirection, type IvListGap } from '../list';
-import { IvListItemComponent } from './list-item.component';
-import type { IvListItemVariant } from './list-item.types';
+import { Bell, Home, LucideAngularModule, Settings } from 'lucide-angular';
+import {
+  IvListComponent,
+  IvListItemBadgeComponent,
+  IvListItemComponent,
+  IvListItemIconComponent,
+  IvListItemLabelComponent,
+  type IvListDirection,
+  type IvListGap,
+  type IvListItemVariant,
+} from '../index';
 
 @Component({
   standalone: true,
-  imports: [IvListComponent, IvListItemComponent],
+  imports: [
+    LucideAngularModule,
+    IvListComponent,
+    IvListItemComponent,
+    IvListItemIconComponent,
+    IvListItemLabelComponent,
+    IvListItemBadgeComponent,
+  ],
   template: `
     <iv-list [direction]="direction()" [gap]="gap()" [divide]="divide()" [variant]="listVariant()">
-      <iv-list-item
-        label="Overview"
-        [icon]="homeIcon"
-        [active]="true"
-        [badge]="badgeCount()"
-        (click)="onItemSelect('overview')"
-      />
-      <iv-list-item
-        label="Notifications"
-        [icon]="bellIcon"
-        badge="New"
-        [variant]="itemVariant()"
-        (click)="onItemSelect('notifications')"
-      />
-      <iv-list-item
-        label="Settings"
-        [icon]="settingsIcon"
-        [disabled]="true"
-        (click)="onItemSelect('settings')"
-      />
+      <iv-list-item [active]="true" (click)="onItemSelect('overview')">
+        <iv-list-item-icon><lucide-icon [img]="homeIcon" [size]="16" /></iv-list-item-icon>
+        <iv-list-item-label>Overview</iv-list-item-label>
+        @if (badgeCount() !== null) {
+          <iv-list-item-badge>{{ badgeCount() }}</iv-list-item-badge>
+        }
+      </iv-list-item>
+      <iv-list-item [variant]="itemVariant()" (click)="onItemSelect('notifications')">
+        <iv-list-item-icon><lucide-icon [img]="bellIcon" [size]="16" /></iv-list-item-icon>
+        <iv-list-item-label>Notifications</iv-list-item-label>
+        <iv-list-item-badge>New</iv-list-item-badge>
+      </iv-list-item>
+      <iv-list-item [disabled]="true" (click)="onItemSelect('settings')">
+        <iv-list-item-icon><lucide-icon [img]="settingsIcon" [size]="16" /></iv-list-item-icon>
+        <iv-list-item-label>Settings</iv-list-item-label>
+      </iv-list-item>
       <iv-list-item>
         <span data-testid="projected-item">Projected Content</span>
       </iv-list-item>
@@ -54,13 +64,29 @@ class ListItemHostComponent {
   }
 }
 
+@Component({
+  standalone: true,
+  imports: [IvListItemComponent, IvListItemLabelComponent],
+  template: `
+    <iv-list-item variant="underline" [active]="true">
+      <iv-list-item-label>Standalone</iv-list-item-label>
+    </iv-list-item>
+  `,
+})
+class StandaloneListItemHostComponent {}
+
 describe('IvListItemComponent', () => {
   let hostFixture: ComponentFixture<ListItemHostComponent>;
   let hostComponent: ListItemHostComponent;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ListItemHostComponent, IvListComponent, IvListItemComponent],
+      imports: [
+        ListItemHostComponent,
+        StandaloneListItemHostComponent,
+        IvListComponent,
+        IvListItemComponent,
+      ],
     }).compileComponents();
 
     hostFixture = TestBed.createComponent(ListItemHostComponent);
@@ -146,10 +172,7 @@ describe('IvListItemComponent', () => {
   });
 
   it('renders standalone iv-list-item without parent iv-list using default vertical direction', () => {
-    const itemFixture = TestBed.createComponent(IvListItemComponent);
-    itemFixture.componentRef.setInput('label', 'Standalone');
-    itemFixture.componentRef.setInput('variant', 'underline');
-    itemFixture.componentRef.setInput('active', true);
+    const itemFixture = TestBed.createComponent(StandaloneListItemHostComponent);
     itemFixture.detectChanges();
 
     const button = (itemFixture.nativeElement as HTMLElement).querySelector('.iv-list-item');

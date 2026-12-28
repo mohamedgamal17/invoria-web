@@ -1,13 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { Bell, Folder, Home, Package, Settings } from 'lucide-angular';
-import { IvNavigationMenuComponent } from '../navigation-menu/navigation-menu.component';
+import { Bell, Folder, Home, LucideAngularModule, Package, Settings } from 'lucide-angular';
+import { IV_NAVIGATION_COMPONENTS } from '../index';
 import type {
   IvNavigationItemVariant,
   IvNavigationOrientation,
 } from '../navigation-menu/navigation-menu.types';
-import { IvNavigationItemComponent } from './navigation-item.component';
 
 @Component({
   standalone: true,
@@ -17,42 +16,37 @@ class DummyRouteComponent {}
 
 @Component({
   standalone: true,
-  imports: [IvNavigationMenuComponent, IvNavigationItemComponent],
+  imports: [LucideAngularModule, ...IV_NAVIGATION_COMPONENTS],
   template: `
     <iv-navigation-menu [orientation]="orientation()" [variant]="menuVariant()">
-      <iv-navigation-item
-        label="Overview"
-        [icon]="homeIcon"
-        [active]="true"
-        [badge]="badgeValue()"
-        (itemSelect)="onSelect('overview')"
-      />
-      <iv-navigation-item
-        label="Docs"
-        [icon]="bellIcon"
-        href="https://example.com/docs"
-        target="_blank"
-        (itemSelect)="onSelect('docs')"
-      />
-      <iv-navigation-item label="Catalog" [icon]="folderIcon" [(expanded)]="catalogExpanded">
-        <iv-navigation-item
-          label="Products"
-          [icon]="packageIcon"
-          routerLink="/products"
-          (itemSelect)="onSelect('products')"
-        />
-        <iv-navigation-item
-          label="Archived"
-          [disabled]="true"
-          (itemSelect)="onSelect('archived')"
-        />
+      <iv-navigation-item [active]="true" (itemSelect)="onSelect('overview')">
+        <iv-navigation-item-icon><lucide-icon [img]="homeIcon" [size]="16" /></iv-navigation-item-icon>
+        <iv-navigation-item-label>Overview</iv-navigation-item-label>
+        @if (badgeValue() !== null) {
+          <iv-navigation-item-badge>{{ badgeValue() }}</iv-navigation-item-badge>
+        }
       </iv-navigation-item>
-      <iv-navigation-item
-        label="Disabled"
-        [icon]="settingsIcon"
-        [disabled]="true"
-        (itemSelect)="onSelect('disabled')"
-      />
+      <iv-navigation-item href="https://example.com/docs" target="_blank" (itemSelect)="onSelect('docs')">
+        <iv-navigation-item-icon><lucide-icon [img]="bellIcon" [size]="16" /></iv-navigation-item-icon>
+        <iv-navigation-item-label>Docs</iv-navigation-item-label>
+      </iv-navigation-item>
+      <iv-navigation-item [(expanded)]="catalogExpanded">
+        <iv-navigation-item-icon><lucide-icon [img]="folderIcon" [size]="16" /></iv-navigation-item-icon>
+        <iv-navigation-item-label>Catalog</iv-navigation-item-label>
+        <iv-navigation-item routerLink="/products" (itemSelect)="onSelect('products')">
+          <iv-navigation-item-icon>
+            <lucide-icon [img]="packageIcon" [size]="16" />
+          </iv-navigation-item-icon>
+          <iv-navigation-item-label>Products</iv-navigation-item-label>
+        </iv-navigation-item>
+        <iv-navigation-item [disabled]="true" (itemSelect)="onSelect('archived')">
+          <iv-navigation-item-label>Archived</iv-navigation-item-label>
+        </iv-navigation-item>
+      </iv-navigation-item>
+      <iv-navigation-item [disabled]="true" (itemSelect)="onSelect('disabled')">
+        <iv-navigation-item-icon><lucide-icon [img]="settingsIcon" [size]="16" /></iv-navigation-item-icon>
+        <iv-navigation-item-label>Disabled</iv-navigation-item-label>
+      </iv-navigation-item>
     </iv-navigation-menu>
   `,
 })
@@ -74,6 +68,20 @@ class NavigationItemHostComponent {
   }
 }
 
+@Component({
+  standalone: true,
+  imports: [LucideAngularModule, ...IV_NAVIGATION_COMPONENTS],
+  template: `
+    <iv-navigation-item variant="pill" [active]="true">
+      <iv-navigation-item-icon><lucide-icon [img]="homeIcon" [size]="16" /></iv-navigation-item-icon>
+      <iv-navigation-item-label>Standalone</iv-navigation-item-label>
+    </iv-navigation-item>
+  `,
+})
+class StandaloneNavigationItemHostComponent {
+  readonly homeIcon = Home;
+}
+
 describe('IvNavigationItemComponent', () => {
   let hostFixture: ComponentFixture<NavigationItemHostComponent>;
   let hostComponent: NavigationItemHostComponent;
@@ -81,7 +89,7 @@ describe('IvNavigationItemComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NavigationItemHostComponent],
+      imports: [NavigationItemHostComponent, StandaloneNavigationItemHostComponent],
       providers: [
         provideRouter([
           { path: 'products', component: DummyRouteComponent },
@@ -210,11 +218,8 @@ describe('IvNavigationItemComponent', () => {
     expect(hostComponent.selectedItems).toEqual([]);
   });
 
-  it('renders standalone without parent menu or router provider', () => {
-    const standaloneFixture = TestBed.createComponent(IvNavigationItemComponent);
-    standaloneFixture.componentRef.setInput('label', 'Standalone');
-    standaloneFixture.componentRef.setInput('variant', 'pill');
-    standaloneFixture.componentRef.setInput('active', true);
+  it('renders standalone without parent menu', () => {
+    const standaloneFixture = TestBed.createComponent(StandaloneNavigationItemHostComponent);
     standaloneFixture.detectChanges();
 
     const itemElement = (standaloneFixture.nativeElement as HTMLElement).querySelector(

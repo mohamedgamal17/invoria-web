@@ -1,23 +1,46 @@
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { IvRadioOptionComponent } from './radio-option.component';
+import type { IvSize } from '../../../common';
+import { IV_RADIO_GROUP_COMPONENTS, type IvRadioLabelPosition } from '../index';
+
+@Component({
+  standalone: true,
+  imports: [...IV_RADIO_GROUP_COMPONENTS],
+  template: `
+    <iv-radio-group>
+      <iv-radio-option
+        value="email"
+        [size]="size()"
+        [labelPosition]="labelPosition()"
+        [disabled]="disabled()"
+      >
+        <iv-radio-option-label>Email</iv-radio-option-label>
+        <iv-radio-option-description>Send updates via email</iv-radio-option-description>
+      </iv-radio-option>
+    </iv-radio-group>
+  `,
+})
+class RadioOptionHostComponent {
+  readonly size = signal<IvSize | null>(null);
+  readonly labelPosition = signal<IvRadioLabelPosition>('end');
+  readonly disabled = signal(false);
+}
 
 describe('IvRadioOptionComponent', () => {
-  let fixture: ComponentFixture<IvRadioOptionComponent<string>>;
+  let fixture: ComponentFixture<RadioOptionHostComponent>;
+  let host: RadioOptionHostComponent;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [IvRadioOptionComponent],
+      imports: [RadioOptionHostComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(IvRadioOptionComponent<string>);
+    fixture = TestBed.createComponent(RadioOptionHostComponent);
+    host = fixture.componentInstance;
+    fixture.detectChanges();
   });
 
   it('renders label, description, and default md size', () => {
-    fixture.componentRef.setInput('value', 'email');
-    fixture.componentRef.setInput('label', 'Email');
-    fixture.componentRef.setInput('description', 'Send updates via email');
-    fixture.detectChanges();
-
     const root = fixture.nativeElement as HTMLElement;
     const wrapper = root.querySelector('label.iv-radio-option');
     const description = root.querySelector('.iv-radio-option__description');
@@ -29,10 +52,8 @@ describe('IvRadioOptionComponent', () => {
   });
 
   it('supports labelPosition start and disabled state', () => {
-    fixture.componentRef.setInput('value', 'sms');
-    fixture.componentRef.setInput('label', 'SMS');
-    fixture.componentRef.setInput('labelPosition', 'start');
-    fixture.componentRef.setInput('disabled', true);
+    host.labelPosition.set('start');
+    host.disabled.set(true);
     fixture.detectChanges();
 
     const root = fixture.nativeElement as HTMLElement;

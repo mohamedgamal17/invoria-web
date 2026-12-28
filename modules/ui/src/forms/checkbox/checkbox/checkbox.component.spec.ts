@@ -1,18 +1,48 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { IvCheckboxComponent } from '../index';
+import type { IvSize } from '../../../common';
+import {
+  IV_CHECKBOX_COMPONENTS,
+  IvCheckboxComponent,
+  type IvCheckboxLabelPosition,
+} from '../index';
 
 @Component({
   standalone: true,
-  imports: [IvCheckboxComponent, ReactiveFormsModule],
+  imports: [ReactiveFormsModule, ...IV_CHECKBOX_COMPONENTS],
   template: `
     <iv-checkbox
       [formControl]="agreeControl"
-      label="Accept terms"
-      description="You must agree before continuing"
       [required]="true"
-    />
+      [(checked)]="checked"
+      [(indeterminate)]="indeterminate"
+      [size]="size()"
+      [labelPosition]="labelPosition()"
+      [disabled]="disabled()"
+    >
+      <iv-checkbox-label>Accept terms</iv-checkbox-label>
+      <iv-checkbox-description>You must agree before continuing</iv-checkbox-description>
+    </iv-checkbox>
+  `,
+})
+class ConfigurableCheckboxHostComponent {
+  readonly agreeControl = new FormControl(false, { nonNullable: true });
+  readonly checked = signal(false);
+  readonly indeterminate = signal(false);
+  readonly size = signal<IvSize>('md');
+  readonly labelPosition = signal<IvCheckboxLabelPosition>('end');
+  readonly disabled = signal(false);
+}
+
+@Component({
+  standalone: true,
+  imports: [ReactiveFormsModule, ...IV_CHECKBOX_COMPONENTS],
+  template: `
+    <iv-checkbox [formControl]="agreeControl" [required]="true">
+      <iv-checkbox-label>Accept terms</iv-checkbox-label>
+      <iv-checkbox-description>You must agree before continuing</iv-checkbox-description>
+    </iv-checkbox>
   `,
 })
 class ReactiveCheckboxHostComponent {
@@ -20,22 +50,28 @@ class ReactiveCheckboxHostComponent {
 }
 
 describe('IvCheckboxComponent', () => {
-  let fixture: ComponentFixture<IvCheckboxComponent>;
+  let fixture: ComponentFixture<ConfigurableCheckboxHostComponent>;
+  let host: ConfigurableCheckboxHostComponent;
+  let checkboxComponent: IvCheckboxComponent;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [IvCheckboxComponent, ReactiveCheckboxHostComponent],
+      imports: [ConfigurableCheckboxHostComponent, ReactiveCheckboxHostComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(IvCheckboxComponent);
+    fixture = TestBed.createComponent(ConfigurableCheckboxHostComponent);
+    host = fixture.componentInstance;
+    fixture.detectChanges();
+    checkboxComponent = fixture.debugElement.children[0]
+      .componentInstance as IvCheckboxComponent;
   });
 
-  it('renders label, description, and default md size with end labelPosition', () => {
-    fixture.componentRef.setInput('label', 'Subscribe to updates');
-    fixture.componentRef.setInput('description', 'Receive weekly release notes');
-    fixture.detectChanges();
+  function getRoot(): HTMLElement {
+    return fixture.nativeElement as HTMLElement;
+  }
 
-    const root = fixture.nativeElement as HTMLElement;
+  it('renders label, description, and default md size with end labelPosition', () => {
+    const root = getRoot();
     const wrapper = root.querySelector('label.iv-checkbox');
     const input = root.querySelector('input[type="checkbox"]') as HTMLInputElement;
     const description = root.querySelector('.iv-checkbox__description');
@@ -43,29 +79,27 @@ describe('IvCheckboxComponent', () => {
     expect(wrapper?.classList.contains('iv-checkbox--md')).toBe(true);
     expect(wrapper?.classList.contains('iv-checkbox--label-end')).toBe(true);
     expect(root.querySelector('.iv-checkbox__label')?.textContent).toContain(
-      'Subscribe to updates',
+      'Accept terms',
     );
-    expect(description?.textContent?.trim()).toBe('Receive weekly release notes');
+    expect(description?.textContent?.trim()).toBe('You must agree before continuing');
     expect(input.getAttribute('aria-describedby')).toBe(description?.id);
   });
 
   it('supports labelPosition start and all size variants', () => {
-    fixture.componentRef.setInput('label', 'Compact option');
-    fixture.componentRef.setInput('size', 'lg');
-    fixture.componentRef.setInput('labelPosition', 'start');
+    host.size.set('lg');
+    host.labelPosition.set('start');
     fixture.detectChanges();
 
-    const wrapper = (fixture.nativeElement as HTMLElement).querySelector('label.iv-checkbox');
+    const wrapper = getRoot().querySelector('label.iv-checkbox');
     expect(wrapper?.classList.contains('iv-checkbox--lg')).toBe(true);
     expect(wrapper?.classList.contains('iv-checkbox--label-start')).toBe(true);
   });
 
   it('renders required asterisk and sets aria-required', () => {
-    fixture.componentRef.setInput('label', 'Required field');
-    fixture.componentRef.setInput('required', true);
+    host.agreeControl.setValue(false);
     fixture.detectChanges();
 
-    const root = fixture.nativeElement as HTMLElement;
+    const root = getRoot();
     const input = root.querySelector('input[type="checkbox"]') as HTMLInputElement;
     const asterisk = root.querySelector('.iv-checkbox__required');
 
@@ -75,39 +109,35 @@ describe('IvCheckboxComponent', () => {
   });
 
   it('emits checkedChange when toggled and updates checked state', () => {
-    fixture.componentRef.setInput('label', 'Enable notifications');
-    fixture.detectChanges();
-
     const emittedValues: boolean[] = [];
-    const subscription = fixture.componentInstance.checked.subscribe((nextChecked) => {
+    const subscription = checkboxComponent.checked.subscribe((nextChecked) => {
       emittedValues.push(nextChecked);
     });
 
-    const input = (fixture.nativeElement as HTMLElement).querySelector(
-      'input[type="checkbox"]',
-    ) as HTMLInputElement;
+    const input = getRoot().querySelector('input[type="checkbox"]') as HTMLInputElement;
 
     input.click();
     fixture.detectChanges();
 
-    expect(fixture.componentInstance.checked()).toBe(true);
+    expect(checkboxComponent.checked()).toBe(true);
+    expect(host.checked()).toBe(true);
     expect(emittedValues).toEqual([true]);
 
     input.click();
     fixture.detectChanges();
 
-    expect(fixture.componentInstance.checked()).toBe(false);
+    expect(checkboxComponent.checked()).toBe(false);
+    expect(host.checked()).toBe(false);
     expect(emittedValues).toEqual([true, false]);
 
     subscription.unsubscribe();
   });
 
   it('handles indeterminate state and clears it on user toggle', () => {
-    fixture.componentRef.setInput('label', 'Select all');
-    fixture.componentRef.setInput('indeterminate', true);
+    host.indeterminate.set(true);
     fixture.detectChanges();
 
-    const root = fixture.nativeElement as HTMLElement;
+    const root = getRoot();
     const wrapper = root.querySelector('label.iv-checkbox');
     const input = root.querySelector('input[type="checkbox"]') as HTMLInputElement;
 
@@ -118,30 +148,29 @@ describe('IvCheckboxComponent', () => {
     input.click();
     fixture.detectChanges();
 
-    expect(fixture.componentInstance.indeterminate()).toBe(false);
-    expect(fixture.componentInstance.checked()).toBe(true);
+    expect(checkboxComponent.indeterminate()).toBe(false);
+    expect(host.indeterminate()).toBe(false);
+    expect(checkboxComponent.checked()).toBe(true);
+    expect(host.checked()).toBe(true);
     expect(input.indeterminate).toBe(false);
   });
 
   it('prevents toggling when disabled', () => {
-    fixture.componentRef.setInput('label', 'Disabled checkbox');
-    fixture.componentRef.setInput('disabled', true);
+    host.disabled.set(true);
     fixture.detectChanges();
 
     const emittedValues: boolean[] = [];
-    const subscription = fixture.componentInstance.checked.subscribe((nextChecked) => {
+    const subscription = checkboxComponent.checked.subscribe((nextChecked) => {
       emittedValues.push(nextChecked);
     });
 
-    const input = (fixture.nativeElement as HTMLElement).querySelector(
-      'input[type="checkbox"]',
-    ) as HTMLInputElement;
+    const input = getRoot().querySelector('input[type="checkbox"]') as HTMLInputElement;
 
     expect(input.disabled).toBe(true);
     input.click();
     fixture.detectChanges();
 
-    expect(fixture.componentInstance.checked()).toBe(false);
+    expect(checkboxComponent.checked()).toBe(false);
     expect(emittedValues).toEqual([]);
 
     subscription.unsubscribe();
@@ -151,22 +180,22 @@ describe('IvCheckboxComponent', () => {
     const hostFixture = TestBed.createComponent(ReactiveCheckboxHostComponent);
     hostFixture.detectChanges();
 
-    const host = hostFixture.componentInstance;
+    const hostComponent = hostFixture.componentInstance;
     const input = (hostFixture.nativeElement as HTMLElement).querySelector(
       'input[type="checkbox"]',
     ) as HTMLInputElement;
 
     expect(input.checked).toBe(false);
 
-    host.agreeControl.setValue(true);
+    hostComponent.agreeControl.setValue(true);
     hostFixture.detectChanges();
     expect(input.checked).toBe(true);
 
     input.click();
     hostFixture.detectChanges();
-    expect(host.agreeControl.value).toBe(false);
+    expect(hostComponent.agreeControl.value).toBe(false);
 
-    host.agreeControl.disable();
+    hostComponent.agreeControl.disable();
     hostFixture.detectChanges();
     expect(input.disabled).toBe(true);
   });

@@ -1,41 +1,43 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FileText, Folder, Settings } from 'lucide-angular';
-import { IvTreeComponent, type IvTreeConnectorAppearance } from '../tree';
-import { IvTreeItemComponent } from './tree-item.component';
-import type { IvTreeItemVariant } from './tree-item.types';
+import { FileText, Folder, LucideAngularModule, Settings } from 'lucide-angular';
+import {
+  IV_TREE_COMPONENTS,
+  type IvTreeConnectorAppearance,
+  type IvTreeItemVariant,
+} from '../index';
 
 @Component({
   standalone: true,
-  imports: [IvTreeComponent, IvTreeItemComponent],
+  imports: [LucideAngularModule, ...IV_TREE_COMPONENTS],
   template: `
     <iv-tree [variant]="treeVariant()" [connectorAppearance]="connectorAppearance()">
-      <iv-tree-item
-        label="Workspace"
-        [icon]="folderIcon"
-        [active]="true"
-        [badge]="badgeCount()"
-        [(expanded)]="rootExpanded"
-        (click)="onItemSelect('workspace')"
-      >
+      <iv-tree-item [active]="true" [(expanded)]="rootExpanded" (click)="onItemSelect('workspace')">
+        <iv-tree-item-icon><lucide-icon [img]="folderIcon" [size]="16" /></iv-tree-item-icon>
+        <iv-tree-item-label>Workspace</iv-tree-item-label>
+        @if (badgeCount() !== null) {
+          <iv-tree-item-badge>{{ badgeCount() }}</iv-tree-item-badge>
+        }
         <iv-tree-item
-          label="Modules"
-          [icon]="folderIcon"
           [variant]="childVariant()"
           [(expanded)]="nestedExpanded"
           (click)="onItemSelect('modules')"
         >
-          <iv-tree-item label="Sidebar" [icon]="fileIcon" (click)="onItemSelect('sidebar')" />
+          <iv-tree-item-icon><lucide-icon [img]="folderIcon" [size]="16" /></iv-tree-item-icon>
+          <iv-tree-item-label>Modules</iv-tree-item-label>
+          <iv-tree-item (click)="onItemSelect('sidebar')">
+            <iv-tree-item-icon>
+              <lucide-icon [img]="fileIcon" [size]="16" />
+            </iv-tree-item-icon>
+            <iv-tree-item-label>Sidebar</iv-tree-item-label>
+          </iv-tree-item>
         </iv-tree-item>
       </iv-tree-item>
 
-      <iv-tree-item
-        label="Restricted"
-        [icon]="settingsIcon"
-        [disabled]="true"
-        [expandable]="true"
-        (click)="onItemSelect('restricted')"
-      />
+      <iv-tree-item [disabled]="true" [expandable]="true" (click)="onItemSelect('restricted')">
+        <iv-tree-item-icon><lucide-icon [img]="settingsIcon" [size]="16" /></iv-tree-item-icon>
+        <iv-tree-item-label>Restricted</iv-tree-item-label>
+      </iv-tree-item>
     </iv-tree>
   `,
 })
@@ -63,7 +65,7 @@ describe('IvTreeItemComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TreeItemHostComponent, IvTreeComponent, IvTreeItemComponent],
+      imports: [TreeItemHostComponent, ...IV_TREE_COMPONENTS],
     }).compileComponents();
 
     hostFixture = TestBed.createComponent(TreeItemHostComponent);

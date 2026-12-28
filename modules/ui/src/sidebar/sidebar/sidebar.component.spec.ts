@@ -1,21 +1,29 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FileText, Folder, Home } from 'lucide-angular';
-import { IvListComponent, IvListItemComponent } from '../../list';
-import { IvTreeComponent, IvTreeItemComponent } from '../../tree';
-import { IvSidebarSectionComponent } from '../sidebar-section';
+import { FileText, Folder, Home, LucideAngularModule } from 'lucide-angular';
+import {
+  IvListComponent,
+  IvListItemComponent,
+  IvListItemIconComponent,
+  IvListItemLabelComponent,
+} from '../../list';
+import { IV_TREE_COMPONENTS } from '../../tree';
+import { IvSidebarSectionComponent, IvSidebarSectionLabelComponent } from '../index';
 import { IvSidebarComponent } from './sidebar.component';
 import type { IvSidebarAppearance, IvSidebarMode, IvSidebarPosition } from './sidebar.types';
 
 @Component({
   standalone: true,
   imports: [
+    LucideAngularModule,
     IvSidebarComponent,
     IvSidebarSectionComponent,
+    IvSidebarSectionLabelComponent,
     IvListComponent,
     IvListItemComponent,
-    IvTreeComponent,
-    IvTreeItemComponent,
+    IvListItemIconComponent,
+    IvListItemLabelComponent,
+    ...IV_TREE_COMPONENTS,
   ],
   template: `
     <iv-sidebar
@@ -31,17 +39,30 @@ import type { IvSidebarAppearance, IvSidebarMode, IvSidebarPosition } from './si
     >
       <div ivSidebarHeader data-testid="sidebar-header">Brand</div>
 
-      <iv-sidebar-section label="Main">
+      <iv-sidebar-section>
+        <iv-sidebar-section-label>Main</iv-sidebar-section-label>
         <iv-list>
-          <iv-list-item label="Overview" [icon]="homeIcon" [active]="true" />
+          <iv-list-item [active]="true">
+            <iv-list-item-icon><lucide-icon [img]="homeIcon" [size]="16" /></iv-list-item-icon>
+            <iv-list-item-label>Overview</iv-list-item-label>
+          </iv-list-item>
         </iv-list>
       </iv-sidebar-section>
 
-      <iv-sidebar-section label="Workspace">
+      <iv-sidebar-section>
+        <iv-sidebar-section-label>Workspace</iv-sidebar-section-label>
         <iv-tree>
-          <iv-tree-item label="Catalog" [icon]="folderIcon" [expanded]="true">
-            <iv-tree-item label="Products" [icon]="fileIcon" [active]="true" />
-            <iv-tree-item label="Categories" [icon]="fileIcon" />
+          <iv-tree-item [expanded]="true">
+            <iv-tree-item-icon><lucide-icon [img]="folderIcon" [size]="16" /></iv-tree-item-icon>
+            <iv-tree-item-label>Catalog</iv-tree-item-label>
+            <iv-tree-item [active]="true">
+              <iv-tree-item-icon><lucide-icon [img]="fileIcon" [size]="16" /></iv-tree-item-icon>
+              <iv-tree-item-label>Products</iv-tree-item-label>
+            </iv-tree-item>
+            <iv-tree-item>
+              <iv-tree-item-icon><lucide-icon [img]="fileIcon" [size]="16" /></iv-tree-item-icon>
+              <iv-tree-item-label>Categories</iv-tree-item-label>
+            </iv-tree-item>
           </iv-tree-item>
         </iv-tree>
       </iv-sidebar-section>

@@ -10,7 +10,6 @@ Generic, layout-agnostic molecules and organisms exported from `@invoria/ui`. Al
 
 | Component                | Selector            | Import        | Summary                                                                    | Doc                                |
 | ------------------------ | ------------------- | ------------- | -------------------------------------------------------------------------- | ---------------------------------- |
-| `IvSearchInputComponent` | `<iv-search-input>` | `@invoria/ui` | Debounced search input with CVA, clear button, and Enter submit output     | [search-input.md](search-input.md) |
 | `IvAutocompleteComponent`| `<iv-autocomplete>` | `@invoria/ui` | Searchable combobox supporting `remote`/`local` filtering and keyboard nav | [autocomplete.md](autocomplete.md) |
 
 ### Navigation & Flows
@@ -29,6 +28,12 @@ Generic, layout-agnostic molecules and organisms exported from `@invoria/ui`. Al
 | ---------------------- | ---------------- | ------------- | ------------------------------------------------------------------------- | ---------------------------- |
 | `IvPaginatorComponent` | `<iv-paginator>` | `@invoria/ui` | Standalone pagination controls emitting `IvPaginatorPageEvent`            | [paginator.md](paginator.md) |
 | `IvTableComponent`     | `<iv-table>`     | `@invoria/ui` | Generic data table with sorting, selection, templates, and lazy paging    | [table.md](table.md)         |
+
+### Feedback & Overlays
+
+| Component                  | Selector             | Import        | Summary                                                       | Doc                                |
+| -------------------------- | -------------------- | ------------- | ------------------------------------------------------------- | ---------------------------------- |
+| `IvConfirmDialogComponent` | `<iv-confirm-dialog>`| `@invoria/ui` | App-wide confirmation host backed by `IvConfirmDialogService` | [confirm-dialog.md](confirm-dialog.md) |
 
 ---
 

@@ -1,26 +1,81 @@
+import { Component, computed, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { IvPaginatorComponent } from './paginator.component';
+import { IvPaginatorComponent, IvPaginatorSummaryComponent } from '../index';
 import type { IvPaginatorPageEvent } from '../paginator.types';
 
+const DEFAULT_ROWS_PER_PAGE_OPTIONS = [25, 50, 100, 200] as const;
+
+@Component({
+  standalone: true,
+  imports: [IvPaginatorComponent, IvPaginatorSummaryComponent],
+  template: `
+    <iv-paginator
+      [first]="first()"
+      [rows]="rows()"
+      [totalRecords]="totalRecords()"
+      [rowsPerPageOptions]="rowsPerPageOptions()"
+      [maxVisiblePages]="maxVisiblePages()"
+      [showRowsPerPage]="showRowsPerPage()"
+      [showSummary]="showSummary()"
+      [disabled]="disabled()"
+      (pageChange)="onPageChange($event)"
+    >
+      <iv-paginator-summary>
+        Showing {{ rangeStart() }}–{{ rangeEnd() }} of {{ totalRecords() }}
+      </iv-paginator-summary>
+    </iv-paginator>
+  `,
+})
+class PaginatorHostComponent {
+  readonly first = signal(0);
+  readonly rows = signal(25);
+  readonly totalRecords = signal(120);
+  readonly rowsPerPageOptions = signal<readonly number[]>(DEFAULT_ROWS_PER_PAGE_OPTIONS);
+  readonly maxVisiblePages = signal(5);
+  readonly showRowsPerPage = signal(true);
+  readonly showSummary = signal(true);
+  readonly disabled = signal(false);
+  readonly events: IvPaginatorPageEvent[] = [];
+
+  readonly rangeStart = computed(() => {
+    const total = this.totalRecords();
+    if (total <= 0) {
+      return 0;
+    }
+    return Math.min(this.first() + 1, total);
+  });
+
+  readonly rangeEnd = computed(() => {
+    const total = this.totalRecords();
+    return Math.min(this.first() + this.rows(), total);
+  });
+
+  onPageChange(event: IvPaginatorPageEvent): void {
+    this.events.push(event);
+  }
+}
+
 describe('IvPaginatorComponent', () => {
-  let fixture: ComponentFixture<IvPaginatorComponent>;
+  let fixture: ComponentFixture<PaginatorHostComponent>;
+  let host: PaginatorHostComponent;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [IvPaginatorComponent],
+      imports: [PaginatorHostComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(IvPaginatorComponent);
+    fixture = TestBed.createComponent(PaginatorHostComponent);
+    host = fixture.componentInstance;
   });
 
   afterEach(() => {
-    document.querySelectorAll('.iv-overlay-root').forEach((node) => node.remove());
+    document.body.querySelectorAll('.iv-overlay-root').forEach((node) => node.remove());
   });
 
-  it('renders page range summary and visible page buttons', () => {
-    fixture.componentRef.setInput('first', 25);
-    fixture.componentRef.setInput('rows', 25);
-    fixture.componentRef.setInput('totalRecords', 120);
+  it('renders projected page range summary and visible page buttons', () => {
+    host.first.set(25);
+    host.rows.set(25);
+    host.totalRecords.set(120);
     fixture.detectChanges();
 
     const summary = fixture.nativeElement.querySelector('.iv-paginator__summary') as HTMLElement;
@@ -33,12 +88,9 @@ describe('IvPaginatorComponent', () => {
   });
 
   it('emits pageChange when navigating to next or specific page', () => {
-    const events: IvPaginatorPageEvent[] = [];
-    fixture.componentInstance.pageChange.subscribe((event) => events.push(event));
-
-    fixture.componentRef.setInput('first', 0);
-    fixture.componentRef.setInput('rows', 25);
-    fixture.componentRef.setInput('totalRecords', 100);
+    host.first.set(0);
+    host.rows.set(25);
+    host.totalRecords.set(100);
     fixture.detectChanges();
 
     const nextButton = fixture.nativeElement.querySelector(
@@ -46,7 +98,7 @@ describe('IvPaginatorComponent', () => {
     ) as HTMLButtonElement;
     nextButton.click();
 
-    expect(events[0]).toEqual({
+    expect(host.events[0]).toEqual({
       first: 25,
       rows: 25,
       page: 1,
@@ -59,7 +111,7 @@ describe('IvPaginatorComponent', () => {
     ) as HTMLButtonElement;
     page4Button.click();
 
-    expect(events[1]).toEqual({
+    expect(host.events[1]).toEqual({
       first: 75,
       rows: 25,
       page: 3,
@@ -69,23 +121,22 @@ describe('IvPaginatorComponent', () => {
   });
 
   it('resets first to 0 when rows per page changes', () => {
-    const events: IvPaginatorPageEvent[] = [];
-    fixture.componentInstance.pageChange.subscribe((event) => events.push(event));
-
-    fixture.componentRef.setInput('first', 50);
-    fixture.componentRef.setInput('rows', 25);
-    fixture.componentRef.setInput('totalRecords', 120);
+    host.first.set(50);
+    host.rows.set(25);
+    host.totalRecords.set(120);
     fixture.detectChanges();
 
     const trigger = fixture.nativeElement.querySelector('.iv-select') as HTMLElement;
     trigger.click();
     fixture.detectChanges();
 
-    const options = document.body.querySelectorAll('iv-list-item');
-    (options[1] as HTMLElement).click();
+    const options = document.body.querySelectorAll<HTMLButtonElement>(
+      '.iv-select-panel button.iv-option',
+    );
+    options[1].click();
     fixture.detectChanges();
 
-    expect(events[0]).toEqual({
+    expect(host.events[0]).toEqual({
       first: 0,
       rows: 50,
       page: 0,
@@ -95,10 +146,10 @@ describe('IvPaginatorComponent', () => {
   });
 
   it('renders rows-per-page dropdown with sm panel class, active selection indicator, and min-width mode', () => {
-    fixture.componentRef.setInput('first', 0);
-    fixture.componentRef.setInput('rows', 100);
-    fixture.componentRef.setInput('totalRecords', 500);
-    fixture.componentRef.setInput('rowsPerPageOptions', [25, 50, 100, 1000]);
+    host.first.set(0);
+    host.rows.set(100);
+    host.totalRecords.set(500);
+    host.rowsPerPageOptions.set([25, 50, 100, 1000]);
     fixture.detectChanges();
 
     const trigger = fixture.nativeElement.querySelector('.iv-select') as HTMLElement;
@@ -111,20 +162,19 @@ describe('IvPaginatorComponent', () => {
     expect(panel.style.width).toBe('');
 
     const optionRows = Array.from(
-      document.body.querySelectorAll<HTMLElement>('[data-iv-select-option]'),
+      document.body.querySelectorAll<HTMLButtonElement>('.iv-select-panel button.iv-option'),
     );
     expect(optionRows.length).toBe(4);
     expect(optionRows[2].getAttribute('aria-selected')).toBe('true');
-    expect(optionRows[2].classList.contains('iv-select-panel__option--selected')).toBe(true);
-    expect(optionRows[2].querySelector('.iv-list-item--active')).not.toBeNull();
-    expect(optionRows[2].querySelector('.iv-select-panel__item-check')).not.toBeNull();
+    expect(optionRows[2].classList.contains('iv-option--selected')).toBe(true);
+    expect(optionRows[2].querySelector('.iv-option__check')).not.toBeNull();
   });
 
   it('includes custom active rows value when absent from rowsPerPageOptions', () => {
-    fixture.componentRef.setInput('first', 0);
-    fixture.componentRef.setInput('rows', 30);
-    fixture.componentRef.setInput('totalRecords', 120);
-    fixture.componentRef.setInput('rowsPerPageOptions', [25, 50, 100]);
+    host.first.set(0);
+    host.rows.set(30);
+    host.totalRecords.set(120);
+    host.rowsPerPageOptions.set([25, 50, 100]);
     fixture.detectChanges();
 
     const triggerValue = fixture.nativeElement.querySelector(

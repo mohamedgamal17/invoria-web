@@ -6,7 +6,7 @@
 - **Import:** `import { IvOverlayComponent, IvOverlayStackService, computeAnchoredPosition, createOverlayDelayController } from '@invoria/ui';`
 - **Source:** [`overlay.component.ts`](../../src/overlay/overlay/overlay.component.ts)
 
-The single generic portal primitive powering [`<iv-dialog>`](./dialog.md), [`<iv-menu>`](./menu.md), [`<iv-select>`](./select.md), [`<iv-tooltip>`](./tooltip.md), [`<iv-navigation-menu>`](./navigation-menu.md), [`<iv-navigation-item>`](./navigation-item.md), [`<iv-tree-item>`](./tree-item.md), `<iv-autocomplete>`, and `<app-autosearch>`.
+The single generic portal primitive powering [`<iv-dialog>`](./dialog.md), [`<iv-menu>`](./menu.md), [`<iv-select>`](./select.md), [`<iv-tooltip>`](./tooltip.md), [`<iv-navigation-menu>`](./navigation-menu.md), [`<iv-navigation-item>`](./navigation-item.md), [`<iv-tree-item>`](./tree-item.md), and `<iv-autocomplete>`.
 
 `<iv-overlay>` has no `mode` input. High-level components compose modals, dialogs, drawers, popovers, dropdowns, and flyouts directly by supplying explicit behavior inputs (`anchor`, `backdrop`, `lockScroll`, `role`, `ariaModal`, `autoFocus`) and styling/animating via `rootStyleClass` and `styleClass`.
 

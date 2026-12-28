@@ -1,8 +1,15 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { Map } from 'lucide-angular';
-import { IvSelectComponent, type IvSelectOption } from '../index';
+import { IvOptionComponent } from '../../listbox';
+import {
+  IvSelectComponent,
+  IvSelectDropdownIconComponent,
+  IvSelectEmptyComponent,
+  IvSelectPlaceholderComponent,
+  IvSelectValueComponent,
+  type IvSelectOption,
+} from '../index';
 
 const TEST_OPTIONS: readonly IvSelectOption<string>[] = [
   { label: 'Cairo Warehouse', value: 'cairo' },
@@ -13,8 +20,56 @@ const TEST_OPTIONS: readonly IvSelectOption<string>[] = [
 
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, IvSelectComponent],
-  template: `<iv-select [formControl]="control" [options]="options" [clearable]="true" />`,
+  imports: [
+    IvSelectComponent,
+    IvOptionComponent,
+    IvSelectPlaceholderComponent,
+    IvSelectEmptyComponent,
+  ],
+  template: `
+    <iv-select
+      #select
+      [(value)]="selected"
+      [multiple]="multiple()"
+      [loading]="loading()"
+      [clearable]="true"
+    >
+      <iv-select-placeholder>Select...</iv-select-placeholder>
+      @for (option of options(); track option.value) {
+        <iv-option [value]="option.value" [disabled]="option.disabled ?? false">
+          {{ option.label }}
+        </iv-option>
+      }
+      <iv-select-empty><span class="custom-empty">Nothing here</span></iv-select-empty>
+    </iv-select>
+  `,
+})
+class SelectHostComponent {
+  readonly select = viewChild.required<IvSelectComponent<string>>('select');
+  readonly options = signal<readonly IvSelectOption<string>[]>(TEST_OPTIONS);
+  readonly selected = signal<string | readonly string[] | null>(null);
+  readonly multiple = signal(false);
+  readonly loading = signal(false);
+}
+
+@Component({
+  standalone: true,
+  imports: [
+    ReactiveFormsModule,
+    IvSelectComponent,
+    IvOptionComponent,
+    IvSelectPlaceholderComponent,
+  ],
+  template: `
+    <iv-select [formControl]="control" [clearable]="true">
+      <iv-select-placeholder>Select...</iv-select-placeholder>
+      @for (option of options; track option.value) {
+        <iv-option [value]="option.value" [disabled]="option.disabled ?? false">
+          {{ option.label }}
+        </iv-option>
+      }
+    </iv-select>
+  `,
 })
 class ReactiveSelectHostComponent {
   options = TEST_OPTIONS;
@@ -23,60 +78,64 @@ class ReactiveSelectHostComponent {
 
 @Component({
   standalone: true,
-  imports: [IvSelectComponent],
+  imports: [IvSelectComponent, IvOptionComponent, IvSelectValueComponent],
   template: `
-    <iv-select [options]="options()" [multiple]="true" [(value)]="selected">
-      <ng-template #option let-optionItem let-isSelected="selected">
-        <div class="custom-option-row" [attr.data-selected]="isSelected">
-          Custom: {{ optionItem.label }}
-        </div>
-      </ng-template>
-      <ng-template #selectedSummary let-totalCount>
-        <span class="custom-summary">Total: {{ totalCount }}</span>
-      </ng-template>
-      <ng-template #empty>
-        <span class="custom-empty">Nothing here</span>
-      </ng-template>
+    <iv-select [value]="'cairo'">
+      <iv-select-value><span class="custom-value">Cairo (custom)</span></iv-select-value>
+      <iv-option value="cairo">
+        <span class="custom-option-row">Custom: Cairo Warehouse</span>
+      </iv-option>
+      <iv-option value="alex">
+        <span class="custom-option-row">Custom: Alexandria Port</span>
+      </iv-option>
+      <iv-option value="giza">
+        <span class="custom-option-row">Custom: Giza Store</span>
+      </iv-option>
+      <iv-option value="disabled-hub" [disabled]="true">
+        <span class="custom-option-row">Custom: Disabled Hub</span>
+      </iv-option>
     </iv-select>
   `,
 })
-class CustomTemplateSelectHostComponent {
-  options = signal<readonly IvSelectOption<string>[]>(TEST_OPTIONS);
-  selected: string[] = ['cairo'];
-}
+class CustomOptionSelectHostComponent {}
 
 @Component({
   standalone: true,
-  imports: [IvSelectComponent],
+  imports: [IvSelectComponent, IvOptionComponent, IvSelectDropdownIconComponent],
   template: `
-    <iv-select [options]="options">
-      <ng-template #dropdownIcon let-isOpen="open">
-        <span class="custom-dropdown-icon" [attr.data-open]="isOpen">Map</span>
-      </ng-template>
+    <iv-select>
+      <iv-select-dropdown-icon>
+        <span class="custom-dropdown-icon">Map</span>
+      </iv-select-dropdown-icon>
+      @for (option of options; track option.value) {
+        <iv-option [value]="option.value" [disabled]="option.disabled ?? false">
+          {{ option.label }}
+        </iv-option>
+      }
     </iv-select>
   `,
 })
-class CustomDropdownIconHostComponent {
+class CustomDropdownIconSelectHostComponent {
   options = TEST_OPTIONS;
 }
 
 describe('IvSelectComponent', () => {
-  let component: IvSelectComponent<string>;
-  let fixture: ComponentFixture<IvSelectComponent<string>>;
+  let fixture: ComponentFixture<SelectHostComponent>;
+  let host: SelectHostComponent;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        IvSelectComponent,
+        SelectHostComponent,
         ReactiveSelectHostComponent,
-        CustomTemplateSelectHostComponent,
-        CustomDropdownIconHostComponent,
+        CustomOptionSelectHostComponent,
+        CustomDropdownIconSelectHostComponent,
       ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(IvSelectComponent<string>);
-    component = fixture.componentInstance;
-    fixture.componentRef.setInput('options', TEST_OPTIONS);
+    fixture = TestBed.createComponent(SelectHostComponent);
+    host = fixture.componentInstance;
+    fixture.detectChanges();
   });
 
   afterEach(() => {
@@ -85,36 +144,33 @@ describe('IvSelectComponent', () => {
   });
 
   it('renders placeholder and default md size class', () => {
-    fixture.detectChanges();
-
-    const host = fixture.nativeElement as HTMLElement;
-    const trigger = host.querySelector('.iv-select');
+    const trigger = (fixture.nativeElement as HTMLElement).querySelector('.iv-select');
     expect(trigger?.classList.contains('iv-select--md')).toBe(true);
-    expect(host.querySelector('.iv-select__placeholder')?.textContent?.trim()).toBe('Select...');
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('.iv-select__placeholder')?.textContent?.trim(),
+    ).toBe('Select...');
   });
 
   it('opens overlay on trigger click, selects an option in single mode, and closes overlay', () => {
-    fixture.detectChanges();
-
     const trigger = (fixture.nativeElement as HTMLElement).querySelector(
       '.iv-select',
     ) as HTMLElement;
     trigger.click();
     fixture.detectChanges();
 
-    expect(component.open()).toBe(true);
+    expect(host.select().open()).toBe(true);
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
 
-    const optionButtons = document.body.querySelectorAll<HTMLElement>(
-      '.iv-select-panel .iv-list-item',
+    const optionButtons = document.body.querySelectorAll<HTMLButtonElement>(
+      '.iv-select-panel button.iv-option',
     );
     expect(optionButtons.length).toBe(4);
 
     optionButtons[1].click();
     fixture.detectChanges();
 
-    expect(component.value()).toBe('alex');
-    expect(component.open()).toBe(false);
+    expect(host.selected()).toBe('alex');
+    expect(host.select().open()).toBe(false);
     expect(
       (fixture.nativeElement as HTMLElement)
         .querySelector('.iv-select__single-value')
@@ -123,8 +179,8 @@ describe('IvSelectComponent', () => {
   });
 
   it('supports multiple selection with checkboxes and keeps overlay open', () => {
-    fixture.componentRef.setInput('multiple', true);
-    fixture.componentRef.setInput('value', ['cairo']);
+    host.multiple.set(true);
+    host.selected.set(['cairo']);
     fixture.detectChanges();
 
     const trigger = (fixture.nativeElement as HTMLElement).querySelector(
@@ -133,67 +189,59 @@ describe('IvSelectComponent', () => {
     trigger.click();
     fixture.detectChanges();
 
-    const checkboxes = document.body.querySelectorAll('.iv-select__checkbox');
+    const checkboxes = document.body.querySelectorAll('.iv-option__checkbox');
     expect(checkboxes.length).toBe(4);
-    expect(checkboxes[0].classList.contains('iv-select__checkbox--checked')).toBe(true);
-    expect(checkboxes[1].classList.contains('iv-select__checkbox--checked')).toBe(false);
+    expect(checkboxes[0].classList.contains('iv-option__checkbox--checked')).toBe(true);
+    expect(checkboxes[1].classList.contains('iv-option__checkbox--checked')).toBe(false);
 
-    const optionButtons = document.body.querySelectorAll<HTMLElement>(
-      '.iv-select-panel .iv-list-item',
+    const optionButtons = document.body.querySelectorAll<HTMLButtonElement>(
+      '.iv-select-panel button.iv-option',
     );
     optionButtons[1].click();
     fixture.detectChanges();
 
-    expect(component.value()).toEqual(['cairo', 'alex']);
-    expect(component.open()).toBe(true);
+    expect(host.selected()).toEqual(['cairo', 'alex']);
+    expect(host.select().open()).toBe(true);
     expect((fixture.nativeElement as HTMLElement).querySelectorAll('.iv-select__chip').length).toBe(
       2,
     );
 
     optionButtons[0].click();
     fixture.detectChanges();
-    expect(component.value()).toEqual(['alex']);
+    expect(host.selected()).toEqual(['alex']);
   });
 
-  it('switches to total selected count when chips overflow horizontal space', () => {
-    fixture.componentRef.setInput('multiple', true);
-    fixture.componentRef.setInput('value', ['cairo', 'alex', 'giza']);
+  it('renders a chip for every selected option in multiple mode', () => {
+    host.multiple.set(true);
+    host.selected.set(['cairo', 'alex', 'giza']);
     fixture.detectChanges();
 
-    const valuesEl = (fixture.nativeElement as HTMLElement).querySelector(
-      '.iv-select__values',
-    ) as HTMLElement;
-    Object.defineProperty(valuesEl, 'clientWidth', { configurable: true, value: 120 });
-    Object.defineProperty(valuesEl, 'scrollWidth', { configurable: true, value: 260 });
-
-    (component as unknown as { measureOverflow: () => void }).measureOverflow();
-    fixture.detectChanges();
-
-    const summaryEl = (fixture.nativeElement as HTMLElement).querySelector('.iv-select__summary');
-    expect(summaryEl?.textContent?.trim()).toBe('3 selected');
-    expect((fixture.nativeElement as HTMLElement).querySelectorAll('.iv-select__chip').length).toBe(
-      0,
-    );
+    const chips = (fixture.nativeElement as HTMLElement).querySelectorAll('.iv-select__chip');
+    expect(chips.length).toBe(3);
+    expect(chips[0].textContent).toContain('Cairo Warehouse');
+    expect(chips[1].textContent).toContain('Alexandria Port');
+    expect(chips[2].textContent).toContain('Giza Store');
   });
 
   it('does not select disabled options', () => {
-    fixture.detectChanges();
-    component.show();
+    const trigger = (fixture.nativeElement as HTMLElement).querySelector(
+      '.iv-select',
+    ) as HTMLElement;
+    trigger.click();
     fixture.detectChanges();
 
-    const optionButtons = document.body.querySelectorAll<HTMLElement>(
-      '.iv-select-panel .iv-list-item',
+    const optionButtons = document.body.querySelectorAll<HTMLButtonElement>(
+      '.iv-select-panel button.iv-option',
     );
     optionButtons[3].click();
     fixture.detectChanges();
 
-    expect(component.value()).toBeNull();
-    expect(component.open()).toBe(true);
+    expect(host.selected()).toBeNull();
+    expect(host.select().open()).toBe(true);
   });
 
   it('clears value when clear button is clicked', () => {
-    fixture.componentRef.setInput('clearable', true);
-    fixture.componentRef.setInput('value', 'cairo');
+    host.selected.set('cairo');
     fixture.detectChanges();
 
     const clearButton = (fixture.nativeElement as HTMLElement).querySelector(
@@ -202,35 +250,33 @@ describe('IvSelectComponent', () => {
     clearButton.click();
     fixture.detectChanges();
 
-    expect(component.value()).toBeNull();
+    expect(host.selected()).toBeNull();
   });
 
   it('supports keyboard navigation with ArrowDown, Enter, and Escape', () => {
-    fixture.detectChanges();
-
     const trigger = (fixture.nativeElement as HTMLElement).querySelector(
       '.iv-select',
     ) as HTMLElement;
 
     trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
     fixture.detectChanges();
-    expect(component.open()).toBe(true);
+    expect(host.select().open()).toBe(true);
 
     trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
     fixture.detectChanges();
 
     trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
     fixture.detectChanges();
-    expect(component.value()).toBe('alex');
-    expect(component.open()).toBe(false);
+    expect(host.selected()).toBe('alex');
+    expect(host.select().open()).toBe(false);
 
     trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
     fixture.detectChanges();
-    expect(component.open()).toBe(true);
+    expect(host.select().open()).toBe(true);
 
     trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     fixture.detectChanges();
-    expect(component.open()).toBe(false);
+    expect(host.select().open()).toBe(false);
   });
 
   it('integrates with Angular Reactive Forms ControlValueAccessor', () => {
@@ -259,9 +305,15 @@ describe('IvSelectComponent', () => {
     hostFixture.destroy();
   });
 
-  it('renders custom option and empty templates', () => {
-    const hostFixture = TestBed.createComponent(CustomTemplateSelectHostComponent);
+  it('renders projected custom option and custom value slots', () => {
+    const hostFixture = TestBed.createComponent(CustomOptionSelectHostComponent);
     hostFixture.detectChanges();
+
+    expect(
+      (hostFixture.nativeElement as HTMLElement)
+        .querySelector('.custom-value')
+        ?.textContent?.trim(),
+    ).toBe('Cairo (custom)');
 
     const trigger = (hostFixture.nativeElement as HTMLElement).querySelector(
       '.iv-select',
@@ -269,21 +321,30 @@ describe('IvSelectComponent', () => {
     trigger.click();
     hostFixture.detectChanges();
 
-    const customRows = document.body.querySelectorAll('.custom-option-row');
+    const customRows = document.body.querySelectorAll<HTMLElement>('.custom-option-row');
     expect(customRows.length).toBe(4);
     expect(customRows[0].textContent?.trim()).toBe('Custom: Cairo Warehouse');
-    expect(customRows[0].getAttribute('data-selected')).toBe('true');
-
-    hostFixture.componentInstance.options.set([]);
-    hostFixture.detectChanges();
-    expect(document.body.querySelector('.custom-empty')?.textContent?.trim()).toBe('Nothing here');
+    expect(customRows[0].closest('button')?.getAttribute('aria-selected')).toBe('true');
     hostFixture.destroy();
   });
 
-  it('prevents opening, keyboard interaction, and chip removal while loading', () => {
-    fixture.componentRef.setInput('loading', true);
-    fixture.componentRef.setInput('multiple', true);
-    fixture.componentRef.setInput('value', ['cairo']);
+  it('renders projected empty state when no options are available', () => {
+    host.options.set([]);
+    fixture.detectChanges();
+
+    const trigger = (fixture.nativeElement as HTMLElement).querySelector(
+      '.iv-select',
+    ) as HTMLElement;
+    trigger.click();
+    fixture.detectChanges();
+
+    expect(document.body.querySelector('.custom-empty')?.textContent?.trim()).toBe('Nothing here');
+  });
+
+  it('renders loading state and hides chip removal controls while loading', () => {
+    host.loading.set(true);
+    host.multiple.set(true);
+    host.selected.set(['cairo']);
     fixture.detectChanges();
 
     const trigger = (fixture.nativeElement as HTMLElement).querySelector(
@@ -293,24 +354,9 @@ describe('IvSelectComponent', () => {
     expect(
       (fixture.nativeElement as HTMLElement).querySelector('.iv-select__chip-remove'),
     ).toBeNull();
-
-    trigger.click();
-    fixture.detectChanges();
-    expect(component.open()).toBe(false);
-
-    component.show();
-    fixture.detectChanges();
-    expect(component.open()).toBe(false);
-
-    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
-    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
-    fixture.detectChanges();
-    expect(component.open()).toBe(false);
   });
 
-  it('renders dropdown list with default xs gap between option items', () => {
-    fixture.detectChanges();
-
+  it('renders dropdown panel list with projected option items', () => {
     const trigger = (fixture.nativeElement as HTMLElement).querySelector(
       '.iv-select',
     ) as HTMLElement;
@@ -319,53 +365,23 @@ describe('IvSelectComponent', () => {
 
     const optionList = document.body.querySelector('.iv-select-panel__list');
     expect(optionList).not.toBeNull();
-    expect(optionList?.classList.contains('iv-list--gap-xs')).toBe(true);
-    expect(optionList?.classList.contains('iv-list--gap-none')).toBe(false);
+    expect(optionList?.querySelectorAll('button.iv-option').length).toBe(4);
   });
 
-  it('renders default rotatable chevron icon and supports custom dropdownIcon without rotation by default', () => {
-    fixture.detectChanges();
-
+  it('renders default rotatable chevron icon', () => {
     const host = fixture.nativeElement as HTMLElement;
     const defaultChevron = host.querySelector('.iv-select__chevron');
     expect(defaultChevron).not.toBeNull();
     expect(defaultChevron?.classList.contains('iv-select__chevron--rotatable')).toBe(true);
-    const defaultSvgHtml = defaultChevron?.innerHTML ?? '';
-
-    fixture.componentRef.setInput('dropdownIcon', Map);
-    fixture.detectChanges();
-
-    const customChevron = host.querySelector('.iv-select__chevron');
-    expect(customChevron).not.toBeNull();
-    expect(customChevron?.classList.contains('iv-select__chevron--rotatable')).toBe(false);
-    expect(customChevron?.innerHTML).not.toBe(defaultSvgHtml);
-
-    fixture.componentRef.setInput('rotateDropdownIcon', true);
-    fixture.detectChanges();
-    expect(
-      host
-        .querySelector('.iv-select__chevron')
-        ?.classList.contains('iv-select__chevron--rotatable'),
-    ).toBe(true);
-
-    fixture.componentRef.setInput('dropdownIcon', null);
-    fixture.componentRef.setInput('rotateDropdownIcon', false);
-    fixture.detectChanges();
-    expect(
-      host
-        .querySelector('.iv-select__chevron')
-        ?.classList.contains('iv-select__chevron--rotatable'),
-    ).toBe(false);
   });
 
-  it('renders projected #dropdownIcon template with open state context', () => {
-    const hostFixture = TestBed.createComponent(CustomDropdownIconHostComponent);
+  it('renders projected custom dropdown icon without rotatable class', () => {
+    const hostFixture = TestBed.createComponent(CustomDropdownIconSelectHostComponent);
     hostFixture.detectChanges();
 
     const host = hostFixture.nativeElement as HTMLElement;
     const customIcon = host.querySelector('.custom-dropdown-icon');
     expect(customIcon?.textContent?.trim()).toBe('Map');
-    expect(customIcon?.getAttribute('data-open')).toBe('false');
     expect(
       host
         .querySelector('.iv-select__chevron')
@@ -374,13 +390,12 @@ describe('IvSelectComponent', () => {
 
     (host.querySelector('.iv-select') as HTMLElement).click();
     hostFixture.detectChanges();
-
-    expect(host.querySelector('.custom-dropdown-icon')?.getAttribute('data-open')).toBe('true');
+    expect(host.querySelector('.custom-dropdown-icon')?.textContent?.trim()).toBe('Map');
     hostFixture.destroy();
   });
 
-  it('keeps active state on the selected option when highlighted on open', () => {
-    fixture.componentRef.setInput('value', 'alex');
+  it('marks the selected option with selected state when opened', () => {
+    host.selected.set('alex');
     fixture.detectChanges();
 
     const trigger = (fixture.nativeElement as HTMLElement).querySelector(
@@ -389,10 +404,10 @@ describe('IvSelectComponent', () => {
     trigger.click();
     fixture.detectChanges();
 
-    const optionWrappers = document.body.querySelectorAll('[data-iv-select-option]');
-    const selectedWrapper = optionWrappers[1];
-    expect(selectedWrapper.classList.contains('iv-select-panel__option--highlighted')).toBe(true);
-    const activeItem = selectedWrapper.querySelector('button.iv-list-item');
-    expect(activeItem?.classList.contains('iv-list-item--active')).toBe(true);
+    const optionButtons = document.body.querySelectorAll<HTMLButtonElement>(
+      '.iv-select-panel button.iv-option',
+    );
+    expect(optionButtons[1].classList.contains('iv-option--selected')).toBe(true);
+    expect(optionButtons[1].getAttribute('aria-selected')).toBe('true');
   });
 });

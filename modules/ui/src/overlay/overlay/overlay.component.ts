@@ -395,51 +395,35 @@ export class IvOverlayComponent extends IvBaseOverlayComponent<IvOverlayCloseRea
     };
 
     const onViewportChange = (): void => {
-      if (this.isAnchored() && this.open()) {
+      if (this.trackViewport() && this.isAnchored() && this.open()) {
         this.scheduleAnchoredReposition();
       }
     };
 
-    const shouldListenEscape = this.closeOnEscape();
-    const shouldListenOutsideClick = this.closeOnOutsideClick();
-    const shouldTrackViewport = this.trackViewport() && this.isAnchored();
-
-    if (!shouldListenEscape && !shouldListenOutsideClick && !shouldTrackViewport) {
-      return;
-    }
-
-    let pointerListenerActive = false;
-    if (shouldListenOutsideClick) {
-      queueMicrotask(() => {
-        if (!this.wasOpen) {
-          return;
-        }
-        this.documentRef.addEventListener('pointerdown', onPointerDown, true);
-        pointerListenerActive = true;
-      });
-    }
-
-    if (shouldListenEscape) {
-      this.documentRef.addEventListener('keydown', onKeyDown, true);
-    }
-
     const windowRef = this.documentRef.defaultView;
-    if (shouldTrackViewport) {
-      windowRef?.addEventListener('resize', onViewportChange, { passive: true });
-      windowRef?.addEventListener('scroll', onViewportChange, { capture: true, passive: true });
-    }
+    let disposed = false;
+    let pointerListenerActive = false;
+
+    queueMicrotask(() => {
+      if (disposed || !this.wasOpen) {
+        return;
+      }
+      this.documentRef.addEventListener('pointerdown', onPointerDown, true);
+      pointerListenerActive = true;
+    });
+
+    this.documentRef.addEventListener('keydown', onKeyDown, true);
+    windowRef?.addEventListener('resize', onViewportChange, { passive: true });
+    windowRef?.addEventListener('scroll', onViewportChange, { capture: true, passive: true });
 
     this.cleanupListeners = () => {
-      if (shouldListenEscape) {
-        this.documentRef.removeEventListener('keydown', onKeyDown, true);
-      }
+      disposed = true;
+      this.documentRef.removeEventListener('keydown', onKeyDown, true);
       if (pointerListenerActive) {
         this.documentRef.removeEventListener('pointerdown', onPointerDown, true);
       }
-      if (shouldTrackViewport) {
-        windowRef?.removeEventListener('resize', onViewportChange);
-        windowRef?.removeEventListener('scroll', onViewportChange, true);
-      }
+      windowRef?.removeEventListener('resize', onViewportChange);
+      windowRef?.removeEventListener('scroll', onViewportChange, true);
     };
   }
 

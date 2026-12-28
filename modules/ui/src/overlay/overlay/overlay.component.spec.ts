@@ -600,31 +600,65 @@ describe('IvOverlayComponent', () => {
     expect(document.activeElement).toBe(outsideButton);
   });
 
-  it('skips resize and scroll listeners when trackViewport is false', () => {
-    const windowAddSpy = vi.spyOn(window, 'addEventListener');
+  it('ignores viewport changes when trackViewport is false and repositions when enabled', () => {
     const anchorElement = host.triggerElement()?.nativeElement;
+    expect(anchorElement).toBeTruthy();
+
+    const anchorRect = {
+      top: 100,
+      left: 50,
+      right: 250,
+      bottom: 136,
+      width: 200,
+      height: 36,
+      x: 50,
+      y: 100,
+      toJSON: () => ({}),
+    };
+    const anchorRectSpy = vi
+      .spyOn(anchorElement!, 'getBoundingClientRect')
+      .mockReturnValue(anchorRect);
 
     host.anchor.set(anchorElement);
     host.trackViewport.set(false);
     host.isOpen.set(true);
     fixture.detectChanges();
+    vi.runAllTimers();
+    fixture.detectChanges();
 
-    const registeredEvents = windowAddSpy.mock.calls.map(([eventName]) => eventName);
-    expect(registeredEvents).not.toContain('resize');
-    expect(registeredEvents).not.toContain('scroll');
+    const panel = document.body.querySelector('.iv-overlay-panel') as HTMLElement;
+    expect(panel.style.top).toBe('144px');
+
+    anchorRectSpy.mockReturnValue({ ...anchorRect, top: 200, bottom: 236, y: 200 });
+    window.dispatchEvent(new Event('resize'));
+    vi.runAllTimers();
+    fixture.detectChanges();
+    expect(panel.style.top).toBe('144px');
+
+    host.trackViewport.set(true);
+    fixture.detectChanges();
+    window.dispatchEvent(new Event('resize'));
+    vi.runAllTimers();
+    fixture.detectChanges();
+    expect(panel.style.top).toBe('244px');
   });
 
-  it('skips pointerdown and keydown listeners when dismissal inputs are false', async () => {
-    const docAddSpy = vi.spyOn(document, 'addEventListener');
-
+  it('ignores pointerdown and keydown dismissal when dismissal inputs are false', async () => {
     host.closeOnEscape.set(false);
     host.closeOnOutsideClick.set(false);
     host.isOpen.set(true);
     fixture.detectChanges();
     await Promise.resolve();
 
-    const registeredEvents = docAddSpy.mock.calls.map(([eventName]) => eventName);
-    expect(registeredEvents).not.toContain('keydown');
-    expect(registeredEvents).not.toContain('pointerdown');
+    const outsideButton = fixture.nativeElement.querySelector(
+      '[data-testid="outside-btn"]',
+    ) as HTMLElement;
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    outsideButton.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    fixture.detectChanges();
+
+    expect(host.isOpen()).toBe(true);
+    expect(host.closeReasons).toEqual([]);
   });
 });

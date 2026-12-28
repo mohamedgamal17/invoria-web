@@ -17,11 +17,10 @@ Navigation entry point for humans and AI tools using or maintaining `@invoria/ui
 
 ## Component Category Indexes
 
-| Folder Index                                 | Layer                                     | Contents                                                                                                                     |
-| -------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| [primitives/README.md](primitives/README.md) | Design-system primitives (`<iv-*>`)       | 26 token-driven UI primitives (actions, surfaces, feedback, forms, lists, trees, menus, navigation, sidebar, overlays)       |
-| [components/README.md](components/README.md) | Atomic molecules & organisms (`<iv-*>`)   | 9 generic layout-agnostic components (search, autocomplete, breadcrumb, tabs, stepper, step-bar, timeline, paginator, table) |
-| [composite/README.md](composite/README.md)   | Legacy composites (`<app-*>`, deprecated) | Deprecated Invoria Web screen widgets (kept isolated until removed)                                                          |
+| Folder Index                                 | Layer                                   | Contents                                                                                                                     |
+| -------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| [primitives/README.md](primitives/README.md) | Design-system primitives (`<iv-*>`)     | 26 token-driven UI primitives (actions, surfaces, feedback, forms, lists, trees, menus, navigation, sidebar, overlays)       |
+| [components/README.md](components/README.md) | Molecules & organisms (`<iv-*>`)        | Generic layout-agnostic components (autocomplete, breadcrumb, tabs, stepper, step-bar, timeline, paginator, table, confirm dialog) |
 
 ---
 
@@ -79,29 +78,20 @@ Navigation entry point for humans and AI tools using or maintaining `@invoria/ui
 | `<iv-chart-card>`   | `IV_CHART_CARD_COMPONENTS` (`header`, `title`, `description`, `actions`, `empty`)                            | Composites         | [shared-api.md](shared-api.md)                           |
 | `<iv-filter-panel>` | `IV_FILTER_PANEL_COMPONENTS` (`header`, `fields`, `actions`)                                                 | Composites         | [shared-api.md](shared-api.md)                           |
 | `<iv-toolbar>`      | `IV_TOOLBAR_COMPONENTS` (`start`, `center`, `end`)                                                           | Composites         | [shared-api.md](shared-api.md)                           |
+| `<iv-confirm-dialog>` | `IvConfirmDialogComponent`, `IvConfirmDialogService`                                                       | Feedback & Overlays | [components/confirm-dialog.md](components/confirm-dialog.md) |
 
-### `<app-*>` Feature Composite Components
+### Feature-Owned Shared Widgets
 
-| Selector                                   | Exported Class / Service                         | Role               | Doc                                                                                                |
-| ------------------------------------------ | ------------------------------------------------ | ------------------ | -------------------------------------------------------------------------------------------------- |
-| `<app-autosearch>`                         | `AutosearchComponent`                            | Filters & Search   | [composite/autosearch.md](composite/autosearch.md)                                                 |
-| `<app-name-filter-panel>`                  | `NameFilterPanelComponent`                       | Filters & Search   | [composite/name-filter-panel.md](composite/name-filter-panel.md)                                   |
-| `<app-report-period-filter-panel>`         | `ReportPeriodFilterPanelComponent`               | Filters & Search   | [composite/report-period-filter-panel.md](composite/report-period-filter-panel.md)                 |
-| `<app-page-header>`                        | `PageHeaderComponent`                            | Layout & Chrome    | [composite/page-header.md](composite/page-header.md)                                               |
-| `<app-details-toolbar>`                    | `DetailsToolbarComponent`                        | Layout & Chrome    | [composite/details-toolbar.md](composite/details-toolbar.md)                                       |
-| `<app-surface-card>`                       | `SurfaceCardComponent`                           | Layout & Chrome    | [composite/surface-card.md](composite/surface-card.md)                                             |
-| `<app-status-steps>`                       | `StatusStepsComponent`                           | Layout & Chrome    | [composite/status-steps.md](composite/status-steps.md)                                             |
-| `<app-list-skeleton>`                      | `ListSkeletonComponent`                          | Loading & Feedback | [composite/list-skeleton.md](composite/list-skeleton.md)                                           |
-| `<app-details-skeleton>`                   | `DetailsSkeletonComponent`                       | Loading & Feedback | [composite/details-skeleton.md](composite/details-skeleton.md)                                     |
-| `<app-empty-state>`                        | `EmptyStateComponent`                            | Loading & Feedback | [composite/empty-state.md](composite/empty-state.md)                                               |
-| `<app-error-card>`                         | `ErrorCardComponent`                             | Loading & Feedback | [composite/error-card.md](composite/error-card.md)                                                 |
-| `<app-confirm-dialog>`                     | `ConfirmDialogComponent`, `ConfirmDialogService` | Loading & Feedback | [composite/confirm-dialog.md](composite/confirm-dialog.md)                                         |
-| `<app-kpi-card>`                           | `KpiCardComponent`                               | Metrics & Data Viz | [composite/kpi-card.md](composite/kpi-card.md)                                                     |
-| `<app-chart-card>`                         | `ChartCardComponent`                             | Metrics & Data Viz | [composite/chart-card.md](composite/chart-card.md)                                                 |
-| `<app-financial-obligation-list>`          | `FinancialObligationListComponent`               | Financial          | [composite/financial-obligation-list.md](composite/financial-obligation-list.md)                   |
-| `<app-financial-obligation-overview-card>` | `FinancialObligationOverviewCardComponent`       | Financial          | [composite/financial-obligation-overview-card.md](composite/financial-obligation-overview-card.md) |
-| `<app-settle-modal>`                       | `SettleModalComponent`                           | Financial          | [composite/settle-modal.md](composite/settle-modal.md)                                             |
-| `<app-settlements-tab>`                    | `SettlementsTabComponent`                        | Financial          | [composite/settlements-tab.md](composite/settlements-tab.md)                                       |
+These presentational widgets are not exported by `@invoria/ui`; they live with the owning module and remain feature/shared-module components:
+
+| Selector                                   | Exported Class                             | Location                                                                 |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------------------------------------ |
+| `<app-financial-obligation-list>`          | `FinancialObligationListComponent`         | `@invoria/financial/components/financial-obligation-list/`               |
+| `<app-financial-obligation-overview-card>` | `FinancialObligationOverviewCardComponent` | `@invoria/financial/components/financial-obligation-overview-card/`      |
+| `<app-settle-modal>`                       | `SettleModalComponent`                     | `@invoria/financial/components/settle-modal/`                            |
+| `<app-settlements-tab>`                    | `SettlementsTabComponent`                  | `@invoria/financial/components/settlements-tab/`                         |
+| `<app-name-filter-panel>`                  | `NameFilterPanelComponent`                 | `modules/management-ui/src/shared/name-filter-panel/`                    |
+| `<app-report-period-filter-panel>`         | `ReportPeriodFilterPanelComponent`         | `modules/management-ui/src/shared/report-period-filter-panel/`           |
 
 ---
 

@@ -1,5 +1,5 @@
 @if (usesCompactOverlay()) {
-  <div #mobileTriggerAnchor class="iv-navigation-menu__mobile-trigger-slot" (click)="toggleMobile()">
+  <div #mobileTriggerAnchorRef class="iv-navigation-menu__mobile-trigger-slot" (click)="toggleMobile()">
     @if (hasCustomMobileTrigger()) {
       <ng-content select="iv-navigation-mobile-trigger" />
     } @else {

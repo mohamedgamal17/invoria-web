@@ -1,14 +1,17 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IvSidebarComponent } from '../sidebar';
-import { IvSidebarSectionComponent } from './sidebar-section.component';
+import { IvSidebarSectionComponent, IvSidebarSectionLabelComponent } from '../index';
 
 @Component({
   standalone: true,
-  imports: [IvSidebarComponent, IvSidebarSectionComponent],
+  imports: [IvSidebarComponent, IvSidebarSectionComponent, IvSidebarSectionLabelComponent],
   template: `
     <iv-sidebar [collapsed]="collapsed()">
-      <iv-sidebar-section [label]="label()" [styleClass]="styleClass()">
+      <iv-sidebar-section [styleClass]="styleClass()">
+        @if (label()) {
+          <iv-sidebar-section-label>{{ label() }}</iv-sidebar-section-label>
+        }
         <div data-testid="section-child">Section body</div>
       </iv-sidebar-section>
     </iv-sidebar>
@@ -57,7 +60,7 @@ describe('IvSidebarSectionComponent', () => {
     expect(labelElement).toBeNull();
   });
 
-  it('omits label when label input is empty', () => {
+  it('omits label when label content is empty', () => {
     hostComponent.label.set('');
     hostFixture.detectChanges();
 

@@ -1,0 +1,55 @@
+<iv-dialog
+  [visible]="isOpen()"
+  (visibleChange)="onVisibleChange($event)"
+  size="sm"
+  [closable]="false"
+  [closeOnEscape]="false"
+  [closeOnOutsideClick]="false"
+  [closeOnBackdropClick]="false"
+  [ariaLabel]="activeRequest()?.options?.header || 'Confirm Action'"
+>
+  @if (activeRequest(); as request) {
+    <iv-dialog-header>
+      <iv-dialog-title>{{ request.options.header }}</iv-dialog-title>
+    </iv-dialog-header>
+  }
+
+  @if (activeRequest(); as request) {
+    <div class="flex items-start gap-3.5">
+      @if (resolvedIcon(); as iconData) {
+        <div
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+          [style.backgroundColor]="visualStyle().badgeBackground"
+          [style.color]="visualStyle().badgeColor"
+        >
+          <lucide-icon [img]="iconData" [size]="20" aria-hidden="true"></lucide-icon>
+        </div>
+      }
+      <p class="m-0 pt-1 text-sm leading-relaxed text-muted-foreground">
+        {{ request.options.message }}
+      </p>
+    </div>
+  }
+
+  <div ivDialogFooter class="flex w-full flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+    @if (activeRequest(); as request) {
+      <iv-button
+        variant="secondary"
+        appearance="outline"
+        size="sm"
+        (click)="onReject()"
+      >
+        {{ request.rejectLabel }}
+      </iv-button>
+      <iv-button
+        variant="primary"
+        appearance="solid"
+        size="sm"
+        [styleClass]="visualStyle().acceptButtonClass"
+        (click)="onAccept()"
+      >
+        {{ request.acceptLabel }}
+      </iv-button>
+    }
+  </div>
+</iv-dialog>

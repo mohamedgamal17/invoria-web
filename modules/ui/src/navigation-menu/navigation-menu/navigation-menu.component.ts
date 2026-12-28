@@ -103,7 +103,7 @@ export class IvNavigationMenuComponent extends IvBaseComponent {
   mobileOpenChange = output<boolean>();
 
   protected readonly mobileTriggerAnchor =
-    viewChild<ElementRef<HTMLElement>>('mobileTriggerAnchor');
+    viewChild<ElementRef<HTMLElement>>('mobileTriggerAnchorRef');
 
   protected readonly menuIcon = Menu;
   protected readonly closeIcon = X;

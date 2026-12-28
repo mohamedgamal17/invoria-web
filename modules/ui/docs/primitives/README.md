@@ -73,4 +73,4 @@ Low-level, token-driven UI building blocks exported from `@invoria/ui`. All prim
 
 - Back to [Docs Hub](../README.md)
 - See [Shared API](../shared-api.md) for inherited inputs, outputs, and types
-- See [Composite Components (`<app-*>`)](../composite/README.md)
+- See [Molecules & Organisms (`<iv-*>`)](../components/README.md)

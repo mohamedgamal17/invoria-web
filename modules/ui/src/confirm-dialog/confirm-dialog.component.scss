@@ -1,0 +1,17 @@
+.iv-confirm-dialog__danger-btn {
+  --iv-btn-primary-bg: var(--iv-color-danger);
+  --iv-btn-primary-bg-hover: var(--iv-color-danger-hover);
+  --iv-btn-primary-bg-active: var(--iv-color-danger-active);
+  --iv-btn-primary-border: var(--iv-color-danger);
+  --iv-btn-primary-subtle-bg-hover: var(--iv-color-danger-subtle);
+  --iv-btn-primary-subtle-bg-active: color-mix(in srgb, var(--iv-color-danger) 20%, transparent);
+  --iv-btn-focus-ring-color: var(--iv-color-danger-focus-ring);
+}
+
+.iv-confirm-dialog__warn-btn {
+  --iv-btn-primary-bg: var(--iv-color-warning);
+  --iv-btn-primary-bg-hover: color-mix(in srgb, var(--iv-color-warning) 88%, #000000);
+  --iv-btn-primary-bg-active: color-mix(in srgb, var(--iv-color-warning) 78%, #000000);
+  --iv-btn-primary-border: var(--iv-color-warning);
+  --iv-btn-primary-subtle-bg-hover: var(--iv-color-warning-subtle);
+}

@@ -1,12 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Bell, Folder, Home, Package, Settings, Users } from 'lucide-angular';
+import { Bell, Folder, Home, LucideAngularModule, Package, Settings, Users } from 'lucide-angular';
 import { IvSidebarComponent } from '../../sidebar';
-import { IvNavigationItemComponent } from '../navigation-item/navigation-item.component';
-import { IvNavigationMenuComponent } from './navigation-menu.component';
+import { IV_NAVIGATION_COMPONENTS } from '../index';
 import type {
-  IvNavigationItem,
-  IvNavigationItemSelectEvent,
   IvNavigationItemVariant,
   IvNavigationOrientation,
   IvNavigationResponsiveMode,
@@ -15,79 +12,110 @@ import type {
 
 @Component({
   standalone: true,
-  imports: [IvNavigationMenuComponent],
+  imports: [LucideAngularModule, ...IV_NAVIGATION_COMPONENTS],
   template: `
     <iv-navigation-menu
-      [items]="items()"
       [orientation]="orientation()"
       [variant]="variant()"
       [accordion]="accordion()"
       [submenuTrigger]="submenuTrigger()"
       [responsiveMode]="responsiveMode()"
       [responsiveBreakpoint]="responsiveBreakpoint()"
-      (itemSelect)="onItemSelect($event)"
-    />
+    >
+      <iv-navigation-item [active]="true" (itemSelect)="onItemSelect('overview')">
+        <iv-navigation-item-icon><lucide-icon [img]="homeIcon" [size]="16" /></iv-navigation-item-icon>
+        <iv-navigation-item-label>Overview</iv-navigation-item-label>
+      </iv-navigation-item>
+      <iv-navigation-separator />
+      <iv-navigation-group>
+        <iv-navigation-group-label>Workspace</iv-navigation-group-label>
+        <iv-navigation-item (itemSelect)="onItemSelect('catalog')">
+          <iv-navigation-item-icon><lucide-icon [img]="folderIcon" [size]="16" /></iv-navigation-item-icon>
+          <iv-navigation-item-label>Catalog</iv-navigation-item-label>
+          <iv-navigation-item (itemSelect)="onItemSelect('products')">
+            <iv-navigation-item-icon>
+              <lucide-icon [img]="packageIcon" [size]="16" />
+            </iv-navigation-item-icon>
+            <iv-navigation-item-label>Products</iv-navigation-item-label>
+            <iv-navigation-item-badge>12</iv-navigation-item-badge>
+          </iv-navigation-item>
+          <iv-navigation-item (itemSelect)="onItemSelect('customers')">
+            <iv-navigation-item-icon>
+              <lucide-icon [img]="usersIcon" [size]="16" />
+            </iv-navigation-item-icon>
+            <iv-navigation-item-label>Customers</iv-navigation-item-label>
+          </iv-navigation-item>
+        </iv-navigation-item>
+        <iv-navigation-item (itemSelect)="onItemSelect('reports')">
+          <iv-navigation-item-icon><lucide-icon [img]="bellIcon" [size]="16" /></iv-navigation-item-icon>
+          <iv-navigation-item-label>Reports</iv-navigation-item-label>
+          <iv-navigation-item (itemSelect)="onItemSelect('sales')">
+            <iv-navigation-item-label>Sales Report</iv-navigation-item-label>
+          </iv-navigation-item>
+        </iv-navigation-item>
+      </iv-navigation-group>
+      <iv-navigation-item [disabled]="true" (itemSelect)="onItemSelect('settings')">
+        <iv-navigation-item-icon>
+          <lucide-icon [img]="settingsIcon" [size]="16" />
+        </iv-navigation-item-icon>
+        <iv-navigation-item-label>Settings</iv-navigation-item-label>
+      </iv-navigation-item>
+    </iv-navigation-menu>
   `,
 })
-class DataDrivenNavHostComponent {
+class ComposableNavigationMenuHostComponent {
   readonly orientation = signal<IvNavigationOrientation>('vertical');
   readonly variant = signal<IvNavigationItemVariant>('default');
   readonly accordion = signal<boolean>(false);
   readonly submenuTrigger = signal<IvNavigationSubmenuTrigger>('click');
   readonly responsiveMode = signal<IvNavigationResponsiveMode>('none');
   readonly responsiveBreakpoint = signal<string>('(max-width: 768px)');
-  readonly selectedEvents: IvNavigationItemSelectEvent[] = [];
+  readonly selectedItems: string[] = [];
 
-  readonly items = signal<IvNavigationItem[]>([
-    { id: 'overview', label: 'Overview', icon: Home, active: true },
-    { id: 'sep-1', label: '', separator: true },
-    {
-      id: 'group-workspace',
-      label: 'Workspace',
-      isGroup: true,
-      items: [
-        {
-          id: 'catalog',
-          label: 'Catalog',
-          icon: Folder,
-          items: [
-            { id: 'products', label: 'Products', icon: Package, badge: 12 },
-            { id: 'customers', label: 'Customers', icon: Users },
-          ],
-        },
-        {
-          id: 'reports',
-          label: 'Reports',
-          icon: Bell,
-          items: [{ id: 'sales', label: 'Sales Report' }],
-        },
-      ],
-    },
-    { id: 'settings', label: 'Settings', icon: Settings, disabled: true },
-  ]);
+  readonly homeIcon = Home;
+  readonly folderIcon = Folder;
+  readonly packageIcon = Package;
+  readonly usersIcon = Users;
+  readonly bellIcon = Bell;
+  readonly settingsIcon = Settings;
 
-  onItemSelect(selectionEvent: IvNavigationItemSelectEvent): void {
-    this.selectedEvents.push(selectionEvent);
+  onItemSelect(itemKey: string): void {
+    this.selectedItems.push(itemKey);
   }
 }
 
 @Component({
   standalone: true,
-  imports: [IvSidebarComponent, IvNavigationMenuComponent, IvNavigationItemComponent],
+  imports: [LucideAngularModule, IvSidebarComponent, ...IV_NAVIGATION_COMPONENTS],
   template: `
     <iv-sidebar [collapsed]="collapsed()">
       <iv-navigation-menu orientation="vertical">
-        <iv-navigation-item label="Dashboard" [icon]="homeIcon" [active]="true" />
-        <iv-navigation-item label="Catalog" [icon]="folderIcon" [expanded]="true">
-          <iv-navigation-item label="Products" [icon]="packageIcon" [active]="true" />
-          <iv-navigation-item label="Alerts" [icon]="bellIcon" />
+        <iv-navigation-item [active]="true">
+          <iv-navigation-item-icon><lucide-icon [img]="homeIcon" [size]="16" /></iv-navigation-item-icon>
+          <iv-navigation-item-label>Dashboard</iv-navigation-item-label>
         </iv-navigation-item>
-        <iv-navigation-item label="Uniconed" />
+        <iv-navigation-item [expanded]="true">
+          <iv-navigation-item-icon><lucide-icon [img]="folderIcon" [size]="16" /></iv-navigation-item-icon>
+          <iv-navigation-item-label>Catalog</iv-navigation-item-label>
+          <iv-navigation-item [active]="true">
+            <iv-navigation-item-icon>
+              <lucide-icon [img]="packageIcon" [size]="16" />
+            </iv-navigation-item-icon>
+            <iv-navigation-item-label>Products</iv-navigation-item-label>
+          </iv-navigation-item>
+          <iv-navigation-item>
+            <iv-navigation-item-icon><lucide-icon [img]="bellIcon" [size]="16" /></iv-navigation-item-icon>
+            <iv-navigation-item-label>Alerts</iv-navigation-item-label>
+          </iv-navigation-item>
+        </iv-navigation-item>
+        <iv-navigation-item>
+          <iv-navigation-item-label>Uniconed</iv-navigation-item-label>
+        </iv-navigation-item>
       </iv-navigation-menu>
     </iv-sidebar>
   `,
 })
-class SidebarNavHostComponent {
+class SidebarNavigationMenuHostComponent {
   readonly collapsed = signal<boolean>(true);
   readonly homeIcon = Home;
   readonly folderIcon = Folder;
@@ -95,37 +123,45 @@ class SidebarNavHostComponent {
   readonly bellIcon = Bell;
 }
 
+function findItemWrapper(hostElement: HTMLElement, labelText: string): HTMLElement | null {
+  const wrappers = Array.from(hostElement.querySelectorAll<HTMLElement>('.iv-navigation-item'));
+  return (
+    wrappers.find((wrapper) =>
+      wrapper
+        .querySelector(':scope > .iv-navigation-item__control')
+        ?.textContent?.includes(labelText),
+    ) ?? null
+  );
+}
+
+function findItemControl(hostElement: HTMLElement, labelText: string): HTMLElement | null {
+  return (
+    findItemWrapper(hostElement, labelText)?.querySelector(
+      ':scope > .iv-navigation-item__control',
+    ) ?? null
+  );
+}
+
 describe('IvNavigationMenuComponent', () => {
-  describe('data-driven rendering & interaction', () => {
-    let fixture: ComponentFixture<DataDrivenNavHostComponent>;
-    let host: DataDrivenNavHostComponent;
+  describe('composable rendering & interaction', () => {
+    let fixture: ComponentFixture<ComposableNavigationMenuHostComponent>;
+    let host: ComposableNavigationMenuHostComponent;
 
     beforeEach(async () => {
       await TestBed.configureTestingModule({
-        imports: [DataDrivenNavHostComponent],
+        imports: [ComposableNavigationMenuHostComponent],
       }).compileComponents();
 
-      fixture = TestBed.createComponent(DataDrivenNavHostComponent);
+      fixture = TestBed.createComponent(ComposableNavigationMenuHostComponent);
       host = fixture.componentInstance;
       fixture.detectChanges();
     });
 
-    it('renders groups, separators, items, and invokes command + itemSelect once', () => {
-      let commandCount = 0;
-      host.items.update((currentItems) =>
-        currentItems.map((navItem) =>
-          navItem.id === 'overview'
-            ? {
-                ...navItem,
-                command: () => {
-                  commandCount += 1;
-                },
-              }
-            : navItem,
-        ),
-      );
-      fixture.detectChanges();
+    afterEach(() => {
+      document.body.querySelectorAll('.iv-overlay-root').forEach((overlayEl) => overlayEl.remove());
+    });
 
+    it('renders composable groups, separators, and items and emits item selection once', () => {
       const hostElement = fixture.nativeElement as HTMLElement;
       expect(hostElement.querySelectorAll('.iv-navigation-menu__separator').length).toBe(1);
       expect(hostElement.querySelectorAll('.iv-navigation-menu__group-header').length).toBe(1);
@@ -133,71 +169,47 @@ describe('IvNavigationMenuComponent', () => {
         'Workspace',
       );
 
-      const firstButton = hostElement.querySelector(
-        '.iv-navigation-item__control',
-      ) as HTMLButtonElement;
-      firstButton.click();
+      const catalogControl = findItemControl(hostElement, 'Catalog') as HTMLButtonElement;
+      catalogControl.click();
       fixture.detectChanges();
 
-      expect(commandCount).toBe(1);
-      expect(host.selectedEvents.length).toBe(1);
-      expect(host.selectedEvents[0]?.item.id).toBe('overview');
+      expect(hostElement.querySelector('iv-navigation-item-badge')?.textContent?.trim()).toBe('12');
+
+      const overviewControl = findItemControl(hostElement, 'Overview') as HTMLButtonElement;
+      overviewControl.click();
+      fixture.detectChanges();
+
+      expect(host.selectedItems).toEqual(['overview']);
     });
 
     it('supports accordion mode in vertical orientation', () => {
       host.accordion.set(true);
-      host.items.set([
-        {
-          id: 'catalog',
-          label: 'Catalog',
-          icon: Folder,
-          items: [{ id: 'products', label: 'Products' }],
-        },
-        {
-          id: 'reports',
-          label: 'Reports',
-          icon: Bell,
-          items: [{ id: 'sales', label: 'Sales' }],
-        },
-      ]);
       fixture.detectChanges();
 
       const hostElement = fixture.nativeElement as HTMLElement;
-      const rootControls = Array.from(
-        hostElement.querySelectorAll(
-          '.iv-navigation-menu > iv-navigation-item .iv-navigation-item__control',
-        ),
-      ) as HTMLButtonElement[];
+      const catalogControl = findItemControl(hostElement, 'Catalog') as HTMLButtonElement;
+      const reportsControl = findItemControl(hostElement, 'Reports') as HTMLButtonElement;
 
-      rootControls[0].click();
+      catalogControl.click();
       fixture.detectChanges();
-      expect(rootControls[0].getAttribute('aria-expanded')).toBe('true');
+      expect(findItemControl(hostElement, 'Catalog')?.getAttribute('aria-expanded')).toBe('true');
 
-      rootControls[1].click();
+      reportsControl.click();
       fixture.detectChanges();
-      expect(rootControls[1].getAttribute('aria-expanded')).toBe('true');
-      expect(rootControls[0].getAttribute('aria-expanded')).toBe('false');
+      expect(findItemControl(hostElement, 'Reports')?.getAttribute('aria-expanded')).toBe('true');
+      expect(findItemControl(hostElement, 'Catalog')?.getAttribute('aria-expanded')).toBe('false');
     });
 
     it('opens and closes horizontal dropdown on hover when submenuTrigger is hover', () => {
       vi.useFakeTimers();
       host.orientation.set('horizontal');
       host.submenuTrigger.set('hover');
-      host.items.set([
-        {
-          id: 'catalog',
-          label: 'Catalog',
-          icon: Folder,
-          items: [{ id: 'products', label: 'Products' }],
-        },
-      ]);
       fixture.detectChanges();
 
-      const itemWrapper = (fixture.nativeElement as HTMLElement).querySelector(
-        '.iv-navigation-item',
-      ) as HTMLElement;
+      const hostElement = fixture.nativeElement as HTMLElement;
+      const catalogWrapper = findItemWrapper(hostElement, 'Catalog') as HTMLElement;
 
-      itemWrapper.dispatchEvent(new MouseEvent('mouseenter'));
+      catalogWrapper.dispatchEvent(new MouseEvent('mouseenter'));
       fixture.detectChanges();
       const dropdownPanel = document.body.querySelector('.iv-navigation-item__dropdown-panel');
       expect(dropdownPanel).not.toBeNull();
@@ -207,7 +219,7 @@ describe('IvNavigationMenuComponent', () => {
           ?.classList.contains('iv-navigation-item--vertical'),
       ).toBe(true);
 
-      itemWrapper.dispatchEvent(new MouseEvent('mouseleave'));
+      catalogWrapper.dispatchEvent(new MouseEvent('mouseleave'));
       vi.advanceTimersByTime(150);
       fixture.detectChanges();
       vi.advanceTimersByTime(150);
@@ -222,9 +234,10 @@ describe('IvNavigationMenuComponent', () => {
 
     afterEach(() => {
       window.matchMedia = originalMatchMedia;
+      document.body.querySelectorAll('.iv-overlay-root').forEach((overlayEl) => overlayEl.remove());
     });
 
-    it('collapses horizontal menu into popover trigger below breakpoint and closes on item selection', () => {
+    it('collapses horizontal menu into popover trigger below breakpoint and closes on item selection', async () => {
       const changeListeners: Array<(mediaEvent: MediaQueryListEvent) => void> = [];
       const mockMediaList = {
         matches: true,
@@ -248,18 +261,14 @@ describe('IvNavigationMenuComponent', () => {
 
       window.matchMedia = vi.fn().mockReturnValue(mockMediaList);
 
-      TestBed.configureTestingModule({
-        imports: [DataDrivenNavHostComponent],
-      });
+      await TestBed.configureTestingModule({
+        imports: [ComposableNavigationMenuHostComponent],
+      }).compileComponents();
 
-      const fixture = TestBed.createComponent(DataDrivenNavHostComponent);
+      const fixture = TestBed.createComponent(ComposableNavigationMenuHostComponent);
       const host = fixture.componentInstance;
       host.orientation.set('horizontal');
       host.responsiveMode.set('popover');
-      host.items.set([
-        { id: 'overview', label: 'Overview', icon: Home },
-        { id: 'customers', label: 'Customers', icon: Users },
-      ]);
       fixture.detectChanges();
 
       const triggerButton = (fixture.nativeElement as HTMLElement).querySelector(
@@ -279,10 +288,9 @@ describe('IvNavigationMenuComponent', () => {
       popoverItem.click();
       fixture.detectChanges();
 
-      expect(host.selectedEvents.length).toBe(1);
+      expect(host.selectedItems.length).toBe(1);
       expect(triggerButton.getAttribute('aria-expanded')).toBe('false');
 
-      // Transition back to desktop viewport
       for (const listener of changeListeners) {
         listener({ matches: false } as MediaQueryListEvent);
       }
@@ -294,29 +302,34 @@ describe('IvNavigationMenuComponent', () => {
   });
 
   describe('sidebar collapsed rail integration', () => {
-    let fixture: ComponentFixture<SidebarNavHostComponent>;
+    let fixture: ComponentFixture<SidebarNavigationMenuHostComponent>;
 
     beforeEach(async () => {
       await TestBed.configureTestingModule({
-        imports: [SidebarNavHostComponent],
+        imports: [SidebarNavigationMenuHostComponent],
       }).compileComponents();
 
-      fixture = TestBed.createComponent(SidebarNavHostComponent);
+      fixture = TestBed.createComponent(SidebarNavigationMenuHostComponent);
       fixture.detectChanges();
     });
 
-    it('renders rail items with monogram fallback, active-ancestor highlight, and flyout panel', () => {
+    afterEach(() => {
+      document.body.querySelectorAll('.iv-overlay-root').forEach((overlayEl) => overlayEl.remove());
+    });
+
+    it('renders rail items with accessible label fallback, active-ancestor highlight, and flyout panel', () => {
       const hostElement = fixture.nativeElement as HTMLElement;
-      const items = hostElement.querySelectorAll('.iv-navigation-item');
+      const dashboardWrapper = findItemWrapper(hostElement, 'Dashboard') as HTMLElement;
+      const catalogWrapper = findItemWrapper(hostElement, 'Catalog') as HTMLElement;
+      const uniconedControl = findItemControl(hostElement, 'Uniconed') as HTMLButtonElement;
 
-      expect(items[0]?.classList.contains('iv-navigation-item--collapsed-rail')).toBe(true);
-      expect(items[1]?.classList.contains('iv-navigation-item--active-ancestor')).toBe(true);
+      expect(dashboardWrapper.classList.contains('iv-navigation-item--collapsed-rail')).toBe(true);
+      expect(catalogWrapper.classList.contains('iv-navigation-item--active-ancestor')).toBe(true);
+      expect(uniconedControl.classList.contains('iv-navigation-item__control')).toBe(true);
+      expect(uniconedControl.getAttribute('aria-label')).toBe('Uniconed');
 
-      const uniconedMonogram = items[2]?.querySelector('.iv-navigation-item__monogram');
-      expect(uniconedMonogram?.textContent?.trim()).toBe('U');
-
-      const catalogControl = items[1]?.querySelector(
-        '.iv-navigation-item__control',
+      const catalogControl = catalogWrapper.querySelector(
+        ':scope > .iv-navigation-item__control',
       ) as HTMLButtonElement;
       catalogControl.click();
       fixture.detectChanges();

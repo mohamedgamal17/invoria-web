@@ -1,7 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { Mail, Search } from 'lucide-angular';
+import { LucideAngularModule, Mail, Search } from 'lucide-angular';
+import { IV_INPUT_COMPONENTS } from '../index';
 import { IvTextInputComponent } from './index';
 
 @Component({
@@ -13,13 +15,47 @@ class ReactiveFormHostComponent {
   control = new FormControl('initial', { nonNullable: true });
 }
 
+@Component({
+  standalone: true,
+  imports: [LucideAngularModule, ...IV_INPUT_COMPONENTS],
+  template: `
+    <iv-text-input
+      [value]="value()"
+      [valid]="valid()"
+      [loading]="loading()"
+      [loadingPos]="loadingPos()"
+      [clearable]="clearable()"
+      [readonly]="readonly()"
+    >
+      <iv-input-prefix>
+        <lucide-icon [img]="searchIcon" [size]="15" />
+        https://
+      </iv-input-prefix>
+      <iv-input-suffix>
+        .com
+        <lucide-icon [img]="mailIcon" [size]="15" />
+      </iv-input-suffix>
+    </iv-text-input>
+  `,
+})
+class SlottedTextInputHostComponent {
+  readonly value = signal('hello');
+  readonly valid = signal<boolean | null>(null);
+  readonly loading = signal(false);
+  readonly loadingPos = signal<'start' | 'end'>('start');
+  readonly clearable = signal(false);
+  readonly readonly = signal(false);
+  readonly searchIcon = Search;
+  readonly mailIcon = Mail;
+}
+
 describe('IvTextInputComponent', () => {
   let component: IvTextInputComponent;
   let fixture: ComponentFixture<IvTextInputComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [IvTextInputComponent, ReactiveFormHostComponent],
+      imports: [IvTextInputComponent, ReactiveFormHostComponent, SlottedTextInputHostComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(IvTextInputComponent);
@@ -85,68 +121,63 @@ describe('IvTextInputComponent', () => {
     expect(input?.getAttribute('aria-invalid')).toBe('true');
   });
 
-  it('renders prefix, suffix, icon at start or end, and flexible loadingPos alongside icons', () => {
-    fixture.componentRef.setInput('prefix', 'https://');
-    fixture.componentRef.setInput('suffix', '.com');
-    fixture.componentRef.setInput('icon', Search);
-    fixture.componentRef.setInput('iconPos', 'start');
-    fixture.detectChanges();
+  it('renders projected prefix and suffix slots with icons and loading state', () => {
+    const hostFixture = TestBed.createComponent(SlottedTextInputHostComponent);
+    const hostComponent = hostFixture.componentInstance;
+    hostFixture.detectChanges();
 
-    const host = fixture.nativeElement as HTMLElement;
-    expect(host.querySelector('.iv-input__prefix')?.textContent).toBe('https://');
-    expect(host.querySelector('.iv-input__suffix')?.textContent).toBe('.com');
-    expect(host.querySelectorAll('lucide-icon.iv-input__icon').length).toBe(1);
+    const host = hostFixture.nativeElement as HTMLElement;
+    expect(host.querySelector('iv-input-prefix.iv-input__prefix')?.textContent).toContain(
+      'https://',
+    );
+    expect(host.querySelector('iv-input-suffix.iv-input__suffix')?.textContent).toContain('.com');
+    expect(host.querySelectorAll('iv-input-prefix lucide-icon, iv-input-suffix lucide-icon').length).toBe(
+      2,
+    );
 
-    fixture.componentRef.setInput('icon', Mail);
-    fixture.componentRef.setInput('iconPos', 'end');
-    fixture.componentRef.setInput('loading', true);
-    fixture.componentRef.setInput('loadingPos', 'start');
-    fixture.detectChanges();
-
+    hostComponent.loading.set(true);
+    hostFixture.detectChanges();
     expect(host.querySelector('.iv-input__spinner')).not.toBeNull();
-    expect(host.querySelector('.iv-input__icon')).not.toBeNull();
     expect(host.querySelector('input')?.getAttribute('aria-busy')).toBe('true');
 
-    fixture.componentRef.setInput('loadingPos', 'end');
-    fixture.detectChanges();
+    hostComponent.loadingPos.set('end');
+    hostComponent.valid.set(true);
+    hostFixture.detectChanges();
     expect(host.querySelector('.iv-input__spinner')).not.toBeNull();
-    expect(host.querySelector('.iv-input__icon')).not.toBeNull();
+    expect(host.querySelector('.iv-input__status-icon--valid')).not.toBeNull();
   });
 
-  it('renders loading spinner after icon at start and before icons at end', () => {
-    const host = fixture.nativeElement as HTMLElement;
+  it('renders loading spinner after prefix at start and before status icon at end', () => {
+    const hostFixture = TestBed.createComponent(SlottedTextInputHostComponent);
+    const hostComponent = hostFixture.componentInstance;
+    hostComponent.loading.set(true);
+    hostComponent.loadingPos.set('start');
+    hostFixture.detectChanges();
 
-    fixture.componentRef.setInput('icon', Search);
-    fixture.componentRef.setInput('iconPos', 'start');
-    fixture.componentRef.setInput('loading', true);
-    fixture.componentRef.setInput('loadingPos', 'start');
-    fixture.detectChanges();
-
-    const startIcon = host.querySelector('.iv-input__icon');
+    const host = hostFixture.nativeElement as HTMLElement;
+    const prefix = host.querySelector('.iv-input__prefix');
     const startSpinner = host.querySelector('.iv-input__spinner');
-    expect(startIcon).not.toBeNull();
+    expect(prefix).not.toBeNull();
     expect(startSpinner).not.toBeNull();
     expect(
-      (startIcon!.compareDocumentPosition(startSpinner!) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+      (prefix!.compareDocumentPosition(startSpinner!) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
     ).toBe(true);
 
-    fixture.componentRef.setInput('icon', Mail);
-    fixture.componentRef.setInput('iconPos', 'end');
-    fixture.componentRef.setInput('loadingPos', 'end');
-    fixture.componentRef.setInput('valid', true);
-    fixture.detectChanges();
+    hostComponent.loadingPos.set('end');
+    hostComponent.valid.set(true);
+    hostFixture.detectChanges();
 
-    const statusIcon = host.querySelector('.iv-input__status-icon');
-    const endIcon = host.querySelector('.iv-input__icon');
+    const suffix = host.querySelector('.iv-input__suffix');
     const endSpinner = host.querySelector('.iv-input__spinner');
-    expect(statusIcon).not.toBeNull();
-    expect(endIcon).not.toBeNull();
+    const statusIcon = host.querySelector('.iv-input__status-icon');
+    expect(suffix).not.toBeNull();
     expect(endSpinner).not.toBeNull();
+    expect(statusIcon).not.toBeNull();
+    expect(
+      (suffix!.compareDocumentPosition(endSpinner!) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+    ).toBe(true);
     expect(
       (endSpinner!.compareDocumentPosition(statusIcon!) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
-    ).toBe(true);
-    expect(
-      (endSpinner!.compareDocumentPosition(endIcon!) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
     ).toBe(true);
   });
 

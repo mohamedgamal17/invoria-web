@@ -2,7 +2,7 @@
 
 ## Module Purpose
 
-Presentational component library and design system building blocks (`<iv-*>` primitives and `<app-*>` feature composite components).
+Presentational component library and design system building blocks (`<iv-*>` primitives and composable molecules/organisms).
 
 ## Allowed Dependencies
 
@@ -26,10 +26,9 @@ Presentational component library and design system building blocks (`<iv-*>` pri
 - **Design tokens guide:** [../docs/design-tokens.md](../docs/design-tokens.md)
 - **Primitives (`<iv-*>`):** [../docs/primitives/README.md](../docs/primitives/README.md)
 - **Molecules & Organisms (`<iv-*>`):** [../docs/components/README.md](../docs/components/README.md)
-- **Legacy composite widgets (`<app-*>`):** [../docs/composite/README.md](../docs/composite/README.md)
 
 ### Authoring & Docs Maintenance Practice
 
 1. Always export public components, services, and types from [`../src/index.ts`](../src/index.ts) and consume them via `@invoria/ui` (never deep-import internal files).
 2. Every new `<iv-*>` primitive must extend the appropriate `IvBase*` directive from `src/common/` and define scoped `:host` tokens in `*.tokens.scss` referencing `--iv-*` tokens from `src/styles/tokens.css`.
-3. Whenever adding, modifying, or removing a component's inputs, outputs, models, or slots, update its doc under `docs/primitives/` or `docs/composite/` and the matching index (`docs/README.md` + category `README.md`) in the same PR.
+3. Whenever adding, modifying, or removing a component's inputs, outputs, models, or slots, update its doc under `docs/primitives/` or `docs/components/` and the matching index (`docs/README.md` + category `README.md`) in the same PR.

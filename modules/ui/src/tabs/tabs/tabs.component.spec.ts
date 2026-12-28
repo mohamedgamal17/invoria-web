@@ -1,15 +1,27 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { IvTabListComponent, IvTabPanelComponent, IvTabComponent, IvTabsComponent } from '../index';
+import {
+  IvTabBadgeComponent,
+  IvTabComponent,
+  IvTabListComponent,
+  IvTabPanelComponent,
+  IvTabsComponent,
+} from '../index';
 
 @Component({
   standalone: true,
-  imports: [IvTabsComponent, IvTabListComponent, IvTabComponent, IvTabPanelComponent],
+  imports: [
+    IvTabsComponent,
+    IvTabListComponent,
+    IvTabComponent,
+    IvTabBadgeComponent,
+    IvTabPanelComponent,
+  ],
   template: `
     <iv-tabs [(value)]="activeTab" [lazy]="true" [keepAlive]="true">
       <iv-tab-list>
         <iv-tab value="info">Info</iv-tab>
-        <iv-tab value="batches" [badge]="4">Batches</iv-tab>
+        <iv-tab value="batches">Batches<iv-tab-badge>4</iv-tab-badge></iv-tab>
         <iv-tab value="locked" [disabled]="true">Locked</iv-tab>
       </iv-tab-list>
 
@@ -49,6 +61,7 @@ describe('IvTabsComponent', () => {
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('.panel-info')).toBeTruthy();
     expect(root.querySelector('.panel-batches')).toBeNull();
+    expect(root.querySelector('.iv-tab__badge')?.textContent?.trim()).toBe('4');
 
     const tabButtons = root.querySelectorAll<HTMLButtonElement>('[role="tab"]');
     tabButtons[1].click();

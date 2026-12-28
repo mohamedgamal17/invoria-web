@@ -1,41 +1,57 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { IvRadioGroupComponent, IvRadioOptionComponent } from '../index';
+import type { IvSize } from '../../../common';
+import {
+  IV_RADIO_GROUP_COMPONENTS,
+  type IvRadioOrientation,
+} from '../index';
 
 @Component({
   standalone: true,
-  imports: [IvRadioGroupComponent, IvRadioOptionComponent],
+  imports: [ReactiveFormsModule, ...IV_RADIO_GROUP_COMPONENTS],
   template: `
     <iv-radio-group
-      label="Delivery Method"
       [(value)]="selectedMethod"
       [orientation]="orientation()"
       [size]="size()"
       [disabled]="disabled()"
       [required]="required()"
     >
-      <iv-radio-option value="standard" label="Standard" description="3-5 business days" />
-      <iv-radio-option value="express" label="Express" description="1-2 business days" />
-      <iv-radio-option value="pickup" label="Store Pickup" [disabled]="true" />
+      <iv-radio-group-label>Delivery Method</iv-radio-group-label>
+      <iv-radio-option value="standard">
+        <iv-radio-option-label>Standard</iv-radio-option-label>
+        <iv-radio-option-description>3-5 business days</iv-radio-option-description>
+      </iv-radio-option>
+      <iv-radio-option value="express">
+        <iv-radio-option-label>Express</iv-radio-option-label>
+        <iv-radio-option-description>1-2 business days</iv-radio-option-description>
+      </iv-radio-option>
+      <iv-radio-option value="pickup" [disabled]="true">
+        <iv-radio-option-label>Store Pickup</iv-radio-option-label>
+      </iv-radio-option>
     </iv-radio-group>
   `,
 })
 class RadioGroupHostComponent {
   selectedMethod = signal<string | null>('standard');
-  orientation = signal<'vertical' | 'horizontal'>('vertical');
-  size = signal<'xs' | 'sm' | 'md' | 'lg' | 'xl'>('md');
+  orientation = signal<IvRadioOrientation>('vertical');
+  size = signal<IvSize>('md');
   disabled = signal(false);
   required = signal(false);
 }
 
 @Component({
   standalone: true,
-  imports: [IvRadioGroupComponent, IvRadioOptionComponent, ReactiveFormsModule],
+  imports: [ReactiveFormsModule, ...IV_RADIO_GROUP_COMPONENTS],
   template: `
     <iv-radio-group [formControl]="planControl" [required]="true">
-      <iv-radio-option value="free" label="Free" />
-      <iv-radio-option value="pro" label="Pro" />
+      <iv-radio-option value="free">
+        <iv-radio-option-label>Free</iv-radio-option-label>
+      </iv-radio-option>
+      <iv-radio-option value="pro">
+        <iv-radio-option-label>Pro</iv-radio-option-label>
+      </iv-radio-option>
     </iv-radio-group>
   `,
 })

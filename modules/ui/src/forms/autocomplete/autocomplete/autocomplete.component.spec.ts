@@ -1,7 +1,10 @@
-import { Component, signal } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Component } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { vi } from 'vitest';
+import { IvOptionComponent } from '../../listbox';
+import { IvAutocompleteSelectedComponent } from '../autocomplete-selected';
+import type { IvAutocompleteSearchEvent } from '../autocomplete.types';
 import { IvAutocompleteComponent } from './autocomplete.component';
 
 interface CustomerOption {
@@ -18,66 +21,102 @@ const SAMPLE_CUSTOMERS: readonly CustomerOption[] = [
 
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, IvAutocompleteComponent],
+  imports: [ReactiveFormsModule, IvAutocompleteComponent, IvOptionComponent],
   template: `
-    <iv-autocomplete
-      [formControl]="control"
-      [suggestions]="suggestions()"
-      filterMode="local"
-      optionLabel="name"
-      [debounceMs]="0"
-    />
+    <iv-autocomplete [formControl]="control" [debounceMs]="0">
+      @for (customer of customers; track customer.id) {
+        <iv-option [value]="customer">{{ customer.name }}</iv-option>
+      }
+    </iv-autocomplete>
   `,
 })
-class LocalAutocompleteHostComponent {
-  control = new FormControl<CustomerOption | null>(null);
-  suggestions = signal<readonly CustomerOption[]>(SAMPLE_CUSTOMERS);
+class SingleAutocompleteHostComponent {
+  readonly control = new FormControl<CustomerOption | null>(null);
+  readonly customers = SAMPLE_CUSTOMERS;
 }
 
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, IvAutocompleteComponent],
+  imports: [ReactiveFormsModule, IvAutocompleteComponent, IvOptionComponent],
   template: `
-    <iv-autocomplete
-      [formControl]="control"
-      [suggestions]="suggestions()"
-      [multiple]="true"
-      filterMode="local"
-      optionLabel="name"
-      optionValue="id"
-      [debounceMs]="0"
-    >
-      <ng-template #selectedItem let-value let-item="item" let-label="label" let-remove="remove">
-        <span class="custom-chip">
-          {{ label }} ({{ item?.phone }})
-          <button type="button" class="custom-chip-remove" (click)="remove()">x</button>
-        </span>
-      </ng-template>
+    <iv-autocomplete [formControl]="control" [debounceMs]="200" (search)="onSearch($event)">
+      @for (customer of customers; track customer.id) {
+        <iv-option [value]="customer.id">{{ customer.name }}</iv-option>
+      }
     </iv-autocomplete>
   `,
 })
-class MultiCustomAutocompleteHostComponent {
-  control = new FormControl<readonly string[]>([]);
-  suggestions = signal<readonly CustomerOption[]>(SAMPLE_CUSTOMERS);
+class RemoteAutocompleteHostComponent {
+  readonly control = new FormControl<string | null>(null);
+  readonly customers = SAMPLE_CUSTOMERS;
+  readonly searchQueries: string[] = [];
+
+  onSearch(searchEvent: IvAutocompleteSearchEvent): void {
+    this.searchQueries.push(searchEvent.query);
+  }
+}
+
+@Component({
+  standalone: true,
+  imports: [ReactiveFormsModule, IvAutocompleteComponent, IvOptionComponent],
+  template: `
+    <iv-autocomplete [formControl]="control" [multiple]="true" [debounceMs]="0">
+      @for (customer of customers; track customer.id) {
+        <iv-option [value]="customer.id">{{ customer.name }}</iv-option>
+      }
+    </iv-autocomplete>
+  `,
+})
+class MultipleAutocompleteHostComponent {
+  readonly control = new FormControl<readonly string[]>([], { nonNullable: true });
+  readonly customers = SAMPLE_CUSTOMERS;
+}
+
+@Component({
+  standalone: true,
+  imports: [
+    ReactiveFormsModule,
+    IvAutocompleteComponent,
+    IvAutocompleteSelectedComponent,
+    IvOptionComponent,
+  ],
+  template: `
+    <iv-autocomplete [formControl]="control">
+      <iv-autocomplete-selected>
+        <span class="custom-selected">
+          {{ control.value?.name }} ({{ control.value?.phone }})
+        </span>
+      </iv-autocomplete-selected>
+      @for (customer of customers; track customer.id) {
+        <iv-option [value]="customer">{{ customer.name }}</iv-option>
+      }
+    </iv-autocomplete>
+  `,
+})
+class CustomSelectedAutocompleteHostComponent {
+  readonly control = new FormControl<CustomerOption | null>(SAMPLE_CUSTOMERS[0]);
+  readonly customers = SAMPLE_CUSTOMERS;
 }
 
 describe('IvAutocompleteComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        IvAutocompleteComponent,
-        LocalAutocompleteHostComponent,
-        MultiCustomAutocompleteHostComponent,
+        SingleAutocompleteHostComponent,
+        RemoteAutocompleteHostComponent,
+        MultipleAutocompleteHostComponent,
+        CustomSelectedAutocompleteHostComponent,
       ],
     }).compileComponents();
   });
 
   afterEach(() => {
     document.querySelectorAll('.iv-overlay-root').forEach((node) => node.remove());
+    vi.useRealTimers();
   });
 
   it('does not render a dropdown toggle button', () => {
-    const hostFixture = TestBed.createComponent(LocalAutocompleteHostComponent);
+    const hostFixture = TestBed.createComponent(SingleAutocompleteHostComponent);
     hostFixture.detectChanges();
 
     const toggleButton = hostFixture.nativeElement.querySelector(
@@ -86,69 +125,35 @@ describe('IvAutocompleteComponent', () => {
     expect(toggleButton).toBeNull();
   });
 
-  it('filters local suggestions, selects via keyboard, and renders full-width selected box', () => {
-    const hostFixture = TestBed.createComponent(LocalAutocompleteHostComponent);
-    hostFixture.detectChanges();
-
-    const inputElement = hostFixture.nativeElement.querySelector('input') as HTMLInputElement;
-    inputElement.value = 'nile';
-    inputElement.dispatchEvent(new Event('input'));
-    hostFixture.detectChanges();
-
-    const optionRows = document.body.querySelectorAll('.iv-autocomplete-panel__option');
-    expect(optionRows.length).toBe(1);
-    expect(optionRows[0].textContent).toContain('Nile Traders');
-
-    inputElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-    hostFixture.detectChanges();
-
-    expect(hostFixture.componentInstance.control.value).toEqual(SAMPLE_CUSTOMERS[1]);
-    const selectedBox = hostFixture.nativeElement.querySelector(
-      '.iv-autocomplete__selected-box',
-    ) as HTMLElement;
-    expect(selectedBox).toBeTruthy();
-    expect(selectedBox.textContent).toContain('Nile Traders');
-    expect(hostFixture.nativeElement.querySelector('input')).toBeNull();
-  });
-
-  it('emits debounced remote search queries and retains label with optionValue', () => {
+  it('emits debounced search queries and selects a projected option with its label', () => {
     vi.useFakeTimers();
 
-    const fixture: ComponentFixture<IvAutocompleteComponent<CustomerOption, string>> =
-      TestBed.createComponent(IvAutocompleteComponent<CustomerOption, string>);
-    const searchEvents: string[] = [];
-    fixture.componentInstance.search.subscribe((event) => searchEvents.push(event.query));
-    fixture.componentRef.setInput('filterMode', 'remote');
-    fixture.componentRef.setInput('optionValue', 'id');
-    fixture.componentRef.setInput('suggestions', SAMPLE_CUSTOMERS);
-    fixture.componentRef.setInput('debounceMs', 200);
-    fixture.detectChanges();
+    const hostFixture = TestBed.createComponent(RemoteAutocompleteHostComponent);
+    hostFixture.detectChanges();
+    const host = hostFixture.componentInstance;
 
-    const inputElement = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    const inputElement = hostFixture.nativeElement.querySelector('input') as HTMLInputElement;
     inputElement.value = 'acme';
     inputElement.dispatchEvent(new Event('input'));
-    fixture.detectChanges();
+    hostFixture.detectChanges();
 
-    expect(searchEvents).toEqual([]);
+    expect(host.searchQueries).toEqual([]);
     vi.advanceTimersByTime(200);
-    expect(searchEvents).toEqual(['acme']);
+    expect(host.searchQueries).toEqual(['acme']);
 
-    const firstItem = document.body.querySelector('iv-list-item') as HTMLElement;
-    firstItem.click();
-    fixture.detectChanges();
+    const firstOption = document.body.querySelector('button.iv-option') as HTMLButtonElement;
+    firstOption.click();
+    hostFixture.detectChanges();
 
-    expect(fixture.componentInstance.value()).toBe('cust-1');
-    const selectedLabel = fixture.nativeElement.querySelector(
+    expect(host.control.value).toBe('cust-1');
+    const selectedLabel = hostFixture.nativeElement.querySelector(
       '.iv-autocomplete__selected-label',
     ) as HTMLElement;
     expect(selectedLabel.textContent?.trim()).toBe('Acme Retail');
-
-    fixture.destroy();
-    vi.useRealTimers();
   });
 
   it('clears single selection box and restores input when clear button is clicked', () => {
-    const hostFixture = TestBed.createComponent(LocalAutocompleteHostComponent);
+    const hostFixture = TestBed.createComponent(SingleAutocompleteHostComponent);
     hostFixture.componentInstance.control.setValue(SAMPLE_CUSTOMERS[0]);
     hostFixture.detectChanges();
 
@@ -164,64 +169,44 @@ describe('IvAutocompleteComponent', () => {
   });
 
   it('supports multiple selection with default chips and keeps input active', () => {
-    const fixture: ComponentFixture<IvAutocompleteComponent<CustomerOption, string>> =
-      TestBed.createComponent(IvAutocompleteComponent<CustomerOption, string>);
-    fixture.componentRef.setInput('multiple', true);
-    fixture.componentRef.setInput('filterMode', 'local');
-    fixture.componentRef.setInput('optionValue', 'id');
-    fixture.componentRef.setInput('suggestions', SAMPLE_CUSTOMERS);
-    fixture.detectChanges();
+    const hostFixture = TestBed.createComponent(MultipleAutocompleteHostComponent);
+    hostFixture.detectChanges();
+    const host = hostFixture.componentInstance;
 
-    const inputElement = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    const inputElement = hostFixture.nativeElement.querySelector('input') as HTMLInputElement;
     inputElement.dispatchEvent(new FocusEvent('focus'));
-    fixture.detectChanges();
+    hostFixture.detectChanges();
 
-    const listItems = document.body.querySelectorAll('iv-list-item');
-    expect(listItems.length).toBe(3);
+    const optionButtons = document.body.querySelectorAll<HTMLButtonElement>('button.iv-option');
+    expect(optionButtons.length).toBe(3);
 
-    (listItems[0] as HTMLElement).click();
-    (listItems[2] as HTMLElement).click();
-    fixture.detectChanges();
+    optionButtons[0].click();
+    optionButtons[2].click();
+    hostFixture.detectChanges();
 
-    expect(fixture.componentInstance.value()).toEqual(['cust-1', 'cust-3']);
+    expect(host.control.value).toEqual(['cust-1', 'cust-3']);
+    expect(hostFixture.nativeElement.querySelector('input')).toBeTruthy();
 
-    // Simulate remote suggestions changing; cached labels must still render
-    fixture.componentRef.setInput('suggestions', [SAMPLE_CUSTOMERS[1]]);
-    fixture.detectChanges();
-
-    const chips = fixture.nativeElement.querySelectorAll('.iv-autocomplete__chip');
+    const chips = hostFixture.nativeElement.querySelectorAll('.iv-autocomplete__chip');
     expect(chips.length).toBe(2);
     expect(chips[0].textContent).toContain('Acme Retail');
     expect(chips[1].textContent).toContain('Cairo Mart');
 
     const removeBtn = chips[0].querySelector('.iv-autocomplete__chip-remove') as HTMLButtonElement;
     removeBtn.click();
-    fixture.detectChanges();
+    hostFixture.detectChanges();
 
-    expect(fixture.componentInstance.value()).toEqual(['cust-3']);
-    fixture.destroy();
+    expect(host.control.value).toEqual(['cust-3']);
   });
 
-  it('supports custom #selectedItem template in multiple mode with remove callback', () => {
-    const hostFixture = TestBed.createComponent(MultiCustomAutocompleteHostComponent);
+  it('renders projected iv-autocomplete-selected content for a single selected value', () => {
+    const hostFixture = TestBed.createComponent(CustomSelectedAutocompleteHostComponent);
     hostFixture.detectChanges();
 
-    const inputElement = hostFixture.nativeElement.querySelector('input') as HTMLInputElement;
-    inputElement.dispatchEvent(new FocusEvent('focus'));
-    hostFixture.detectChanges();
-
-    const listItems = document.body.querySelectorAll('iv-list-item');
-    (listItems[1] as HTMLElement).click();
-    hostFixture.detectChanges();
-
-    expect(hostFixture.componentInstance.control.value).toEqual(['cust-2']);
-    const customChip = hostFixture.nativeElement.querySelector('.custom-chip') as HTMLElement;
-    expect(customChip.textContent).toContain('Nile Traders (01098765432)');
-
-    const removeBtn = customChip.querySelector('.custom-chip-remove') as HTMLButtonElement;
-    removeBtn.click();
-    hostFixture.detectChanges();
-
-    expect(hostFixture.componentInstance.control.value).toEqual([]);
+    const customSelected = hostFixture.nativeElement.querySelector(
+      '.custom-selected',
+    ) as HTMLElement;
+    expect(customSelected.textContent).toContain('Acme Retail (01012345678)');
+    expect(hostFixture.nativeElement.querySelector('.iv-autocomplete__selected-label')).toBeNull();
   });
 });

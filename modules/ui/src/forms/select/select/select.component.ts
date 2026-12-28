@@ -188,7 +188,7 @@ export class IvSelectComponent<TValue = unknown>
   });
 
   protected readonly computedPanelClass = computed(() => {
-    const classes = ['iv-select-panel'];
+    const classes = ['iv-select-panel', `iv-select-panel--${this.size()}`];
     const extra = this.panelStyleClass().trim();
     if (extra) {
       classes.push(extra);
