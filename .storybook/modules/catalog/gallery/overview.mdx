@@ -15,6 +15,7 @@ Organized, responsive preview of every presentational component in the `Catalog`
 
 <div className="sb-gallery-stats">
   <span className="sb-gallery-count">5 components</span>
+  <span className="sb-gallery-count">3 categories</span>
   <span className="sb-gallery-count">1 module</span>
 </div>
 
@@ -36,27 +37,37 @@ Organized, responsive preview of every presentational component in the `Catalog`
     <span className="sb-gallery-count">2</span>
   </div>
   <div className="sb-gallery-category-body">
-  <div className="sb-gallery-grid sb-gallery-grid--compact">
-  <div className="sb-gallery-card sb-gallery-card--compact">
+  <div className="sb-gallery-group">
+    <div className="sb-gallery-group-label">Compact primitives</div>
+    <div className="sb-gallery-grid sb-gallery-grid--compact">
+  <div className="sb-gallery-card sb-gallery-card--compact" id="card-catalog-productsbreadcrumb">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Products Breadcrumb</div>
-      <span className="sb-gallery-badge">Default</span>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
     </div>
     <div className="sb-gallery-story">
       <Story of={ProductsBreadcrumb.Default} meta={ProductsBreadcrumb} />
     </div>
   </div>
+    </div>
   </div>
-  <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-group">
+    <div className="sb-gallery-group-label">Full-width views</div>
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-catalog-productheader">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Product Header</div>
-      <span className="sb-gallery-badge">Default</span>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
     </div>
     <div className="sb-gallery-story">
       <Story of={ProductHeader.Default} meta={ProductHeader} />
     </div>
   </div>
+    </div>
   </div>
   </div>
 </div>
@@ -67,16 +78,20 @@ Organized, responsive preview of every presentational component in the `Catalog`
     <span className="sb-gallery-count">1</span>
   </div>
   <div className="sb-gallery-category-body">
-  <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-group">
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-catalog-productlist">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Product List</div>
-      <span className="sb-gallery-badge">WithProducts</span>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">WithProducts</span>
+      </div>
     </div>
     <div className="sb-gallery-story">
       <Story of={ProductList.WithProducts} meta={ProductList} />
     </div>
   </div>
+    </div>
   </div>
   </div>
 </div>
@@ -87,25 +102,31 @@ Organized, responsive preview of every presentational component in the `Catalog`
     <span className="sb-gallery-count">2</span>
   </div>
   <div className="sb-gallery-category-body">
-  <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-group">
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-catalog-productdetailsinfopanel">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Product Details Info Panel</div>
-      <span className="sb-gallery-badge">Default</span>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
     </div>
     <div className="sb-gallery-story">
       <Story of={ProductDetailsInfoPanel.Default} meta={ProductDetailsInfoPanel} />
     </div>
   </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-catalog-productdetailsorderspanel">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Product Details Orders Panel</div>
-      <span className="sb-gallery-badge">WithOrders</span>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">WithOrders</span>
+      </div>
     </div>
     <div className="sb-gallery-story">
       <Story of={ProductDetailsOrdersPanel.WithOrders} meta={ProductDetailsOrdersPanel} />
     </div>
   </div>
+    </div>
   </div>
   </div>
 </div>

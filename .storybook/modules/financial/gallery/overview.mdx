@@ -14,7 +14,8 @@ Organized, responsive preview of every presentational component in the `Financia
 
 <div className="sb-gallery-stats">
   <span className="sb-gallery-count">4 components</span>
-  <span className="sb-gallery-count">1 module</span>
+  <span className="sb-gallery-count">2 categories</span>
+  <span className="sb-gallery-count">2 sub-features</span>
 </div>
 
 <ul className="sb-gallery-toc">
@@ -34,25 +35,33 @@ Organized, responsive preview of every presentational component in the `Financia
     <span className="sb-gallery-count">2</span>
   </div>
   <div className="sb-gallery-category-body">
-  <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-group">
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-financial-payableheader">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Payable Header</div>
-      <span className="sb-gallery-badge">Default</span>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-subfeature">Payables</span>
+        <span className="sb-gallery-badge">Default</span>
+      </div>
     </div>
     <div className="sb-gallery-story">
       <Story of={PayableHeader.Default} meta={PayableHeader} />
     </div>
   </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-financial-receivableheader">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Receivable Header</div>
-      <span className="sb-gallery-badge">Default</span>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-subfeature">Receivables</span>
+        <span className="sb-gallery-badge">Default</span>
+      </div>
     </div>
     <div className="sb-gallery-story">
       <Story of={ReceivableHeader.Default} meta={ReceivableHeader} />
     </div>
   </div>
+    </div>
   </div>
   </div>
 </div>
@@ -63,25 +72,33 @@ Organized, responsive preview of every presentational component in the `Financia
     <span className="sb-gallery-count">2</span>
   </div>
   <div className="sb-gallery-category-body">
-  <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-group">
+    <div className="sb-gallery-grid">
+  <div className="sb-gallery-card" id="card-financial-payablesfilterpanel">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Payables Filter Panel</div>
-      <span className="sb-gallery-badge">DefaultEmpty</span>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-subfeature">Payables</span>
+        <span className="sb-gallery-badge">DefaultEmpty</span>
+      </div>
     </div>
     <div className="sb-gallery-story">
       <Story of={PayablesFilterPanel.DefaultEmpty} meta={PayablesFilterPanel} />
     </div>
   </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-card" id="card-financial-receivablesfilterpanel">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Receivables Filter Panel</div>
-      <span className="sb-gallery-badge">DefaultEmpty</span>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-subfeature">Receivables</span>
+        <span className="sb-gallery-badge">DefaultEmpty</span>
+      </div>
     </div>
     <div className="sb-gallery-story">
       <Story of={ReceivablesFilterPanel.DefaultEmpty} meta={ReceivablesFilterPanel} />
     </div>
   </div>
+    </div>
   </div>
   </div>
 </div>

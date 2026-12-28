@@ -163,7 +163,9 @@ function classifyComponent(baseName) {
   }
 
   let layout = 'default';
-  if (
+  if (baseName.endsWith('-filter-panel')) {
+    layout = 'default';
+  } else if (
     FULL_WIDTH_BASES.has(baseName) ||
     baseName.endsWith('-list') ||
     baseName.endsWith('-metrics-list') ||
@@ -221,6 +223,23 @@ function importPath(filePath, fromDirectory) {
   return `'${relativePath.split('\\').join('/')}'`;
 }
 
+function extractSubfeature(filePath, moduleName) {
+  const parts = relative(MODULES, filePath).split(/[\\/]/);
+  // Expect: <module>/src/<subfeature>/components/...
+  if (
+    parts[0] === moduleName &&
+    parts[1] === 'src' &&
+    parts[2] &&
+    parts[2] !== 'components' &&
+    parts[2] !== 'ui' &&
+    parts[2] !== 'shared' &&
+    parts[3] === 'components'
+  ) {
+    return pascalWords(parts[2]);
+  }
+  return null;
+}
+
 function assignUniqueAliases(items) {
   const baseCounts = new Map();
   for (const item of items) {
@@ -255,12 +274,14 @@ function assignUniqueAliases(items) {
     usedAliases.add(alias);
 
     const { category, layout } = classifyComponent(item.base);
+    const subfeature = extractSubfeature(item.file, item.module);
     return {
       ...item,
       alias,
       displayTitle,
       category,
       layout,
+      subfeature,
     };
   });
 }
@@ -308,10 +329,16 @@ function renderCard(item, forceFull = false) {
         : effectiveLayout === 'compact'
           ? ' sb-gallery-card--compact'
           : '';
-  return `  <div className="sb-gallery-card${spanClass}">
+  const cardId = `card-${slugify(item.module)}-${slugify(item.alias)}`;
+  const subfeaturePill = item.subfeature
+    ? `\n        <span className="sb-gallery-subfeature">${item.subfeature}</span>`
+    : '';
+  return `  <div className="sb-gallery-card${spanClass}" id="${cardId}">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">${item.displayTitle}</div>
-      <span className="sb-gallery-badge">${item.story}</span>
+      <div className="sb-gallery-card-meta">${subfeaturePill}
+        <span className="sb-gallery-badge">${item.story}</span>
+      </div>
     </div>
     <div className="sb-gallery-story">
       <Story of={${item.alias}.${item.story}} meta={${item.alias}} />
@@ -319,29 +346,58 @@ function renderCard(item, forceFull = false) {
   </div>`;
 }
 
+function renderGroup(label, className, cardsMarkup, showLabel) {
+  const labelMarkup = showLabel
+    ? `    <div className="sb-gallery-group-label">${label}</div>\n`
+    : '';
+  return `  <div className="sb-gallery-group">\n${labelMarkup}    <div className="${className}">\n${cardsMarkup}\n    </div>\n  </div>`;
+}
+
 function renderCategorySection(categoryName, categoryItems, sectionPrefix) {
   const anchorId = `${sectionPrefix}-${slugify(categoryName)}`;
   const compactItems = categoryItems.filter((item) => item.layout === 'compact');
-  const defaultItems = categoryItems.filter(
+  const rawDefaultItems = categoryItems.filter(
     (item) => item.layout === 'default' || item.layout === 'wide',
   );
   const fullItems = categoryItems.filter((item) => item.layout === 'full');
 
+  // Avoid wrapping a single default-width card inside a 2-column grid.
+  const gridItems = rawDefaultItems.length > 1 ? rawDefaultItems : [];
+  const stackItems = rawDefaultItems.length === 1 ? [...rawDefaultItems, ...fullItems] : fullItems;
+
+  const groupCount =
+    (compactItems.length ? 1 : 0) + (gridItems.length ? 1 : 0) + (stackItems.length ? 1 : 0);
+  const showLabels = groupCount > 1;
+
   const blocks = [];
   if (compactItems.length) {
     blocks.push(
-      `  <div className="sb-gallery-grid sb-gallery-grid--compact">\n${compactItems.map((item) => renderCard(item)).join('\n')}\n  </div>`,
+      renderGroup(
+        'Compact primitives',
+        'sb-gallery-grid sb-gallery-grid--compact',
+        compactItems.map((item) => renderCard(item)).join('\n'),
+        showLabels,
+      ),
     );
   }
-  if (defaultItems.length) {
-    const singleItem = defaultItems.length === 1;
+  if (gridItems.length) {
     blocks.push(
-      `  <div className="sb-gallery-grid">\n${defaultItems.map((item) => renderCard(item, singleItem)).join('\n')}\n  </div>`,
+      renderGroup(
+        'Standard cards',
+        'sb-gallery-grid',
+        gridItems.map((item) => renderCard(item)).join('\n'),
+        showLabels,
+      ),
     );
   }
-  if (fullItems.length) {
+  if (stackItems.length) {
     blocks.push(
-      `  <div className="sb-gallery-stack">\n${fullItems.map((item) => renderCard(item)).join('\n')}\n  </div>`,
+      renderGroup(
+        'Full-width views',
+        'sb-gallery-stack',
+        stackItems.map((item) => renderCard(item, true)).join('\n'),
+        showLabels,
+      ),
     );
   }
 
@@ -373,6 +429,8 @@ function buildOverview(moduleFilter, fromDirectory) {
   const tocLinks = [];
   const sections = [];
   const totalCount = resolvedItems.length;
+  const subfeatureSet = new Set(resolvedItems.map((item) => item.subfeature).filter(Boolean));
+  let totalCategoryCount = 0;
 
   for (const moduleName of modules) {
     const moduleItems = resolvedItems.filter((item) => item.module === moduleName);
@@ -388,6 +446,7 @@ function buildOverview(moduleFilter, fromDirectory) {
         groupedByCategory.set(categoryName, matchingItems);
       }
     }
+    totalCategoryCount += groupedByCategory.size;
 
     if (moduleFilter) {
       for (const [categoryName, categoryItems] of groupedByCategory.entries()) {
@@ -432,7 +491,8 @@ ${introText(moduleFilter)}
 
 <div className="sb-gallery-stats">
   <span className="sb-gallery-count">${totalCount} components</span>
-  <span className="sb-gallery-count">${moduleFilter ? '1 module' : `${sections.length} modules`}</span>
+  <span className="sb-gallery-count">${totalCategoryCount} categories</span>
+  <span className="sb-gallery-count">${moduleFilter ? (subfeatureSet.size > 1 ? `${subfeatureSet.size} sub-features` : '1 module') : `${sections.length} modules`}</span>
 </div>
 
 ${tocMarkup}
@@ -485,7 +545,11 @@ Dialog and modal components render with \`appendTo="body"\`, so an open modal wo
 the whole page. Each overlay story below is rendered in its own iframe
 (\`inline={false}\`) to keep the modal contained.
 
+<div className="sb-gallery-stack">
+
 ${rows.join('\n\n')}
+
+</div>
 
 </div>
 `;

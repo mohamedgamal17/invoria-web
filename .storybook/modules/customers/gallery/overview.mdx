@@ -15,6 +15,7 @@ Organized, responsive preview of every presentational component in the `Customer
 
 <div className="sb-gallery-stats">
   <span className="sb-gallery-count">5 components</span>
+  <span className="sb-gallery-count">4 categories</span>
   <span className="sb-gallery-count">1 module</span>
 </div>
 
@@ -37,16 +38,20 @@ Organized, responsive preview of every presentational component in the `Customer
     <span className="sb-gallery-count">1</span>
   </div>
   <div className="sb-gallery-category-body">
-  <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-group">
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-customers-customerheader">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Customer Header</div>
-      <span className="sb-gallery-badge">Default</span>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
     </div>
     <div className="sb-gallery-story">
       <Story of={CustomerHeader.Default} meta={CustomerHeader} />
     </div>
   </div>
+    </div>
   </div>
   </div>
 </div>
@@ -57,16 +62,20 @@ Organized, responsive preview of every presentational component in the `Customer
     <span className="sb-gallery-count">1</span>
   </div>
   <div className="sb-gallery-category-body">
-  <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-group">
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-customers-customerlist">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Customer List</div>
-      <span className="sb-gallery-badge">WithCustomers</span>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">WithCustomers</span>
+      </div>
     </div>
     <div className="sb-gallery-story">
       <Story of={CustomerList.WithCustomers} meta={CustomerList} />
     </div>
   </div>
+    </div>
   </div>
   </div>
 </div>
@@ -77,27 +86,31 @@ Organized, responsive preview of every presentational component in the `Customer
     <span className="sb-gallery-count">2</span>
   </div>
   <div className="sb-gallery-category-body">
-  <div className="sb-gallery-grid">
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-group">
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-customers-customerdetailsprofile">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Customer Details Profile</div>
-      <span className="sb-gallery-badge">Default</span>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
     </div>
     <div className="sb-gallery-story">
       <Story of={CustomerDetailsProfile.Default} meta={CustomerDetailsProfile} />
     </div>
   </div>
-  </div>
-  <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-customers-customerdetailsorderstab">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Customer Details Orders Tab</div>
-      <span className="sb-gallery-badge">WithOrders</span>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">WithOrders</span>
+      </div>
     </div>
     <div className="sb-gallery-story">
       <Story of={CustomerDetailsOrdersTab.WithOrders} meta={CustomerDetailsOrdersTab} />
     </div>
   </div>
+    </div>
   </div>
   </div>
 </div>
@@ -108,16 +121,20 @@ Organized, responsive preview of every presentational component in the `Customer
     <span className="sb-gallery-count">1</span>
   </div>
   <div className="sb-gallery-category-body">
-  <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-group">
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-customers-customerfilterpanel">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Customer Filter Panel</div>
-      <span className="sb-gallery-badge">Default</span>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
     </div>
     <div className="sb-gallery-story">
       <Story of={CustomerFilterPanel.Default} meta={CustomerFilterPanel} />
     </div>
   </div>
+    </div>
   </div>
   </div>
 </div>

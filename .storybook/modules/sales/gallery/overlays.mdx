@@ -12,6 +12,8 @@ Dialog and modal components render with `appendTo="body"`, so an open modal woul
 the whole page. Each overlay story below is rendered in its own iframe
 (`inline={false}`) to keep the modal contained.
 
+<div className="sb-gallery-stack">
+
 <div className="sb-overlay-row">
   <div className="sb-overlay-title">Order Return Items Dialog</div>
   <Story of={OrderReturnItemsDialog.Open} meta={OrderReturnItemsDialog} inline={false} height="320px" />
@@ -20,6 +22,8 @@ the whole page. Each overlay story below is rendered in its own iframe
 <div className="sb-overlay-row">
   <div className="sb-overlay-title">Record Payment Dialog</div>
   <Story of={RecordPaymentDialog.Open} meta={RecordPaymentDialog} inline={false} height="320px" />
+</div>
+
 </div>
 
 </div>
