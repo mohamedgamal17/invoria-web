@@ -1,17 +1,22 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize, take } from 'rxjs';
+import { ArrowLeft, LucideAngularModule } from 'lucide-angular';
 
 import { Store } from '@ngrx/store';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { InputTextModule } from 'primeng/inputtext';
-import { MessageModule } from 'primeng/message';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
 
+import {
+  IV_ALERT_COMPONENTS,
+  IV_BUTTON_COMPONENTS,
+  IV_CARD_COMPONENTS,
+  IV_LABEL_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IvSkeletonComponent,
+  IvTextInputComponent,
+} from '@invoria/ui';
 import { presentApiError } from '@invoria/core';
 import { LOAD_STATUS } from '@invoria/utils';
 import { CUSTOMER_MUTATIONS_ACTIONS } from '@invoria/customers/store/customer-mutations/customer-mutations.actions';
@@ -23,18 +28,22 @@ import type { CustomerRequest } from '@invoria/customers/models/customer-request
   selector: 'app-customer-form-page',
   standalone: true,
   imports: [
-    CommonModule,
     ReactiveFormsModule,
-    ButtonModule,
-    CardModule,
-    InputTextModule,
-    MessageModule,
+    LucideAngularModule,
     ToastModule,
+    IV_ALERT_COMPONENTS,
+    IV_BUTTON_COMPONENTS,
+    IV_CARD_COMPONENTS,
+    IV_LABEL_COMPONENTS,
+    IV_PAGE_HEADER_COMPONENTS,
+    IvSkeletonComponent,
+    IvTextInputComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './customer-form-page.component.html',
 })
 export class CustomerFormPageComponent {
+  protected readonly backIcon = ArrowLeft;
   private readonly store = inject(Store);
   private readonly customersApi = inject(CustomersApiService);
   private readonly messageService = inject(MessageService);

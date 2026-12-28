@@ -185,6 +185,7 @@ import * as ProductList from '../../modules/catalog/src/components/product-list/
 import * as ProductsBreadcrumb from '../../modules/catalog/src/components/products-breadcrumb/products-breadcrumb.component.stories';
 import * as CustomerDetailsOrdersTab from '../../modules/customers/src/components/customer-details-orders-tab/customer-details-orders-tab.component.stories';
 import * as CustomerDetailsProfile from '../../modules/customers/src/components/customer-details-profile/customer-details-profile.component.stories';
+import * as CustomerFilterPanel from '../../modules/customers/src/components/customer-filter-panel/customer-filter-panel.component.stories';
 import * as CustomerHeader from '../../modules/customers/src/components/customer-header/customer-header.component.stories';
 import * as CustomerList from '../../modules/customers/src/components/customer-list/customer-list.component.stories';
 import * as PayableHeader from '../../modules/financial/src/payables/components/payable-header/payable-header.component.stories';
@@ -244,29 +245,34 @@ An organized, responsive visual index of every presentational component in Invor
 Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€º Docs`) and inspect every variant.
 
 <div className="sb-gallery-stats">
-  <span className="sb-gallery-count">233 components</span>
+  <span className="sb-gallery-count">234 components</span>
   <span className="sb-gallery-count">7 modules</span>
 </div>
 
 <ul className="sb-gallery-toc">
   <li><a href="#ui">Ui <span className="sb-gallery-count">179</span></a></li>
   <li><a href="#catalog">Catalog <span className="sb-gallery-count">5</span></a></li>
-  <li><a href="#customers">Customers <span className="sb-gallery-count">4</span></a></li>
+  <li><a href="#customers">Customers <span className="sb-gallery-count">5</span></a></li>
   <li><a href="#financial">Financial <span className="sb-gallery-count">4</span></a></li>
   <li><a href="#inventory">Inventory <span className="sb-gallery-count">3</span></a></li>
   <li><a href="#procurement">Procurement <span className="sb-gallery-count">13</span></a></li>
   <li><a href="#sales">Sales <span className="sb-gallery-count">25</span></a></li>
 </ul>
 
-<h2 id="ui">Ui</h2>
+<section className="sb-gallery-module" id="ui">
+  <div className="sb-gallery-module-header">
+    <h2>Ui</h2>
+    <span className="sb-gallery-count">179 components</span>
+  </div>
 
 <div className="sb-gallery-category" id="ui-headers-navigation">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
     <span className="sb-gallery-count">39</span>
   </div>
-  <div className="sb-gallery-grid">
-  <div className="sb-gallery-card">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-grid sb-gallery-grid--compact">
+  <div className="sb-gallery-card sb-gallery-card--compact">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Breadcrumb</div>
       <span className="sb-gallery-badge">Default</span>
@@ -275,7 +281,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={Breadcrumb.Default} meta={Breadcrumb} />
     </div>
   </div>
-  <div className="sb-gallery-card">
+  <div className="sb-gallery-card sb-gallery-card--compact">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Breadcrumb Item</div>
       <span className="sb-gallery-badge">Default</span>
@@ -284,7 +290,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={BreadcrumbItem.Default} meta={BreadcrumbItem} />
     </div>
   </div>
-  <div className="sb-gallery-card">
+  <div className="sb-gallery-card sb-gallery-card--compact">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Breadcrumb Separator</div>
       <span className="sb-gallery-badge">Default</span>
@@ -293,51 +299,125 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={BreadcrumbSeparator.Default} meta={BreadcrumbSeparator} />
     </div>
   </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-card sb-gallery-card--compact">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Card Header</div>
+      <div className="sb-gallery-title">Navigation Group Label</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
     <div className="sb-gallery-story">
-      <Story of={CardHeader.Default} meta={CardHeader} />
+      <Story of={NavigationGroupLabel.Default} meta={NavigationGroupLabel} />
     </div>
   </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-card sb-gallery-card--compact">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Chart Header</div>
+      <div className="sb-gallery-title">Navigation Item Badge</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
     <div className="sb-gallery-story">
-      <Story of={ChartHeader.Default} meta={ChartHeader} />
+      <Story of={NavigationItemBadge.Default} meta={NavigationItemBadge} />
     </div>
   </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-card sb-gallery-card--compact">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Details Toolbar</div>
-      <span className="sb-gallery-badge">WithTitleAndDescription</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={DetailsToolbar.WithTitleAndDescription} meta={DetailsToolbar} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Dialog Header</div>
+      <div className="sb-gallery-title">Navigation Item Icon</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
     <div className="sb-gallery-story">
-      <Story of={DialogHeader.Default} meta={DialogHeader} />
+      <Story of={NavigationItemIcon.Default} meta={NavigationItemIcon} />
     </div>
   </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-card sb-gallery-card--compact">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Filter Header</div>
+      <div className="sb-gallery-title">Navigation Item Label</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
     <div className="sb-gallery-story">
-      <Story of={FilterHeader.Default} meta={FilterHeader} />
+      <Story of={NavigationItemLabel.Default} meta={NavigationItemLabel} />
     </div>
   </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Navigation Separator</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={NavigationSeparator.Default} meta={NavigationSeparator} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Page Header Actions</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PageHeaderActions.Default} meta={PageHeaderActions} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Page Header Breadcrumb</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PageHeaderBreadcrumb.Default} meta={PageHeaderBreadcrumb} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Page Header Description</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PageHeaderDescription.Default} meta={PageHeaderDescription} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Page Header Title</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PageHeaderTitle.Default} meta={PageHeaderTitle} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Sidebar Section Label</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={SidebarSectionLabel.Default} meta={SidebarSectionLabel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Tab Badge</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={TabBadge.Default} meta={TabBadge} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Tab Icon</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={TabIcon.Default} meta={TabIcon} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Tab Label</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={TabLabel.Default} meta={TabLabel} />
+    </div>
+  </div>
+  </div>
+  <div className="sb-gallery-grid">
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Navigation Group</div>
@@ -345,15 +425,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
     <div className="sb-gallery-story">
       <Story of={NavigationGroup.Default} meta={NavigationGroup} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Navigation Group Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={NavigationGroupLabel.Default} meta={NavigationGroupLabel} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -367,42 +438,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Navigation Item Badge</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={NavigationItemBadge.Default} meta={NavigationItemBadge} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Navigation Item Icon</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={NavigationItemIcon.Default} meta={NavigationItemIcon} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Navigation Item Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={NavigationItemLabel.Default} meta={NavigationItemLabel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Navigation Menu</div>
-      <span className="sb-gallery-badge">HorizontalNavbar</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={NavigationMenu.HorizontalNavbar} meta={NavigationMenu} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Navigation Mobile Trigger</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
@@ -412,74 +447,11 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Navigation Separator</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={NavigationSeparator.Default} meta={NavigationSeparator} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Page Header (Page Header)</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={PageHeaderPageHeader.Default} meta={PageHeaderPageHeader} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Page Header (Page Header)</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={PageHeader2.Default} meta={PageHeader2} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Page Header Actions</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={PageHeaderActions.Default} meta={PageHeaderActions} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Page Header Breadcrumb</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={PageHeaderBreadcrumb.Default} meta={PageHeaderBreadcrumb} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Page Header Description</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={PageHeaderDescription.Default} meta={PageHeaderDescription} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Page Header Eyebrow</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
     <div className="sb-gallery-story">
       <Story of={PageHeaderEyebrow.Default} meta={PageHeaderEyebrow} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Page Header Title</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={PageHeaderTitle.Default} meta={PageHeaderTitle} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -502,74 +474,11 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Sidebar Section Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={SidebarSectionLabel.Default} meta={SidebarSectionLabel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Tab</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
     <div className="sb-gallery-story">
       <Story of={Tab.Default} meta={Tab} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Tab Badge</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={TabBadge.Default} meta={TabBadge} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Tab Icon</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={TabIcon.Default} meta={TabIcon} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Tab Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={TabLabel.Default} meta={TabLabel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Tab List</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={TabList.Default} meta={TabList} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Tab Panel</div>
-      <span className="sb-gallery-badge">LazyPanel</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={TabPanel.LazyPanel} meta={TabPanel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Table Header</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={TableHeader.Default} meta={TableHeader} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -618,6 +527,108 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Card Header</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={CardHeader.Default} meta={CardHeader} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Chart Header</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ChartHeader.Default} meta={ChartHeader} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Details Toolbar</div>
+      <span className="sb-gallery-badge">WithTitleAndDescription</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={DetailsToolbar.WithTitleAndDescription} meta={DetailsToolbar} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Dialog Header</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={DialogHeader.Default} meta={DialogHeader} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Filter Header</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={FilterHeader.Default} meta={FilterHeader} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Navigation Menu</div>
+      <span className="sb-gallery-badge">HorizontalNavbar</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={NavigationMenu.HorizontalNavbar} meta={NavigationMenu} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Page Header (Page Header)</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PageHeaderPageHeader.Default} meta={PageHeaderPageHeader} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Page Header (Page Header)</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PageHeader2.Default} meta={PageHeader2} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Tab List</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={TabList.Default} meta={TabList} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Tab Panel</div>
+      <span className="sb-gallery-badge">LazyPanel</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={TabPanel.LazyPanel} meta={TabPanel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Table Header</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={TableHeader.Default} meta={TableHeader} />
+    </div>
+  </div>
+  </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="ui-lists-tables">
@@ -625,16 +636,37 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     <h3 className="sb-gallery-category-title">Lists & Tables</h3>
     <span className="sb-gallery-count">17</span>
   </div>
-  <div className="sb-gallery-grid">
-  <div className="sb-gallery-card sb-gallery-card--full">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-grid sb-gallery-grid--compact">
+  <div className="sb-gallery-card sb-gallery-card--compact">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Financial Obligation List</div>
-      <span className="sb-gallery-badge">WithObligations</span>
+      <div className="sb-gallery-title">List Item Badge</div>
+      <span className="sb-gallery-badge">Default</span>
     </div>
     <div className="sb-gallery-story">
-      <Story of={FinancialObligationList.WithObligations} meta={FinancialObligationList} />
+      <Story of={ListItemBadge.Default} meta={ListItemBadge} />
     </div>
   </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">List Item Icon</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ListItemIcon.Default} meta={ListItemIcon} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">List Item Label</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ListItemLabel.Default} meta={ListItemLabel} />
+    </div>
+  </div>
+  </div>
+  <div className="sb-gallery-grid">
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">List</div>
@@ -655,42 +687,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">List Item Badge</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ListItemBadge.Default} meta={ListItemBadge} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">List Item Icon</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ListItemIcon.Default} meta={ListItemIcon} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">List Item Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ListItemLabel.Default} meta={ListItemLabel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">List Skeleton</div>
-      <span className="sb-gallery-badge">MobileCardsVariant</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ListSkeleton.MobileCardsVariant} meta={ListSkeleton} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Paginator</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
@@ -705,15 +701,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
     <div className="sb-gallery-story">
       <Story of={PaginatorSummary.Default} meta={PaginatorSummary} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Table</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={Table.Default} meta={Table} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -780,12 +767,90 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Financial Obligation List</div>
+      <span className="sb-gallery-badge">WithObligations</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={FinancialObligationList.WithObligations} meta={FinancialObligationList} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">List Skeleton</div>
+      <span className="sb-gallery-badge">MobileCardsVariant</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ListSkeleton.MobileCardsVariant} meta={ListSkeleton} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Table</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={Table.Default} meta={Table} />
+    </div>
+  </div>
+  </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="ui-panels-cards">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Panels & Cards</h3>
-    <span className="sb-gallery-count">23</span>
+    <span className="sb-gallery-count">21</span>
+  </div>
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-grid sb-gallery-grid--compact">
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Card Actions</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={CardActions.Default} meta={CardActions} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Card Description</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={CardDescription.Default} meta={CardDescription} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Card Title</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={CardTitle.Default} meta={CardTitle} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Stat Label</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={StatLabel.Default} meta={StatLabel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Stat Media</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={StatMedia.Default} meta={StatMedia} />
+    </div>
+  </div>
   </div>
   <div className="sb-gallery-grid">
   <div className="sb-gallery-card">
@@ -799,15 +864,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Card Actions</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={CardActions.Default} meta={CardActions} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Card Body</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
@@ -817,29 +873,11 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Card Description</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={CardDescription.Default} meta={CardDescription} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Card Footer</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
     <div className="sb-gallery-story">
       <Story of={CardFooter.Default} meta={CardFooter} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Card Title</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={CardTitle.Default} meta={CardTitle} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -869,24 +907,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={ErrorCard.Default} meta={ErrorCard} />
     </div>
   </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Filter Panel</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={FilterPanel.Default} meta={FilterPanel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Financial Obligation Overview Card</div>
-      <span className="sb-gallery-badge">PartialPayable</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={FinancialObligationOverviewCard.PartialPayable} meta={FinancialObligationOverviewCard} />
-    </div>
-  </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Kpi Card</div>
@@ -894,33 +914,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
     <div className="sb-gallery-story">
       <Story of={KpiCard.Default} meta={KpiCard} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Name Filter Panel</div>
-      <span className="sb-gallery-badge">DefaultEmpty</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={NameFilterPanel.DefaultEmpty} meta={NameFilterPanel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Report Period Filter Panel</div>
-      <span className="sb-gallery-badge">DailyPeriod</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ReportPeriodFilterPanel.DailyPeriod} meta={ReportPeriodFilterPanel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Settlements Tab</div>
-      <span className="sb-gallery-badge">WithSettlements</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={SettlementsTab.WithSettlements} meta={SettlementsTab} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -943,24 +936,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Stat Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={StatLabel.Default} meta={StatLabel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Stat Media</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={StatMedia.Default} meta={StatMedia} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Stat Trend</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
@@ -977,15 +952,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={StatValue.Default} meta={StatValue} />
     </div>
   </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Step Panel</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={StepPanel.Default} meta={StepPanel} />
-    </div>
-  </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Surface Card</div>
@@ -996,12 +962,180 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Filter Panel</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={FilterPanel.Default} meta={FilterPanel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Financial Obligation Overview Card</div>
+      <span className="sb-gallery-badge">PartialPayable</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={FinancialObligationOverviewCard.PartialPayable} meta={FinancialObligationOverviewCard} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Settlements Tab</div>
+      <span className="sb-gallery-badge">WithSettlements</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={SettlementsTab.WithSettlements} meta={SettlementsTab} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Step Panel</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={StepPanel.Default} meta={StepPanel} />
+    </div>
+  </div>
+  </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="ui-forms-filters">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Forms & Filters</h3>
-    <span className="sb-gallery-count">31</span>
+    <span className="sb-gallery-count">33</span>
+  </div>
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-grid sb-gallery-grid--compact">
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Autosearch</div>
+      <span className="sb-gallery-badge">DefaultEmpty</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={Autosearch.DefaultEmpty} meta={Autosearch} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Checkbox Description</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={CheckboxDescription.Default} meta={CheckboxDescription} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Checkbox Label</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={CheckboxLabel.Default} meta={CheckboxLabel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Float Label</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={FloatLabel.Default} meta={FloatLabel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Input Prefix</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={InputPrefix.Default} meta={InputPrefix} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Input Suffix</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={InputSuffix.Default} meta={InputSuffix} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Label</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={Label.Default} meta={Label} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Label Icon</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={LabelIcon.Default} meta={LabelIcon} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Option Group Label</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OptionGroupLabel.Default} meta={OptionGroupLabel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Radio Group Label</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={RadioGroupLabel.Default} meta={RadioGroupLabel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Radio Option Description</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={RadioOptionDescription.Default} meta={RadioOptionDescription} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Radio Option Label</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={RadioOptionLabel.Default} meta={RadioOptionLabel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Select Dropdown Icon</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={SelectDropdownIcon.Default} meta={SelectDropdownIcon} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Select Prefix</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={SelectPrefix.Default} meta={SelectPrefix} />
+    </div>
+  </div>
   </div>
   <div className="sb-gallery-grid">
   <div className="sb-gallery-card">
@@ -1042,83 +1176,11 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Autosearch</div>
-      <span className="sb-gallery-badge">DefaultEmpty</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={Autosearch.DefaultEmpty} meta={Autosearch} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Checkbox</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
     <div className="sb-gallery-story">
       <Story of={Checkbox.Default} meta={Checkbox} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Checkbox Description</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={CheckboxDescription.Default} meta={CheckboxDescription} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Checkbox Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={CheckboxLabel.Default} meta={CheckboxLabel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Float Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={FloatLabel.Default} meta={FloatLabel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Input Prefix</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={InputPrefix.Default} meta={InputPrefix} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Input Suffix</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={InputSuffix.Default} meta={InputSuffix} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={Label.Default} meta={Label} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Label Icon</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={LabelIcon.Default} meta={LabelIcon} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -1168,29 +1230,11 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Option Group Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={OptionGroupLabel.Default} meta={OptionGroupLabel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Radio Group</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
     <div className="sb-gallery-story">
       <Story of={RadioGroup.Default} meta={RadioGroup} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Radio Group Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={RadioGroupLabel.Default} meta={RadioGroupLabel} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -1204,38 +1248,11 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Radio Option Description</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={RadioOptionDescription.Default} meta={RadioOptionDescription} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Radio Option Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={RadioOptionLabel.Default} meta={RadioOptionLabel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Select</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
     <div className="sb-gallery-story">
       <Story of={Select.Default} meta={Select} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Select Dropdown Icon</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={SelectDropdownIcon.Default} meta={SelectDropdownIcon} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -1258,15 +1275,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Select Prefix</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={SelectPrefix.Default} meta={SelectPrefix} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Select Value</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
@@ -1284,6 +1292,27 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Name Filter Panel</div>
+      <span className="sb-gallery-badge">DefaultEmpty</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={NameFilterPanel.DefaultEmpty} meta={NameFilterPanel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Report Period Filter Panel</div>
+      <span className="sb-gallery-badge">DailyPeriod</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ReportPeriodFilterPanel.DailyPeriod} meta={ReportPeriodFilterPanel} />
+    </div>
+  </div>
+  </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="ui-data-visualization-progress">
@@ -1291,8 +1320,9 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     <h3 className="sb-gallery-category-title">Data Visualization & Progress</h3>
     <span className="sb-gallery-count">21</span>
   </div>
-  <div className="sb-gallery-grid">
-  <div className="sb-gallery-card">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-grid sb-gallery-grid--compact">
+  <div className="sb-gallery-card sb-gallery-card--compact">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Chart Actions</div>
       <span className="sb-gallery-badge">Default</span>
@@ -1301,7 +1331,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={ChartActions.Default} meta={ChartActions} />
     </div>
   </div>
-  <div className="sb-gallery-card">
+  <div className="sb-gallery-card sb-gallery-card--compact">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Chart Description</div>
       <span className="sb-gallery-badge">Default</span>
@@ -1310,6 +1340,62 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={ChartDescription.Default} meta={ChartDescription} />
     </div>
   </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Chart Title</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ChartTitle.Default} meta={ChartTitle} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Step Bar Icon</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={StepBarIcon.Default} meta={StepBarIcon} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Step Bar Label</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={StepBarLabel.Default} meta={StepBarLabel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Step Description</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={StepDescription.Default} meta={StepDescription} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Step Icon</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={StepIcon.Default} meta={StepIcon} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Step Label</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={StepLabel.Default} meta={StepLabel} />
+    </div>
+  </div>
+  </div>
+  <div className="sb-gallery-grid">
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Chart Empty</div>
@@ -1317,15 +1403,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
     <div className="sb-gallery-story">
       <Story of={ChartEmpty.Default} meta={ChartEmpty} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Chart Title</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ChartTitle.Default} meta={ChartTitle} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -1375,56 +1452,11 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Step Bar Icon</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={StepBarIcon.Default} meta={StepBarIcon} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Step Bar Item</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
     <div className="sb-gallery-story">
       <Story of={StepBarItem.Default} meta={StepBarItem} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Step Bar Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={StepBarLabel.Default} meta={StepBarLabel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Step Description</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={StepDescription.Default} meta={StepDescription} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Step Icon</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={StepIcon.Default} meta={StepIcon} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Step Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={StepLabel.Default} meta={StepLabel} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -1482,12 +1514,259 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="ui-feedback-overlays">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Feedback & Overlays</h3>
     <span className="sb-gallery-count">48</span>
+  </div>
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-grid sb-gallery-grid--compact">
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Alert Actions</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={AlertActions.Default} meta={AlertActions} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Alert Description</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={AlertDescription.Default} meta={AlertDescription} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Alert Icon</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={AlertIcon.Default} meta={AlertIcon} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Alert Title</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={AlertTitle.Default} meta={AlertTitle} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Button</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={Button.Default} meta={Button} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Button Icon</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ButtonIcon.Default} meta={ButtonIcon} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Button Label</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ButtonLabel.Default} meta={ButtonLabel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Dialog Description</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={DialogDescription.Default} meta={DialogDescription} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Dialog Title</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={DialogTitle.Default} meta={DialogTitle} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Divider</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={Divider.Default} meta={Divider} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Divider Label</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={DividerLabel.Default} meta={DividerLabel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Empty Actions</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={EmptyActions.Default} meta={EmptyActions} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Empty Description</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={EmptyDescription.Default} meta={EmptyDescription} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Empty Media</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={EmptyMedia.Default} meta={EmptyMedia} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Empty Title</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={EmptyTitle.Default} meta={EmptyTitle} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Filter Actions</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={FilterActions.Default} meta={FilterActions} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Iv Item Description</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={IvItemDescription.Default} meta={IvItemDescription} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Iv Item Media</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={IvItemMedia.Default} meta={IvItemMedia} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Iv Item Title</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={IvItemTitle.Default} meta={IvItemTitle} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Menu Label</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={MenuLabel.Default} meta={MenuLabel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Menu Separator</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={MenuSeparator.Default} meta={MenuSeparator} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Skeleton</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={Skeleton.Default} meta={Skeleton} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Tag</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={Tag.Default} meta={Tag} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Tag Dot</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={TagDot.Default} meta={TagDot} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Tree Item Badge</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={TreeItemBadge.Default} meta={TreeItemBadge} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Tree Item Icon</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={TreeItemIcon.Default} meta={TreeItemIcon} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Tree Item Label</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={TreeItemLabel.Default} meta={TreeItemLabel} />
+    </div>
+  </div>
   </div>
   <div className="sb-gallery-grid">
   <div className="sb-gallery-card">
@@ -1501,83 +1780,11 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Alert Actions</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={AlertActions.Default} meta={AlertActions} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Alert Description</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={AlertDescription.Default} meta={AlertDescription} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Alert Icon</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={AlertIcon.Default} meta={AlertIcon} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Alert Title</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={AlertTitle.Default} meta={AlertTitle} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Button</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={Button.Default} meta={Button} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Button Icon</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ButtonIcon.Default} meta={ButtonIcon} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Button Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ButtonLabel.Default} meta={ButtonLabel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Button Loading</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
     <div className="sb-gallery-story">
       <Story of={ButtonLoading.Default} meta={ButtonLoading} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Details Skeleton</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={DetailsSkeleton.Default} meta={DetailsSkeleton} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -1600,74 +1807,11 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Dialog Description</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={DialogDescription.Default} meta={DialogDescription} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Dialog Footer</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
     <div className="sb-gallery-story">
       <Story of={DialogFooter.Default} meta={DialogFooter} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Dialog Title</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={DialogTitle.Default} meta={DialogTitle} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Divider</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={Divider.Default} meta={Divider} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Divider Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={DividerLabel.Default} meta={DividerLabel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Empty Actions</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={EmptyActions.Default} meta={EmptyActions} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Empty Description</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={EmptyDescription.Default} meta={EmptyDescription} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Empty Media</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={EmptyMedia.Default} meta={EmptyMedia} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -1686,24 +1830,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
     <div className="sb-gallery-story">
       <Story of={EmptyState2.Default} meta={EmptyState2} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Empty Title</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={EmptyTitle.Default} meta={EmptyTitle} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Filter Actions</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={FilterActions.Default} meta={FilterActions} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -1731,33 +1857,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
     <div className="sb-gallery-story">
       <Story of={IvItemContent.Default} meta={IvItemContent} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Iv Item Description</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={IvItemDescription.Default} meta={IvItemDescription} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Iv Item Media</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={IvItemMedia.Default} meta={IvItemMedia} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Iv Item Title</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={IvItemTitle.Default} meta={IvItemTitle} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -1798,24 +1897,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Menu Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={MenuLabel.Default} meta={MenuLabel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Menu Separator</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={MenuSeparator.Default} meta={MenuSeparator} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Overlay</div>
       <span className="sb-gallery-badge">Anchored</span>
     </div>
@@ -1825,38 +1906,11 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Skeleton</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={Skeleton.Default} meta={Skeleton} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Status Steps</div>
       <span className="sb-gallery-badge">InitialStep</span>
     </div>
     <div className="sb-gallery-story">
       <Story of={StatusSteps.InitialStep} meta={StatusSteps} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Tag</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={Tag.Default} meta={Tag} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Tag Dot</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={TagDot.Default} meta={TagDot} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -1895,54 +1949,36 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={TreeItem.Default} meta={TreeItem} />
     </div>
   </div>
-  <div className="sb-gallery-card">
+  </div>
+  <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Tree Item Badge</div>
+      <div className="sb-gallery-title">Details Skeleton</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
     <div className="sb-gallery-story">
-      <Story of={TreeItemBadge.Default} meta={TreeItemBadge} />
+      <Story of={DetailsSkeleton.Default} meta={DetailsSkeleton} />
     </div>
   </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Tree Item Icon</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={TreeItemIcon.Default} meta={TreeItemIcon} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Tree Item Label</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={TreeItemLabel.Default} meta={TreeItemLabel} />
-    </div>
   </div>
   </div>
 </div>
+</section>
 
-<h2 id="catalog">Catalog</h2>
+<section className="sb-gallery-module" id="catalog">
+  <div className="sb-gallery-module-header">
+    <h2>Catalog</h2>
+    <span className="sb-gallery-count">5 components</span>
+  </div>
 
 <div className="sb-gallery-category" id="catalog-headers-navigation">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
     <span className="sb-gallery-count">2</span>
   </div>
-  <div className="sb-gallery-grid">
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Product Header</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ProductHeader.Default} meta={ProductHeader} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-grid sb-gallery-grid--compact">
+  <div className="sb-gallery-card sb-gallery-card--compact">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Products Breadcrumb</div>
       <span className="sb-gallery-badge">Default</span>
@@ -1952,6 +1988,18 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Product Header</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ProductHeader.Default} meta={ProductHeader} />
+    </div>
+  </div>
+  </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="catalog-lists-tables">
@@ -1959,7 +2007,8 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     <h3 className="sb-gallery-category-title">Lists & Tables</h3>
     <span className="sb-gallery-count">1</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Product List</div>
@@ -1970,6 +2019,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="catalog-panels-cards">
@@ -1977,7 +2027,8 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     <h3 className="sb-gallery-category-title">Panels & Cards</h3>
     <span className="sb-gallery-count">2</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Product Details Info Panel</div>
@@ -1997,16 +2048,23 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  </div>
 </div>
+</section>
 
-<h2 id="customers">Customers</h2>
+<section className="sb-gallery-module" id="customers">
+  <div className="sb-gallery-module-header">
+    <h2>Customers</h2>
+    <span className="sb-gallery-count">5 components</span>
+  </div>
 
 <div className="sb-gallery-category" id="customers-headers-navigation">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
     <span className="sb-gallery-count">1</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Customer Header</div>
@@ -2017,6 +2075,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="customers-lists-tables">
@@ -2024,7 +2083,8 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     <h3 className="sb-gallery-category-title">Lists & Tables</h3>
     <span className="sb-gallery-count">1</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Customer List</div>
@@ -2035,6 +2095,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="customers-panels-cards">
@@ -2042,17 +2103,9 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     <h3 className="sb-gallery-category-title">Panels & Cards</h3>
     <span className="sb-gallery-count">2</span>
   </div>
+  <div className="sb-gallery-category-body">
   <div className="sb-gallery-grid">
   <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Customer Details Orders Tab</div>
-      <span className="sb-gallery-badge">WithOrders</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={CustomerDetailsOrdersTab.WithOrders} meta={CustomerDetailsOrdersTab} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Customer Details Profile</div>
       <span className="sb-gallery-badge">Default</span>
@@ -2062,16 +2115,54 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Customer Details Orders Tab</div>
+      <span className="sb-gallery-badge">WithOrders</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={CustomerDetailsOrdersTab.WithOrders} meta={CustomerDetailsOrdersTab} />
+    </div>
+  </div>
+  </div>
+  </div>
 </div>
 
-<h2 id="financial">Financial</h2>
+<div className="sb-gallery-category" id="customers-forms-filters">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Forms & Filters</h3>
+    <span className="sb-gallery-count">1</span>
+  </div>
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Customer Filter Panel</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={CustomerFilterPanel.Default} meta={CustomerFilterPanel} />
+    </div>
+  </div>
+  </div>
+  </div>
+</div>
+</section>
+
+<section className="sb-gallery-module" id="financial">
+  <div className="sb-gallery-module-header">
+    <h2>Financial</h2>
+    <span className="sb-gallery-count">4 components</span>
+  </div>
 
 <div className="sb-gallery-category" id="financial-headers-navigation">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
     <span className="sb-gallery-count">2</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Payable Header</div>
@@ -2091,14 +2182,16 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  </div>
 </div>
 
-<div className="sb-gallery-category" id="financial-panels-cards">
+<div className="sb-gallery-category" id="financial-forms-filters">
   <div className="sb-gallery-category-header">
-    <h3 className="sb-gallery-category-title">Panels & Cards</h3>
+    <h3 className="sb-gallery-category-title">Forms & Filters</h3>
     <span className="sb-gallery-count">2</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Payables Filter Panel</div>
@@ -2118,16 +2211,23 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  </div>
 </div>
+</section>
 
-<h2 id="inventory">Inventory</h2>
+<section className="sb-gallery-module" id="inventory">
+  <div className="sb-gallery-module-header">
+    <h2>Inventory</h2>
+    <span className="sb-gallery-count">3 components</span>
+  </div>
 
 <div className="sb-gallery-category" id="inventory-lists-tables">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Lists & Tables</h3>
     <span className="sb-gallery-count">1</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Batch List</div>
@@ -2138,6 +2238,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="inventory-panels-cards">
@@ -2145,7 +2246,8 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     <h3 className="sb-gallery-category-title">Panels & Cards</h3>
     <span className="sb-gallery-count">1</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Product Batches Panel</div>
@@ -2156,6 +2258,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="inventory-forms-filters">
@@ -2163,7 +2266,8 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     <h3 className="sb-gallery-category-title">Forms & Filters</h3>
     <span className="sb-gallery-count">1</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Batch Form</div>
@@ -2174,16 +2278,23 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  </div>
 </div>
+</section>
 
-<h2 id="procurement">Procurement</h2>
+<section className="sb-gallery-module" id="procurement">
+  <div className="sb-gallery-module-header">
+    <h2>Procurement</h2>
+    <span className="sb-gallery-count">13 components</span>
+  </div>
 
 <div className="sb-gallery-category" id="procurement-headers-navigation">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
     <span className="sb-gallery-count">2</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Purchase Order Header</div>
@@ -2203,6 +2314,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="procurement-lists-tables">
@@ -2210,7 +2322,8 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     <h3 className="sb-gallery-category-title">Lists & Tables</h3>
     <span className="sb-gallery-count">4</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Purchase Completion Metrics List</div>
@@ -2248,14 +2361,27 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="procurement-panels-cards">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Panels & Cards</h3>
-    <span className="sb-gallery-count">6</span>
+    <span className="sb-gallery-count">5</span>
   </div>
+  <div className="sb-gallery-category-body">
   <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Supplier Details Profile</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={SupplierDetailsProfile.Default} meta={SupplierDetailsProfile} />
+    </div>
+  </div>
+  </div>
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Purchase Order Details History Tab</div>
@@ -2285,24 +2411,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
   </div>
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Purchase Orders Filter Panel</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={PurchaseOrdersFilterPanel.Default} meta={PurchaseOrdersFilterPanel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Supplier Details Profile</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={SupplierDetailsProfile.Default} meta={SupplierDetailsProfile} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Supplier Details Purchase Orders Tab</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
@@ -2311,14 +2419,16 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="procurement-forms-filters">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Forms & Filters</h3>
-    <span className="sb-gallery-count">1</span>
+    <span className="sb-gallery-count">2</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Purchase Order Form</div>
@@ -2328,17 +2438,33 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={PurchaseOrderForm.CreateMode} meta={PurchaseOrderForm} />
     </div>
   </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Purchase Orders Filter Panel</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PurchaseOrdersFilterPanel.Default} meta={PurchaseOrdersFilterPanel} />
+    </div>
+  </div>
+  </div>
   </div>
 </div>
+</section>
 
-<h2 id="sales">Sales</h2>
+<section className="sb-gallery-module" id="sales">
+  <div className="sb-gallery-module-header">
+    <h2>Sales</h2>
+    <span className="sb-gallery-count">25 components</span>
+  </div>
 
 <div className="sb-gallery-category" id="sales-headers-navigation">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
     <span className="sb-gallery-count">3</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Invoice Header</div>
@@ -2367,6 +2493,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="sales-lists-tables">
@@ -2374,7 +2501,8 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     <h3 className="sb-gallery-category-title">Lists & Tables</h3>
     <span className="sb-gallery-count">5</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Invoice List</div>
@@ -2421,23 +2549,16 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="sales-panels-cards">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Panels & Cards</h3>
-    <span className="sb-gallery-count">14</span>
+    <span className="sb-gallery-count">11</span>
   </div>
+  <div className="sb-gallery-category-body">
   <div className="sb-gallery-grid">
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Invoice Details Items Tab</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={InvoiceDetailsItemsTab.Default} meta={InvoiceDetailsItemsTab} />
-    </div>
-  </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Invoice Details Overview Card</div>
@@ -2445,42 +2566,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
     <div className="sb-gallery-story">
       <Story of={InvoiceDetailsOverviewCard.Default} meta={InvoiceDetailsOverviewCard} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Invoices Filter Panel</div>
-      <span className="sb-gallery-badge">DefaultEmpty</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={InvoicesFilterPanel.DefaultEmpty} meta={InvoicesFilterPanel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Order Details Line Items Tab</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={OrderDetailsLineItemsTab.Default} meta={OrderDetailsLineItemsTab} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Order Details Payment Tab</div>
-      <span className="sb-gallery-badge">PartialPayment</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={OrderDetailsPaymentTab.PartialPayment} meta={OrderDetailsPaymentTab} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Order Details Return Items Tab</div>
-      <span className="sb-gallery-badge">WithReturns</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={OrderDetailsReturnItemsTab.WithReturns} meta={OrderDetailsReturnItemsTab} />
     </div>
   </div>
   <div className="sb-gallery-card">
@@ -2519,15 +2604,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={OrderSummaryReferences.Default} meta={OrderSummaryReferences} />
     </div>
   </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Orders Filter Panel</div>
-      <span className="sb-gallery-badge">DefaultEmpty</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={OrdersFilterPanel.DefaultEmpty} meta={OrdersFilterPanel} />
-    </div>
-  </div>
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Return Details Info</div>
@@ -2546,6 +2622,82 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
       <Story of={ReturnDetailsLines.Default} meta={ReturnDetailsLines} />
     </div>
   </div>
+  </div>
+  <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Invoice Details Items Tab</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={InvoiceDetailsItemsTab.Default} meta={InvoiceDetailsItemsTab} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Details Line Items Tab</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderDetailsLineItemsTab.Default} meta={OrderDetailsLineItemsTab} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Details Payment Tab</div>
+      <span className="sb-gallery-badge">PartialPayment</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderDetailsPaymentTab.PartialPayment} meta={OrderDetailsPaymentTab} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Details Return Items Tab</div>
+      <span className="sb-gallery-badge">WithReturns</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderDetailsReturnItemsTab.WithReturns} meta={OrderDetailsReturnItemsTab} />
+    </div>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div className="sb-gallery-category" id="sales-forms-filters">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Forms & Filters</h3>
+    <span className="sb-gallery-count">4</span>
+  </div>
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Invoices Filter Panel</div>
+      <span className="sb-gallery-badge">DefaultEmpty</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={InvoicesFilterPanel.DefaultEmpty} meta={InvoicesFilterPanel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Order Form</div>
+      <span className="sb-gallery-badge">CreateMode</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrderForm.CreateMode} meta={OrderForm} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Orders Filter Panel</div>
+      <span className="sb-gallery-badge">DefaultEmpty</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={OrdersFilterPanel.DefaultEmpty} meta={OrdersFilterPanel} />
+    </div>
+  </div>
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Returns Filter Panel</div>
@@ -2556,23 +2708,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
-</div>
-
-<div className="sb-gallery-category" id="sales-forms-filters">
-  <div className="sb-gallery-category-header">
-    <h3 className="sb-gallery-category-title">Forms & Filters</h3>
-    <span className="sb-gallery-count">1</span>
-  </div>
-  <div className="sb-gallery-grid">
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Order Form</div>
-      <span className="sb-gallery-badge">CreateMode</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={OrderForm.CreateMode} meta={OrderForm} />
-    </div>
-  </div>
   </div>
 </div>
 
@@ -2581,6 +2716,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     <h3 className="sb-gallery-category-title">Data Visualization & Progress</h3>
     <span className="sb-gallery-count">2</span>
   </div>
+  <div className="sb-gallery-category-body">
   <div className="sb-gallery-grid">
   <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
@@ -2601,8 +2737,10 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/KpiCard â€
     </div>
   </div>
   </div>
+  </div>
 </div>
+</section>
 
-<p className="sb-hint">Total components rendered: 233.</p>
+<p className="sb-hint">Total components rendered: 234.</p>
 
 </div>

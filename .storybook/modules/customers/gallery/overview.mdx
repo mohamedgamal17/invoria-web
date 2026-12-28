@@ -1,6 +1,7 @@
 import { Meta, Story } from '@storybook/addon-docs/blocks';
 import * as CustomerDetailsOrdersTab from '../../../../modules/customers/src/components/customer-details-orders-tab/customer-details-orders-tab.component.stories';
 import * as CustomerDetailsProfile from '../../../../modules/customers/src/components/customer-details-profile/customer-details-profile.component.stories';
+import * as CustomerFilterPanel from '../../../../modules/customers/src/components/customer-filter-panel/customer-filter-panel.component.stories';
 import * as CustomerHeader from '../../../../modules/customers/src/components/customer-header/customer-header.component.stories';
 import * as CustomerList from '../../../../modules/customers/src/components/customer-list/customer-list.component.stories';
 
@@ -13,7 +14,7 @@ import * as CustomerList from '../../../../modules/customers/src/components/cust
 Organized, responsive preview of every presentational component in the `Customers` module. Wide tables, panels, headers, and forms span the full row for readability, while compact primitives adapt to a multi-column grid.
 
 <div className="sb-gallery-stats">
-  <span className="sb-gallery-count">4 components</span>
+  <span className="sb-gallery-count">5 components</span>
   <span className="sb-gallery-count">1 module</span>
 </div>
 
@@ -21,16 +22,22 @@ Organized, responsive preview of every presentational component in the `Customer
   <li><a href="#customers-headers-navigation">Headers & Navigation <span className="sb-gallery-count">1</span></a></li>
   <li><a href="#customers-lists-tables">Lists & Tables <span className="sb-gallery-count">1</span></a></li>
   <li><a href="#customers-panels-cards">Panels & Cards <span className="sb-gallery-count">2</span></a></li>
+  <li><a href="#customers-forms-filters">Forms & Filters <span className="sb-gallery-count">1</span></a></li>
 </ul>
 
-<h2 id="customers">Customers</h2>
+<section className="sb-gallery-module" id="customers">
+  <div className="sb-gallery-module-header">
+    <h2>Customers</h2>
+    <span className="sb-gallery-count">5 components</span>
+  </div>
 
 <div className="sb-gallery-category" id="customers-headers-navigation">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
     <span className="sb-gallery-count">1</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Customer Header</div>
@@ -41,6 +48,7 @@ Organized, responsive preview of every presentational component in the `Customer
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="customers-lists-tables">
@@ -48,7 +56,8 @@ Organized, responsive preview of every presentational component in the `Customer
     <h3 className="sb-gallery-category-title">Lists & Tables</h3>
     <span className="sb-gallery-count">1</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Customer List</div>
@@ -59,6 +68,7 @@ Organized, responsive preview of every presentational component in the `Customer
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="customers-panels-cards">
@@ -66,17 +76,9 @@ Organized, responsive preview of every presentational component in the `Customer
     <h3 className="sb-gallery-category-title">Panels & Cards</h3>
     <span className="sb-gallery-count">2</span>
   </div>
+  <div className="sb-gallery-category-body">
   <div className="sb-gallery-grid">
   <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Customer Details Orders Tab</div>
-      <span className="sb-gallery-badge">WithOrders</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={CustomerDetailsOrdersTab.WithOrders} meta={CustomerDetailsOrdersTab} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Customer Details Profile</div>
       <span className="sb-gallery-badge">Default</span>
@@ -86,8 +88,41 @@ Organized, responsive preview of every presentational component in the `Customer
     </div>
   </div>
   </div>
+  <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Customer Details Orders Tab</div>
+      <span className="sb-gallery-badge">WithOrders</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={CustomerDetailsOrdersTab.WithOrders} meta={CustomerDetailsOrdersTab} />
+    </div>
+  </div>
+  </div>
+  </div>
 </div>
 
-<p className="sb-hint">Total components rendered: 4.</p>
+<div className="sb-gallery-category" id="customers-forms-filters">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Forms & Filters</h3>
+    <span className="sb-gallery-count">1</span>
+  </div>
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Customer Filter Panel</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={CustomerFilterPanel.Default} meta={CustomerFilterPanel} />
+    </div>
+  </div>
+  </div>
+  </div>
+</div>
+</section>
+
+<p className="sb-hint">Total components rendered: 5.</p>
 
 </div>

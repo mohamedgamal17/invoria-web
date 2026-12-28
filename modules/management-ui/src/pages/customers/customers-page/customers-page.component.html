@@ -3,7 +3,7 @@
 <section class="flex flex-col gap-8">
   <app-customer-header (create)="goToCreate()" />
 
-  <app-name-filter-panel
+  <app-customer-filter-panel
     [name]="nameFilter()"
     [loading]="listLoading()"
     label="Customer name"

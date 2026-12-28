@@ -29,18 +29,23 @@ Organized, responsive preview of every presentational component in the `Procurem
 <ul className="sb-gallery-toc">
   <li><a href="#procurement-headers-navigation">Headers & Navigation <span className="sb-gallery-count">2</span></a></li>
   <li><a href="#procurement-lists-tables">Lists & Tables <span className="sb-gallery-count">4</span></a></li>
-  <li><a href="#procurement-panels-cards">Panels & Cards <span className="sb-gallery-count">6</span></a></li>
-  <li><a href="#procurement-forms-filters">Forms & Filters <span className="sb-gallery-count">1</span></a></li>
+  <li><a href="#procurement-panels-cards">Panels & Cards <span className="sb-gallery-count">5</span></a></li>
+  <li><a href="#procurement-forms-filters">Forms & Filters <span className="sb-gallery-count">2</span></a></li>
 </ul>
 
-<h2 id="procurement">Procurement</h2>
+<section className="sb-gallery-module" id="procurement">
+  <div className="sb-gallery-module-header">
+    <h2>Procurement</h2>
+    <span className="sb-gallery-count">13 components</span>
+  </div>
 
 <div className="sb-gallery-category" id="procurement-headers-navigation">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
     <span className="sb-gallery-count">2</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Purchase Order Header</div>
@@ -60,6 +65,7 @@ Organized, responsive preview of every presentational component in the `Procurem
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="procurement-lists-tables">
@@ -67,7 +73,8 @@ Organized, responsive preview of every presentational component in the `Procurem
     <h3 className="sb-gallery-category-title">Lists & Tables</h3>
     <span className="sb-gallery-count">4</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Purchase Completion Metrics List</div>
@@ -105,14 +112,27 @@ Organized, responsive preview of every presentational component in the `Procurem
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="procurement-panels-cards">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Panels & Cards</h3>
-    <span className="sb-gallery-count">6</span>
+    <span className="sb-gallery-count">5</span>
   </div>
+  <div className="sb-gallery-category-body">
   <div className="sb-gallery-grid">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Supplier Details Profile</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={SupplierDetailsProfile.Default} meta={SupplierDetailsProfile} />
+    </div>
+  </div>
+  </div>
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Purchase Order Details History Tab</div>
@@ -142,24 +162,6 @@ Organized, responsive preview of every presentational component in the `Procurem
   </div>
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Purchase Orders Filter Panel</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={PurchaseOrdersFilterPanel.Default} meta={PurchaseOrdersFilterPanel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Supplier Details Profile</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={SupplierDetailsProfile.Default} meta={SupplierDetailsProfile} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Supplier Details Purchase Orders Tab</div>
       <span className="sb-gallery-badge">Default</span>
     </div>
@@ -168,14 +170,16 @@ Organized, responsive preview of every presentational component in the `Procurem
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="procurement-forms-filters">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Forms & Filters</h3>
-    <span className="sb-gallery-count">1</span>
+    <span className="sb-gallery-count">2</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Purchase Order Form</div>
@@ -185,8 +189,19 @@ Organized, responsive preview of every presentational component in the `Procurem
       <Story of={PurchaseOrderForm.CreateMode} meta={PurchaseOrderForm} />
     </div>
   </div>
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Purchase Orders Filter Panel</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={PurchaseOrdersFilterPanel.Default} meta={PurchaseOrdersFilterPanel} />
+    </div>
+  </div>
+  </div>
   </div>
 </div>
+</section>
 
 <p className="sb-hint">Total components rendered: 13.</p>
 

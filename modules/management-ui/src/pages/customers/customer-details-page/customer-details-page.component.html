@@ -1,30 +1,83 @@
 <p-toast />
 
 <section class="flex flex-col gap-8">
-  <app-details-toolbar
-    title="Customer Details"
-    description="View profile, audit history, and orders for this customer."
-    backLabel="Back to Customers"
-    (back)="backToList()"
-  />
+  <iv-page-header variant="plain">
+    <iv-page-header-breadcrumb>
+      <iv-button variant="secondary" appearance="ghost" size="sm" (click)="backToList()">
+        <iv-button-icon>
+          <lucide-icon [img]="backIcon" [size]="16" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>Back to Customers</iv-button-label>
+      </iv-button>
+    </iv-page-header-breadcrumb>
+    <iv-page-header-title>Customer Details</iv-page-header-title>
+    <iv-page-header-description>
+      View profile, audit history, and orders for this customer.
+    </iv-page-header-description>
+  </iv-page-header>
 
   @if (loading()) {
-    <app-details-skeleton />
-  } @else if (error(); as inlineError) {
-    <app-error-card title="Unable to load customer" [message]="inlineError" (retry)="retry()" />
-  } @else if (customer(); as customer) {
-    <p-tabs [value]="activeTab()" (valueChange)="onTabChange($event)" [lazy]="true">
-      <p-tablist>
-        <p-tab [value]="tabs.Profile">Profile</p-tab>
-        <p-tab [value]="tabs.Orders">Orders</p-tab>
-      </p-tablist>
-      <p-tabpanels>
-        <p-tabpanel [value]="tabs.Profile">
-          <div class="pt-5">
-            <app-customer-details-profile [customer]="customer" (edit)="goToEdit()" />
+    <div class="flex flex-col gap-6">
+      <div class="flex gap-4">
+        <iv-skeleton variant="rect" width="6.5rem" height="2.25rem" />
+        <iv-skeleton variant="rect" width="6.5rem" height="2.25rem" />
+      </div>
+      <iv-card variant="default" padding="lg">
+        <div class="flex flex-col gap-5">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex flex-col gap-2 flex-1">
+              <iv-skeleton variant="text" width="5rem" height="0.75rem" />
+              <iv-skeleton variant="text" width="16rem" height="1.75rem" />
+            </div>
+            <iv-skeleton variant="rect" width="5rem" height="2.5rem" />
           </div>
-        </p-tabpanel>
-        <p-tabpanel [value]="tabs.Orders">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <iv-skeleton variant="rect" width="100%" height="4.5rem" />
+            <iv-skeleton variant="rect" width="100%" height="4.5rem" />
+          </div>
+        </div>
+      </iv-card>
+    </div>
+  } @else if (error(); as inlineError) {
+    <iv-alert severity="danger" variant="subtle">
+      <iv-alert-title>Unable to load customer</iv-alert-title>
+      <iv-alert-description>{{ inlineError }}</iv-alert-description>
+      <iv-alert-actions>
+        <iv-button variant="secondary" appearance="outline" size="sm" (click)="retry()">
+          <iv-button-label>Retry</iv-button-label>
+        </iv-button>
+      </iv-alert-actions>
+    </iv-alert>
+  } @else if (customer(); as customer) {
+    <iv-tabs
+      [value]="activeTab()"
+      (tabChange)="onTabChange($event)"
+      [lazy]="true"
+      variant="underline"
+    >
+      <iv-tab-list>
+        <iv-tab [value]="tabs.Profile">
+          <iv-tab-icon>
+            <lucide-icon [img]="profileIcon" [size]="16" aria-hidden="true" />
+          </iv-tab-icon>
+          <iv-tab-label>Profile</iv-tab-label>
+        </iv-tab>
+        <iv-tab [value]="tabs.Orders">
+          <iv-tab-icon>
+            <lucide-icon [img]="ordersIcon" [size]="16" aria-hidden="true" />
+          </iv-tab-icon>
+          <iv-tab-label>Orders</iv-tab-label>
+        </iv-tab>
+      </iv-tab-list>
+
+      <iv-tab-panel [value]="tabs.Profile">
+        <div class="pt-5">
+          <app-customer-details-profile [customer]="customer" (edit)="goToEdit()" />
+        </div>
+      </iv-tab-panel>
+
+      <iv-tab-panel [value]="tabs.Orders">
+        <ng-template #content>
           <div class="pt-6">
             <app-customer-details-orders-tab
               [orderNumber]="orderNumber()"
@@ -42,8 +95,8 @@
               (view)="goToOrderDetails($event)"
             />
           </div>
-        </p-tabpanel>
-      </p-tabpanels>
-    </p-tabs>
+        </ng-template>
+      </iv-tab-panel>
+    </iv-tabs>
   }
 </section>

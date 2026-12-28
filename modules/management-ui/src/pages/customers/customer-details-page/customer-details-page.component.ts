@@ -9,13 +9,10 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
+import { ArrowLeft, LucideAngularModule, ShoppingBag, User } from 'lucide-angular';
 
 import { Store } from '@ngrx/store';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { SkeletonModule } from 'primeng/skeleton';
 import { ToastModule } from 'primeng/toast';
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'primeng/tabs';
 
 import type { OrdersListFilters } from '@invoria/sales';
 import type { UiOrder } from '@invoria/sales';
@@ -24,9 +21,14 @@ import { type PaginatorPageEvent } from '@invoria/utils';
 import { UrlStateService } from '@invoria/utils';
 import { CustomerDetailsOrdersTabComponent } from '@invoria/customers/components/customer-details-orders-tab/customer-details-orders-tab.component';
 import { CustomerDetailsProfileComponent } from '@invoria/customers/components/customer-details-profile/customer-details-profile.component';
-import { DetailsToolbarComponent } from '@invoria/ui';
-import { DetailsSkeletonComponent } from '@invoria/ui';
-import { ErrorCardComponent } from '@invoria/ui';
+import {
+  IV_ALERT_COMPONENTS,
+  IV_BUTTON_COMPONENTS,
+  IV_CARD_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IV_TABS_COMPONENTS,
+  IvSkeletonComponent,
+} from '@invoria/ui';
 import { CUSTOMER_DETAILS_ACTIONS } from '@invoria/customers/store/customer-details/customer-details.actions';
 import { CustomerDetailsTab } from '@invoria/customers/store/customer-details/customer-details.reducer';
 import { customerDetailsSelectors } from '@invoria/customers/store/customer-details/customer-details.selectors';
@@ -47,17 +49,14 @@ import { customerOrdersSelectors } from '@invoria/customers/store/customer-detai
   selector: 'app-customer-details-page',
   standalone: true,
   imports: [
-    ButtonModule,
-    CardModule,
-    DetailsSkeletonComponent,
-    ErrorCardComponent,
+    LucideAngularModule,
     ToastModule,
-    Tabs,
-    TabList,
-    Tab,
-    TabPanels,
-    TabPanel,
-    DetailsToolbarComponent,
+    IV_ALERT_COMPONENTS,
+    IV_BUTTON_COMPONENTS,
+    IV_CARD_COMPONENTS,
+    IV_PAGE_HEADER_COMPONENTS,
+    IV_TABS_COMPONENTS,
+    IvSkeletonComponent,
     CustomerDetailsProfileComponent,
     CustomerDetailsOrdersTabComponent,
   ],
@@ -66,6 +65,9 @@ import { customerOrdersSelectors } from '@invoria/customers/store/customer-detai
 })
 export class CustomerDetailsPageComponent {
   readonly tabs = CustomerDetailsTab;
+  protected readonly backIcon = ArrowLeft;
+  protected readonly profileIcon = User;
+  protected readonly ordersIcon = ShoppingBag;
   private readonly store = inject(Store);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);

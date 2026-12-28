@@ -1,47 +1,62 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { TableModule } from 'primeng/table';
-import { ButtonModule } from 'primeng/button';
-import { TooltipModule } from 'primeng/tooltip';
-import { PaginatorModule } from 'primeng/paginator';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { ArrowRight, LucideAngularModule, Users } from 'lucide-angular';
 
 import {
-  ListSkeletonComponent,
-  type ListSkeletonColumn,
-  DEFAULT_LIST_SKELETON_COLUMNS
+  IV_BUTTON_COMPONENTS,
+  IV_CARD_COMPONENTS,
+  IV_EMPTY_STATE_COMPONENTS,
+  IV_TABLE_COMPONENTS,
+  IvPaginatorComponent,
+  IvSkeletonComponent,
+  IvTooltipDirective,
+  type IvPaginatorPageEvent,
 } from '@invoria/ui';
 import type { Customer } from '@invoria/customers/models/customer.entity';
-import { EmptyStateComponent } from '@invoria/ui';
-import { SurfaceCardComponent } from '@invoria/ui';
 import { DEFAULT_PAGE_SIZE_OPTIONS, type PaginatorPageEvent } from '@invoria/utils';
 
 @Component({
   selector: 'app-customer-list',
   standalone: true,
   imports: [
-    CommonModule,
-    TableModule,
-    ButtonModule,
-    TooltipModule,
-    PaginatorModule,
-    ListSkeletonComponent,
-    EmptyStateComponent,
-    SurfaceCardComponent
+    DatePipe,
+    LucideAngularModule,
+    IV_BUTTON_COMPONENTS,
+    IV_CARD_COMPONENTS,
+    IV_EMPTY_STATE_COMPONENTS,
+    IV_TABLE_COMPONENTS,
+    IvPaginatorComponent,
+    IvSkeletonComponent,
+    IvTooltipDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './customer-list.component.html'
+  templateUrl: './customer-list.component.html',
 })
 export class CustomerListComponent {
-  customers = input.required<Customer[]>();
-  totalRecords = input.required<number>();
-  first = input.required<number>();
-  pageSize = input.required<number>();
-  isListLoading = input.required<boolean>();
-  pageSizeOptions = input<number[]>(DEFAULT_PAGE_SIZE_OPTIONS);
+  readonly customers = input.required<Customer[]>();
+  readonly totalRecords = input.required<number>();
+  readonly first = input.required<number>();
+  readonly pageSize = input.required<number>();
+  readonly isListLoading = input.required<boolean>();
+  readonly pageSizeOptions = input<number[]>(DEFAULT_PAGE_SIZE_OPTIONS);
 
-  readonly skeletonColumns: ListSkeletonColumn[] = [{ width: '60%' }, { width: '40%' }, { width: '', actions: 2 }];
+  readonly viewCustomer = output<Customer>();
+  readonly pageChange = output<PaginatorPageEvent>();
+  readonly clearFilters = output<void>();
 
-  viewCustomer = output<Customer>();
-  pageChange = output<PaginatorPageEvent>();
-  clearFilters = output<void>();
+  protected readonly arrowRightIcon = ArrowRight;
+  protected readonly usersIcon = Users;
+
+  protected readonly skeletonRows = computed(() => {
+    const count = Math.min(Math.max(this.pageSize(), 3), 8);
+    return Array.from({ length: count }, (_, index) => index);
+  });
+
+  protected onPageChange(event: IvPaginatorPageEvent): void {
+    this.pageChange.emit({
+      first: event.first,
+      rows: event.rows,
+      page: event.page,
+    });
+  }
 }

@@ -11,9 +11,9 @@ import type { Customer } from '@invoria/customers/models/customer.entity';
 import { CustomerListComponent } from '@invoria/customers/components/customer-list/customer-list.component';
 import { CustomerHeaderComponent } from '@invoria/customers/components/customer-header/customer-header.component';
 import {
-  NameFilterPanelComponent,
-  type NameListFilters
-} from '@invoria/ui';
+  CustomerFilterPanelComponent,
+  type CustomerListFilters,
+} from '@invoria/customers/components/customer-filter-panel/customer-filter-panel.component';
 
 /**
  * Smart page (container) for the customers list. It owns only:
@@ -32,10 +32,10 @@ import {
     ToastModule,
     CustomerHeaderComponent,
     CustomerListComponent,
-    NameFilterPanelComponent
+    CustomerFilterPanelComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './customers-page.component.html'
+  templateUrl: './customers-page.component.html',
 })
 export class CustomersPageComponent {
   readonly pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS;
@@ -65,7 +65,7 @@ export class CustomersPageComponent {
   onPageChange(event: PaginatorPageEvent): void {
     const { pageIndex, pageSize } = this.pagination.pageIndexFromEvent(
       event,
-      untracked(this.pageSize)
+      untracked(this.pageSize),
     );
     // Presentation glue only: page navigation scrolls to top; the state
     // (reducer) decides whether the change is real and warrants an API call.
@@ -74,7 +74,7 @@ export class CustomersPageComponent {
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { page: pageIndex + 1, pageSize },
-      queryParamsHandling: 'merge'
+      queryParamsHandling: 'merge',
     });
 
     if (isManualPageChange) {
@@ -82,7 +82,7 @@ export class CustomersPageComponent {
     }
   }
 
-  onFiltersChange(filters: NameListFilters): void {
+  onFiltersChange(filters: CustomerListFilters): void {
     const nameFilter = filters.name.trim();
     if (nameFilter === untracked(this.nameFilter)) {
       return;
@@ -91,7 +91,7 @@ export class CustomersPageComponent {
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { q: nameFilter || null, page: 1 },
-      queryParamsHandling: 'merge'
+      queryParamsHandling: 'merge',
     });
   }
 
@@ -103,7 +103,7 @@ export class CustomersPageComponent {
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { q: null, page: 1 },
-      queryParamsHandling: 'merge'
+      queryParamsHandling: 'merge',
     });
   }
 }

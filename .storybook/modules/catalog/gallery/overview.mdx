@@ -24,24 +24,20 @@ Organized, responsive preview of every presentational component in the `Catalog`
   <li><a href="#catalog-panels-cards">Panels & Cards <span className="sb-gallery-count">2</span></a></li>
 </ul>
 
-<h2 id="catalog">Catalog</h2>
+<section className="sb-gallery-module" id="catalog">
+  <div className="sb-gallery-module-header">
+    <h2>Catalog</h2>
+    <span className="sb-gallery-count">5 components</span>
+  </div>
 
 <div className="sb-gallery-category" id="catalog-headers-navigation">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
     <span className="sb-gallery-count">2</span>
   </div>
-  <div className="sb-gallery-grid">
-  <div className="sb-gallery-card sb-gallery-card--full">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Product Header</div>
-      <span className="sb-gallery-badge">Default</span>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ProductHeader.Default} meta={ProductHeader} />
-    </div>
-  </div>
-  <div className="sb-gallery-card">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-grid sb-gallery-grid--compact">
+  <div className="sb-gallery-card sb-gallery-card--compact">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Products Breadcrumb</div>
       <span className="sb-gallery-badge">Default</span>
@@ -51,6 +47,18 @@ Organized, responsive preview of every presentational component in the `Catalog`
     </div>
   </div>
   </div>
+  <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Product Header</div>
+      <span className="sb-gallery-badge">Default</span>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={ProductHeader.Default} meta={ProductHeader} />
+    </div>
+  </div>
+  </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="catalog-lists-tables">
@@ -58,7 +66,8 @@ Organized, responsive preview of every presentational component in the `Catalog`
     <h3 className="sb-gallery-category-title">Lists & Tables</h3>
     <span className="sb-gallery-count">1</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Product List</div>
@@ -69,6 +78,7 @@ Organized, responsive preview of every presentational component in the `Catalog`
     </div>
   </div>
   </div>
+  </div>
 </div>
 
 <div className="sb-gallery-category" id="catalog-panels-cards">
@@ -76,7 +86,8 @@ Organized, responsive preview of every presentational component in the `Catalog`
     <h3 className="sb-gallery-category-title">Panels & Cards</h3>
     <span className="sb-gallery-count">2</span>
   </div>
-  <div className="sb-gallery-grid">
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Product Details Info Panel</div>
@@ -96,7 +107,9 @@ Organized, responsive preview of every presentational component in the `Catalog`
     </div>
   </div>
   </div>
+  </div>
 </div>
+</section>
 
 <p className="sb-hint">Total components rendered: 5.</p>
 

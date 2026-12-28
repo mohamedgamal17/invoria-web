@@ -1,65 +1,92 @@
 <p-toast />
 
 <section class="flex flex-col gap-8">
-  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-    <p-button
-      icon="pi pi-arrow-left"
-      [label]="mode() === 'create' ? 'Back to Customers' : 'Back'"
-      [text]="true"
-      (onClick)="goBack()"
-    />
-    <h1 class="text-2xl font-bold text-foreground">
+  <iv-page-header variant="plain">
+    <iv-page-header-breadcrumb>
+      <iv-button variant="secondary" appearance="ghost" size="sm" (click)="goBack()">
+        <iv-button-icon>
+          <lucide-icon [img]="backIcon" [size]="16" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>
+          {{ mode() === 'create' ? 'Back to Customers' : 'Back' }}
+        </iv-button-label>
+      </iv-button>
+    </iv-page-header-breadcrumb>
+    <iv-page-header-title>
       {{ mode() === 'create' ? 'Create Customer' : 'Edit Customer' }}
-    </h1>
-  </div>
+    </iv-page-header-title>
+    <iv-page-header-description>
+      {{
+        mode() === 'create'
+          ? 'Add a new customer profile to your directory.'
+          : 'Update customer details and save your changes.'
+      }}
+    </iv-page-header-description>
+  </iv-page-header>
 
-  <p-card styleClass="border border-border">
+  <iv-card variant="default" padding="lg">
     @if (loading()) {
-      <div class="text-sm text-muted-foreground">Loading customer…</div>
+      <div class="flex flex-col gap-4 py-2">
+        <iv-skeleton variant="text" width="10rem" height="0.875rem" />
+        <iv-skeleton variant="rect" width="100%" height="2.75rem" />
+        <div class="flex justify-end gap-3 pt-4">
+          <iv-skeleton variant="rect" width="5rem" height="2.5rem" />
+          <iv-skeleton variant="rect" width="8.5rem" height="2.5rem" />
+        </div>
+      </div>
     } @else {
-      <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-6 pt-2">
-        <div class="space-y-5">
-          <div class="flex flex-col gap-1.5">
-            <label class="text-xs font-bold text-muted-foreground uppercase tracking-wider" for="customerName">
-              Customer Name
-            </label>
-            <input
-              id="customerName"
-              name="customerName"
-              type="text"
-              pInputText
-              formControlName="name"
-              class="w-full rounded-lg border-border bg-surface-2 focus:ring-2 focus:ring-focus transition-all"
-              placeholder="Enter customer name"
-            />
-            @if (form.controls.name.invalid && form.controls.name.touched) {
-              <p-message severity="error" text="Customer name is required." />
-            }
-          </div>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-6">
+        <div class="flex flex-col gap-2">
+          <iv-label htmlFor="customerName" size="sm" [required]="true">
+            <iv-label-text>Customer Name</iv-label-text>
+          </iv-label>
+          <iv-text-input
+            domId="customerName"
+            name="customerName"
+            formControlName="name"
+            placeholder="Enter customer name"
+            [maxLength]="120"
+            [valid]="form.controls.name.touched ? form.controls.name.valid : null"
+          />
+          @if (form.controls.name.invalid && form.controls.name.touched) {
+            <iv-alert severity="danger" variant="subtle">
+              <iv-alert-description>
+                @if (form.controls.name.hasError('maxlength')) {
+                  Customer name must be 120 characters or fewer.
+                } @else {
+                  Customer name is required.
+                }
+              </iv-alert-description>
+            </iv-alert>
+          }
         </div>
 
         <div
-          class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-5 border-t border-border mt-8"
+          class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-5 border-t border-border"
         >
-          <p-button
-            label="Cancel"
+          <iv-button
+            variant="secondary"
+            appearance="ghost"
             type="button"
-            [text]="true"
-            styleClass="w-full sm:w-auto px-4 py-2.5 text-sm font-semibold text-muted-foreground hover:bg-muted rounded-xl transition-all"
             [disabled]="saving()"
-            (onClick)="goBack()"
-          />
+            (click)="goBack()"
+          >
+            <iv-button-label>Cancel</iv-button-label>
+          </iv-button>
 
-          <p-button
-            [label]="mode() === 'create' ? 'Create Customer' : 'Save Changes'"
+          <iv-button
+            variant="primary"
+            appearance="solid"
             type="submit"
             [disabled]="saving()"
             [loading]="saving()"
-            styleClass="w-full sm:w-auto px-6 py-3 bg-primary text-primary-foreground text-sm font-bold rounded-xl shadow-md hover:opacity-90 transition-all focus:ring-2 focus:ring-focus active:scale-[0.98]"
-          />
+          >
+            <iv-button-label>
+              {{ mode() === 'create' ? 'Create Customer' : 'Save Changes' }}
+            </iv-button-label>
+          </iv-button>
         </div>
       </form>
     }
-  </p-card>
+  </iv-card>
 </section>
-

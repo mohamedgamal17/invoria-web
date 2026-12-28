@@ -120,22 +120,6 @@ function classifyComponent(baseName) {
   ) {
     category = 'Lists & Tables';
   } else if (
-    baseName.endsWith('-panel') ||
-    baseName.endsWith('-tab') ||
-    baseName.endsWith('-card') ||
-    baseName.endsWith('-profile') ||
-    baseName.endsWith('-info') ||
-    baseName.endsWith('-lines') ||
-    baseName.includes('-summary') ||
-    baseName === 'card' ||
-    baseName.startsWith('card-') ||
-    baseName.startsWith('stat-') ||
-    baseName === 'kpi-card' ||
-    baseName === 'surface-card' ||
-    baseName === 'error-card'
-  ) {
-    category = 'Panels & Cards';
-  } else if (
     baseName.endsWith('-form') ||
     baseName.endsWith('-filter-panel') ||
     baseName.startsWith('autocomplete') ||
@@ -152,6 +136,22 @@ function classifyComponent(baseName) {
     baseName === 'autosearch'
   ) {
     category = 'Forms & Filters';
+  } else if (
+    baseName.endsWith('-panel') ||
+    baseName.endsWith('-tab') ||
+    baseName.endsWith('-card') ||
+    baseName.endsWith('-profile') ||
+    baseName.endsWith('-info') ||
+    baseName.endsWith('-lines') ||
+    baseName.includes('-summary') ||
+    baseName === 'card' ||
+    baseName.startsWith('card-') ||
+    baseName.startsWith('stat-') ||
+    baseName === 'kpi-card' ||
+    baseName === 'surface-card' ||
+    baseName === 'error-card'
+  ) {
+    category = 'Panels & Cards';
   } else if (
     baseName.startsWith('chart') ||
     baseName.startsWith('progress-') ||
@@ -298,13 +298,16 @@ function introText(moduleFilter) {
   return `# Component Gallery\n\nAn organized, responsive visual index of every presentational component in Invoria Web. Components are grouped by module and UI category, with full-width slots for tables, panels, headers, and forms.\n\nUse the Storybook sidebar to open any component's docs page (e.g. \`UI/KpiCard › Docs\`) and inspect every variant.`;
 }
 
-function renderCard(item) {
+function renderCard(item, forceFull = false) {
+  const effectiveLayout = forceFull ? 'full' : item.layout;
   const spanClass =
-    item.layout === 'full'
+    effectiveLayout === 'full'
       ? ' sb-gallery-card--full'
-      : item.layout === 'wide'
+      : effectiveLayout === 'wide'
         ? ' sb-gallery-card--wide'
-        : '';
+        : effectiveLayout === 'compact'
+          ? ' sb-gallery-card--compact'
+          : '';
   return `  <div className="sb-gallery-card${spanClass}">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">${item.displayTitle}</div>
@@ -317,18 +320,38 @@ function renderCard(item) {
 }
 
 function renderCategorySection(categoryName, categoryItems, sectionPrefix) {
-  const isCompactOnly = categoryItems.every((item) => item.layout === 'compact');
-  const gridClass = isCompactOnly ? 'sb-gallery-grid sb-gallery-grid--compact' : 'sb-gallery-grid';
   const anchorId = `${sectionPrefix}-${slugify(categoryName)}`;
-  const cards = categoryItems.map((item) => renderCard(item)).join('\n');
+  const compactItems = categoryItems.filter((item) => item.layout === 'compact');
+  const defaultItems = categoryItems.filter(
+    (item) => item.layout === 'default' || item.layout === 'wide',
+  );
+  const fullItems = categoryItems.filter((item) => item.layout === 'full');
+
+  const blocks = [];
+  if (compactItems.length) {
+    blocks.push(
+      `  <div className="sb-gallery-grid sb-gallery-grid--compact">\n${compactItems.map((item) => renderCard(item)).join('\n')}\n  </div>`,
+    );
+  }
+  if (defaultItems.length) {
+    const singleItem = defaultItems.length === 1;
+    blocks.push(
+      `  <div className="sb-gallery-grid">\n${defaultItems.map((item) => renderCard(item, singleItem)).join('\n')}\n  </div>`,
+    );
+  }
+  if (fullItems.length) {
+    blocks.push(
+      `  <div className="sb-gallery-stack">\n${fullItems.map((item) => renderCard(item)).join('\n')}\n  </div>`,
+    );
+  }
 
   return `<div className="sb-gallery-category" id="${anchorId}">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">${categoryName}</h3>
     <span className="sb-gallery-count">${categoryItems.length}</span>
   </div>
-  <div className="${gridClass}">
-${cards}
+  <div className="sb-gallery-category-body">
+${blocks.join('\n')}
   </div>
 </div>`;
 }
@@ -384,9 +407,14 @@ function buildOverview(moduleFilter, fromDirectory) {
       categoryBlocks.push(renderCategorySection(categoryName, categoryItems, moduleSlug));
     }
 
-    sections.push(`<h2 id="${moduleSlug}">${moduleLabel}</h2>
+    sections.push(`<section className="sb-gallery-module" id="${moduleSlug}">
+  <div className="sb-gallery-module-header">
+    <h2>${moduleLabel}</h2>
+    <span className="sb-gallery-count">${moduleItems.length} components</span>
+  </div>
 
-${categoryBlocks.join('\n\n')}`);
+${categoryBlocks.join('\n\n')}
+</section>`);
   }
 
   const tocMarkup = tocLinks.length
