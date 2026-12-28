@@ -1,0 +1,263 @@
+<div class="flex h-full min-h-0 flex-col gap-3">
+  <!-- Desktop -->
+  <div class="hidden h-full min-h-0 md:block">
+    <iv-table
+      [loading]="loading()"
+      [hoverable]="true"
+      [bordered]="true"
+      density="default"
+      ariaLabel="Product batches"
+    >
+      <iv-table-caption>
+        <div class="flex items-center justify-end text-xs font-medium text-muted-foreground">
+          Displaying {{ batches().length }} of {{ totalRecords() }} batches
+        </div>
+      </iv-table-caption>
+
+      <iv-table-header>
+        <iv-table-row>
+          <iv-table-head>Available</iv-table-head>
+          <iv-table-head>Reserved</iv-table-head>
+          <iv-table-head>Total</iv-table-head>
+          <iv-table-head>Purchase price</iv-table-head>
+          <iv-table-head>Status</iv-table-head>
+          <iv-table-head align="right">Actions</iv-table-head>
+        </iv-table-row>
+      </iv-table-header>
+
+      <iv-table-body>
+        @if (loading()) {
+          @for (skeletonRow of skeletonRows; track skeletonRow) {
+            <iv-table-row>
+              <iv-table-cell>
+                <div class="flex flex-col gap-1">
+                  <iv-skeleton width="3rem" height="1.25rem" />
+                  <iv-skeleton width="3.5rem" height="0.65rem" />
+                </div>
+              </iv-table-cell>
+              <iv-table-cell>
+                <iv-skeleton width="2.5rem" height="1rem" />
+              </iv-table-cell>
+              <iv-table-cell>
+                <iv-skeleton width="2.5rem" height="1rem" />
+              </iv-table-cell>
+              <iv-table-cell>
+                <iv-skeleton width="5.5rem" height="1rem" />
+              </iv-table-cell>
+              <iv-table-cell>
+                <iv-skeleton width="4.5rem" height="1.5rem" />
+              </iv-table-cell>
+              <iv-table-cell align="right">
+                <div class="flex justify-end">
+                  <iv-skeleton width="4.5rem" height="2rem" />
+                </div>
+              </iv-table-cell>
+            </iv-table-row>
+          }
+        } @else {
+          @for (batch of batches(); track batch.id) {
+            <iv-table-row>
+              <iv-table-cell>
+                <div class="flex flex-col gap-0.5">
+                  <span class="text-base font-bold tabular-nums text-foreground">
+                    {{ formatCount(getAvailableQuantity(batch)) }}
+                  </span>
+                  <span
+                    class="text-[11px] font-medium uppercase tracking-wide text-muted-foreground"
+                  >
+                    available
+                  </span>
+                </div>
+              </iv-table-cell>
+              <iv-table-cell>
+                <span class="tabular-nums text-foreground">
+                  {{ formatCount(batch.reservedQuantity) }}
+                </span>
+              </iv-table-cell>
+              <iv-table-cell>
+                <span class="tabular-nums text-muted-foreground">
+                  {{ formatCount(batch.quantity) }}
+                </span>
+              </iv-table-cell>
+              <iv-table-cell>
+                <span class="font-semibold tabular-nums text-foreground">
+                  {{ formatPrice(batch.purchasePrice) }}
+                </span>
+              </iv-table-cell>
+              <iv-table-cell>
+                <iv-tag [tone]="getTagTone(batch.state)" variant="subtle" rounded="pill" size="sm">
+                  <iv-tag-dot />
+                  {{ batch.state }}
+                </iv-tag>
+              </iv-table-cell>
+              <iv-table-cell align="right">
+                <div class="flex justify-end">
+                  <iv-button
+                    size="sm"
+                    variant="secondary"
+                    appearance="outline"
+                    (click)="edit.emit(batch)"
+                  >
+                    <iv-button-icon>
+                      <lucide-icon [img]="editIcon" [size]="14" />
+                    </iv-button-icon>
+                    <iv-button-label>Edit</iv-button-label>
+                  </iv-button>
+                </div>
+              </iv-table-cell>
+            </iv-table-row>
+          }
+        }
+      </iv-table-body>
+
+      @if (!loading() && batches().length === 0) {
+        <iv-table-empty>
+          <iv-empty-state size="sm" variant="default">
+            <iv-empty-media>
+              <lucide-icon [img]="emptyIcon" [size]="32" />
+            </iv-empty-media>
+            <iv-empty-title>No batches tracked yet</iv-empty-title>
+            <iv-empty-description>
+              Create a batch to start tracking stock and purchase cost for this product.
+            </iv-empty-description>
+          </iv-empty-state>
+        </iv-table-empty>
+      }
+
+      <iv-table-footer>
+        <iv-paginator
+          [first]="first()"
+          [rows]="pageSize()"
+          [totalRecords]="totalRecords()"
+          [rowsPerPageOptions]="pageSizeOptions()"
+          [showRowsPerPage]="true"
+          [showSummary]="true"
+          (pageChange)="onPageChange.emit($event)"
+        />
+      </iv-table-footer>
+    </iv-table>
+  </div>
+
+  <!-- Mobile -->
+  <div class="flex min-h-0 flex-1 flex-col gap-3 md:hidden">
+    @if (loading()) {
+      <div class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pr-1">
+        @for (skeletonRow of skeletonRows; track skeletonRow) {
+          <iv-card variant="outlined" padding="sm">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-1.5">
+                  <iv-skeleton width="3.5rem" height="0.7rem" />
+                  <iv-skeleton width="4rem" height="1.5rem" />
+                </div>
+                <iv-skeleton width="4.5rem" height="1.5rem" />
+              </div>
+              <div class="grid grid-cols-3 gap-2 border-y border-border py-2.5">
+                <div class="flex flex-col gap-1.5">
+                  <iv-skeleton width="3rem" height="0.65rem" />
+                  <iv-skeleton width="2rem" height="1rem" />
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <iv-skeleton width="2.5rem" height="0.65rem" />
+                  <iv-skeleton width="2rem" height="1rem" />
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <iv-skeleton width="4rem" height="0.65rem" />
+                  <iv-skeleton width="4.5rem" height="1rem" />
+                </div>
+              </div>
+              <iv-skeleton width="100%" height="2.25rem" />
+            </div>
+          </iv-card>
+        }
+      </div>
+    } @else if (batches().length > 0) {
+      <div class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pr-1">
+        @for (batch of batches(); track batch.id) {
+          <iv-card variant="outlined" padding="sm">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-0.5">
+                  <span
+                    class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"
+                  >
+                    Available
+                  </span>
+                  <span class="text-xl font-bold tabular-nums text-foreground">
+                    {{ formatCount(getAvailableQuantity(batch)) }}
+                  </span>
+                </div>
+                <iv-tag [tone]="getTagTone(batch.state)" variant="subtle" rounded="pill" size="sm">
+                  <iv-tag-dot />
+                  {{ batch.state }}
+                </iv-tag>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 border-y border-border py-2.5 text-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="text-[10px] font-semibold uppercase text-muted-foreground">
+                    Reserved
+                  </span>
+                  <span class="font-semibold tabular-nums text-foreground">
+                    {{ formatCount(batch.reservedQuantity) }}
+                  </span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span class="text-[10px] font-semibold uppercase text-muted-foreground">
+                    Total
+                  </span>
+                  <span class="font-semibold tabular-nums text-muted-foreground">
+                    {{ formatCount(batch.quantity) }}
+                  </span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span class="text-[10px] font-semibold uppercase text-muted-foreground">
+                    Unit price
+                  </span>
+                  <span class="font-semibold tabular-nums text-foreground">
+                    {{ formatPrice(batch.purchasePrice) }}
+                  </span>
+                </div>
+              </div>
+
+              <iv-button
+                size="sm"
+                variant="secondary"
+                appearance="outline"
+                [fullWidth]="true"
+                (click)="edit.emit(batch)"
+              >
+                <iv-button-icon>
+                  <lucide-icon [img]="editIcon" [size]="14" />
+                </iv-button-icon>
+                <iv-button-label>Edit batch</iv-button-label>
+              </iv-button>
+            </div>
+          </iv-card>
+        }
+      </div>
+    } @else {
+      <iv-empty-state size="sm" variant="bordered">
+        <iv-empty-media>
+          <lucide-icon [img]="emptyIcon" [size]="32" />
+        </iv-empty-media>
+        <iv-empty-title>No batches tracked yet</iv-empty-title>
+        <iv-empty-description>
+          Create a batch to start tracking stock and purchase cost for this product.
+        </iv-empty-description>
+      </iv-empty-state>
+    }
+
+    <div class="pt-1">
+      <iv-paginator
+        [first]="first()"
+        [rows]="pageSize()"
+        [totalRecords]="totalRecords()"
+        [rowsPerPageOptions]="pageSizeOptions()"
+        [showRowsPerPage]="true"
+        [showSummary]="true"
+        (pageChange)="onPageChange.emit($event)"
+      />
+    </div>
+  </div>
+</div>

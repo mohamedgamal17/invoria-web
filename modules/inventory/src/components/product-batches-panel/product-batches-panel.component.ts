@@ -1,28 +1,38 @@
-import { ChangeDetectionStrategy, Component, effect, input, output, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { DialogModule } from 'primeng/dialog';
-import { ToolbarModule } from 'primeng/toolbar';
-import { ButtonModule } from 'primeng/button';
-import type { Batch, BatchFormSavePayload } from '../models/batch.entity';
-import type { SaveBatchEvent } from '../models/save-batch.event';
-import type { LoadStatus } from '@invoria/utils';
-import { BatchListComponent } from './batch-list.component';
-import { BatchFormComponent } from './batch-form.component';
-import { DEFAULT_PAGE_SIZE_OPTIONS, type PaginatorPageEvent } from '@invoria/utils';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  input,
+  output,
+  signal,
+} from '@angular/core';
+import { IV_BUTTON_COMPONENTS, IV_DIALOG_COMPONENTS, IV_TOOLBAR_COMPONENTS } from '@invoria/ui';
+import {
+  DEFAULT_CURRENCY_CODE,
+  DEFAULT_PAGE_SIZE_OPTIONS,
+  type LoadStatus,
+  type PaginatorPageEvent,
+} from '@invoria/utils';
+import { LucideAngularModule, Package, Pencil, Plus } from 'lucide-angular';
+import type { Batch, BatchFormSavePayload } from '../../models/batch.entity';
+import type { SaveBatchEvent } from '../../models/save-batch.event';
+import { BatchFormComponent } from '../batch-form/batch-form.component';
+import { BatchListComponent } from '../batch-list/batch-list.component';
 
 /**
- * Presentational batches panel: dialog + list. All batches state (fetch,
- * paging, create/update mutations) is provided by the host page from its
- * NgRx store — this component performs no API calls.
+ * Presentational batches panel: toolbar + list + modal form dialog. All batches
+ * state (fetch, paging, create/update mutations) is provided by the host page
+ * from its NgRx store — this component performs no API calls.
  */
 @Component({
   selector: 'app-product-batches-panel',
   standalone: true,
   imports: [
-    CommonModule,
-    DialogModule,
-    ToolbarModule,
-    ButtonModule,
+    LucideAngularModule,
+    ...IV_BUTTON_COMPONENTS,
+    ...IV_DIALOG_COMPONENTS,
+    ...IV_TOOLBAR_COMPONENTS,
     BatchListComponent,
     BatchFormComponent,
   ],
@@ -47,13 +57,15 @@ export class ProductBatchesPanelComponent {
 
   totalRecords = input(0);
 
-  /** 0-based row offset for server paging ( paginator `first`). */
+  /** 0-based row offset for server paging (paginator `first`). */
   first = input(0);
 
   /** Page length for API and paginator. */
   pageSize = input(25);
 
   pageSizeOptions = input<number[]>(DEFAULT_PAGE_SIZE_OPTIONS);
+
+  currencyCode = input<string>(DEFAULT_CURRENCY_CODE);
 
   /** Bubble table/paginator events so the host can dispatch store page-change actions. */
   pageChange = output<PaginatorPageEvent>();
@@ -66,6 +78,17 @@ export class ProductBatchesPanelComponent {
 
   showForm = signal<boolean>(false);
   selectedBatch = signal<Batch | null>(null);
+
+  readonly isEditing = computed(() => this.selectedBatch() !== null);
+  readonly dialogTitle = computed(() => (this.isEditing() ? 'Update Batch' : 'Add New Batch'));
+  readonly dialogDescription = computed(() =>
+    this.isEditing()
+      ? 'Update stock quantity and unit purchase price.'
+      : 'Track a new inventory batch for this product.',
+  );
+  readonly dialogIcon = computed(() => (this.isEditing() ? Pencil : Plus));
+  readonly packageIcon = Package;
+  readonly addIcon = Plus;
 
   constructor() {
     effect(() => {
@@ -87,6 +110,7 @@ export class ProductBatchesPanelComponent {
   openEditForm(batch: Batch): void {
     this.selectedBatch.set(batch);
     this.showForm.set(true);
+    this.edit.emit(batch);
   }
 
   closeForm(): void {

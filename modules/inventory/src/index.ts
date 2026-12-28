@@ -1,7 +1,7 @@
 // Inventory Components
-export { ProductBatchesPanelComponent } from './components/product-batches-panel.component';
-export { BatchFormComponent } from './components/batch-form.component';
-export { BatchListComponent } from './components/batch-list.component';
+export { ProductBatchesPanelComponent } from './components/product-batches-panel/product-batches-panel.component';
+export { BatchFormComponent } from './components/batch-form/batch-form.component';
+export { BatchListComponent } from './components/batch-list/batch-list.component';
 
 // Services
 export { BatchesApiService } from './services/batches-api.service';

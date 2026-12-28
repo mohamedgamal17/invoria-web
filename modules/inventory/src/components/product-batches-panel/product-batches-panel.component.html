@@ -1,0 +1,72 @@
+<div class="flex min-h-0 flex-1 flex-col gap-4">
+  <iv-toolbar variant="plain" ariaLabel="Batches toolbar">
+    <iv-toolbar-start>
+      <div class="flex items-center gap-2">
+        <lucide-icon [img]="packageIcon" [size]="18" class="text-primary" />
+        <span class="text-sm font-semibold text-foreground">Active batches tracking</span>
+      </div>
+    </iv-toolbar-start>
+    <iv-toolbar-end>
+      <iv-button variant="primary" appearance="solid" (click)="openAddForm()">
+        <iv-button-icon>
+          <lucide-icon [img]="addIcon" [size]="16" />
+        </iv-button-icon>
+        <iv-button-label>Create New Batch</iv-button-label>
+      </iv-button>
+    </iv-toolbar-end>
+  </iv-toolbar>
+
+  <div class="relative min-h-0 flex-1 overflow-auto">
+    <app-batch-list
+      [batches]="batches()"
+      [totalRecords]="totalRecords()"
+      [loading]="loading()"
+      [first]="first()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="pageSizeOptions()"
+      [currencyCode]="currencyCode()"
+      (onPageChange)="emitPageChange($event)"
+      (edit)="openEditForm($event)"
+    />
+  </div>
+</div>
+
+<iv-dialog
+  [visible]="showForm()"
+  (visibleChange)="onDialogVisibleChange($event)"
+  size="sm"
+  [closable]="true"
+  [closeOnEscape]="true"
+  [closeOnOutsideClick]="true"
+  [ariaLabel]="dialogTitle()"
+>
+  <iv-dialog-header>
+    <div class="flex items-start gap-2.5">
+      <div
+        class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"
+      >
+        <lucide-icon [img]="dialogIcon()" [size]="16" />
+      </div>
+      <div class="flex min-w-0 flex-col gap-0.5">
+        <iv-dialog-title>{{ dialogTitle() }}</iv-dialog-title>
+        <iv-dialog-description>{{ dialogDescription() }}</iv-dialog-description>
+      </div>
+    </div>
+  </iv-dialog-header>
+
+  <iv-dialog-body>
+    <app-batch-form
+      [batch]="selectedBatch()"
+      [loading]="saving()"
+      [currencyCode]="currencyCode()"
+      (save)="emitSave($event)"
+      (cancel)="closeForm()"
+    />
+  </iv-dialog-body>
+
+  <iv-dialog-footer>
+    <p class="m-0 w-full text-center text-xs text-muted-foreground">
+      Changes are tracked for inventory auditing.
+    </p>
+  </iv-dialog-footer>
+</iv-dialog>
