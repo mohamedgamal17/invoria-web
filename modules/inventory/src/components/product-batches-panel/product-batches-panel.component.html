@@ -4,6 +4,11 @@
       <div class="flex items-center gap-2">
         <lucide-icon [img]="packageIcon" [size]="18" class="text-primary" />
         <span class="text-sm font-semibold text-foreground">Active batches tracking</span>
+        @if (!loading()) {
+          <iv-tag tone="neutral" variant="subtle" rounded="pill" size="sm">
+            {{ totalLabel() }}
+          </iv-tag>
+        }
       </div>
     </iv-toolbar-start>
     <iv-toolbar-end>

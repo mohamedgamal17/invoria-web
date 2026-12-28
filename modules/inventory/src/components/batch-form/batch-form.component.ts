@@ -6,7 +6,9 @@ import {
   inject,
   input,
   output,
+  signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   IV_ALERT_COMPONENTS,
@@ -17,7 +19,7 @@ import {
   IvInputSuffixComponent,
   IvNumberInputComponent,
 } from '@invoria/ui';
-import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
+import { DEFAULT_CURRENCY_CODE, formatCurrency } from '@invoria/utils';
 import { Check, LucideAngularModule, Save, X } from 'lucide-angular';
 import type { Batch, BatchFormSavePayload } from '../../models/batch.entity';
 
@@ -59,7 +61,30 @@ export class BatchFormComponent {
     purchasePrice: [1, [Validators.required, Validators.min(0.01)]],
   });
 
+  private readonly formValue = signal<{ quantity: number; purchasePrice: number }>({
+    quantity: 1,
+    purchasePrice: 1,
+  });
+
+  readonly estimatedTotalCost = computed(() => {
+    const value = this.formValue();
+    const quantity = Number(value.quantity ?? 0);
+    const purchasePrice = Number(value.purchasePrice ?? 0);
+    if (!Number.isFinite(quantity) || !Number.isFinite(purchasePrice)) {
+      return 0;
+    }
+    return Math.max(quantity, 0) * Math.max(purchasePrice, 0);
+  });
+
+  readonly formattedEstimatedTotal = computed(() =>
+    formatCurrency(this.estimatedTotalCost(), this.currencyCode()),
+  );
+
   constructor() {
+    this.batchForm.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
+      this.syncFormValueSignal();
+    });
+
     effect(() => {
       if (this.loading()) {
         this.batchForm.disable({ emitEvent: false });
@@ -71,7 +96,6 @@ export class BatchFormComponent {
     effect(() => {
       const currentBatch = this.batch();
       const quantityControl = this.batchForm.controls.quantity;
-      const priceControl = this.batchForm.controls.purchasePrice;
 
       if (currentBatch) {
         quantityControl.setValidators([Validators.required, Validators.min(0)]);
@@ -84,17 +108,28 @@ export class BatchFormComponent {
           },
           { emitEvent: false },
         );
-        priceControl.enable({ emitEvent: false });
       } else {
         quantityControl.setValidators([Validators.required, Validators.min(1)]);
         quantityControl.updateValueAndValidity({ emitEvent: false });
 
-        priceControl.enable({ emitEvent: false });
         this.batchForm.patchValue({ quantity: 1, purchasePrice: 1 }, { emitEvent: false });
       }
 
+      if (this.loading()) {
+        this.batchForm.disable({ emitEvent: false });
+      }
+
+      this.syncFormValueSignal();
       this.batchForm.markAsPristine();
       this.batchForm.markAsUntouched();
+    });
+  }
+
+  private syncFormValueSignal(): void {
+    const rawValue = this.batchForm.getRawValue();
+    this.formValue.set({
+      quantity: rawValue.quantity ?? 0,
+      purchasePrice: rawValue.purchasePrice ?? 0,
     });
   }
 

@@ -47,6 +47,15 @@
         </iv-alert>
       }
     </div>
+
+    <div
+      class="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 px-3 py-2.5"
+    >
+      <span class="text-xs font-medium text-muted-foreground">Estimated total value</span>
+      <span class="text-sm font-semibold tabular-nums text-foreground">
+        {{ formattedEstimatedTotal() }}
+      </span>
+    </div>
   </div>
 
   <iv-divider />

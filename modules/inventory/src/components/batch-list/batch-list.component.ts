@@ -1,12 +1,15 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import {
   IV_BUTTON_COMPONENTS,
   IV_CARD_COMPONENTS,
   IV_EMPTY_STATE_COMPONENTS,
   IV_PAGINATOR_COMPONENTS,
+  IV_PROGRESS_BAR_COMPONENTS,
   IV_SKELETON_COMPONENTS,
   IV_TABLE_COMPONENTS,
   IV_TAG_COMPONENTS,
+  type IvProgressBarTone,
   type IvTagTone,
 } from '@invoria/ui';
 import {
@@ -23,11 +26,13 @@ import { BatchState, type Batch } from '../../models/batch.entity';
   selector: 'app-batch-list',
   standalone: true,
   imports: [
+    NgTemplateOutlet,
     LucideAngularModule,
     ...IV_BUTTON_COMPONENTS,
     ...IV_CARD_COMPONENTS,
     ...IV_EMPTY_STATE_COMPONENTS,
     ...IV_PAGINATOR_COMPONENTS,
+    ...IV_PROGRESS_BAR_COMPONENTS,
     ...IV_SKELETON_COMPONENTS,
     ...IV_TABLE_COMPONENTS,
     ...IV_TAG_COMPONENTS,
@@ -53,6 +58,28 @@ export class BatchListComponent {
 
   getAvailableQuantity(batch: Batch): number {
     return Math.max(batch.quantity - batch.reservedQuantity, 0);
+  }
+
+  getAvailabilityPercent(batch: Batch): number {
+    if (batch.quantity <= 0) {
+      return 0;
+    }
+    const availableQuantity = this.getAvailableQuantity(batch);
+    return Math.round((availableQuantity / batch.quantity) * 100);
+  }
+
+  getAvailabilityTone(batch: Batch): IvProgressBarTone {
+    if (batch.state === BatchState.Disabled) {
+      return 'danger';
+    }
+    const percent = this.getAvailabilityPercent(batch);
+    if (percent <= 0) {
+      return 'danger';
+    }
+    if (percent < 25) {
+      return 'warning';
+    }
+    return 'success';
   }
 
   getTagTone(state: BatchState): IvTagTone {

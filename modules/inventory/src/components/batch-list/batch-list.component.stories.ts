@@ -17,6 +17,18 @@ const sampleBatches: Batch[] = [
     lastModifiedBy: 'system',
   },
   {
+    id: 'bat_low',
+    productId: 'prd_100',
+    quantity: 40,
+    reservedQuantity: 34,
+    purchasePrice: 285,
+    state: BatchState.Active,
+    createdAt: '2026-09-25T08:00:00Z',
+    createdBy: 'system',
+    lastModifiedAt: '2026-10-28T11:00:00Z',
+    lastModifiedBy: 'system',
+  },
+  {
     id: 'bat_2',
     productId: 'prd_100',
     quantity: 30,

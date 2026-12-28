@@ -7,7 +7,12 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { IV_BUTTON_COMPONENTS, IV_DIALOG_COMPONENTS, IV_TOOLBAR_COMPONENTS } from '@invoria/ui';
+import {
+  IV_BUTTON_COMPONENTS,
+  IV_DIALOG_COMPONENTS,
+  IV_TAG_COMPONENTS,
+  IV_TOOLBAR_COMPONENTS,
+} from '@invoria/ui';
 import {
   DEFAULT_CURRENCY_CODE,
   DEFAULT_PAGE_SIZE_OPTIONS,
@@ -32,6 +37,7 @@ import { BatchListComponent } from '../batch-list/batch-list.component';
     LucideAngularModule,
     ...IV_BUTTON_COMPONENTS,
     ...IV_DIALOG_COMPONENTS,
+    ...IV_TAG_COMPONENTS,
     ...IV_TOOLBAR_COMPONENTS,
     BatchListComponent,
     BatchFormComponent,
@@ -89,6 +95,10 @@ export class ProductBatchesPanelComponent {
   readonly dialogIcon = computed(() => (this.isEditing() ? Pencil : Plus));
   readonly packageIcon = Package;
   readonly addIcon = Plus;
+  readonly totalLabel = computed(() => {
+    const count = this.totalRecords();
+    return count === 1 ? '1 batch' : `${count} batches`;
+  });
 
   constructor() {
     effect(() => {
