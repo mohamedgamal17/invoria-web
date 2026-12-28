@@ -1,90 +1,95 @@
-<app-surface-card tone="neutral">
-  <div class="flex flex-col gap-4">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div class="flex items-center gap-2 text-foreground">
-        <i class="pi pi-filter text-muted-foreground" aria-hidden="true"></i>
-        <span class="text-sm font-bold uppercase tracking-wider text-muted-foreground"
-          >Filters</span
-        >
-      </div>
-      <p-button
-        label="Clear filters"
-        icon="pi pi-times"
-        [text]="true"
-        severity="secondary"
-        styleClass="text-sm shrink-0 self-start sm:self-auto"
-        [disabled]="loading()"
-        (onClick)="onClear()"
+<iv-filter-panel>
+  <iv-filter-header>
+    <div class="flex items-center gap-2 text-foreground">
+      <lucide-icon
+        [img]="filterIcon"
+        [size]="15"
+        class="text-muted-foreground"
+        aria-hidden="true"
       />
+      <span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        Filters
+      </span>
+    </div>
+  </iv-filter-header>
+
+  <iv-filter-fields>
+    <div class="flex flex-col gap-1.5">
+      <iv-label htmlFor="payables-filter-supplier" size="sm" [disabled]="loading()">
+        <iv-label-text>Supplier</iv-label-text>
+      </iv-label>
+      <iv-autocomplete
+        domId="payables-filter-supplier"
+        [value]="localSupplierId() || null"
+        (valueChange)="onSupplierIdChange($event)"
+        (search)="onSupplierSearch($event)"
+        [loading]="loading()"
+        [disabled]="loading()"
+        [clearable]="true"
+        [debounceMs]="150"
+        placeholder="All suppliers"
+      >
+        @if (selectedSupplierLabel()) {
+          <iv-autocomplete-selected>
+            <span class="truncate text-sm">{{ selectedSupplierLabel() }}</span>
+          </iv-autocomplete-selected>
+        }
+        @for (supplier of filteredSuppliers(); track supplier.id) {
+          <iv-option [value]="supplier.id">{{ supplier.name }}</iv-option>
+        }
+        <iv-autocomplete-empty>No suppliers found</iv-autocomplete-empty>
+      </iv-autocomplete>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="flex flex-col gap-1.5">
-        <label
-          class="text-[10px] font-bold text-muted-foreground uppercase tracking-wider"
-          for="payables-filter-supplier"
-          >Supplier</label
-        >
-        <p-select
-          inputId="payables-filter-supplier"
-          [options]="supplierOptions()"
-          optionLabel="label"
-          optionValue="value"
-          [filter]="true"
-          filterPlaceholder="Search suppliers…"
-          [ngModel]="localSupplierId() || null"
-          (ngModelChange)="onSupplierIdChange($event)"
-          [loading]="loading()"
-          placeholder="All suppliers"
-          [disabled]="loading()"
-          appendTo="body"
-          [showClear]="true"
-          class="w-full"
-          styleClass="w-full rounded-lg border-border bg-surface-2 text-sm min-h-[2.5rem]"
-        />
-      </div>
-
-      <div class="flex flex-col gap-1.5">
-        <label
-          class="text-[10px] font-bold text-muted-foreground uppercase tracking-wider"
-          for="payables-filter-source"
-          >Purchase Order ID</label
-        >
-        <p-iconfield iconPosition="left" class="w-full">
-          <p-inputicon styleClass="pi pi-receipt" />
-          <input
-            id="payables-filter-source"
-            pInputText
-            type="text"
-            [ngModel]="localSourceId()"
-            (ngModelChange)="onSourceIdInput($event)"
-            [disabled]="loading()"
-            placeholder="Search by purchase order ID…"
-            class="w-full rounded-lg border-border bg-surface-2 py-2 text-sm focus:ring-2 focus:ring-focus"
-          />
-        </p-iconfield>
-      </div>
-
-      <div class="flex flex-col gap-1.5">
-        <label
-          class="text-[10px] font-bold text-muted-foreground uppercase tracking-wider"
-          for="payables-filter-paid"
-          >Paid status</label
-        >
-        <p-select
-          inputId="payables-filter-paid"
-          [options]="isPaidOptions"
-          optionLabel="label"
-          optionValue="value"
-          [ngModel]="isPaid()"
-          (ngModelChange)="onIsPaidChange($event)"
-          placeholder="All"
-          [disabled]="loading()"
-          appendTo="body"
-          [showClear]="true"
-          styleClass="w-full rounded-lg border-border bg-surface-2 text-sm min-h-[2.5rem]"
-        />
-      </div>
+    <div class="flex flex-col gap-1.5">
+      <iv-label htmlFor="payables-filter-source" size="sm" [disabled]="loading()">
+        <iv-label-text>Purchase Order ID</iv-label-text>
+      </iv-label>
+      <iv-text-input
+        domId="payables-filter-source"
+        [value]="localSourceId()"
+        (valueChange)="onSourceIdInput($event)"
+        [clearable]="true"
+        [disabled]="loading()"
+        placeholder="Search by purchase order ID…"
+      >
+        <iv-input-prefix>
+          <lucide-icon [img]="receiptIcon" [size]="16" aria-hidden="true" />
+        </iv-input-prefix>
+      </iv-text-input>
     </div>
-  </div>
-</app-surface-card>
+
+    <div class="flex flex-col gap-1.5">
+      <iv-label htmlFor="payables-filter-paid" size="sm" [disabled]="loading()">
+        <iv-label-text>Paid status</iv-label-text>
+      </iv-label>
+      <iv-select
+        domId="payables-filter-paid"
+        [value]="isPaid()"
+        (valueChange)="onIsPaidChange($event)"
+        [clearable]="true"
+        [disabled]="loading()"
+      >
+        <iv-select-placeholder>All</iv-select-placeholder>
+        @for (option of isPaidOptions; track option.label) {
+          <iv-option [value]="option.value">{{ option.label }}</iv-option>
+        }
+      </iv-select>
+    </div>
+  </iv-filter-fields>
+
+  <iv-filter-actions>
+    <iv-button
+      variant="secondary"
+      appearance="ghost"
+      size="sm"
+      [disabled]="loading() || !hasActiveFilters()"
+      (click)="onClear()"
+    >
+      <iv-button-icon>
+        <lucide-icon [img]="clearIcon" [size]="14" aria-hidden="true" />
+      </iv-button-icon>
+      <iv-button-label>Clear filters</iv-button-label>
+    </iv-button>
+  </iv-filter-actions>
+</iv-filter-panel>

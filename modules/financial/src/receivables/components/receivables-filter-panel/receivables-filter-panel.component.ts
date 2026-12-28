@@ -1,58 +1,67 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
-import { SelectModule } from 'primeng/select';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { LucideAngularModule, Receipt, SlidersHorizontal, Users, X } from 'lucide-angular';
 
 import { createDebouncedInput } from '@invoria/utils';
-import type { SelectOption } from '@invoria/utils';
-import { SurfaceCardComponent } from '@invoria/ui';
+import {
+  IV_BUTTON_COMPONENTS,
+  IV_FILTER_PANEL_COMPONENTS,
+  IV_INPUT_COMPONENTS,
+  IV_LABEL_COMPONENTS,
+  IV_LISTBOX_COMPONENTS,
+  IV_SELECT_COMPONENTS,
+  type IvSelectOption,
+} from '@invoria/ui';
 import type { ReceivablesListFilters } from '@invoria/financial/receivables/models/receivables-list.filters';
 
 @Component({
   selector: 'app-receivables-filter-panel',
   standalone: true,
   imports: [
-    CommonModule,
-    FormsModule,
-    ButtonModule,
-    IconFieldModule,
-    InputIconModule,
-    InputTextModule,
-    SelectModule,
-    SurfaceCardComponent,
+    LucideAngularModule,
+    IV_BUTTON_COMPONENTS,
+    IV_FILTER_PANEL_COMPONENTS,
+    IV_INPUT_COMPONENTS,
+    IV_LABEL_COMPONENTS,
+    IV_LISTBOX_COMPONENTS,
+    IV_SELECT_COMPONENTS,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './receivables-filter-panel.component.html',
 })
 export class ReceivablesFilterPanelComponent {
-  partyId = input<string>('');
-  sourceId = input<string>('');
-  isPaid = input<boolean | null>(null);
-  loading = input(false);
+  readonly partyId = input<string>('');
+  readonly sourceId = input<string>('');
+  readonly isPaid = input<boolean | null>(null);
+  readonly loading = input<boolean>(false);
 
-  filtersChange = output<ReceivablesListFilters>();
-  clearFilters = output<void>();
+  readonly filtersChange = output<ReceivablesListFilters>();
+  readonly clearFilters = output<void>();
 
-  readonly isPaidOptions: SelectOption<boolean | null>[] = [
+  protected readonly filterIcon = SlidersHorizontal;
+  protected readonly usersIcon = Users;
+  protected readonly receiptIcon = Receipt;
+  protected readonly clearIcon = X;
+
+  readonly isPaidOptions: readonly IvSelectOption<boolean | null>[] = [
     { label: 'All', value: null },
     { label: 'Paid', value: true },
     { label: 'Unpaid', value: false },
   ];
 
-  private readonly debouncedPartyId = createDebouncedInput(this.partyId, (value) =>
-    this.emitFilters({ partyId: value }),
+  private readonly debouncedPartyId = createDebouncedInput(this.partyId, (partyValue: string) =>
+    this.emitFilters({ partyId: partyValue }),
   );
 
-  private readonly debouncedSourceId = createDebouncedInput(this.sourceId, (value) =>
-    this.emitFilters({ sourceId: value }),
+  private readonly debouncedSourceId = createDebouncedInput(this.sourceId, (sourceValue: string) =>
+    this.emitFilters({ sourceId: sourceValue }),
   );
 
   readonly localPartyId = this.debouncedPartyId.value;
   readonly localSourceId = this.debouncedSourceId.value;
+
+  protected readonly hasActiveFilters = computed(
+    () => Boolean(this.localPartyId()) || Boolean(this.localSourceId()) || this.isPaid() !== null,
+  );
 
   onPartyIdInput(value: string): void {
     this.debouncedPartyId.set(value);
@@ -62,8 +71,9 @@ export class ReceivablesFilterPanelComponent {
     this.debouncedSourceId.set(value);
   }
 
-  onIsPaidChange(value: boolean | null | undefined): void {
-    this.emitFilters({ isPaid: value ?? null });
+  onIsPaidChange(value: unknown): void {
+    const nextIsPaid = typeof value === 'boolean' ? value : null;
+    this.emitFilters({ isPaid: nextIsPaid });
   }
 
   onClear(): void {
