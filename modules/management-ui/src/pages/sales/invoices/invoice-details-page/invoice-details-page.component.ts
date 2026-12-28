@@ -12,15 +12,17 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
 
 import { Store } from '@ngrx/store';
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'primeng/tabs';
-
-import { PageHeaderComponent } from '@invoria/ui';
-import { DetailsToolbarComponent } from '@invoria/ui';
-import { DetailsSkeletonComponent } from '@invoria/ui';
-import { ErrorCardComponent } from '@invoria/ui';
-import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
-import { UrlStateService } from '@invoria/utils';
-import { parseStringEnumTab } from '@invoria/utils';
+import { ArrowLeft, LucideAngularModule, RotateCcw } from 'lucide-angular';
+import {
+  IV_ALERT_COMPONENTS,
+  IV_BUTTON_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IV_SKELETON_COMPONENTS,
+  IV_TABS_COMPONENTS,
+  IV_TOOLBAR_COMPONENTS,
+  type IvTabValue,
+} from '@invoria/ui';
+import { DEFAULT_CURRENCY_CODE, parseStringEnumTab, UrlStateService } from '@invoria/utils';
 import { InvoiceDetailsOverviewCardComponent } from '@invoria/sales/invoices/components/invoice-details-overview-card/invoice-details-overview-card.component';
 import { InvoiceDetailsItemsTabComponent } from '@invoria/sales/invoices/components/invoice-details-items-tab/invoice-details-items-tab.component';
 import { INVOICE_DETAILS_ACTIONS } from '@invoria/sales/invoices/store/invoice-details/invoice-details.actions';
@@ -42,15 +44,13 @@ import { invoiceDetailsSelectors } from '@invoria/sales/invoices/store/invoice-d
   standalone: true,
   imports: [
     DatePipe,
-    DetailsSkeletonComponent,
-    ErrorCardComponent,
-    DetailsToolbarComponent,
-    Tabs,
-    TabList,
-    Tab,
-    TabPanels,
-    TabPanel,
-    PageHeaderComponent,
+    LucideAngularModule,
+    IV_ALERT_COMPONENTS,
+    IV_BUTTON_COMPONENTS,
+    IV_PAGE_HEADER_COMPONENTS,
+    IV_SKELETON_COMPONENTS,
+    IV_TABS_COMPONENTS,
+    IV_TOOLBAR_COMPONENTS,
     InvoiceDetailsOverviewCardComponent,
     InvoiceDetailsItemsTabComponent,
   ],
@@ -60,6 +60,8 @@ import { invoiceDetailsSelectors } from '@invoria/sales/invoices/store/invoice-d
 export class InvoiceDetailsPageComponent {
   readonly currencyCode = DEFAULT_CURRENCY_CODE;
   readonly tabs = InvoiceDetailsTab;
+  protected readonly backIcon = ArrowLeft;
+  protected readonly retryIcon = RotateCcw;
 
   private readonly store = inject(Store);
   private readonly urlState = inject(UrlStateService);
@@ -107,7 +109,7 @@ export class InvoiceDetailsPageComponent {
     this.store.dispatch(INVOICE_DETAILS_ACTIONS.refreshInvoice({ invoiceId: id }));
   }
 
-  onTabChange(value: string | number | undefined): void {
+  onTabChange(value: IvTabValue | null | undefined): void {
     if (value === undefined || value === null) {
       return;
     }

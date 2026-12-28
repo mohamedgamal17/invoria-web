@@ -1,92 +1,138 @@
-<p-toast />
-
 <section class="space-y-8">
-  <app-page-header
-    title="Profit report"
-    description="Revenue, cost and profit across Daily / Monthly / Yearly aggregation."
-    eyebrow="Ordering · Reports"
-    eyebrowIcon="pi pi-chart-line"
-    class="block"
-  />
+  <iv-page-header variant="plain">
+    <iv-page-header-eyebrow>Ordering · Reports</iv-page-header-eyebrow>
+    <iv-page-header-title>Profit report</iv-page-header-title>
+    <iv-page-header-description>
+      Revenue, cost and profit across Daily / Monthly / Yearly aggregation.
+    </iv-page-header-description>
+  </iv-page-header>
 
   <!-- Overview KPIs -->
   <section class="space-y-5">
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
-      <app-kpi-card
-        title="All-time profit"
-        [value]="kpiAllTimeProfit() != null ? formatCurrency(kpiAllTimeProfit()) : '—'"
-        [hint]="overview() ? 'Revenue ' + formatCurrency(overview()!.allTime.totalRevenue) : 'All-time profit'"
-        tone="success"
-        [loading]="isOverviewLoading()"
-        [icon]="profitIcon"
-      />
-      <app-kpi-card
-        title="All-time revenue"
-        [value]="kpiAllTimeRevenue() != null ? formatCurrency(kpiAllTimeRevenue()) : '—'"
-        [hint]="overview() ? 'Today ' + formatCurrency(overview()!.thisDay.totalRevenue) : 'All-time revenue'"
-        tone="primary"
-        [loading]="isOverviewLoading()"
-        [icon]="revenueIcon"
-      />
-      <app-kpi-card
-        title="All-time cost"
-        [value]="kpiAllTimeCost() != null ? formatCurrency(kpiAllTimeCost()) : '—'"
-        [hint]="overview() ? 'Today ' + formatCurrency(overview()!.thisDay.totalCost) : 'All-time cost'"
-        tone="warning"
-        [loading]="isOverviewLoading()"
-        [icon]="costIcon"
-      />
-      <app-kpi-card
-        title="All-time returns"
-        [value]="kpiAllTimeReturns() != null ? formatCurrency(kpiAllTimeReturns()) : '—'"
-        [hint]="overview() ? 'Today ' + formatCurrency(overview()!.thisDay.totalReturnAmount) : 'Returns in profit scope'"
-        tone="danger"
-        [loading]="isOverviewLoading()"
-        [icon]="returnsIcon"
-      />
+      <iv-stat-card tone="success" [loading]="isOverviewLoading()">
+        <iv-stat-media><lucide-icon [img]="profitIcon" [size]="18" aria-hidden="true" /></iv-stat-media>
+        <iv-stat-label>All-time profit</iv-stat-label>
+        <iv-stat-value>{{ kpiAllTimeProfit() != null ? formatCurrency(kpiAllTimeProfit()) : '—' }}</iv-stat-value>
+        <iv-stat-footer>
+          {{ overview() ? 'Revenue ' + formatCurrency(overview()!.allTime.totalRevenue) : 'All-time profit' }}
+        </iv-stat-footer>
+      </iv-stat-card>
+
+      <iv-stat-card tone="primary" [loading]="isOverviewLoading()">
+        <iv-stat-media><lucide-icon [img]="revenueIcon" [size]="18" aria-hidden="true" /></iv-stat-media>
+        <iv-stat-label>All-time revenue</iv-stat-label>
+        <iv-stat-value>{{ kpiAllTimeRevenue() != null ? formatCurrency(kpiAllTimeRevenue()) : '—' }}</iv-stat-value>
+        <iv-stat-footer>
+          {{ overview() ? 'Today ' + formatCurrency(overview()!.thisDay.totalRevenue) : 'All-time revenue' }}
+        </iv-stat-footer>
+      </iv-stat-card>
+
+      <iv-stat-card tone="warning" [loading]="isOverviewLoading()">
+        <iv-stat-media><lucide-icon [img]="costIcon" [size]="18" aria-hidden="true" /></iv-stat-media>
+        <iv-stat-label>All-time cost</iv-stat-label>
+        <iv-stat-value>{{ kpiAllTimeCost() != null ? formatCurrency(kpiAllTimeCost()) : '—' }}</iv-stat-value>
+        <iv-stat-footer>
+          {{ overview() ? 'Today ' + formatCurrency(overview()!.thisDay.totalCost) : 'All-time cost' }}
+        </iv-stat-footer>
+      </iv-stat-card>
+
+      <iv-stat-card tone="danger" [loading]="isOverviewLoading()">
+        <iv-stat-media><lucide-icon [img]="returnsIcon" [size]="18" aria-hidden="true" /></iv-stat-media>
+        <iv-stat-label>All-time returns</iv-stat-label>
+        <iv-stat-value>{{ kpiAllTimeReturns() != null ? formatCurrency(kpiAllTimeReturns()) : '—' }}</iv-stat-value>
+        <iv-stat-footer>
+          {{ overview() ? 'Today ' + formatCurrency(overview()!.thisDay.totalReturnAmount) : 'Returns in profit scope' }}
+        </iv-stat-footer>
+      </iv-stat-card>
     </div>
   </section>
 
-  <!-- Additional today vs month hints — now KPI cards with icons -->
+  <!-- Profit breakdown -->
   <section class="grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
-    <app-kpi-card
-      title="Today"
-      [value]="overview()?.thisDay?.totalProfit != null ? formatCurrency(overview()!.thisDay.totalProfit) : '—'"
-      [hint]="overview() ? 'Revenue ' + formatCurrency(overview()!.thisDay.totalRevenue) + ' · Cost ' + formatCurrency(overview()!.thisDay.totalCost) : 'Profit today'"
-      tone="success"
-      [loading]="isOverviewLoading()"
-      [icon]="todayIcon"
-    />
-    <app-kpi-card
-      title="This month"
-      [value]="overview()?.thisMonth?.totalProfit != null ? formatCurrency(overview()!.thisMonth.totalProfit) : '—'"
-      [hint]="overview() ? 'Revenue ' + formatCurrency(overview()!.thisMonth.totalRevenue) + ' · Cost ' + formatCurrency(overview()!.thisMonth.totalCost) : 'Profit this month'"
-      tone="primary"
-      [loading]="isOverviewLoading()"
-      [icon]="monthIcon"
-    />
-    <app-kpi-card
-      title="This year"
-      [value]="overview()?.thisYear?.totalProfit != null ? formatCurrency(overview()!.thisYear.totalProfit) : '—'"
-      [hint]="overview() ? 'Revenue ' + formatCurrency(overview()!.thisYear.totalRevenue) + ' · Cost ' + formatCurrency(overview()!.thisYear.totalCost) : 'Profit this year'"
-      tone="warning"
-      [loading]="isOverviewLoading()"
-      [icon]="yearIcon"
-    />
+    <iv-stat-card tone="success" [loading]="isOverviewLoading()">
+      <iv-stat-media><lucide-icon [img]="todayIcon" [size]="18" aria-hidden="true" /></iv-stat-media>
+      <iv-stat-label>Today</iv-stat-label>
+      <iv-stat-value>
+        {{ overview()?.thisDay?.totalProfit != null ? formatCurrency(overview()!.thisDay.totalProfit) : '—' }}
+      </iv-stat-value>
+      <iv-stat-footer>
+        {{
+          overview()
+            ? 'Revenue ' +
+              formatCurrency(overview()!.thisDay.totalRevenue) +
+              ' · Cost ' +
+              formatCurrency(overview()!.thisDay.totalCost)
+            : 'Profit today'
+        }}
+      </iv-stat-footer>
+    </iv-stat-card>
+
+    <iv-stat-card tone="primary" [loading]="isOverviewLoading()">
+      <iv-stat-media><lucide-icon [img]="monthIcon" [size]="18" aria-hidden="true" /></iv-stat-media>
+      <iv-stat-label>This month</iv-stat-label>
+      <iv-stat-value>
+        {{ overview()?.thisMonth?.totalProfit != null ? formatCurrency(overview()!.thisMonth.totalProfit) : '—' }}
+      </iv-stat-value>
+      <iv-stat-footer>
+        {{
+          overview()
+            ? 'Revenue ' +
+              formatCurrency(overview()!.thisMonth.totalRevenue) +
+              ' · Cost ' +
+              formatCurrency(overview()!.thisMonth.totalCost)
+            : 'Profit this month'
+        }}
+      </iv-stat-footer>
+    </iv-stat-card>
+
+    <iv-stat-card tone="warning" [loading]="isOverviewLoading()">
+      <iv-stat-media><lucide-icon [img]="yearIcon" [size]="18" aria-hidden="true" /></iv-stat-media>
+      <iv-stat-label>This year</iv-stat-label>
+      <iv-stat-value>
+        {{ overview()?.thisYear?.totalProfit != null ? formatCurrency(overview()!.thisYear.totalProfit) : '—' }}
+      </iv-stat-value>
+      <iv-stat-footer>
+        {{
+          overview()
+            ? 'Revenue ' +
+              formatCurrency(overview()!.thisYear.totalRevenue) +
+              ' · Cost ' +
+              formatCurrency(overview()!.thisYear.totalCost)
+            : 'Profit this year'
+        }}
+      </iv-stat-footer>
+    </iv-stat-card>
   </section>
 
   <!-- Chart -->
-  <app-chart-card
-    title="Revenue · Cost · Profit"
-    [subtitle]="'Aggregation: ' + periodOptions.find(p => p.value === selectedPeriod())!.label + ' · Last 14 periods'"
-    [options]="chartOptions()"
-    [loading]="isMetricsLoading()"
-    heightClass="h-[24rem]"
-    [showPeriodSelector]="true"
-    [selectedPeriod]="selectedPeriod()"
-    [periodOptions]="periodOptions"
-    (periodChange)="onPeriodChange($event)"
-  >
-    <p-button label="View full metrics table" icon="pi pi-table" severity="secondary" [outlined]="true" (onClick)="goToMetrics()" />
-  </app-chart-card>
+  <iv-chart-card [options]="chartOptions()" [loading]="isMetricsLoading()" heightClass="h-[24rem]">
+    <iv-chart-header>
+      <div>
+        <iv-chart-title>Revenue · Cost · Profit</iv-chart-title>
+        <iv-chart-description>Last 14 periods</iv-chart-description>
+      </div>
+      <iv-chart-actions>
+        <div class="flex flex-wrap items-center gap-2">
+          <iv-select
+            size="sm"
+            [value]="selectedPeriod()"
+            (valueChange)="onPeriodChange($event)"
+            ariaLabel="Select period"
+          >
+            @for (option of periodOptions; track option.value) {
+              <iv-option [value]="option.value">{{ option.label }}</iv-option>
+            }
+          </iv-select>
+          <iv-button variant="secondary" appearance="outline" size="sm" (click)="goToMetrics()">
+            <iv-button-icon>
+              <lucide-icon [img]="tableIcon" [size]="14" aria-hidden="true" />
+            </iv-button-icon>
+            <iv-button-label>View full metrics table</iv-button-label>
+          </iv-button>
+        </div>
+      </iv-chart-actions>
+    </iv-chart-header>
+    <iv-chart-empty>No profit data available for this period.</iv-chart-empty>
+  </iv-chart-card>
 </section>

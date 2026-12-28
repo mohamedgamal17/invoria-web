@@ -10,11 +10,17 @@ import {
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, finalize, map, of, take } from 'rxjs';
-import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { SkeletonModule } from 'primeng/skeleton';
-import { ToastModule } from 'primeng/toast';
+import { ArrowLeft, LucideAngularModule, RotateCcw } from 'lucide-angular';
+import {
+  ConfirmDialogService,
+  IV_ALERT_COMPONENTS,
+  IV_BUTTON_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IV_SKELETON_COMPONENTS,
+  IV_TOOLBAR_COMPONENTS,
+  IvToastService,
+  type IvButtonVariant,
+} from '@invoria/ui';
 
 import { presentApiError } from '@invoria/core';
 import { ReturnsApiService } from '@invoria/sales/returns/services/returns-api.service';
@@ -30,33 +36,27 @@ import {
   type ReturnActionKey,
 } from '@invoria/sales/returns/models/return-actions';
 import { returnStatusUserLabel } from '@invoria/sales/returns/models/return-status.enum';
-import { DetailsToolbarComponent } from '@invoria/ui';
-import { DetailsSkeletonComponent } from '@invoria/ui';
-import { ErrorCardComponent } from '@invoria/ui';
+import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
+
 import { ReturnDetailsInfoComponent } from '@invoria/sales/returns/components/return-details-info/return-details-info.component';
 import { ReturnDetailsLinesComponent } from '@invoria/sales/returns/components/return-details-lines/return-details-lines.component';
 import { ReturnProgressComponent } from '@invoria/sales/returns/components/return-progress/return-progress.component';
-import { PageHeaderComponent } from '@invoria/ui';
-import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
-import { ConfirmDialogService } from '@invoria/ui';
 
 @Component({
   selector: 'app-return-details-page',
   standalone: true,
   imports: [
     CommonModule,
-    ButtonModule,
-    CardModule,
-    DetailsSkeletonComponent,
-    ErrorCardComponent,
-    ToastModule,
-    DetailsToolbarComponent,
+    LucideAngularModule,
+    IV_ALERT_COMPONENTS,
+    IV_BUTTON_COMPONENTS,
+    IV_PAGE_HEADER_COMPONENTS,
+    IV_SKELETON_COMPONENTS,
+    IV_TOOLBAR_COMPONENTS,
     ReturnDetailsInfoComponent,
     ReturnDetailsLinesComponent,
     ReturnProgressComponent,
-    PageHeaderComponent,
   ],
-  providers: [MessageService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './return-details-page.component.html',
 })
@@ -65,7 +65,9 @@ export class ReturnDetailsPageComponent {
   private readonly returnsApi = inject(ReturnsApiService);
   private readonly returnActionFacade = inject(ReturnActionFacade);
   private readonly confirmDialog = inject(ConfirmDialogService);
-  private readonly messageService = inject(MessageService);
+  private readonly toastService = inject(IvToastService);
+  protected readonly backIcon = ArrowLeft;
+  protected readonly retryIcon = RotateCcw;
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
@@ -81,11 +83,7 @@ export class ReturnDetailsPageComponent {
     defaultValue: null,
     stream: ({ params: id }) => {
       if (!id) {
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Error',
-          detail: 'Missing return id.',
-        });
+        this.toastService.error('Missing return id.', 'Error');
         return of(null);
       }
       return this.returnsApi.getReturn(id).pipe(
@@ -158,6 +156,14 @@ export class ReturnDetailsPageComponent {
     this.returnResource.reload();
   }
 
+  actionButtonVariant(action: ReturnActionKey): IvButtonVariant {
+    const severity = this.RETURN_ACTION_UI[action].severity;
+    if (severity === 'secondary' || severity === 'danger' || severity === 'warn') {
+      return 'secondary';
+    }
+    return 'primary';
+  }
+
   private executeAction(action: ReturnTransitionAction): void {
     const id = this.returnId();
     if (!id) return;
@@ -172,27 +178,34 @@ export class ReturnDetailsPageComponent {
       .subscribe({
         next: (response) => {
           if (!response.isSuccess || !response.result) {
-            this.messageService.add(presentApiError(response.error).toast);
+            this.presentToast(presentApiError(response.error).toast);
             return;
           }
           this.displayReturn.set(response.result);
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: `${this.returnActionFacade.meta(action).label} action completed.`,
-          });
+          this.toastService.success(
+            `${this.returnActionFacade.meta(action).label} action completed.`,
+            'Success',
+          );
         },
         error: (error: unknown) => {
-          this.messageService.add(presentApiError(error).toast);
+          this.presentToast(presentApiError(error).toast);
         },
       });
   }
 
   private showApiError(error: unknown): void {
     const presentation = presentApiError(error);
-    this.messageService.add(presentation.toast);
+    this.presentToast(presentation.toast);
     if (presentation.routeTarget) {
       void this.router.navigate([presentation.routeTarget]);
+    }
+  }
+
+  private presentToast(toast: { severity: 'error' | 'warn'; summary: string; detail: string }): void {
+    if (toast.severity === 'warn') {
+      this.toastService.warning(toast.detail, toast.summary);
+    } else {
+      this.toastService.error(toast.detail, toast.summary);
     }
   }
 }

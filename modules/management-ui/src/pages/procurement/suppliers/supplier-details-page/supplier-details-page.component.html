@@ -1,47 +1,68 @@
-<p-toast />
-
 <section class="flex flex-col gap-8">
-  <app-details-toolbar
-    title="Supplier Details"
-    description="View profile and purchase orders for this supplier."
-    backLabel="Back to Suppliers"
-    (back)="backToList()"
-  />
+  <iv-toolbar variant="plain">
+    <iv-toolbar-start>
+      <iv-button variant="secondary" appearance="ghost" size="sm" (click)="backToList()">
+        <iv-button-icon>
+          <lucide-icon [img]="backIcon" [size]="15" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>Back to Suppliers</iv-button-label>
+      </iv-button>
+    </iv-toolbar-start>
+  </iv-toolbar>
+
+  <iv-page-header variant="plain">
+    <iv-page-header-title>Supplier Details</iv-page-header-title>
+    <iv-page-header-description>
+      View profile and purchase orders for this supplier.
+    </iv-page-header-description>
+  </iv-page-header>
 
   @if (loading()) {
-    <app-details-skeleton />
+    <div class="space-y-6">
+      <iv-skeleton variant="rect" width="100%" height="3rem" />
+      <iv-skeleton variant="rect" width="100%" height="18rem" />
+    </div>
   } @else if (error(); as inlineError) {
-    <app-error-card title="Unable to load supplier" [message]="inlineError" (retry)="retry()" />
+    <iv-alert severity="danger" variant="subtle">
+      <iv-alert-title>Unable to load supplier</iv-alert-title>
+      <iv-alert-description>{{ inlineError }}</iv-alert-description>
+      <iv-alert-actions>
+        <iv-button variant="secondary" appearance="outline" size="sm" (click)="retry()">
+          <iv-button-icon>
+            <lucide-icon [img]="retryIcon" [size]="14" aria-hidden="true" />
+          </iv-button-icon>
+          <iv-button-label>Retry</iv-button-label>
+        </iv-button>
+      </iv-alert-actions>
+    </iv-alert>
   } @else if (supplier(); as supplier) {
-    <p-tabs [value]="activeTab()" (valueChange)="onTabChange($event)" [lazy]="true">
-      <p-tablist>
-        <p-tab [value]="tabs.Profile">Profile</p-tab>
-        <p-tab [value]="tabs.PurchaseOrders">Purchase orders</p-tab>
-      </p-tablist>
-      <p-tabpanels>
-        <p-tabpanel [value]="tabs.Profile">
-          <div class="pt-5">
-            <app-supplier-details-profile [supplier]="supplier" (edit)="goToEdit()" />
-          </div>
-        </p-tabpanel>
-        <p-tabpanel [value]="tabs.PurchaseOrders">
-          <div class="pt-6">
-            <app-supplier-details-purchase-orders-tab
-              [purchaseNumber]="purchaseNumber()"
-              [statusFilter]="statusFilter()"
-              [purchaseOrders]="purchaseOrders()"
-              [paging]="paging()"
-              [first]="first()"
-              [pageSize]="pageSize()"
-              [loading]="purchaseOrdersLoading()"
-              (pageChange)="onPurchaseOrdersPageChange($event)"
-              (filtersChange)="onPurchaseOrdersFiltersChange($event)"
-              (clearFilters)="onPurchaseOrdersFiltersClear()"
-              (view)="goToPurchaseOrderDetails($event)"
-            />
-          </div>
-        </p-tabpanel>
-      </p-tabpanels>
-    </p-tabs>
+    <iv-tabs [value]="activeTab()" (valueChange)="onTabChange($event)">
+      <iv-tab-list>
+        <iv-tab [value]="tabs.Profile">Profile</iv-tab>
+        <iv-tab [value]="tabs.PurchaseOrders">Purchase orders</iv-tab>
+      </iv-tab-list>
+      <iv-tab-panel [value]="tabs.Profile">
+        <div class="pt-5">
+          <app-supplier-details-profile [supplier]="supplier" (edit)="goToEdit()" />
+        </div>
+      </iv-tab-panel>
+      <iv-tab-panel [value]="tabs.PurchaseOrders">
+        <div class="pt-6">
+          <app-supplier-details-purchase-orders-tab
+            [purchaseNumber]="purchaseNumber()"
+            [statusFilter]="statusFilter()"
+            [purchaseOrders]="purchaseOrders()"
+            [paging]="paging()"
+            [first]="first()"
+            [pageSize]="pageSize()"
+            [loading]="purchaseOrdersLoading()"
+            (pageChange)="onPurchaseOrdersPageChange($event)"
+            (filtersChange)="onPurchaseOrdersFiltersChange($event)"
+            (clearFilters)="onPurchaseOrdersFiltersClear()"
+            (view)="goToPurchaseOrderDetails($event)"
+          />
+        </div>
+      </iv-tab-panel>
+    </iv-tabs>
   }
 </section>

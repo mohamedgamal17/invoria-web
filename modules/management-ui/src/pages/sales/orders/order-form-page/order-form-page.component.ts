@@ -15,9 +15,13 @@ import {
   take,
   tap
 } from 'rxjs';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { MessageService } from 'primeng/api';
+import { ArrowLeft, LucideAngularModule } from 'lucide-angular';
+import {
+  IV_BUTTON_COMPONENTS,
+  IV_CARD_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IvToastService,
+} from '@invoria/ui';
 
 import { OrdersApiService } from '@invoria/sales/orders/services/orders-api.service';
 import { Store } from '@ngrx/store';
@@ -42,7 +46,14 @@ import { SEARCH_DEBOUNCE_MS } from '@invoria/utils';
 @Component({
   selector: 'app-order-form-page',
   standalone: true,
-  imports: [CommonModule, ButtonModule, CardModule, OrderFormComponent],
+  imports: [
+    CommonModule,
+    LucideAngularModule,
+    IV_BUTTON_COMPONENTS,
+    IV_CARD_COMPONENTS,
+    IV_PAGE_HEADER_COMPONENTS,
+    OrderFormComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './order-form-page.component.html'
 })
@@ -52,7 +63,8 @@ export class OrderFormPageComponent {
   private readonly store = inject(Store);
   private readonly productsApi = inject(ProductsApiService);
   private readonly customersApi = inject(CustomersApiService);
-  private readonly messageService = inject(MessageService);
+  private readonly toastService = inject(IvToastService);
+  protected readonly backIcon = ArrowLeft;
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
@@ -135,20 +147,12 @@ export class OrderFormPageComponent {
     }
 
     if (this.mode() === 'create' && !event.customerId.trim()) {
-      this.messageService.add({
-        severity: 'warn',
-        summary: 'Customer required',
-        detail: 'Please search and select a customer.'
-      });
+      this.toastService.warning('Please search and select a customer.', 'Customer required');
       return;
     }
 
     if (!event.items.length) {
-      this.messageService.add({
-        severity: 'warn',
-        summary: 'Items required',
-        detail: 'Add at least one line item.'
-      });
+      this.toastService.warning('Add at least one line item.', 'Items required');
       return;
     }
 
@@ -189,11 +193,7 @@ export class OrderFormPageComponent {
       )
       .subscribe((result) => {
         this.store.dispatch(ORDERS_LIST_ACTIONS.orderCreated({ order: orderToUiOrder(result) }));
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Success',
-          detail: 'Order created successfully.'
-        });
+        this.toastService.success('Order created successfully.', 'Success');
         void this.router.navigate(['../', result.id], { relativeTo: this.route });
       });
   }
@@ -210,21 +210,17 @@ export class OrderFormPageComponent {
       .subscribe({
         next: (response) => {
           if (!response.isSuccess || !response.result) {
-            this.messageService.add({ ...presentApiError(response.error).toast });
+            this.presentToast(presentApiError(response.error).toast);
             return;
           }
           this.store.dispatch(
             ORDERS_LIST_ACTIONS.orderUpdated({ order: orderToUiOrder(response.result) })
           );
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: 'Order updated successfully.'
-          });
+          this.toastService.success('Order updated successfully.', 'Success');
           void this.router.navigate(['../../', response.result.id], { relativeTo: this.route });
         },
         error: (error: unknown) => {
-          this.messageService.add({ ...presentApiError(error).toast });
+          this.presentToast(presentApiError(error).toast);
         }
       });
   }
@@ -255,7 +251,7 @@ export class OrderFormPageComponent {
       .subscribe({
         next: (response) => {
           if (!response.isSuccess || !response.result) {
-            this.messageService.add({ ...presentApiError(response.error).toast });
+            this.presentToast(presentApiError(response.error).toast);
             return;
           }
           const full = orderToUiOrder(response.result);
@@ -268,12 +264,20 @@ export class OrderFormPageComponent {
           );
         },
         error: (error: unknown) => {
-          this.messageService.add({ ...presentApiError(error).toast });
+          this.presentToast(presentApiError(error).toast);
         }
       });
   }
 
   private showCreateError(error: unknown): void {
-    this.messageService.add({ ...presentApiError(error).toast });
+    this.presentToast(presentApiError(error).toast);
+  }
+
+  private presentToast(toast: { severity: 'error' | 'warn'; summary: string; detail: string }): void {
+    if (toast.severity === 'warn') {
+      this.toastService.warning(toast.detail, toast.summary);
+    } else {
+      this.toastService.error(toast.detail, toast.summary);
+    }
   }
 }

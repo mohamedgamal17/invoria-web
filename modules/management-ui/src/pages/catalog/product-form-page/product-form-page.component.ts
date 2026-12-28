@@ -4,12 +4,17 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize, take } from 'rxjs';
 import { Store } from '@ngrx/store';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { InputNumberModule } from 'primeng/inputnumber';
-import { InputTextModule } from 'primeng/inputtext';
-import { MessageModule } from 'primeng/message';
-import { MessageService } from 'primeng/api';
+import { ArrowLeft, LucideAngularModule } from 'lucide-angular';
+import {
+  IV_ALERT_COMPONENTS,
+  IV_BUTTON_COMPONENTS,
+  IV_CARD_COMPONENTS,
+  IV_INPUT_COMPONENTS,
+  IV_LABEL_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IvSkeletonComponent,
+  IvToastService,
+} from '@invoria/ui';
 
 import { presentApiError } from '@invoria/core';
 import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
@@ -27,11 +32,14 @@ import type { UpdateProductRequest } from '@invoria/catalog/models/update-produc
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    ButtonModule,
-    CardModule,
-    InputTextModule,
-    InputNumberModule,
-    MessageModule,
+    LucideAngularModule,
+    IV_ALERT_COMPONENTS,
+    IV_BUTTON_COMPONENTS,
+    IV_CARD_COMPONENTS,
+    IV_INPUT_COMPONENTS,
+    IV_LABEL_COMPONENTS,
+    IV_PAGE_HEADER_COMPONENTS,
+    IvSkeletonComponent,
     ProductsBreadcrumbComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -40,7 +48,8 @@ import type { UpdateProductRequest } from '@invoria/catalog/models/update-produc
 export class ProductFormPageComponent {
   private readonly store = inject(Store);
   private readonly productsApi = inject(ProductsApiService);
-  private readonly messageService = inject(MessageService);
+  private readonly toastService = inject(IvToastService);
+  protected readonly backIcon = ArrowLeft;
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly formBuilder = inject(FormBuilder);
@@ -153,9 +162,7 @@ export class ProductFormPageComponent {
       .subscribe({
         next: (response) => {
           if (!response.isSuccess || !response.result) {
-            this.messageService.add({
-              ...presentApiError(response.error).toast,
-            });
+            this.presentToast(presentApiError(response.error).toast);
             void this.router.navigate(['/products']);
             return;
           }
@@ -167,9 +174,17 @@ export class ProductFormPageComponent {
           });
         },
         error: (error: unknown) => {
-          this.messageService.add({ ...presentApiError(error).toast });
+          this.presentToast(presentApiError(error).toast);
           void this.router.navigate(['/products']);
         },
       });
+  }
+
+  private presentToast(toast: { severity: 'error' | 'warn'; summary: string; detail: string }): void {
+    if (toast.severity === 'warn') {
+      this.toastService.warning(toast.detail, toast.summary);
+    } else {
+      this.toastService.error(toast.detail, toast.summary);
+    }
   }
 }

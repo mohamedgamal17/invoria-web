@@ -1,86 +1,86 @@
-<p-toast />
-
 <section class="flex flex-col gap-8">
-  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-    <p-button
-      icon="pi pi-arrow-left"
-      [label]="mode() === 'create' ? 'Back to Suppliers' : 'Back'"
-      [text]="true"
-      (onClick)="goBack()"
-    />
-    <h1 class="text-2xl font-bold text-foreground">
+  <iv-page-header variant="plain">
+    <iv-page-header-breadcrumb>
+      <iv-button variant="secondary" appearance="ghost" size="sm" (click)="goBack()">
+        <iv-button-icon>
+          <lucide-icon [img]="backIcon" [size]="15" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>{{ mode() === 'create' ? 'Back to Suppliers' : 'Back' }}</iv-button-label>
+      </iv-button>
+    </iv-page-header-breadcrumb>
+    <iv-page-header-title>
       {{ mode() === 'create' ? 'Create Supplier' : 'Edit Supplier' }}
-    </h1>
-  </div>
+    </iv-page-header-title>
+  </iv-page-header>
 
-  <p-card styleClass="border border-border">
+  <iv-card variant="default" padding="lg">
     @if (loading()) {
-      <div class="text-sm text-muted-foreground">Loading supplier…</div>
+      <div class="flex flex-col gap-4 py-2">
+        <iv-skeleton variant="text" width="10rem" height="0.875rem" />
+        <iv-skeleton variant="rect" width="100%" height="2.75rem" />
+        <iv-skeleton variant="text" width="10rem" height="0.875rem" />
+        <iv-skeleton variant="rect" width="100%" height="2.75rem" />
+      </div>
     } @else {
-      <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-6 pt-2">
+      <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-6">
         <div class="space-y-5">
           <div class="flex flex-col gap-1.5">
-            <label
-              class="text-xs font-bold text-muted-foreground uppercase tracking-wider"
-              for="supplierName"
-            >
-              Name
-            </label>
-            <input
-              id="supplierName"
+            <iv-label htmlFor="supplierName" size="sm" [required]="true">
+              <iv-label-text>Name</iv-label-text>
+            </iv-label>
+            <iv-text-input
+              domId="supplierName"
               name="supplierName"
-              type="text"
-              pInputText
               formControlName="name"
-              class="w-full rounded-lg border-border bg-surface-2 focus:ring-2 focus:ring-focus transition-all"
               placeholder="Supplier display name"
+              [valid]="form.controls.name.touched ? form.controls.name.valid : null"
             />
             @if (form.controls.name.hasError('required') && form.controls.name.touched) {
-              <p-message severity="error" text="Name is required." />
+              <iv-alert severity="danger" variant="subtle">
+                <iv-alert-description>Name is required.</iv-alert-description>
+              </iv-alert>
             }
             @if (form.controls.name.hasError('minlength') && form.controls.name.touched) {
-              <p-message severity="error" text="Name must be at least 3 characters." />
+              <iv-alert severity="danger" variant="subtle">
+                <iv-alert-description>Name must be at least 3 characters.</iv-alert-description>
+              </iv-alert>
             }
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label
-              class="text-xs font-bold text-muted-foreground uppercase tracking-wider"
-              for="contactEmail"
-            >
-              Contact email
-            </label>
-            <input
-              id="contactEmail"
+            <iv-label htmlFor="contactEmail" size="sm">
+              <iv-label-text>Contact email</iv-label-text>
+            </iv-label>
+            <iv-text-input
+              domId="contactEmail"
               name="contactEmail"
               type="email"
-              pInputText
               formControlName="contactEmail"
-              class="w-full rounded-lg border-border bg-surface-2 focus:ring-2 focus:ring-focus transition-all"
               placeholder="Optional"
+              [valid]="form.controls.contactEmail.touched ? form.controls.contactEmail.valid : null"
             />
             @if (form.controls.contactEmail.invalid && form.controls.contactEmail.touched) {
-              <p-message severity="error" text="Enter a valid email address." />
+              <iv-alert severity="danger" variant="subtle">
+                <iv-alert-description>Enter a valid email address.</iv-alert-description>
+              </iv-alert>
             }
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label
-              class="text-xs font-bold text-muted-foreground uppercase tracking-wider"
-              for="phone"
-              >Phone</label
-            >
-            <input
-              id="phone"
+            <iv-label htmlFor="phone" size="sm">
+              <iv-label-text>Phone</iv-label-text>
+            </iv-label>
+            <iv-text-input
+              domId="phone"
               name="phone"
-              type="text"
-              pInputText
               formControlName="phone"
-              class="w-full rounded-lg border-border bg-surface-2 focus:ring-2 focus:ring-focus transition-all"
               placeholder="Optional"
+              [valid]="form.controls.phone.touched ? form.controls.phone.valid : null"
             />
             @if (form.controls.phone.invalid && form.controls.phone.touched) {
-              <p-message severity="error" text="Phone is too long." />
+              <iv-alert severity="danger" variant="subtle">
+                <iv-alert-description>Phone is too long.</iv-alert-description>
+              </iv-alert>
             }
           </div>
         </div>
@@ -88,24 +88,29 @@
         <div
           class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-5 border-t border-border mt-8"
         >
-          <p-button
-            label="Cancel"
+          <iv-button
+            variant="secondary"
+            appearance="ghost"
             type="button"
-            [text]="true"
-            styleClass="w-full sm:w-auto px-4 py-2.5 text-sm font-semibold text-muted-foreground hover:bg-muted rounded-xl transition-all"
             [disabled]="saving()"
-            (onClick)="goBack()"
-          />
+            (click)="goBack()"
+          >
+            <iv-button-label>Cancel</iv-button-label>
+          </iv-button>
 
-          <p-button
-            [label]="mode() === 'create' ? 'Create Supplier' : 'Save Changes'"
+          <iv-button
+            variant="primary"
+            appearance="solid"
             type="submit"
             [disabled]="saving()"
             [loading]="saving()"
-            styleClass="w-full sm:w-auto px-6 py-3 bg-primary text-primary-foreground text-sm font-bold rounded-xl shadow-md hover:opacity-90 transition-all focus:ring-2 focus:ring-focus active:scale-[0.98]"
-          />
+          >
+            <iv-button-label>
+              {{ mode() === 'create' ? 'Create Supplier' : 'Save Changes' }}
+            </iv-button-label>
+          </iv-button>
         </div>
       </form>
     }
-  </p-card>
+  </iv-card>
 </section>

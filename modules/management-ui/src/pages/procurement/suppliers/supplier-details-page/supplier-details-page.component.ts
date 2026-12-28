@@ -11,11 +11,16 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
 
 import { Store } from '@ngrx/store';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { SkeletonModule } from 'primeng/skeleton';
-import { ToastModule } from 'primeng/toast';
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'primeng/tabs';
+import { ArrowLeft, LucideAngularModule, RotateCcw } from 'lucide-angular';
+import {
+  IV_ALERT_COMPONENTS,
+  IV_BUTTON_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IV_SKELETON_COMPONENTS,
+  IV_TABS_COMPONENTS,
+  IV_TOOLBAR_COMPONENTS,
+  type IvTabValue,
+} from '@invoria/ui';
 
 import type { PurchaseOrdersListFilters } from '@invoria/procurement/purchase-orders/models/purchase-orders-list.filters';
 import type { PurchaseOrder } from '@invoria/procurement/purchase-orders/models/purchase-order.entity';
@@ -24,9 +29,6 @@ import { PaginationService } from '@invoria/utils';
 import { UrlStateService } from '@invoria/utils';
 import { SupplierDetailsProfileComponent } from '@invoria/procurement/suppliers/components/supplier-details-profile/supplier-details-profile.component';
 import { SupplierDetailsPurchaseOrdersTabComponent } from '@invoria/procurement/suppliers/components/supplier-details-purchase-orders-tab/supplier-details-purchase-orders-tab.component';
-import { DetailsToolbarComponent } from '@invoria/ui';
-import { DetailsSkeletonComponent } from '@invoria/ui';
-import { ErrorCardComponent } from '@invoria/ui';
 import { SUPPLIER_DETAILS_ACTIONS } from '@invoria/procurement/suppliers/store/supplier-details/supplier-details.actions';
 import { SupplierDetailsTab } from '@invoria/procurement/suppliers/store/supplier-details/supplier-details.reducer';
 import { supplierDetailsSelectors } from '@invoria/procurement/suppliers/store/supplier-details/supplier-details.selectors';
@@ -48,17 +50,13 @@ import { supplierPurchaseOrdersSelectors } from '@invoria/procurement/suppliers/
   selector: 'app-supplier-details-page',
   standalone: true,
   imports: [
-    ButtonModule,
-    CardModule,
-    DetailsSkeletonComponent,
-    ErrorCardComponent,
-    ToastModule,
-    Tabs,
-    TabList,
-    Tab,
-    TabPanels,
-    TabPanel,
-    DetailsToolbarComponent,
+    LucideAngularModule,
+    IV_ALERT_COMPONENTS,
+    IV_BUTTON_COMPONENTS,
+    IV_PAGE_HEADER_COMPONENTS,
+    IV_SKELETON_COMPONENTS,
+    IV_TABS_COMPONENTS,
+    IV_TOOLBAR_COMPONENTS,
     SupplierDetailsProfileComponent,
     SupplierDetailsPurchaseOrdersTabComponent,
   ],
@@ -67,6 +65,8 @@ import { supplierPurchaseOrdersSelectors } from '@invoria/procurement/suppliers/
 })
 export class SupplierDetailsPageComponent {
   readonly tabs = SupplierDetailsTab;
+  protected readonly backIcon = ArrowLeft;
+  protected readonly retryIcon = RotateCcw;
   private readonly store = inject(Store);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -126,7 +126,7 @@ export class SupplierDetailsPageComponent {
     this.store.dispatch(SUPPLIER_DETAILS_ACTIONS.loadSupplier({ supplierId }));
   }
 
-  onTabChange(value: string | number | undefined): void {
+  onTabChange(value: IvTabValue | null | undefined): void {
     if (value === undefined || value === null) {
       return;
     }

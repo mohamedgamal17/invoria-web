@@ -1,121 +1,152 @@
-<p-toast />
-
 <section class="flex flex-col gap-8">
-  <app-details-toolbar backLabel="Back to orders" (back)="backToList()" />
+  <iv-toolbar variant="plain">
+    <iv-toolbar-start>
+      <iv-button variant="secondary" appearance="ghost" size="sm" (click)="backToList()">
+        <iv-button-icon>
+          <lucide-icon [img]="backIcon" [size]="15" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>Back to orders</iv-button-label>
+      </iv-button>
+    </iv-toolbar-start>
+  </iv-toolbar>
 
   @if (loading()) {
-    <app-details-skeleton />
+    <div class="space-y-6">
+      <iv-skeleton variant="rect" width="100%" height="7rem" />
+      <iv-skeleton variant="rect" width="100%" height="3rem" />
+      <iv-skeleton variant="rect" width="100%" height="18rem" />
+    </div>
   } @else if (error(); as errorMessage) {
-    <app-error-card title="Unable to load order" [message]="errorMessage" (retry)="retry()" />
+    <iv-alert severity="danger" variant="subtle">
+      <iv-alert-title>Unable to load order</iv-alert-title>
+      <iv-alert-description>{{ errorMessage }}</iv-alert-description>
+      <iv-alert-actions>
+        <iv-button variant="secondary" appearance="outline" size="sm" (click)="retry()">
+          <iv-button-icon>
+            <lucide-icon [img]="retryIcon" [size]="14" aria-hidden="true" />
+          </iv-button-icon>
+          <iv-button-label>Retry</iv-button-label>
+        </iv-button>
+      </iv-alert-actions>
+    </iv-alert>
   } @else if (displayOrder(); as order) {
-    <app-page-header
-      [title]="order.orderNumber"
-      [description]="order.customerName + ' · ' + (order.orderDate | date: 'medium')"
-      eyebrow="Order"
-      eyebrowIcon="pi pi-receipt"
-    >
+    <div class="space-y-4">
       <app-order-progress
-        slot="headerTop"
         [status]="order.status"
         [orderAllocated]="order.orderAllocated"
       />
-      @if (canEdit()) {
-        <p-button
-          icon="pi pi-pencil"
-          label="Edit"
-          severity="secondary"
-          [outlined]="true"
-          [disabled]="actionSaving()"
-          [class.pulse-beat]="pulseTarget() === 'edit'"
-          (onClick)="goToEdit()"
-        />
-      }
-      @for (action of availableActions(); track action) {
-        <p-button
-          [label]="actionUi[action].label"
-          [icon]="actionUi[action].icon"
-          [severity]="actionUi[action].severity"
-          [loading]="actionSaving()"
-          [disabled]="actionSaving()"
-          [class.pulse-beat]="pulseTarget() === action"
-          (onClick)="onAction(action)"
-        />
-      }
-      @if (returnSummary(); as summary) {
-        @if (summary.returnId) {
-          <a
-            [routerLink]="['/returns', summary.returnId]"
-            class="flex items-center gap-2 rounded-xl border border-border/60 bg-surface-2 px-3 py-2 text-sm no-underline text-inherit hover:bg-surface-3 transition-colors cursor-pointer"
-          >
-            <i class="pi pi-undo text-accent text-xs"></i>
-            <span class="font-medium"
-              >{{ summary.count }} {{ summary.count === 1 ? 'item' : 'items' }} returned</span
+      <iv-page-header variant="card">
+        <iv-page-header-eyebrow>Order</iv-page-header-eyebrow>
+        <iv-page-header-title>{{ order.orderNumber }}</iv-page-header-title>
+        <iv-page-header-description>
+          {{ order.customerName }} · {{ order.orderDate | date: 'medium' }}
+        </iv-page-header-description>
+        <iv-page-header-actions>
+          @if (canEdit()) {
+            <iv-button
+              variant="secondary"
+              appearance="outline"
+              [disabled]="actionSaving()"
+              [styleClass]="pulseTarget() === 'edit' ? 'pulse-beat' : ''"
+              (click)="goToEdit()"
             >
-            <span class="text-muted-foreground">·</span>
-            <span class="font-semibold tabular-nums"
-              >{{ currencyCode }} {{ summary.total | number: '1.2-2' }}</span
+              <iv-button-icon>
+                <lucide-icon [img]="editIcon" [size]="15" aria-hidden="true" />
+              </iv-button-icon>
+              <iv-button-label>Edit</iv-button-label>
+            </iv-button>
+          }
+          @for (action of availableActions(); track action) {
+            <iv-button
+              [variant]="actionButtonVariant(action)"
+              appearance="solid"
+              [loading]="actionSaving()"
+              [disabled]="actionSaving()"
+              [styleClass]="pulseTarget() === action ? 'pulse-beat' : ''"
+              (click)="onAction(action)"
             >
-          </a>
-        } @else {
-          <div
-            class="flex items-center gap-2 rounded-xl border border-border/60 bg-surface-2 px-3 py-2 text-sm"
-          >
-            <i class="pi pi-undo text-accent text-xs"></i>
-            <span class="font-medium"
-              >{{ summary.count }} {{ summary.count === 1 ? 'item' : 'items' }} returned</span
+              <iv-button-label>{{ actionUi[action].label }}</iv-button-label>
+            </iv-button>
+          }
+          @if (returnSummary(); as summary) {
+            @if (summary.returnId) {
+              <a
+                [routerLink]="['/returns', summary.returnId]"
+                class="flex items-center gap-2 rounded-xl border border-border/60 bg-surface-2 px-3 py-2 text-sm no-underline text-inherit hover:bg-surface-3 transition-colors cursor-pointer"
+              >
+                <lucide-icon [img]="undoIcon" [size]="14" class="text-accent" aria-hidden="true" />
+                <span class="font-medium">
+                  {{ summary.count }} {{ summary.count === 1 ? 'item' : 'items' }} returned
+                </span>
+                <span class="text-muted-foreground">·</span>
+                <span class="font-semibold tabular-nums">
+                  {{ currencyCode }} {{ summary.total | number: '1.2-2' }}
+                </span>
+              </a>
+            } @else {
+              <div
+                class="flex items-center gap-2 rounded-xl border border-border/60 bg-surface-2 px-3 py-2 text-sm"
+              >
+                <lucide-icon [img]="undoIcon" [size]="14" class="text-accent" aria-hidden="true" />
+                <span class="font-medium">
+                  {{ summary.count }} {{ summary.count === 1 ? 'item' : 'items' }} returned
+                </span>
+                <span class="text-muted-foreground">·</span>
+                <span class="font-semibold tabular-nums">
+                  {{ currencyCode }} {{ summary.total | number: '1.2-2' }}
+                </span>
+              </div>
+            }
+          }
+          @if (canRecordPayment()) {
+            <iv-button
+              variant="primary"
+              appearance="outline"
+              [disabled]="actionSaving()"
+              (click)="onRecordPayment()"
             >
-            <span class="text-muted-foreground">·</span>
-            <span class="font-semibold tabular-nums"
-              >{{ currencyCode }} {{ summary.total | number: '1.2-2' }}</span
-            >
-          </div>
-        }
-      }
-      @if (canRecordPayment()) {
-        <p-button
-          label="Record payment"
-          icon="pi pi-wallet"
-          severity="info"
-          [disabled]="actionSaving()"
-          (onClick)="onRecordPayment()"
-        />
-      }
-    </app-page-header>
+              <iv-button-icon>
+                <lucide-icon [img]="walletIcon" [size]="15" aria-hidden="true" />
+              </iv-button-icon>
+              <iv-button-label>Record payment</iv-button-label>
+            </iv-button>
+          }
+        </iv-page-header-actions>
+      </iv-page-header>
+    </div>
 
-    <p-tabs [value]="activeTab()" (valueChange)="onTabChange($event)" [lazy]="true">
-      <p-tablist>
-        <p-tab [value]="tabs.Summary">Summary</p-tab>
-        <p-tab [value]="tabs.LineItems">Line items</p-tab>
-        <p-tab [value]="tabs.Payment">Payment</p-tab>
-        <p-tab [value]="tabs.Returns">Returns</p-tab>
-      </p-tablist>
-      <p-tabpanels>
-        <p-tabpanel [value]="tabs.Summary">
-          <div class="pt-5">
-            <app-order-summary-card [order]="order" [currencyCode]="currencyCode" />
-          </div>
-        </p-tabpanel>
-        <p-tabpanel [value]="tabs.LineItems">
-          <div class="pt-5">
-            <app-order-details-line-items-tab [order]="order" [currencyCode]="currencyCode" />
-          </div>
-        </p-tabpanel>
-        <p-tabpanel [value]="tabs.Payment">
-          <div class="pt-5">
-            <app-order-details-payment-tab [order]="order" [currencyCode]="currencyCode" />
-          </div>
-        </p-tabpanel>
-        <p-tabpanel [value]="tabs.Returns">
-          <div class="pt-5">
-            <app-order-details-return-items-tab
-              [order]="order"
-              [currencyCode]="currencyCode"
-              (viewReturn)="goToReturn($event)"
-            />
-          </div>
-        </p-tabpanel>
-      </p-tabpanels>
-    </p-tabs>
+    <iv-tabs [value]="activeTab()" (valueChange)="onTabChange($event)">
+      <iv-tab-list>
+        <iv-tab [value]="tabs.Summary">Summary</iv-tab>
+        <iv-tab [value]="tabs.LineItems">Line items</iv-tab>
+        <iv-tab [value]="tabs.Payment">Payment</iv-tab>
+        <iv-tab [value]="tabs.Returns">Returns</iv-tab>
+      </iv-tab-list>
+      <iv-tab-panel [value]="tabs.Summary">
+        <div class="pt-5">
+          <app-order-summary-card [order]="order" [currencyCode]="currencyCode" />
+        </div>
+      </iv-tab-panel>
+      <iv-tab-panel [value]="tabs.LineItems">
+        <div class="pt-5">
+          <app-order-details-line-items-tab [order]="order" [currencyCode]="currencyCode" />
+        </div>
+      </iv-tab-panel>
+      <iv-tab-panel [value]="tabs.Payment">
+        <div class="pt-5">
+          <app-order-details-payment-tab [order]="order" [currencyCode]="currencyCode" />
+        </div>
+      </iv-tab-panel>
+      <iv-tab-panel [value]="tabs.Returns">
+        <div class="pt-5">
+          <app-order-details-return-items-tab
+            [order]="order"
+            [currencyCode]="currencyCode"
+            (viewReturn)="goToReturn($event)"
+          />
+        </div>
+      </iv-tab-panel>
+    </iv-tabs>
 
     <app-record-payment-dialog
       [order]="order"
@@ -127,34 +158,42 @@
   }
 </section>
 
-<p-dialog
-  header="Complete Order"
-  [(visible)]="showCompleteOptionDialog"
-  [modal]="true"
-  [closable]="true"
-  styleClass="w-96"
->
-  <p class="mb-6 text-sm text-muted-foreground">
-    How would you like to proceed with completing this order?
-  </p>
-  <div class="flex flex-col gap-3">
-    <p-button
-      label="Include Return Items"
-      icon="pi pi-undo"
-      styleClass="w-full justify-start"
-      [disabled]="actionSaving()"
-      (onClick)="onCompleteIncludeReturns()"
-    />
-    <p-button
-      label="Complete without returns"
-      icon="pi pi-check-circle"
-      severity="success"
-      styleClass="w-full justify-start"
-      [disabled]="actionSaving()"
-      (onClick)="onCompleteWithoutReturns()"
-    />
-  </div>
-</p-dialog>
+<iv-dialog [(visible)]="showCompleteOptionDialog" size="sm" ariaLabel="Complete Order">
+  <iv-dialog-header>
+    <iv-dialog-title>Complete Order</iv-dialog-title>
+    <iv-dialog-description>
+      How would you like to proceed with completing this order?
+    </iv-dialog-description>
+  </iv-dialog-header>
+  <iv-dialog-body>
+    <div class="flex flex-col gap-3">
+      <iv-button
+        variant="primary"
+        appearance="solid"
+        styleClass="w-full justify-start"
+        [disabled]="actionSaving()"
+        (click)="onCompleteIncludeReturns()"
+      >
+        <iv-button-icon>
+          <lucide-icon [img]="undoIcon" [size]="15" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>Include Return Items</iv-button-label>
+      </iv-button>
+      <iv-button
+        variant="primary"
+        appearance="outline"
+        styleClass="w-full justify-start"
+        [disabled]="actionSaving()"
+        (click)="onCompleteWithoutReturns()"
+      >
+        <iv-button-icon>
+          <lucide-icon [img]="checkCircleIcon" [size]="15" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>Complete without returns</iv-button-label>
+      </iv-button>
+    </div>
+  </iv-dialog-body>
+</iv-dialog>
 
 <app-order-return-items-dialog
   [(visible)]="showReturnDialogOnComplete"

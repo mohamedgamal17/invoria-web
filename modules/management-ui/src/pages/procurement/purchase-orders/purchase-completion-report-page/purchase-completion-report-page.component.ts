@@ -3,15 +3,16 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, ActivatedRoute } from '@angular/router';
 import { catchError, of } from 'rxjs';
 
-import { ToastModule } from 'primeng/toast';
-import { MessageService } from 'primeng/api';
-import { SkeletonModule } from 'primeng/skeleton';
-import { ButtonModule } from 'primeng/button';
-
-import { ChartCardComponent } from '@invoria/ui';
+import {
+  IV_BUTTON_COMPONENTS,
+  IV_CHART_CARD_COMPONENTS,
+  IV_LISTBOX_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IV_SELECT_COMPONENTS,
+  IV_STAT_CARD_COMPONENTS,
+  IvToastService,
+} from '@invoria/ui';
 import { formatCurrency, formatNumber } from '@invoria/utils';
-import { PageHeaderComponent } from '@invoria/ui';
-import { KpiCardComponent } from '@invoria/ui';
 import { PurchaseOrdersApiService } from '@invoria/procurement/purchase-orders/services/purchase-orders-api.service';
 import {
   REPORT_SERIES_PERIOD_OPTIONS,
@@ -22,26 +23,35 @@ import type { PurchaseCompletionReportPeriod } from '@invoria/procurement/purcha
 import { ECHARTS_PALETTE, formatPeriodLabel } from '@invoria/utils';
 import type { EChartsCoreOption } from 'echarts/core';
 import { presentApiError } from '@invoria/core';
-import { Calendar, CalendarRange, CheckCircle2, Clock, PackageCheck } from 'lucide-angular';
+import {
+  Calendar,
+  CalendarRange,
+  CheckCircle2,
+  Clock,
+  LucideAngularModule,
+  PackageCheck,
+  Table,
+} from 'lucide-angular';
 
 @Component({
   selector: 'app-purchase-completion-report-page',
   standalone: true,
   imports: [
-    ToastModule,
-    SkeletonModule,
-    ButtonModule,
-    ChartCardComponent,
-    PageHeaderComponent,
-    KpiCardComponent
+    LucideAngularModule,
+    IV_BUTTON_COMPONENTS,
+    IV_CHART_CARD_COMPONENTS,
+    IV_LISTBOX_COMPONENTS,
+    IV_PAGE_HEADER_COMPONENTS,
+    IV_SELECT_COMPONENTS,
+    IV_STAT_CARD_COMPONENTS,
   ],
-  providers: [MessageService],
   templateUrl: './purchase-completion-report-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PurchaseCompletionReportPageComponent implements OnInit {
   private readonly purchaseOrdersApi = inject(PurchaseOrdersApiService);
-  private readonly messageService = inject(MessageService);
+  private readonly toastService = inject(IvToastService);
+  protected readonly tableIcon = Table;
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
@@ -109,11 +119,13 @@ export class PurchaseCompletionReportPageComponent implements OnInit {
     this.ensureMetrics(this.selectedPeriod());
   }
 
-  onPeriodChange(period: ReportPeriod): void {
+  onPeriodChange(period: ReportPeriod | readonly ReportPeriod[] | null): void {
+    const resolved = Array.isArray(period) ? period[0] : period;
+    if (resolved == null) return;
     const prev = this.selectedPeriod();
-    if (prev === period && this.metricsCache().has(period)) return;
-    this.selectedPeriod.set(period);
-    this.ensureMetrics(period);
+    if (prev === resolved && this.metricsCache().has(resolved)) return;
+    this.selectedPeriod.set(resolved);
+    this.ensureMetrics(resolved);
   }
 
   refresh(): void {
@@ -204,6 +216,10 @@ export class PurchaseCompletionReportPageComponent implements OnInit {
 
   private handleError(error: unknown): void {
     const presentation = presentApiError(error);
-    this.messageService.add(presentation.toast);
+    if (presentation.toast.severity === 'warn') {
+      this.toastService.warning(presentation.toast.detail, presentation.toast.summary);
+    } else {
+      this.toastService.error(presentation.toast.detail, presentation.toast.summary);
+    }
   }
 }

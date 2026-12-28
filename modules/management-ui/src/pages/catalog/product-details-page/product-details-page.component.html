@@ -1,41 +1,63 @@
-<p-toast />
-
 <section class="flex flex-col gap-8">
   <app-products-breadcrumb [items]="breadcrumbItems()" />
-  <app-details-toolbar
-    title="Product Details"
-    description="View pricing, stock and lifecycle history for this product."
-    backLabel="Back to Products"
-    (back)="backToList()"
-  />
+
+  <iv-toolbar variant="plain">
+    <iv-toolbar-start>
+      <iv-button variant="secondary" appearance="ghost" size="sm" (click)="backToList()">
+        <iv-button-icon>
+          <lucide-icon [img]="backIcon" [size]="15" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>Back to Products</iv-button-label>
+      </iv-button>
+    </iv-toolbar-start>
+  </iv-toolbar>
+
+  <iv-page-header variant="plain">
+    <iv-page-header-title>Product Details</iv-page-header-title>
+    <iv-page-header-description>
+      View pricing, stock and lifecycle history for this product.
+    </iv-page-header-description>
+  </iv-page-header>
 
   @if (loading()) {
-    <app-details-skeleton />
+    <div class="space-y-6">
+      <iv-skeleton variant="rect" width="100%" height="3rem" />
+      <iv-skeleton variant="rect" width="100%" height="18rem" />
+    </div>
   } @else if (error(); as inlineError) {
-    <app-error-card title="Unable to load product" [message]="inlineError" (retry)="retry()" />
+    <iv-alert severity="danger" variant="subtle">
+      <iv-alert-title>Unable to load product</iv-alert-title>
+      <iv-alert-description>{{ inlineError }}</iv-alert-description>
+      <iv-alert-actions>
+        <iv-button variant="secondary" appearance="outline" size="sm" (click)="retry()">
+          <iv-button-icon>
+            <lucide-icon [img]="retryIcon" [size]="14" aria-hidden="true" />
+          </iv-button-icon>
+          <iv-button-label>Retry</iv-button-label>
+        </iv-button>
+      </iv-alert-actions>
+    </iv-alert>
   } @else if (product(); as product) {
-    <p-tabs [value]="activeTab()" (valueChange)="onTabChange($event)" [lazy]="true">
-      <p-tablist>
-        <p-tab [value]="tabs.Info">Info</p-tab>
-        <p-tab [value]="tabs.Batches">Batches</p-tab>
-        <p-tab [value]="tabs.Orders">Orders</p-tab>
-      </p-tablist>
-      <p-tabpanels>
-        <p-tabpanel [value]="tabs.Info">
-          <app-product-details-info-panel [product]="product" (edit)="goToEdit()" />
-        </p-tabpanel>
+    <iv-tabs [value]="activeTab()" (valueChange)="onTabChange($event)">
+      <iv-tab-list>
+        <iv-tab [value]="tabs.Info">Info</iv-tab>
+        <iv-tab [value]="tabs.Batches">Batches</iv-tab>
+        <iv-tab [value]="tabs.Orders">Orders</iv-tab>
+      </iv-tab-list>
+      <iv-tab-panel [value]="tabs.Info">
+        <app-product-details-info-panel [product]="product" (edit)="goToEdit()" />
+      </iv-tab-panel>
 
-        <p-tabpanel [value]="tabs.Batches">
-          <div class="pt-6">
-            <p-card styleClass="border border-border/60 rounded-2xl shadow-sm">
-              <div class="mb-4 flex flex-col gap-1 border-b border-border pb-4">
-                <span class="text-xs font-bold uppercase tracking-widest text-primary"
-                  >Inventory</span
-                >
-                <p class="m-0 text-sm text-muted-foreground">
-                  Manage batches and stock for this product.
-                </p>
-              </div>
+      <iv-tab-panel [value]="tabs.Batches">
+        <div class="pt-6">
+          <iv-card variant="default" padding="lg">
+            <iv-card-header>
+              <span class="text-xs font-bold uppercase tracking-widest text-primary">Inventory</span>
+              <iv-card-description>
+                Manage batches and stock for this product.
+              </iv-card-description>
+            </iv-card-header>
+            <iv-card-body>
               <app-product-batches-panel
                 [batches]="batches()"
                 [loading]="batchesLoading()"
@@ -48,22 +70,22 @@
                 (save)="onBatchesSave($event)"
                 (pageChange)="onBatchesPageChange($event)"
               />
-            </p-card>
-          </div>
-        </p-tabpanel>
+            </iv-card-body>
+          </iv-card>
+        </div>
+      </iv-tab-panel>
 
-        <p-tabpanel [value]="tabs.Orders">
-          <div class="pt-6">
-            <app-product-details-orders-panel
-              [rows]="productOrderRows()"
-              [aggregate]="productOrdersAggregate()"
-              [loading]="productOrdersLoading()"
-              (viewOrder)="onViewProductOrder($event)"
-              (reload)="onReloadProductOrders()"
-            />
-          </div>
-        </p-tabpanel>
-      </p-tabpanels>
-    </p-tabs>
+      <iv-tab-panel [value]="tabs.Orders">
+        <div class="pt-6">
+          <app-product-details-orders-panel
+            [rows]="productOrderRows()"
+            [aggregate]="productOrdersAggregate()"
+            [loading]="productOrdersLoading()"
+            (viewOrder)="onViewProductOrder($event)"
+            (reload)="onReloadProductOrders()"
+          />
+        </div>
+      </iv-tab-panel>
+    </iv-tabs>
   }
 </section>

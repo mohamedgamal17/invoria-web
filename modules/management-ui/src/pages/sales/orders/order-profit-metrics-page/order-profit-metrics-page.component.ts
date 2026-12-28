@@ -4,11 +4,13 @@ import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
 
-import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { ToastModule } from 'primeng/toast';
-
-import { PageHeaderComponent } from '@invoria/ui';
+import { BarChart3, LucideAngularModule } from 'lucide-angular';
+import {
+  IV_BUTTON_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IvToastService,
+  ReportPeriodFilterPanelComponent,
+} from '@invoria/ui';
 import { OrdersApiService } from '@invoria/sales/orders/services/orders-api.service';
 import { REPORT_SERIES_PERIODS, ReportPeriod } from '@invoria/utils';
 import type { OrderSalesProfitReportPeriod } from '@invoria/sales/orders/models/order-report.entity';
@@ -20,7 +22,6 @@ import {
   COMPACT_PAGE_SIZE_OPTIONS,
   type PaginatorPageEvent,
 } from '@invoria/utils';
-import { ReportPeriodFilterPanelComponent } from '@invoria/ui';
 import type { ReportPeriodFilters } from '@invoria/utils';
 import { OrderProfitMetricsListComponent } from '@invoria/sales/orders/components/order-profit-metrics-list/order-profit-metrics-list.component';
 
@@ -47,13 +48,12 @@ function parsePeriodParam(raw: string | null): ReportPeriod | null {
   standalone: true,
   imports: [
     CommonModule,
-    ToastModule,
-    ButtonModule,
-    PageHeaderComponent,
+    LucideAngularModule,
+    IV_BUTTON_COMPONENTS,
+    IV_PAGE_HEADER_COMPONENTS,
     ReportPeriodFilterPanelComponent,
     OrderProfitMetricsListComponent,
   ],
-  providers: [MessageService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './order-profit-metrics-page.component.html',
 })
@@ -62,7 +62,8 @@ export class OrderProfitMetricsPageComponent {
 
   private readonly pagination = inject(PaginationService);
   private readonly ordersApi = inject(OrdersApiService);
-  private readonly messageService = inject(MessageService);
+  private readonly toastService = inject(IvToastService);
+  protected readonly chartIcon = BarChart3;
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
@@ -194,7 +195,11 @@ export class OrderProfitMetricsPageComponent {
 
   private showApiError(error: unknown): void {
     const presentation = presentApiError(error);
-    this.messageService.add(presentation.toast);
+    if (presentation.toast.severity === 'warn') {
+      this.toastService.warning(presentation.toast.detail, presentation.toast.summary);
+    } else {
+      this.toastService.error(presentation.toast.detail, presentation.toast.summary);
+    }
     if (presentation.routeTarget) void this.router.navigate([presentation.routeTarget]);
   }
 }

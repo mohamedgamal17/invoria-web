@@ -4,7 +4,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
 
 import { Store } from '@ngrx/store';
-import { ToastModule } from 'primeng/toast';
 
 import { PaginationService } from '@invoria/utils';
 import {
@@ -37,7 +36,6 @@ const SUPPLIER_OPTIONS_PAGE_SIZE = 200;
   selector: 'app-payables-page',
   standalone: true,
   imports: [
-    ToastModule,
     PayableHeaderComponent,
     PayablesFilterPanelComponent,
     FinancialObligationListComponent,

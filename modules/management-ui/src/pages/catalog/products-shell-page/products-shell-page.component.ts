@@ -1,11 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ToastModule } from 'primeng/toast';
 
 @Component({
   selector: 'app-products-shell-page',
   standalone: true,
-  imports: [RouterOutlet, ToastModule],
+  imports: [RouterOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './products-shell-page.component.html',
 })

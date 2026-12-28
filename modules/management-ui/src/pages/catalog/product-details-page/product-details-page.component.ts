@@ -10,22 +10,26 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
 import { Store } from '@ngrx/store';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { ToastModule } from 'primeng/toast';
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'primeng/tabs';
-
-import { LOAD_STATUS } from '@invoria/utils';
-import { PaginationService } from '@invoria/utils';
-import { UrlStateService } from '@invoria/utils';
+import { ArrowLeft, LucideAngularModule, RotateCcw } from 'lucide-angular';
+import {
+  ConfirmDialogService,
+  IV_ALERT_COMPONENTS,
+  IV_BUTTON_COMPONENTS,
+  IV_CARD_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IV_SKELETON_COMPONENTS,
+  IV_TABS_COMPONENTS,
+  IV_TOOLBAR_COMPONENTS,
+  type IvTabValue,
+} from '@invoria/ui';
 import {
   DEFAULT_PAGE_SIZE_OPTIONS,
+  LOAD_STATUS,
+  PaginationService,
+  parseStringEnumTab,
+  UrlStateService,
   type PaginatorPageEvent,
 } from '@invoria/utils';
-import { ConfirmDialogService } from '@invoria/ui';
-import { DetailsToolbarComponent } from '@invoria/ui';
-import { DetailsSkeletonComponent } from '@invoria/ui';
-import { ErrorCardComponent } from '@invoria/ui';
 import { ProductsBreadcrumbComponent } from '@invoria/catalog/components/products-breadcrumb/products-breadcrumb.component';
 import { ProductDetailsInfoPanelComponent } from '@invoria/catalog/components/product-details-info-panel/product-details-info-panel.component';
 import { ProductDetailsOrdersPanelComponent } from '@invoria/catalog/components/product-details-orders-panel/product-details-orders-panel.component';
@@ -41,7 +45,6 @@ import { PRODUCT_BATCHES_ACTIONS } from '@invoria/catalog/store/product-details-
 import { productBatchesSelectors } from '@invoria/catalog/store/product-details-batches/product-details-batches.selectors';
 import { PRODUCT_ORDERS_ACTIONS } from '@invoria/catalog/store/product-details-orders/product-details-orders.actions';
 import { productOrdersSelectors } from '@invoria/catalog/store/product-details-orders/product-details-orders.selectors';
-import { parseStringEnumTab } from '@invoria/utils';
 import type { ProductOrderRowSummary } from '@invoria/catalog/models/product-order-summary';
 
 /**
@@ -57,18 +60,15 @@ import type { ProductOrderRowSummary } from '@invoria/catalog/models/product-ord
   selector: 'app-product-details-page',
   standalone: true,
   imports: [
-    ButtonModule,
-    CardModule,
-    ToastModule,
-    Tabs,
-    TabList,
-    Tab,
-    TabPanels,
-    TabPanel,
+    LucideAngularModule,
+    IV_ALERT_COMPONENTS,
+    IV_BUTTON_COMPONENTS,
+    IV_CARD_COMPONENTS,
+    IV_PAGE_HEADER_COMPONENTS,
+    IV_SKELETON_COMPONENTS,
+    IV_TABS_COMPONENTS,
+    IV_TOOLBAR_COMPONENTS,
     ProductsBreadcrumbComponent,
-    DetailsToolbarComponent,
-    DetailsSkeletonComponent,
-    ErrorCardComponent,
     ProductDetailsInfoPanelComponent,
     ProductBatchesPanelComponent,
     ProductDetailsOrdersPanelComponent,
@@ -78,6 +78,8 @@ import type { ProductOrderRowSummary } from '@invoria/catalog/models/product-ord
 })
 export class ProductDetailsPageComponent {
   readonly tabs = ProductDetailsTab;
+  protected readonly backIcon = ArrowLeft;
+  protected readonly retryIcon = RotateCcw;
   private readonly store = inject(Store);
   private readonly pagination = inject(PaginationService);
   private readonly confirmDialog = inject(ConfirmDialogService);
@@ -154,7 +156,7 @@ export class ProductDetailsPageComponent {
     this.store.dispatch(PRODUCT_DETAILS_ACTIONS.loadProduct({ productId: id }));
   }
 
-  onTabChange(value: string | number | undefined): void {
+  onTabChange(value: IvTabValue | null | undefined): void {
     if (value === undefined || value === null) {
       return;
     }

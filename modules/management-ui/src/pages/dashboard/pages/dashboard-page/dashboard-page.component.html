@@ -1,120 +1,226 @@
-<p-toast />
 <section class="space-y-8">
-  <header class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-    <div class="flex flex-col gap-1">
-      <h1 class="text-2xl font-semibold">Dashboard</h1>
-      <p class="text-sm text-muted-foreground">Today’s operational snapshot.</p>
-    </div>
-    <div class="flex flex-wrap items-center gap-2">
-      <p-button label="Refresh" icon="pi pi-refresh" severity="secondary" [outlined]="true" (onClick)="refresh()" />
-    </div>
-  </header>
+  <iv-page-header variant="plain">
+    <iv-page-header-eyebrow>Operations</iv-page-header-eyebrow>
+    <iv-page-header-title>Dashboard</iv-page-header-title>
+    <iv-page-header-description>Today’s operational snapshot.</iv-page-header-description>
+    <iv-page-header-actions>
+      <iv-button variant="secondary" appearance="outline" (click)="refresh()">
+        <iv-button-icon>
+          <lucide-icon [img]="refreshIcon" [size]="15" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>Refresh</iv-button-label>
+      </iv-button>
+    </iv-page-header-actions>
+  </iv-page-header>
 
   <!-- Overview KPIs -->
   <section class="space-y-5">
     <div class="flex items-center justify-between">
-      <h2 class="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Overview · All-time & Today</h2>
+      <h2 class="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+        Overview · All-time &amp; Today
+      </h2>
       @if (isOverviewLoading()) {
         <span class="text-xs text-muted-foreground">Syncing…</span>
       }
     </div>
 
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
-      <app-kpi-card
-        title="Total customers"
-        [value]="kpiCustomersAll() ?? '—'"
-        [hint]="customerOverview() ? 'Today ' + formatNumber(customerOverview()!.thisDay.totalCount) + ' · Month ' + formatNumber(customerOverview()!.thisMonth.totalCount) : 'All-time'"
-        tone="primary"
-        [loading]="isOverviewLoading()"
-        [icon]="customersIcon"
-      />
-      <app-kpi-card
-        title="Total products"
-        [value]="kpiProductsAll() ?? '—'"
-        [hint]="productOverview() ? 'Today ' + formatNumber(productOverview()!.thisDay.totalCount) + ' · Year ' + formatNumber(productOverview()!.thisYear.totalCount) : 'All-time'"
-        tone="success"
-        [loading]="isOverviewLoading()"
-        [icon]="productsIcon"
-      />
-      <app-kpi-card
-        title="Total suppliers"
-        [value]="kpiSuppliersAll() ?? '—'"
-        [hint]="supplierOverview() ? 'Today ' + formatNumber(supplierOverview()!.thisDay.totalCount) + ' · All-time' : 'All-time'"
-        tone="warning"
-        [loading]="isOverviewLoading()"
-        [icon]="suppliersIcon"
-      />
-      <app-kpi-card
-        title="Completed orders"
-        [value]="kpiOrdersCompletedAll() ?? '—'"
-        [hint]="orderCompletionOverview() ? 'Today ' + formatNumber(orderCompletionOverview()!.thisDay.totalCount) : 'All-time fulfilled'"
-        tone="primary"
-        [loading]="isOverviewLoading()"
-        [icon]="completedOrdersIcon"
-      />
+      <iv-stat-card tone="primary" [loading]="isOverviewLoading()">
+        <iv-stat-media>
+          <lucide-icon [img]="customersIcon" [size]="18" aria-hidden="true" />
+        </iv-stat-media>
+        <iv-stat-label>Total customers</iv-stat-label>
+        <iv-stat-value>{{ kpiCustomersAll() ?? '—' }}</iv-stat-value>
+        <iv-stat-footer>
+          {{
+            customerOverview()
+              ? 'Today ' +
+                formatNumber(customerOverview()!.thisDay.totalCount) +
+                ' · Month ' +
+                formatNumber(customerOverview()!.thisMonth.totalCount)
+              : 'All-time'
+          }}
+        </iv-stat-footer>
+      </iv-stat-card>
+
+      <iv-stat-card tone="success" [loading]="isOverviewLoading()">
+        <iv-stat-media>
+          <lucide-icon [img]="productsIcon" [size]="18" aria-hidden="true" />
+        </iv-stat-media>
+        <iv-stat-label>Total products</iv-stat-label>
+        <iv-stat-value>{{ kpiProductsAll() ?? '—' }}</iv-stat-value>
+        <iv-stat-footer>
+          {{
+            productOverview()
+              ? 'Today ' +
+                formatNumber(productOverview()!.thisDay.totalCount) +
+                ' · Year ' +
+                formatNumber(productOverview()!.thisYear.totalCount)
+              : 'All-time'
+          }}
+        </iv-stat-footer>
+      </iv-stat-card>
+
+      <iv-stat-card tone="warning" [loading]="isOverviewLoading()">
+        <iv-stat-media>
+          <lucide-icon [img]="suppliersIcon" [size]="18" aria-hidden="true" />
+        </iv-stat-media>
+        <iv-stat-label>Total suppliers</iv-stat-label>
+        <iv-stat-value>{{ kpiSuppliersAll() ?? '—' }}</iv-stat-value>
+        <iv-stat-footer>
+          {{
+            supplierOverview()
+              ? 'Today ' + formatNumber(supplierOverview()!.thisDay.totalCount) + ' · All-time'
+              : 'All-time'
+          }}
+        </iv-stat-footer>
+      </iv-stat-card>
+
+      <iv-stat-card tone="primary" [loading]="isOverviewLoading()">
+        <iv-stat-media>
+          <lucide-icon [img]="completedOrdersIcon" [size]="18" aria-hidden="true" />
+        </iv-stat-media>
+        <iv-stat-label>Completed orders</iv-stat-label>
+        <iv-stat-value>{{ kpiOrdersCompletedAll() ?? '—' }}</iv-stat-value>
+        <iv-stat-footer>
+          {{
+            orderCompletionOverview()
+              ? 'Today ' + formatNumber(orderCompletionOverview()!.thisDay.totalCount)
+              : 'All-time fulfilled'
+          }}
+        </iv-stat-footer>
+      </iv-stat-card>
     </div>
 
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
-      <app-kpi-card
-        title="Order sales"
-        [value]="kpiSalesAmountAll() != null ? formatCurrency(kpiSalesAmountAll()) : '—'"
-        [hint]="orderSalesOverview() ? 'Net ' + formatCurrency(orderSalesOverview()!.allTime.totalNetAmount) : 'All-time gross'"
-        tone="success"
-        [loading]="isOverviewLoading()"
-        [icon]="orderSalesIcon"
-      />
-      <app-kpi-card
-        title="Total profit"
-        [value]="kpiProfitAll() != null ? formatCurrency(kpiProfitAll()) : '—'"
-        [hint]="orderProfitOverview() ? 'Revenue ' + formatCurrency(orderProfitOverview()!.allTime.totalRevenue) : 'All-time profit'"
-        tone="primary"
-        [loading]="isOverviewLoading()"
-        [icon]="profitIcon"
-      />
-      <app-kpi-card
-        title="Purchase sales"
-        [value]="kpiPurchaseAmountAll() != null ? formatCurrency(kpiPurchaseAmountAll()) : '—'"
-        [hint]="purchaseSalesOverview() ? 'Today ' + formatCurrency(purchaseSalesOverview()!.thisDay.totalAmount) : 'All-time procurement'"
-        tone="warning"
-        [loading]="isOverviewLoading()"
-        [icon]="purchaseSalesIcon"
-      />
-      <app-kpi-card
-        title="Revenue (sales-profit)"
-        [value]="kpiRevenueAll() != null ? formatCurrency(kpiRevenueAll()) : '—'"
-        [hint]="orderProfitOverview() ? 'Cost ' + formatCurrency(orderProfitOverview()!.allTime.totalCost) : 'All-time revenue'"
-        tone="danger"
-        [loading]="isOverviewLoading()"
-        [icon]="revenueIcon"
-      />
+      <iv-stat-card tone="success" [loading]="isOverviewLoading()">
+        <iv-stat-media>
+          <lucide-icon [img]="orderSalesIcon" [size]="18" aria-hidden="true" />
+        </iv-stat-media>
+        <iv-stat-label>Order sales</iv-stat-label>
+        <iv-stat-value>
+          {{ kpiSalesAmountAll() != null ? formatCurrency(kpiSalesAmountAll()) : '—' }}
+        </iv-stat-value>
+        <iv-stat-footer>
+          {{
+            orderSalesOverview()
+              ? 'Net ' + formatCurrency(orderSalesOverview()!.allTime.totalNetAmount)
+              : 'All-time gross'
+          }}
+        </iv-stat-footer>
+      </iv-stat-card>
+
+      <iv-stat-card tone="primary" [loading]="isOverviewLoading()">
+        <iv-stat-media>
+          <lucide-icon [img]="profitIcon" [size]="18" aria-hidden="true" />
+        </iv-stat-media>
+        <iv-stat-label>Total profit</iv-stat-label>
+        <iv-stat-value>
+          {{ kpiProfitAll() != null ? formatCurrency(kpiProfitAll()) : '—' }}
+        </iv-stat-value>
+        <iv-stat-footer>
+          {{
+            orderProfitOverview()
+              ? 'Revenue ' + formatCurrency(orderProfitOverview()!.allTime.totalRevenue)
+              : 'All-time profit'
+          }}
+        </iv-stat-footer>
+      </iv-stat-card>
+
+      <iv-stat-card tone="warning" [loading]="isOverviewLoading()">
+        <iv-stat-media>
+          <lucide-icon [img]="purchaseSalesIcon" [size]="18" aria-hidden="true" />
+        </iv-stat-media>
+        <iv-stat-label>Purchase sales</iv-stat-label>
+        <iv-stat-value>
+          {{ kpiPurchaseAmountAll() != null ? formatCurrency(kpiPurchaseAmountAll()) : '—' }}
+        </iv-stat-value>
+        <iv-stat-footer>
+          {{
+            purchaseSalesOverview()
+              ? 'Today ' + formatCurrency(purchaseSalesOverview()!.thisDay.totalAmount)
+              : 'All-time procurement'
+          }}
+        </iv-stat-footer>
+      </iv-stat-card>
+
+      <iv-stat-card tone="danger" [loading]="isOverviewLoading()">
+        <iv-stat-media>
+          <lucide-icon [img]="revenueIcon" [size]="18" aria-hidden="true" />
+        </iv-stat-media>
+        <iv-stat-label>Revenue (sales-profit)</iv-stat-label>
+        <iv-stat-value>
+          {{ kpiRevenueAll() != null ? formatCurrency(kpiRevenueAll()) : '—' }}
+        </iv-stat-value>
+        <iv-stat-footer>
+          {{
+            orderProfitOverview()
+              ? 'Cost ' + formatCurrency(orderProfitOverview()!.allTime.totalCost)
+              : 'All-time revenue'
+          }}
+        </iv-stat-footer>
+      </iv-stat-card>
     </div>
   </section>
 
-  <!-- Charts — full-width, per-card period selector like order-sales-report -->
+  <!-- Charts -->
   <section class="flex flex-col gap-8">
-    <app-chart-card
+    <iv-chart-card
       class="block w-full"
-      title="Revenue · Cost · Profit"
-      subtitle="Sales-profit metrics — area trend · Last 14 periods"
       [options]="profitChartOptions()"
       [loading]="isMetricsLoading()"
       heightClass="h-[24rem]"
-      [showPeriodSelector]="true"
-      [selectedPeriod]="selectedPeriod()"
-      [periodOptions]="periodOptions"
-      (periodChange)="onPeriodChange($event)"
-    />
-    <app-chart-card
+    >
+      <iv-chart-header>
+        <div>
+          <iv-chart-title>Revenue · Cost · Profit</iv-chart-title>
+          <iv-chart-description>
+            Sales-profit metrics — area trend · Last 14 periods
+          </iv-chart-description>
+        </div>
+        <iv-chart-actions>
+          <iv-select
+            size="sm"
+            [value]="selectedPeriod()"
+            (valueChange)="onPeriodChange($event)"
+            ariaLabel="Select period"
+          >
+            @for (option of periodOptions; track option.value) {
+              <iv-option [value]="option.value">{{ option.label }}</iv-option>
+            }
+          </iv-select>
+        </iv-chart-actions>
+      </iv-chart-header>
+      <iv-chart-empty>No profit data available for this period.</iv-chart-empty>
+    </iv-chart-card>
+
+    <iv-chart-card
       class="block w-full"
-      title="Order sales"
-      subtitle="Gross vs returns — bar comparison · Last 14 periods"
       [options]="salesChartOptions()"
       [loading]="isMetricsLoading()"
       heightClass="h-[24rem]"
-      [showPeriodSelector]="true"
-      [selectedPeriod]="selectedPeriod()"
-      [periodOptions]="periodOptions"
-      (periodChange)="onPeriodChange($event)"
-    />
+    >
+      <iv-chart-header>
+        <div>
+          <iv-chart-title>Order sales</iv-chart-title>
+          <iv-chart-description>
+            Gross vs returns — bar comparison · Last 14 periods
+          </iv-chart-description>
+        </div>
+        <iv-chart-actions>
+          <iv-select
+            size="sm"
+            [value]="selectedPeriod()"
+            (valueChange)="onPeriodChange($event)"
+            ariaLabel="Select period"
+          >
+            @for (option of periodOptions; track option.value) {
+              <iv-option [value]="option.value">{{ option.label }}</iv-option>
+            }
+          </iv-select>
+        </iv-chart-actions>
+      </iv-chart-header>
+      <iv-chart-empty>No sales data available for this period.</iv-chart-empty>
+    </iv-chart-card>
   </section>
 </section>

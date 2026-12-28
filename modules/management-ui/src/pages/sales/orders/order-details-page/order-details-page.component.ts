@@ -12,11 +12,28 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { Store } from '@ngrx/store';
-import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { ToastModule } from 'primeng/toast';
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'primeng/tabs';
+import {
+  ArrowLeft,
+  CheckCircle2,
+  LucideAngularModule,
+  Pencil,
+  RotateCcw,
+  Undo2,
+  Wallet,
+} from 'lucide-angular';
+import {
+  ConfirmDialogService,
+  IV_ALERT_COMPONENTS,
+  IV_BUTTON_COMPONENTS,
+  IV_DIALOG_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IV_SKELETON_COMPONENTS,
+  IV_TABS_COMPONENTS,
+  IV_TOOLBAR_COMPONENTS,
+  IvToastService,
+  type IvButtonVariant,
+  type IvTabValue,
+} from '@invoria/ui';
 
 import {
   canEditOrder,
@@ -33,19 +50,12 @@ import { OrderDetailsReturnItemsTabComponent } from '@invoria/sales/orders/compo
 import { OrderSummaryCardComponent } from '@invoria/sales/orders/components/order-summary-card/order-summary-card.component';
 import { OrderProgressComponent } from '@invoria/sales/orders/components/order-progress/order-progress.component';
 import { RecordPaymentDialogComponent } from '@invoria/sales/orders/components/record-payment-dialog/record-payment-dialog.component';
-import { DetailsSkeletonComponent } from '@invoria/ui';
-import { ErrorCardComponent } from '@invoria/ui';
-import { PageHeaderComponent } from '@invoria/ui';
-import { DetailsToolbarComponent } from '@invoria/ui';
-import { ConfirmDialogService } from '@invoria/ui';
-import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
+import { OrderReturnItemsDialogComponent } from '@invoria/sales/orders/components/order-return-items-dialog/order-return-items-dialog.component';
+import { DEFAULT_CURRENCY_CODE, parseStringEnumTab, UrlStateService } from '@invoria/utils';
 import type { CompleteOrderRequest } from '@invoria/sales/orders/models/complete-order.request';
 import type { AddReturnItemsRequest } from '@invoria/sales/orders/models/add-return-items.request';
 import type { RecordOrderPaymentRequest } from '@invoria/sales/orders/models/record-order-payment.request';
 import type { OrderTransitionAction } from '@invoria/sales/orders/services/order-action.facade';
-import { OrderReturnItemsDialogComponent } from '@invoria/sales/orders/components/order-return-items-dialog/order-return-items-dialog.component';
-import { UrlStateService } from '@invoria/utils';
-import { parseStringEnumTab } from '@invoria/utils';
 import { ORDER_DETAILS_ACTIONS } from '@invoria/sales/orders/store/order-details/order-details.actions';
 import { OrderDetailsTab } from '@invoria/sales/orders/store/order-details/order-details.reducer';
 import { orderDetailsSelectors } from '@invoria/sales/orders/store/order-details/order-details.selectors';
@@ -64,29 +74,23 @@ import { orderDetailsSelectors } from '@invoria/sales/orders/store/order-details
   standalone: true,
   imports: [
     CommonModule,
-    ButtonModule,
-    DialogModule,
+    LucideAngularModule,
     OrderDetailsLineItemsTabComponent,
     OrderDetailsPaymentTabComponent,
     OrderDetailsReturnItemsTabComponent,
     OrderReturnItemsDialogComponent,
     OrderSummaryCardComponent,
     OrderProgressComponent,
-    PageHeaderComponent,
-    DetailsToolbarComponent,
     RecordPaymentDialogComponent,
     RouterLink,
-    Tabs,
-    TabList,
-    Tab,
-    TabPanels,
-    TabPanel,
-    DetailsSkeletonComponent,
-    ErrorCardComponent,
-    DetailsToolbarComponent,
-    ToastModule,
+    IV_ALERT_COMPONENTS,
+    IV_BUTTON_COMPONENTS,
+    IV_DIALOG_COMPONENTS,
+    IV_PAGE_HEADER_COMPONENTS,
+    IV_SKELETON_COMPONENTS,
+    IV_TABS_COMPONENTS,
+    IV_TOOLBAR_COMPONENTS,
   ],
-  providers: [MessageService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './order-details-page.component.html',
 })
@@ -95,7 +99,13 @@ export class OrderDetailsPageComponent {
   readonly tabs = OrderDetailsTab;
   private readonly store = inject(Store);
   private readonly confirmDialog = inject(ConfirmDialogService);
-  private readonly messageService = inject(MessageService);
+  private readonly toastService = inject(IvToastService);
+  protected readonly backIcon = ArrowLeft;
+  protected readonly editIcon = Pencil;
+  protected readonly undoIcon = Undo2;
+  protected readonly walletIcon = Wallet;
+  protected readonly checkCircleIcon = CheckCircle2;
+  protected readonly retryIcon = RotateCcw;
   private readonly urlState = inject(UrlStateService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -258,11 +268,7 @@ export class OrderDetailsPageComponent {
       if (action === 'complete') {
         this.showCompleteSuccess();
       } else if (action) {
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Success',
-          detail: `${ORDER_ACTION_UI[action].label} action completed.`,
-        });
+        this.toastService.success(`${ORDER_ACTION_UI[action].label} action completed.`, 'Success');
       }
     });
 
@@ -278,11 +284,7 @@ export class OrderDetailsPageComponent {
         return;
       }
       this.paymentDialogVisible.set(false);
-      this.messageService.add({
-        severity: 'success',
-        summary: 'Success',
-        detail: 'Payment recorded successfully.',
-      });
+      this.toastService.success('Payment recorded successfully.', 'Success');
     });
   }
 
@@ -353,7 +355,18 @@ export class OrderDetailsPageComponent {
     this.loadOrder();
   }
 
-  onTabChange(value: string | number | undefined): void {
+  actionButtonVariant(action: OrderActionKey): IvButtonVariant {
+    if (action === 'edit' || action === 'returnItems') {
+      return 'secondary';
+    }
+    const severity = this.actionUi[action].severity;
+    if (severity === 'secondary' || severity === 'danger' || severity === 'warn') {
+      return 'secondary';
+    }
+    return 'primary';
+  }
+
+  onTabChange(value: IvTabValue | null | undefined): void {
     if (value === undefined || value === null) {
       return;
     }
@@ -388,10 +401,6 @@ export class OrderDetailsPageComponent {
   }
 
   private showCompleteSuccess(): void {
-    this.messageService.add({
-      severity: 'success',
-      summary: 'Order Completed!',
-      detail: 'The order has been delivered successfully!',
-    });
+    this.toastService.success('The order has been delivered successfully!', 'Order Completed!');
   }
 }

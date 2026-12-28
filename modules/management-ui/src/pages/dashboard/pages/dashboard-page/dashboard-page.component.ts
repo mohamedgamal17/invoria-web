@@ -2,11 +2,14 @@ import { ChangeDetectionStrategy, Component, computed, inject, OnInit } from '@a
 
 import { Store } from '@ngrx/store';
 
-import { ToastModule } from 'primeng/toast';
-import { SkeletonModule } from 'primeng/skeleton';
-import { ButtonModule } from 'primeng/button';
-
-import { ChartCardComponent, KpiCardComponent } from '@invoria/ui';
+import {
+  IV_BUTTON_COMPONENTS,
+  IV_CHART_CARD_COMPONENTS,
+  IV_LISTBOX_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IV_SELECT_COMPONENTS,
+  IV_STAT_CARD_COMPONENTS,
+} from '@invoria/ui';
 import {
   ECHARTS_COLORS,
   formatCurrency,
@@ -23,8 +26,10 @@ import type { EChartsCoreOption } from 'echarts/core';
 import {
   ClipboardCheck,
   DollarSign,
+  LucideAngularModule,
   Package,
   Receipt,
+  RefreshCw,
   TrendingUp,
   Users,
   Wallet,
@@ -34,7 +39,15 @@ import {
 @Component({
   selector: 'app-dashboard-page',
   standalone: true,
-  imports: [KpiCardComponent, ChartCardComponent, ToastModule, SkeletonModule, ButtonModule],
+  imports: [
+    LucideAngularModule,
+    IV_BUTTON_COMPONENTS,
+    IV_CHART_CARD_COMPONENTS,
+    IV_LISTBOX_COMPONENTS,
+    IV_PAGE_HEADER_COMPONENTS,
+    IV_SELECT_COMPONENTS,
+    IV_STAT_CARD_COMPONENTS,
+  ],
   templateUrl: './dashboard-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -44,6 +57,7 @@ export class DashboardPageComponent implements OnInit {
   readonly periodOptions = REPORT_SERIES_PERIOD_OPTIONS;
 
   // Icons for modern KPI cards
+  readonly refreshIcon = RefreshCw;
   readonly customersIcon = Users;
   readonly productsIcon = Package;
   readonly suppliersIcon = Warehouse;
@@ -168,8 +182,10 @@ export class DashboardPageComponent implements OnInit {
     this.store.dispatch(DASHBOARD_ACTIONS.loadMetrics());
   }
 
-  onPeriodChange(period: ReportPeriod): void {
-    this.store.dispatch(DASHBOARD_ACTIONS.selectPeriod({ period }));
+  onPeriodChange(period: ReportPeriod | readonly ReportPeriod[] | null): void {
+    const resolved = Array.isArray(period) ? period[0] : period;
+    if (resolved == null) return;
+    this.store.dispatch(DASHBOARD_ACTIONS.selectPeriod({ period: resolved }));
   }
 
   refresh(): void {

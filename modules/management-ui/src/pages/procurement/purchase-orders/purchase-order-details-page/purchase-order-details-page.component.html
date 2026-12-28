@@ -1,93 +1,111 @@
-<p-toast />
-
 <section class="flex flex-col gap-8">
-  <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-    <app-details-toolbar backLabel="Back to purchase orders" (back)="backToList()" />
+  <iv-toolbar variant="plain">
+    <iv-toolbar-start>
+      <iv-button variant="secondary" appearance="ghost" size="sm" (click)="backToList()">
+        <iv-button-icon>
+          <lucide-icon [img]="backIcon" [size]="15" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>Back to purchase orders</iv-button-label>
+      </iv-button>
+    </iv-toolbar-start>
     @if (purchaseOrder()) {
-      <div class="flex flex-wrap items-center gap-2 justify-end">
-        @if (canEdit()) {
-          <p-button
-            icon="pi pi-pencil"
-            label="Edit"
-            severity="secondary"
-            [outlined]="true"
-            [disabled]="transitionInProgress()"
-            (onClick)="goToEdit()"
-          />
-        }
-        @for (action of availableTransitions(); track action) {
-          <p-button
-            [label]="actionUi[action].label"
-            [icon]="actionUi[action].icon"
-            [severity]="actionUi[action].severity"
-            [outlined]="action === 'reject' || action === 'cancel'"
-            [loading]="transitionInProgress()"
-            [disabled]="transitionInProgress()"
-            (onClick)="onTransition(action)"
-          />
-        }
-      </div>
+      <iv-toolbar-end>
+        <div class="flex flex-wrap items-center gap-2 justify-end">
+          @if (canEdit()) {
+            <iv-button
+              variant="secondary"
+              appearance="outline"
+              [disabled]="transitionInProgress()"
+              (click)="goToEdit()"
+            >
+              <iv-button-icon>
+                <lucide-icon [img]="editIcon" [size]="15" aria-hidden="true" />
+              </iv-button-icon>
+              <iv-button-label>Edit</iv-button-label>
+            </iv-button>
+          }
+          @for (action of availableTransitions(); track action) {
+            <iv-button
+              [variant]="actionButtonVariant(action)"
+              [appearance]="action === 'reject' || action === 'cancel' ? 'outline' : 'solid'"
+              [loading]="transitionInProgress()"
+              [disabled]="transitionInProgress()"
+              (click)="onTransition(action)"
+            >
+              <iv-button-label>{{ actionUi[action].label }}</iv-button-label>
+            </iv-button>
+          }
+        </div>
+      </iv-toolbar-end>
     }
-  </div>
+  </iv-toolbar>
 
   @if (loading()) {
-    <app-details-skeleton />
+    <div class="space-y-6">
+      <iv-skeleton variant="rect" width="100%" height="6rem" />
+      <iv-skeleton variant="rect" width="100%" height="3rem" />
+      <iv-skeleton variant="rect" width="100%" height="18rem" />
+    </div>
   } @else if (error(); as errorMessage) {
-    <app-error-card
-      title="Unable to load purchase order"
-      [message]="errorMessage"
-      (retry)="retry()"
-    />
+    <iv-alert severity="danger" variant="subtle">
+      <iv-alert-title>Unable to load purchase order</iv-alert-title>
+      <iv-alert-description>{{ errorMessage }}</iv-alert-description>
+      <iv-alert-actions>
+        <iv-button variant="secondary" appearance="outline" size="sm" (click)="retry()">
+          <iv-button-icon>
+            <lucide-icon [img]="retryIcon" [size]="14" aria-hidden="true" />
+          </iv-button-icon>
+          <iv-button-label>Retry</iv-button-label>
+        </iv-button>
+      </iv-alert-actions>
+    </iv-alert>
   } @else if (purchaseOrder(); as po) {
-    <p-card styleClass="border border-border">
+    <iv-card variant="default" padding="lg">
       <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div class="min-w-0 space-y-1">
           <div class="flex flex-wrap items-center gap-3">
             <h1 class="text-2xl font-bold text-foreground truncate">{{ po.purchaseNumber }}</h1>
-            <p-tag
-              [value]="stateLabel(po.state)"
-              [severity]="stateSeverity(po.state)"
-              styleClass="px-2 py-1 text-[10px] uppercase font-bold tracking-tight rounded-md border border-border shrink-0"
-            />
+            <iv-tag [tone]="stateTone(po.state)" variant="subtle" size="xs" rounded="pill">
+              <iv-tag-dot />
+              {{ stateLabel(po.state) }}
+            </iv-tag>
           </div>
           <p class="text-sm text-muted-foreground">
             {{ supplierLine(po) }}
           </p>
         </div>
       </div>
-    </p-card>
+    </iv-card>
 
-    <p-tabs [value]="activeTab()" (valueChange)="onTabChange($event)" [lazy]="true">
-      <p-tablist>
-        <p-tab [value]="tabs.Overview">Overview</p-tab>
-        <p-tab [value]="tabs.Lines">Line items</p-tab>
-        <p-tab [value]="tabs.History">Status history</p-tab>
-      </p-tablist>
-      <p-tabpanels>
-        <p-tabpanel [value]="tabs.Overview">
-          <div class="pt-5 w-full">
-            <app-purchase-order-details-overview-tab
-              [purchaseOrder]="po"
-              [currencyCode]="currencyCode"
-              [supplierLine]="supplierLine(po)"
-            />
-          </div>
-        </p-tabpanel>
-        <p-tabpanel [value]="tabs.Lines">
-          <div class="pt-5 min-w-0">
-            <app-purchase-order-details-lines-tab
-              [purchaseOrder]="po"
-              [currencyCode]="currencyCode"
-              [lineLabel]="lineLabelFn"
-            />
-          </div>
-        </p-tabpanel>
-        <p-tabpanel [value]="tabs.History">
-          <div class="pt-5">
-            <app-purchase-order-details-history-tab [events]="stateTimelineEvents()" />
-          </div>
-        </p-tabpanel>
-      </p-tabpanels>
-    </p-tabs>
+    <iv-tabs [value]="activeTab()" (valueChange)="onTabChange($event)">
+      <iv-tab-list>
+        <iv-tab [value]="tabs.Overview">Overview</iv-tab>
+        <iv-tab [value]="tabs.Lines">Line items</iv-tab>
+        <iv-tab [value]="tabs.History">Status history</iv-tab>
+      </iv-tab-list>
+      <iv-tab-panel [value]="tabs.Overview">
+        <div class="pt-5 w-full">
+          <app-purchase-order-details-overview-tab
+            [purchaseOrder]="po"
+            [currencyCode]="currencyCode"
+            [supplierLine]="supplierLine(po)"
+          />
+        </div>
+      </iv-tab-panel>
+      <iv-tab-panel [value]="tabs.Lines">
+        <div class="pt-5 min-w-0">
+          <app-purchase-order-details-lines-tab
+            [purchaseOrder]="po"
+            [currencyCode]="currencyCode"
+            [lineLabel]="lineLabelFn"
+          />
+        </div>
+      </iv-tab-panel>
+      <iv-tab-panel [value]="tabs.History">
+        <div class="pt-5">
+          <app-purchase-order-details-history-tab [events]="stateTimelineEvents()" />
+        </div>
+      </iv-tab-panel>
+    </iv-tabs>
   }
 </section>

@@ -1,61 +1,76 @@
-<p-toast />
-
 <section class="flex flex-col gap-8">
-  <app-details-toolbar backLabel="Back to payables" (back)="backToList()" />
+  <iv-toolbar variant="plain">
+    <iv-toolbar-start>
+      <iv-button variant="secondary" appearance="ghost" size="sm" (click)="backToList()">
+        <iv-button-icon>
+          <lucide-icon [img]="backIcon" [size]="15" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>Back to payables</iv-button-label>
+      </iv-button>
+    </iv-toolbar-start>
+  </iv-toolbar>
 
   @if (loading()) {
-    <app-details-skeleton />
+    <div class="space-y-6">
+      <iv-skeleton variant="rect" width="100%" height="7rem" />
+      <iv-skeleton variant="rect" width="100%" height="3rem" />
+      <iv-skeleton variant="rect" width="100%" height="18rem" />
+    </div>
   } @else if (requestError(); as errorMessage) {
-    <app-error-card title="Unable to load payable" [message]="errorMessage" (retry)="retry()" />
+    <iv-alert severity="danger" variant="subtle">
+      <iv-alert-title>Unable to load payable</iv-alert-title>
+      <iv-alert-description>{{ errorMessage }}</iv-alert-description>
+      <iv-alert-actions>
+        <iv-button variant="secondary" appearance="outline" size="sm" (click)="retry()">
+          <iv-button-icon>
+            <lucide-icon [img]="retryIcon" [size]="14" aria-hidden="true" />
+          </iv-button-icon>
+          <iv-button-label>Retry</iv-button-label>
+        </iv-button>
+      </iv-alert-actions>
+    </iv-alert>
   } @else if (payable(); as payable) {
-    <app-page-header
-      [title]="payable.id"
-      [description]="
-        'Supplier: ' +
-        payable.partyId +
-        ' &middot; Purchase order: ' +
-        payable.sourceId +
-        ' &middot; ' +
-        (payable.createdAt | date: 'medium')
-      "
-      eyebrow="Payable"
-      eyebrowIcon="pi pi-file"
-    />
+    <iv-page-header variant="card">
+      <iv-page-header-eyebrow>Payable</iv-page-header-eyebrow>
+      <iv-page-header-title>{{ payable.id }}</iv-page-header-title>
+      <iv-page-header-description>
+        Supplier: {{ payable.partyId }} · Purchase order: {{ payable.sourceId }} ·
+        {{ payable.createdAt | date: 'medium' }}
+      </iv-page-header-description>
+    </iv-page-header>
 
-    <p-tabs [value]="activeTab()" (valueChange)="onTabChange($event)" [lazy]="true">
-      <p-tablist>
-        <p-tab [value]="tabs.Overview">Overview</p-tab>
-        <p-tab [value]="tabs.Settlements">Settlements</p-tab>
-      </p-tablist>
-      <p-tabpanels>
-        <p-tabpanel [value]="tabs.Overview">
-          <div class="pt-5">
-            <app-financial-obligation-overview-card
-              [obligation]="payable"
-              entityLabel="Payable"
-              partyLabel="Supplier"
-              sourceLabel="Purchase Order"
-              partyRoute="/suppliers"
-              sourceRoute="/procurement"
-              sourceDisplayKey="purchaseNumber"
-              [currencyCode]="currencyCode"
-              (settleRequest)="openSettleModal()"
-            />
-          </div>
-        </p-tabpanel>
-        <p-tabpanel [value]="tabs.Settlements">
-          <div class="pt-5">
-            <app-settlements-tab
-              [settlements]="payable.settlements"
-              [currencyCode]="currencyCode"
-              [outstandingAmount]="payable.outstandingAmount"
-              entityName="payable"
-              (settleRequest)="openSettleModal()"
-            />
-          </div>
-        </p-tabpanel>
-      </p-tabpanels>
-    </p-tabs>
+    <iv-tabs [value]="activeTab()" (valueChange)="onTabChange($event)">
+      <iv-tab-list>
+        <iv-tab [value]="tabs.Overview">Overview</iv-tab>
+        <iv-tab [value]="tabs.Settlements">Settlements</iv-tab>
+      </iv-tab-list>
+      <iv-tab-panel [value]="tabs.Overview">
+        <div class="pt-5">
+          <app-financial-obligation-overview-card
+            [obligation]="payable"
+            entityLabel="Payable"
+            partyLabel="Supplier"
+            sourceLabel="Purchase Order"
+            partyRoute="/suppliers"
+            sourceRoute="/procurement"
+            sourceDisplayKey="purchaseNumber"
+            [currencyCode]="currencyCode"
+            (settleRequest)="openSettleModal()"
+          />
+        </div>
+      </iv-tab-panel>
+      <iv-tab-panel [value]="tabs.Settlements">
+        <div class="pt-5">
+          <app-settlements-tab
+            [settlements]="payable.settlements"
+            [currencyCode]="currencyCode"
+            [outstandingAmount]="payable.outstandingAmount"
+            entityName="payable"
+            (settleRequest)="openSettleModal()"
+          />
+        </div>
+      </iv-tab-panel>
+    </iv-tabs>
 
     <app-settle-modal
       [visible]="settleModalVisible()"

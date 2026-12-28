@@ -14,10 +14,13 @@ import {
   take,
   tap
 } from 'rxjs';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { MessageService } from 'primeng/api';
-import { ToastModule } from 'primeng/toast';
+import { ArrowLeft, LucideAngularModule } from 'lucide-angular';
+import {
+  IV_BUTTON_COMPONENTS,
+  IV_CARD_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IvToastService,
+} from '@invoria/ui';
 
 import { presentApiError } from '@invoria/core';
 import { SEARCH_DEBOUNCE_MS } from '@invoria/utils';
@@ -48,8 +51,14 @@ import { SuppliersApiService } from '@invoria/procurement/suppliers/services/sup
 @Component({
   selector: 'app-purchase-order-form-page',
   standalone: true,
-  imports: [CommonModule, ButtonModule, CardModule, ToastModule, PurchaseOrderFormComponent],
-  providers: [MessageService],
+  imports: [
+    CommonModule,
+    LucideAngularModule,
+    IV_BUTTON_COMPONENTS,
+    IV_CARD_COMPONENTS,
+    IV_PAGE_HEADER_COMPONENTS,
+    PurchaseOrderFormComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './purchase-order-form-page.component.html'
 })
@@ -58,7 +67,8 @@ export class PurchaseOrderFormPageComponent {
   private readonly api = inject(PurchaseOrdersApiService);
   private readonly productsApi = inject(ProductsApiService);
   private readonly suppliersApi = inject(SuppliersApiService);
-  private readonly messageService = inject(MessageService);
+  private readonly toastService = inject(IvToastService);
+  protected readonly backIcon = ArrowLeft;
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
@@ -141,11 +151,7 @@ export class PurchaseOrderFormPageComponent {
 
     const supplierId = event.supplierId.trim();
     if (!supplierId) {
-      this.messageService.add({
-        severity: 'warn',
-        summary: 'Supplier required',
-        detail: 'Please search and select a supplier.'
-      });
+      this.toastService.warning('Please search and select a supplier.', 'Supplier required');
       return;
     }
 
@@ -168,20 +174,14 @@ export class PurchaseOrderFormPageComponent {
         .subscribe({
           next: (response) => {
             if (!response.isSuccess || !response.result) {
-              this.messageService.add({
-                ...presentApiError(response.error).toast
-              });
+              this.presentToast(presentApiError(response.error).toast);
               return;
             }
-            this.messageService.add({
-              severity: 'success',
-              summary: 'Success',
-              detail: 'Purchase order created.'
-            });
+            this.toastService.success('Purchase order created.', 'Success');
             void this.router.navigate(['/procurement', response.result.id]);
           },
           error: (error: unknown) => {
-            this.messageService.add({ ...presentApiError(error).toast });
+            this.presentToast(presentApiError(error).toast);
           }
         });
       return;
@@ -201,20 +201,14 @@ export class PurchaseOrderFormPageComponent {
       .subscribe({
         next: (response) => {
           if (!response.isSuccess || !response.result) {
-            this.messageService.add({
-              ...presentApiError(response.error).toast
-            });
+            this.presentToast(presentApiError(response.error).toast);
             return;
           }
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: 'Purchase order updated.'
-          });
+          this.toastService.success('Purchase order updated.', 'Success');
           void this.router.navigate(['/procurement', id]);
         },
         error: (error: unknown) => {
-          this.messageService.add({ ...presentApiError(error).toast });
+          this.presentToast(presentApiError(error).toast);
         }
       });
   }
@@ -248,26 +242,23 @@ export class PurchaseOrderFormPageComponent {
       .subscribe({
         next: (response) => {
           if (!response.isSuccess || !response.result) {
-            this.messageService.add({
-              ...presentApiError(response.error).toast
-            });
+            this.presentToast(presentApiError(response.error).toast);
             void this.router.navigate(['/procurement']);
             return;
           }
           const po = response.result;
           if (!canEditPurchaseOrder(po.state)) {
-            this.messageService.add({
-              severity: 'warn',
-              summary: 'Cannot edit',
-              detail: 'Purchase orders can only be edited in Draft or Reopened state.'
-            });
+            this.toastService.warning(
+              'Purchase orders can only be edited in Draft or Reopened state.',
+              'Cannot edit',
+            );
             void this.router.navigate(['/procurement', id]);
             return;
           }
           this.patchFromPurchaseOrder(po);
         },
         error: (error: unknown) => {
-          this.messageService.add({ ...presentApiError(error).toast });
+          this.presentToast(presentApiError(error).toast);
           void this.router.navigate(['/procurement']);
         }
       });
@@ -284,6 +275,14 @@ export class PurchaseOrderFormPageComponent {
     );
 
     this.resolveMissingProductNames(lines, uiItems);
+  }
+
+  private presentToast(toast: { severity: 'error' | 'warn'; summary: string; detail: string }): void {
+    if (toast.severity === 'warn') {
+      this.toastService.warning(toast.detail, toast.summary);
+    } else {
+      this.toastService.error(toast.detail, toast.summary);
+    }
   }
 
   private resolveMissingProductNames(

@@ -12,21 +12,21 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
 
 import { Store } from '@ngrx/store';
-import { ToastModule } from 'primeng/toast';
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'primeng/tabs';
-
-import { LOAD_STATUS } from '@invoria/utils';
-import { UrlStateService } from '@invoria/utils';
-import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
+import { ArrowLeft, LucideAngularModule, RotateCcw } from 'lucide-angular';
+import {
+  FinancialObligationOverviewCardComponent,
+  IV_ALERT_COMPONENTS,
+  IV_BUTTON_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IV_SKELETON_COMPONENTS,
+  IV_TABS_COMPONENTS,
+  IV_TOOLBAR_COMPONENTS,
+  SettleModalComponent,
+  SettlementsTabComponent,
+  type IvTabValue,
+} from '@invoria/ui';
+import { DEFAULT_CURRENCY_CODE, LOAD_STATUS, parseStringEnumTab, UrlStateService } from '@invoria/utils';
 import type { Payable } from '@invoria/financial/payables/models/payable.entity';
-import { parseStringEnumTab } from '@invoria/utils';
-import { PageHeaderComponent } from '@invoria/ui';
-import { DetailsToolbarComponent } from '@invoria/ui';
-import { DetailsSkeletonComponent } from '@invoria/ui';
-import { ErrorCardComponent } from '@invoria/ui';
-import { SettlementsTabComponent } from '@invoria/ui';
-import { FinancialObligationOverviewCardComponent } from '@invoria/ui';
-import { SettleModalComponent } from '@invoria/ui';
 import { PAYABLES_MUTATIONS_ACTIONS } from '@invoria/financial/payables/store/payables-mutations/payables-mutations.actions';
 import { payablesMutationsFeature } from '@invoria/financial/payables/store/payables-mutations/payables-mutations.reducer';
 import { PAYABLE_DETAILS_ACTIONS } from '@invoria/financial/payables/store/payable-details/payable-details.actions';
@@ -49,16 +49,13 @@ import { payableDetailsSelectors } from '@invoria/financial/payables/store/payab
   standalone: true,
   imports: [
     DatePipe,
-    DetailsSkeletonComponent,
-    ErrorCardComponent,
-    DetailsToolbarComponent,
-    ToastModule,
-    Tabs,
-    TabList,
-    Tab,
-    TabPanels,
-    TabPanel,
-    PageHeaderComponent,
+    LucideAngularModule,
+    IV_ALERT_COMPONENTS,
+    IV_BUTTON_COMPONENTS,
+    IV_PAGE_HEADER_COMPONENTS,
+    IV_SKELETON_COMPONENTS,
+    IV_TABS_COMPONENTS,
+    IV_TOOLBAR_COMPONENTS,
     FinancialObligationOverviewCardComponent,
     SettlementsTabComponent,
     SettleModalComponent,
@@ -69,6 +66,8 @@ import { payableDetailsSelectors } from '@invoria/financial/payables/store/payab
 export class PayableDetailsPageComponent {
   readonly tabs = PayableDetailsTab;
   readonly currencyCode = DEFAULT_CURRENCY_CODE;
+  protected readonly backIcon = ArrowLeft;
+  protected readonly retryIcon = RotateCcw;
 
   private readonly store = inject(Store);
   private readonly urlState = inject(UrlStateService);
@@ -118,7 +117,7 @@ export class PayableDetailsPageComponent {
     this.store.dispatch(PAYABLE_DETAILS_ACTIONS.loadPayable({ payableId }));
   }
 
-  onTabChange(value: string | number | undefined): void {
+  onTabChange(value: IvTabValue | null | undefined): void {
     if (value === undefined || value === null) {
       return;
     }

@@ -5,12 +5,17 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { finalize, take } from 'rxjs';
 
 import { Store } from '@ngrx/store';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { InputTextModule } from 'primeng/inputtext';
-import { MessageModule } from 'primeng/message';
-import { MessageService } from 'primeng/api';
-import { ToastModule } from 'primeng/toast';
+import { ArrowLeft, LucideAngularModule } from 'lucide-angular';
+import {
+  IV_ALERT_COMPONENTS,
+  IV_BUTTON_COMPONENTS,
+  IV_CARD_COMPONENTS,
+  IV_INPUT_COMPONENTS,
+  IV_LABEL_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IvSkeletonComponent,
+  IvToastService,
+} from '@invoria/ui';
 
 import { presentApiError } from '@invoria/core';
 import { LOAD_STATUS } from '@invoria/utils';
@@ -31,11 +36,14 @@ const PHONE_MAX = 64;
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    ButtonModule,
-    CardModule,
-    InputTextModule,
-    MessageModule,
-    ToastModule,
+    LucideAngularModule,
+    IV_ALERT_COMPONENTS,
+    IV_BUTTON_COMPONENTS,
+    IV_CARD_COMPONENTS,
+    IV_INPUT_COMPONENTS,
+    IV_LABEL_COMPONENTS,
+    IV_PAGE_HEADER_COMPONENTS,
+    IvSkeletonComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './supplier-form-page.component.html',
@@ -43,7 +51,8 @@ const PHONE_MAX = 64;
 export class SupplierFormPageComponent {
   private readonly store = inject(Store);
   private readonly suppliersApi = inject(SuppliersApiService);
-  private readonly messageService = inject(MessageService);
+  private readonly toastService = inject(IvToastService);
+  protected readonly backIcon = ArrowLeft;
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly formBuilder = inject(FormBuilder);
@@ -151,9 +160,7 @@ export class SupplierFormPageComponent {
       .subscribe({
         next: (response) => {
           if (!response.isSuccess || !response.result) {
-            this.messageService.add({
-              ...presentApiError(response.error).toast,
-            });
+            this.presentToast(presentApiError(response.error).toast);
             void this.router.navigate(['/suppliers']);
             return;
           }
@@ -165,9 +172,17 @@ export class SupplierFormPageComponent {
           });
         },
         error: (error: unknown) => {
-          this.messageService.add({ ...presentApiError(error).toast });
+          this.presentToast(presentApiError(error).toast);
           void this.router.navigate(['/suppliers']);
         },
       });
+  }
+
+  private presentToast(toast: { severity: 'error' | 'warn'; summary: string; detail: string }): void {
+    if (toast.severity === 'warn') {
+      this.toastService.warning(toast.detail, toast.summary);
+    } else {
+      this.toastService.error(toast.detail, toast.summary);
+    }
   }
 }

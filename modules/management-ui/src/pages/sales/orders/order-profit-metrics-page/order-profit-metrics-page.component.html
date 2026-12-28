@@ -1,20 +1,19 @@
-<p-toast />
-
 <section class="flex flex-col gap-8">
-  <app-page-header
-    title="Profit metrics"
-    description="Full paginated breakdown — Revenue, Cost, Profit and Returns per period. Switch aggregation to change date view."
-    eyebrow="Ordering · Reports"
-    eyebrowIcon="pi pi-table"
-  >
-    <p-button
-      label="Back to charts"
-      icon="pi pi-chart-line"
-      severity="secondary"
-      [outlined]="true"
-      (onClick)="goToCharts()"
-    />
-  </app-page-header>
+  <iv-page-header variant="card">
+    <iv-page-header-eyebrow>Ordering · Reports</iv-page-header-eyebrow>
+    <iv-page-header-title>Profit metrics</iv-page-header-title>
+    <iv-page-header-description>
+      Full paginated breakdown — Revenue, Cost, Profit and Returns per period. Switch aggregation to change date view.
+    </iv-page-header-description>
+    <iv-page-header-actions>
+      <iv-button variant="secondary" appearance="outline" (click)="goToCharts()">
+        <iv-button-icon>
+          <lucide-icon [img]="chartIcon" [size]="15" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>Back to charts</iv-button-label>
+      </iv-button>
+    </iv-page-header-actions>
+  </iv-page-header>
 
   <app-report-period-filter-panel
     [period]="selectedPeriod()"

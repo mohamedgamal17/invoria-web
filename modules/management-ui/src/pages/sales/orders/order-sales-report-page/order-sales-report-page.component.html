@@ -1,98 +1,147 @@
-<p-toast />
-
 <section class="space-y-8">
-  <app-page-header
-    title="Sales report"
-    description="Gross vs net sales with returns across Daily / Monthly / Yearly aggregation."
-    eyebrow="Ordering · Reports"
-    eyebrowIcon="pi pi-chart-bar"
-    class="block"
-  />
+  <iv-page-header variant="plain">
+    <iv-page-header-eyebrow>Ordering · Reports</iv-page-header-eyebrow>
+    <iv-page-header-title>Sales report</iv-page-header-title>
+    <iv-page-header-description>
+      Gross vs net sales with returns across Daily / Monthly / Yearly aggregation.
+    </iv-page-header-description>
+  </iv-page-header>
 
   <!-- Overview KPIs -->
   <section class="space-y-5">
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
-      <app-kpi-card
-        title="All-time gross sales"
-        [value]="kpiAllTimeAmount() != null ? formatCurrency(kpiAllTimeAmount()) : '—'"
-        [hint]="overview() ? 'Net ' + formatCurrency(overview()!.allTime.totalNetAmount) : 'All-time gross'"
-        tone="primary"
-        [loading]="isOverviewLoading()"
-        [icon]="salesIcon"
-      />
-      <app-kpi-card
-        title="All-time net sales"
-        [value]="kpiAllTimeNet() != null ? formatCurrency(kpiAllTimeNet()) : '—'"
-        [hint]="overview() ? 'Today ' + formatCurrency(overview()!.thisDay.totalNetAmount) : 'Net after returns'"
-        tone="success"
-        [loading]="isOverviewLoading()"
-        [icon]="netIcon"
-      />
-      <app-kpi-card
-        title="All-time returns"
-        [value]="kpiAllTimeReturns() != null ? formatCurrency(kpiAllTimeReturns()) : '—'"
-        [hint]="overview() ? 'Today ' + formatCurrency(overview()!.thisDay.totalReturnAmount) : 'Total returns'"
-        tone="danger"
-        [loading]="isOverviewLoading()"
-        [icon]="returnsIcon"
-      />
-      <app-kpi-card
-        title="Today gross"
-        [value]="kpiTodayAmount() != null ? formatCurrency(kpiTodayAmount()) : '—'"
-        [hint]="overview() ? 'Month ' + formatCurrency(overview()!.thisMonth.totalAmount) + ' · Year ' + formatCurrency(overview()!.thisYear.totalAmount) : 'Daily gross'"
-        tone="warning"
-        [loading]="isOverviewLoading()"
-        [icon]="growthIcon"
-      />
+      <iv-stat-card tone="primary" [loading]="isOverviewLoading()">
+        <iv-stat-media><lucide-icon [img]="salesIcon" [size]="18" aria-hidden="true" /></iv-stat-media>
+        <iv-stat-label>All-time gross sales</iv-stat-label>
+        <iv-stat-value>{{ kpiAllTimeAmount() != null ? formatCurrency(kpiAllTimeAmount()) : '—' }}</iv-stat-value>
+        <iv-stat-footer>
+          {{ overview() ? 'Net ' + formatCurrency(overview()!.allTime.totalNetAmount) : 'All-time gross' }}
+        </iv-stat-footer>
+      </iv-stat-card>
+
+      <iv-stat-card tone="success" [loading]="isOverviewLoading()">
+        <iv-stat-media><lucide-icon [img]="netIcon" [size]="18" aria-hidden="true" /></iv-stat-media>
+        <iv-stat-label>All-time net sales</iv-stat-label>
+        <iv-stat-value>{{ kpiAllTimeNet() != null ? formatCurrency(kpiAllTimeNet()) : '—' }}</iv-stat-value>
+        <iv-stat-footer>
+          {{ overview() ? 'Today ' + formatCurrency(overview()!.thisDay.totalNetAmount) : 'Net after returns' }}
+        </iv-stat-footer>
+      </iv-stat-card>
+
+      <iv-stat-card tone="danger" [loading]="isOverviewLoading()">
+        <iv-stat-media><lucide-icon [img]="returnsIcon" [size]="18" aria-hidden="true" /></iv-stat-media>
+        <iv-stat-label>All-time returns</iv-stat-label>
+        <iv-stat-value>{{ kpiAllTimeReturns() != null ? formatCurrency(kpiAllTimeReturns()) : '—' }}</iv-stat-value>
+        <iv-stat-footer>
+          {{ overview() ? 'Today ' + formatCurrency(overview()!.thisDay.totalReturnAmount) : 'Total returns' }}
+        </iv-stat-footer>
+      </iv-stat-card>
+
+      <iv-stat-card tone="warning" [loading]="isOverviewLoading()">
+        <iv-stat-media><lucide-icon [img]="growthIcon" [size]="18" aria-hidden="true" /></iv-stat-media>
+        <iv-stat-label>Today gross</iv-stat-label>
+        <iv-stat-value>{{ kpiTodayAmount() != null ? formatCurrency(kpiTodayAmount()) : '—' }}</iv-stat-value>
+        <iv-stat-footer>
+          {{
+            overview()
+              ? 'Month ' +
+                formatCurrency(overview()!.thisMonth.totalAmount) +
+                ' · Year ' +
+                formatCurrency(overview()!.thisYear.totalAmount)
+              : 'Daily gross'
+          }}
+        </iv-stat-footer>
+      </iv-stat-card>
     </div>
   </section>
 
-  <!-- Additional today vs month hints — Net sales -->
+  <!-- Net sales breakdown -->
   <section class="grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
-    <app-kpi-card
-      title="Today"
-      [value]="overview()?.thisDay?.totalNetAmount != null ? formatCurrency(overview()!.thisDay.totalNetAmount) : '—'"
-      [hint]="overview() ? 'Gross ' + formatCurrency(overview()!.thisDay.totalAmount) + ' · Returns ' + formatCurrency(overview()!.thisDay.totalReturnAmount) : 'Net today'"
-      tone="success"
-      [loading]="isOverviewLoading()"
-      [icon]="todayIcon"
-    />
-    <app-kpi-card
-      title="This month"
-      [value]="overview()?.thisMonth?.totalNetAmount != null ? formatCurrency(overview()!.thisMonth.totalNetAmount) : '—'"
-      [hint]="overview() ? 'Gross ' + formatCurrency(overview()!.thisMonth.totalAmount) + ' · Returns ' + formatCurrency(overview()!.thisMonth.totalReturnAmount) : 'Net this month'"
-      tone="primary"
-      [loading]="isOverviewLoading()"
-      [icon]="monthIcon"
-    />
-    <app-kpi-card
-      title="This year"
-      [value]="overview()?.thisYear?.totalNetAmount != null ? formatCurrency(overview()!.thisYear.totalNetAmount) : '—'"
-      [hint]="overview() ? 'Gross ' + formatCurrency(overview()!.thisYear.totalAmount) + ' · Returns ' + formatCurrency(overview()!.thisYear.totalReturnAmount) : 'Net this year'"
-      tone="warning"
-      [loading]="isOverviewLoading()"
-      [icon]="yearIcon"
-    />
+    <iv-stat-card tone="success" [loading]="isOverviewLoading()">
+      <iv-stat-media><lucide-icon [img]="todayIcon" [size]="18" aria-hidden="true" /></iv-stat-media>
+      <iv-stat-label>Today</iv-stat-label>
+      <iv-stat-value>
+        {{ overview()?.thisDay?.totalNetAmount != null ? formatCurrency(overview()!.thisDay.totalNetAmount) : '—' }}
+      </iv-stat-value>
+      <iv-stat-footer>
+        {{
+          overview()
+            ? 'Gross ' +
+              formatCurrency(overview()!.thisDay.totalAmount) +
+              ' · Returns ' +
+              formatCurrency(overview()!.thisDay.totalReturnAmount)
+            : 'Net today'
+        }}
+      </iv-stat-footer>
+    </iv-stat-card>
+
+    <iv-stat-card tone="primary" [loading]="isOverviewLoading()">
+      <iv-stat-media><lucide-icon [img]="monthIcon" [size]="18" aria-hidden="true" /></iv-stat-media>
+      <iv-stat-label>This month</iv-stat-label>
+      <iv-stat-value>
+        {{ overview()?.thisMonth?.totalNetAmount != null ? formatCurrency(overview()!.thisMonth.totalNetAmount) : '—' }}
+      </iv-stat-value>
+      <iv-stat-footer>
+        {{
+          overview()
+            ? 'Gross ' +
+              formatCurrency(overview()!.thisMonth.totalAmount) +
+              ' · Returns ' +
+              formatCurrency(overview()!.thisMonth.totalReturnAmount)
+            : 'Net this month'
+        }}
+      </iv-stat-footer>
+    </iv-stat-card>
+
+    <iv-stat-card tone="warning" [loading]="isOverviewLoading()">
+      <iv-stat-media><lucide-icon [img]="yearIcon" [size]="18" aria-hidden="true" /></iv-stat-media>
+      <iv-stat-label>This year</iv-stat-label>
+      <iv-stat-value>
+        {{ overview()?.thisYear?.totalNetAmount != null ? formatCurrency(overview()!.thisYear.totalNetAmount) : '—' }}
+      </iv-stat-value>
+      <iv-stat-footer>
+        {{
+          overview()
+            ? 'Gross ' +
+              formatCurrency(overview()!.thisYear.totalAmount) +
+              ' · Returns ' +
+              formatCurrency(overview()!.thisYear.totalReturnAmount)
+            : 'Net this year'
+        }}
+      </iv-stat-footer>
+    </iv-stat-card>
   </section>
 
   <!-- Chart -->
-  <app-chart-card
-    title="Sales trend"
-    [subtitle]="'Aggregation: ' + periodOptions.find(p => p.value === selectedPeriod())!.label + ' · Last 14 periods'"
-    [options]="chartOptions()"
-    [loading]="isMetricsLoading()"
-    heightClass="h-[24rem]"
-    [showPeriodSelector]="true"
-    [selectedPeriod]="selectedPeriod()"
-    [periodOptions]="periodOptions"
-    (periodChange)="onPeriodChange($event)"
-  >
-    <p-button
-      label="View full metrics table"
-      icon="pi pi-table"
-      severity="secondary"
-      [outlined]="true"
-      (onClick)="goToMetrics()"
-    />
-  </app-chart-card>
+  <iv-chart-card [options]="chartOptions()" [loading]="isMetricsLoading()" heightClass="h-[24rem]">
+    <iv-chart-header>
+      <div>
+        <iv-chart-title>Sales trend</iv-chart-title>
+        <iv-chart-description>
+          Last 14 periods
+        </iv-chart-description>
+      </div>
+      <iv-chart-actions>
+        <div class="flex flex-wrap items-center gap-2">
+          <iv-select
+            size="sm"
+            [value]="selectedPeriod()"
+            (valueChange)="onPeriodChange($event)"
+            ariaLabel="Select period"
+          >
+            @for (option of periodOptions; track option.value) {
+              <iv-option [value]="option.value">{{ option.label }}</iv-option>
+            }
+          </iv-select>
+          <iv-button variant="secondary" appearance="outline" size="sm" (click)="goToMetrics()">
+            <iv-button-icon>
+              <lucide-icon [img]="tableIcon" [size]="14" aria-hidden="true" />
+            </iv-button-icon>
+            <iv-button-label>View full metrics table</iv-button-label>
+          </iv-button>
+        </div>
+      </iv-chart-actions>
+    </iv-chart-header>
+    <iv-chart-empty>No sales data available for this period.</iv-chart-empty>
+  </iv-chart-card>
 </section>

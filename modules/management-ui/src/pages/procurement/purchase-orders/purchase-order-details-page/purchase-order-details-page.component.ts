@@ -13,22 +13,27 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
 
 import { Store } from '@ngrx/store';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { ToastModule } from 'primeng/toast';
-import { TagModule } from 'primeng/tag';
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'primeng/tabs';
-
-import { ErrorCardComponent } from '@invoria/ui';
-import { DetailsSkeletonComponent } from '@invoria/ui';
-import { DetailsToolbarComponent } from '@invoria/ui';
-import { LOAD_STATUS } from '@invoria/utils';
-import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
-import { UrlStateService } from '@invoria/utils';
+import { ArrowLeft, LucideAngularModule, Pencil, RotateCcw } from 'lucide-angular';
 import {
   ConfirmDialogService,
+  IV_ALERT_COMPONENTS,
+  IV_BUTTON_COMPONENTS,
+  IV_CARD_COMPONENTS,
+  IV_SKELETON_COMPONENTS,
+  IV_TABS_COMPONENTS,
+  IV_TAG_COMPONENTS,
+  IV_TOOLBAR_COMPONENTS,
   type ConfirmDialogSeverity,
+  type IvButtonVariant,
+  type IvTabValue,
+  type IvTagTone,
 } from '@invoria/ui';
+import {
+  DEFAULT_CURRENCY_CODE,
+  LOAD_STATUS,
+  parseStringEnumTab,
+  UrlStateService,
+} from '@invoria/utils';
 import type {
   PurchaseOrder,
   PurchaseOrderItem,
@@ -46,7 +51,6 @@ import { purchaseOrdersMutationsFeature } from '@invoria/procurement/purchase-or
 import { PURCHASE_ORDER_DETAILS_ACTIONS } from '@invoria/procurement/purchase-orders/store/purchase-order-details/purchase-order-details.actions';
 import { PurchaseOrderDetailsTab } from '@invoria/procurement/purchase-orders/store/purchase-order-details/purchase-order-details.reducer';
 import { purchaseOrderDetailsSelectors } from '@invoria/procurement/purchase-orders/store/purchase-order-details/purchase-order-details.selectors';
-import { parseStringEnumTab } from '@invoria/utils';
 import { PurchaseOrderDetailsOverviewTabComponent } from '@invoria/procurement/purchase-orders/components/purchase-order-details-overview-tab/purchase-order-details-overview-tab.component';
 import { PurchaseOrderDetailsLinesTabComponent } from '@invoria/procurement/purchase-orders/components/purchase-order-details-lines-tab/purchase-order-details-lines-tab.component';
 import {
@@ -59,18 +63,14 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    ButtonModule,
-    CardModule,
-    ErrorCardComponent,
-    DetailsSkeletonComponent,
-    DetailsToolbarComponent,
-    ToastModule,
-    TagModule,
-    Tabs,
-    TabList,
-    Tab,
-    TabPanels,
-    TabPanel,
+    LucideAngularModule,
+    IV_ALERT_COMPONENTS,
+    IV_BUTTON_COMPONENTS,
+    IV_CARD_COMPONENTS,
+    IV_SKELETON_COMPONENTS,
+    IV_TABS_COMPONENTS,
+    IV_TAG_COMPONENTS,
+    IV_TOOLBAR_COMPONENTS,
     PurchaseOrderDetailsOverviewTabComponent,
     PurchaseOrderDetailsLinesTabComponent,
     PurchaseOrderDetailsHistoryTabComponent,
@@ -93,6 +93,9 @@ export class PurchaseOrderDetailsPageComponent {
   readonly currencyCode = DEFAULT_CURRENCY_CODE;
 
   readonly tabs = PurchaseOrderDetailsTab;
+  protected readonly backIcon = ArrowLeft;
+  protected readonly editIcon = Pencil;
+  protected readonly retryIcon = RotateCcw;
 
   private readonly store = inject(Store);
   private readonly confirmDialog = inject(ConfirmDialogService);
@@ -178,7 +181,30 @@ export class PurchaseOrderDetailsPageComponent {
     });
   }
 
-  onTabChange(value: string | number | undefined): void {
+  actionButtonVariant(action: PurchaseOrderTransitionAction): IvButtonVariant {
+    const severity = this.actionUi[action].severity;
+    if (severity === 'secondary' || severity === 'danger' || severity === 'warn') {
+      return 'secondary';
+    }
+    return 'primary';
+  }
+
+  stateTone(state: PurchaseOrder['state']): IvTagTone {
+    switch (this.stateSeverity(state)) {
+      case 'success':
+        return 'success';
+      case 'info':
+        return 'info';
+      case 'warn':
+        return 'warning';
+      case 'danger':
+        return 'danger';
+      default:
+        return 'neutral';
+    }
+  }
+
+  onTabChange(value: IvTabValue | null | undefined): void {
     if (value === undefined || value === null) {
       return;
     }

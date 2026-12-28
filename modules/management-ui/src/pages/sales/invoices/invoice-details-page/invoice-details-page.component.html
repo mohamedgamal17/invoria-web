@@ -1,42 +1,59 @@
 <section class="flex flex-col gap-8">
-  <app-details-toolbar backLabel="Back to invoices" (back)="backToList()" />
+  <iv-toolbar variant="plain">
+    <iv-toolbar-start>
+      <iv-button variant="secondary" appearance="ghost" size="sm" (click)="backToList()">
+        <iv-button-icon>
+          <lucide-icon [img]="backIcon" [size]="15" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>Back to invoices</iv-button-label>
+      </iv-button>
+    </iv-toolbar-start>
+  </iv-toolbar>
 
   @if (loading()) {
-    <app-details-skeleton />
+    <div class="space-y-6">
+      <iv-skeleton variant="rect" width="100%" height="7rem" />
+      <iv-skeleton variant="rect" width="100%" height="3rem" />
+      <iv-skeleton variant="rect" width="100%" height="18rem" />
+    </div>
   } @else if (error(); as errorMessage) {
-    <app-error-card title="Unable to load invoice" [message]="errorMessage" (retry)="retry()" />
+    <iv-alert severity="danger" variant="subtle">
+      <iv-alert-title>Unable to load invoice</iv-alert-title>
+      <iv-alert-description>{{ errorMessage }}</iv-alert-description>
+      <iv-alert-actions>
+        <iv-button variant="secondary" appearance="outline" size="sm" (click)="retry()">
+          <iv-button-icon>
+            <lucide-icon [img]="retryIcon" [size]="14" aria-hidden="true" />
+          </iv-button-icon>
+          <iv-button-label>Retry</iv-button-label>
+        </iv-button>
+      </iv-alert-actions>
+    </iv-alert>
   } @else if (displayInvoice(); as invoice) {
-    <app-page-header
-      [title]="invoice.invoiceNumber || invoice.id"
-      [description]="
-        'Customer: ' +
-        invoice.customerId +
-        ' &middot; Order: ' +
-        invoice.orderId +
-        ' &middot; ' +
-        (invoice.createdAt | date: 'medium')
-      "
-      eyebrow="Invoice"
-      eyebrowIcon="pi pi-file"
-    />
+    <iv-page-header variant="card">
+      <iv-page-header-eyebrow>Invoice</iv-page-header-eyebrow>
+      <iv-page-header-title>{{ invoice.invoiceNumber || invoice.id }}</iv-page-header-title>
+      <iv-page-header-description>
+        Customer: {{ invoice.customerId }} · Order: {{ invoice.orderId }} ·
+        {{ invoice.createdAt | date: 'medium' }}
+      </iv-page-header-description>
+    </iv-page-header>
 
-    <p-tabs [value]="activeTab()" (valueChange)="onTabChange($event)" [lazy]="true">
-      <p-tablist>
-        <p-tab [value]="tabs.Overview">Overview</p-tab>
-        <p-tab [value]="tabs.Items">Line Items</p-tab>
-      </p-tablist>
-      <p-tabpanels>
-        <p-tabpanel [value]="tabs.Overview">
-          <div class="pt-5">
-            <app-invoice-details-overview-card [invoice]="invoice" [currencyCode]="currencyCode" />
-          </div>
-        </p-tabpanel>
-        <p-tabpanel [value]="tabs.Items">
-          <div class="pt-5">
-            <app-invoice-details-items-tab [items]="invoice.items" [currencyCode]="currencyCode" />
-          </div>
-        </p-tabpanel>
-      </p-tabpanels>
-    </p-tabs>
+    <iv-tabs [value]="activeTab()" (valueChange)="onTabChange($event)">
+      <iv-tab-list>
+        <iv-tab [value]="tabs.Overview">Overview</iv-tab>
+        <iv-tab [value]="tabs.Items">Line Items</iv-tab>
+      </iv-tab-list>
+      <iv-tab-panel [value]="tabs.Overview">
+        <div class="pt-5">
+          <app-invoice-details-overview-card [invoice]="invoice" [currencyCode]="currencyCode" />
+        </div>
+      </iv-tab-panel>
+      <iv-tab-panel [value]="tabs.Items">
+        <div class="pt-5">
+          <app-invoice-details-items-tab [items]="invoice.items" [currencyCode]="currencyCode" />
+        </div>
+      </iv-tab-panel>
+    </iv-tabs>
   }
 </section>

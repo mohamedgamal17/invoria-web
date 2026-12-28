@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, untracked } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { ToastModule } from 'primeng/toast';
 
 import { PaginationService } from '@invoria/utils';
 import {
@@ -30,7 +29,6 @@ import type { ReceivablesListFilters } from '@invoria/financial/receivables/mode
   selector: 'app-receivables-page',
   standalone: true,
   imports: [
-    ToastModule,
     ReceivableHeaderComponent,
     ReceivablesFilterPanelComponent,
     FinancialObligationListComponent,

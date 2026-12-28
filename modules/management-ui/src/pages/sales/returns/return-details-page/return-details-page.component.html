@@ -1,32 +1,58 @@
-﻿<p-toast />
-
-<section class="flex flex-col gap-8">
-  <app-details-toolbar backLabel="Back to Returns" (back)="backToList()" />
+﻿<section class="flex flex-col gap-8">
+  <iv-toolbar variant="plain">
+    <iv-toolbar-start>
+      <iv-button variant="secondary" appearance="ghost" size="sm" (click)="backToList()">
+        <iv-button-icon>
+          <lucide-icon [img]="backIcon" [size]="15" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>Back to Returns</iv-button-label>
+      </iv-button>
+    </iv-toolbar-start>
+  </iv-toolbar>
 
   @if (returnResource.isLoading()) {
-    <app-details-skeleton />
+    <div class="space-y-6">
+      <iv-skeleton variant="rect" width="100%" height="7rem" />
+      <iv-skeleton variant="rect" width="100%" height="14rem" />
+    </div>
   } @else if (error(); as inlineError) {
-    <app-error-card title="Unable to load return" [message]="inlineError" (retry)="retry()" />
+    <iv-alert severity="danger" variant="subtle">
+      <iv-alert-title>Unable to load return</iv-alert-title>
+      <iv-alert-description>{{ inlineError }}</iv-alert-description>
+      <iv-alert-actions>
+        <iv-button variant="secondary" appearance="outline" size="sm" (click)="retry()">
+          <iv-button-icon>
+            <lucide-icon [img]="retryIcon" [size]="14" aria-hidden="true" />
+          </iv-button-icon>
+          <iv-button-label>Retry</iv-button-label>
+        </iv-button>
+      </iv-alert-actions>
+    </iv-alert>
   } @else if (displayReturn(); as ret) {
-    <app-page-header
-      [title]="'#' + (ret.id | slice: -8)"
-      [description]="'Created ' + (ret.createdAt | date: 'medium')"
-      eyebrow="Return"
-      eyebrowIcon="pi pi-undo"
-    >
-      <app-return-progress slot="headerTop" [status]="ret.status" />
-      @for (action of availableActions(); track action) {
-        <p-button
-          [label]="RETURN_ACTION_UI[action].label"
-          [icon]="RETURN_ACTION_UI[action].icon"
-          [severity]="RETURN_ACTION_UI[action].severity"
-          [loading]="actionSaving()"
-          [disabled]="actionSaving()"
-          [class.pulse-beat]="pulseTarget() === action"
-          (onClick)="onAction(action)"
-        />
-      }
-    </app-page-header>
+    <div class="space-y-4">
+      <app-return-progress [status]="ret.status" />
+      <iv-page-header variant="card">
+        <iv-page-header-eyebrow>Return</iv-page-header-eyebrow>
+        <iv-page-header-title>#{{ ret.id | slice: -8 }}</iv-page-header-title>
+        <iv-page-header-description>
+          Created {{ ret.createdAt | date: 'medium' }}
+        </iv-page-header-description>
+        <iv-page-header-actions>
+          @for (action of availableActions(); track action) {
+            <iv-button
+              [variant]="actionButtonVariant(action)"
+              appearance="solid"
+              [loading]="actionSaving()"
+              [disabled]="actionSaving()"
+              [styleClass]="pulseTarget() === action ? 'pulse-beat' : ''"
+              (click)="onAction(action)"
+            >
+              <iv-button-label>{{ RETURN_ACTION_UI[action].label }}</iv-button-label>
+            </iv-button>
+          }
+        </iv-page-header-actions>
+      </iv-page-header>
+    </div>
 
     <app-return-details-info [return]="ret" />
 

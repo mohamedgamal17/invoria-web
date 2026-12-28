@@ -12,20 +12,20 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
 
 import { Store } from '@ngrx/store';
-import { ToastModule } from 'primeng/toast';
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'primeng/tabs';
-
-import { LOAD_STATUS } from '@invoria/utils';
-import { UrlStateService } from '@invoria/utils';
-import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
-import { parseStringEnumTab } from '@invoria/utils';
-import { PageHeaderComponent } from '@invoria/ui';
-import { DetailsToolbarComponent } from '@invoria/ui';
-import { DetailsSkeletonComponent } from '@invoria/ui';
-import { ErrorCardComponent } from '@invoria/ui';
-import { SettlementsTabComponent } from '@invoria/ui';
-import { FinancialObligationOverviewCardComponent } from '@invoria/ui';
-import { SettleModalComponent } from '@invoria/ui';
+import { ArrowLeft, LucideAngularModule, RotateCcw } from 'lucide-angular';
+import {
+  FinancialObligationOverviewCardComponent,
+  IV_ALERT_COMPONENTS,
+  IV_BUTTON_COMPONENTS,
+  IV_PAGE_HEADER_COMPONENTS,
+  IV_SKELETON_COMPONENTS,
+  IV_TABS_COMPONENTS,
+  IV_TOOLBAR_COMPONENTS,
+  SettleModalComponent,
+  SettlementsTabComponent,
+  type IvTabValue,
+} from '@invoria/ui';
+import { DEFAULT_CURRENCY_CODE, LOAD_STATUS, parseStringEnumTab, UrlStateService } from '@invoria/utils';
 import { RECEIVABLES_MUTATIONS_ACTIONS } from '@invoria/financial/receivables/store/receivables-mutations/receivables-mutations.actions';
 import { receivablesMutationsFeature } from '@invoria/financial/receivables/store/receivables-mutations/receivables-mutations.reducer';
 import { RECEIVABLE_DETAILS_ACTIONS } from '@invoria/financial/receivables/store/receivable-details/receivable-details.actions';
@@ -48,16 +48,13 @@ import { receivableDetailsSelectors } from '@invoria/financial/receivables/store
   standalone: true,
   imports: [
     DatePipe,
-    DetailsSkeletonComponent,
-    ErrorCardComponent,
-    DetailsToolbarComponent,
-    ToastModule,
-    Tabs,
-    TabList,
-    Tab,
-    TabPanels,
-    TabPanel,
-    PageHeaderComponent,
+    LucideAngularModule,
+    IV_ALERT_COMPONENTS,
+    IV_BUTTON_COMPONENTS,
+    IV_PAGE_HEADER_COMPONENTS,
+    IV_SKELETON_COMPONENTS,
+    IV_TABS_COMPONENTS,
+    IV_TOOLBAR_COMPONENTS,
     FinancialObligationOverviewCardComponent,
     SettlementsTabComponent,
     SettleModalComponent,
@@ -68,6 +65,8 @@ import { receivableDetailsSelectors } from '@invoria/financial/receivables/store
 export class ReceivableDetailsPageComponent {
   readonly tabs = ReceivableDetailsTab;
   readonly currencyCode = DEFAULT_CURRENCY_CODE;
+  protected readonly backIcon = ArrowLeft;
+  protected readonly retryIcon = RotateCcw;
 
   private readonly store = inject(Store);
   private readonly urlState = inject(UrlStateService);
@@ -125,7 +124,7 @@ export class ReceivableDetailsPageComponent {
     this.store.dispatch(RECEIVABLE_DETAILS_ACTIONS.loadReceivable({ receivableId }));
   }
 
-  onTabChange(value: string | number | undefined): void {
+  onTabChange(value: IvTabValue | null | undefined): void {
     if (value === undefined || value === null) {
       return;
     }

@@ -4,8 +4,7 @@ import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
 
-import { MessageService } from 'primeng/api';
-import { ToastModule } from 'primeng/toast';
+import { IvToastService } from '@invoria/ui';
 
 import type { PagingInfo } from '@invoria/core';
 import { presentApiError } from '@invoria/core';
@@ -35,12 +34,10 @@ const EMPTY_RETURNS_TUPLE: [Return[], PagingInfo] = [[], { length: 0, skip: 0, t
   standalone: true,
   imports: [
     CommonModule,
-    ToastModule,
     ReturnHeaderComponent,
     ReturnsFilterPanelComponent,
     ReturnListComponent,
   ],
-  providers: [MessageService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './returns-page.component.html',
 })
@@ -49,7 +46,7 @@ export class ReturnsPageComponent {
 
   private readonly pagination = inject(PaginationService);
   private readonly returnsApi = inject(ReturnsApiService);
-  private readonly messageService = inject(MessageService);
+  private readonly toastService = inject(IvToastService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
@@ -199,7 +196,11 @@ export class ReturnsPageComponent {
 
   private showApiError(error: unknown): void {
     const presentation = presentApiError(error);
-    this.messageService.add(presentation.toast);
+    if (presentation.toast.severity === 'warn') {
+      this.toastService.warning(presentation.toast.detail, presentation.toast.summary);
+    } else {
+      this.toastService.error(presentation.toast.detail, presentation.toast.summary);
+    }
     if (presentation.routeTarget) {
       void this.router.navigate([presentation.routeTarget]);
     }

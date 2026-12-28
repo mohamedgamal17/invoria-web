@@ -5,9 +5,6 @@ import { finalize, take } from 'rxjs';
 import { ArrowLeft, LucideAngularModule } from 'lucide-angular';
 
 import { Store } from '@ngrx/store';
-import { MessageService } from 'primeng/api';
-import { ToastModule } from 'primeng/toast';
-
 import {
   IV_ALERT_COMPONENTS,
   IV_BUTTON_COMPONENTS,
@@ -16,6 +13,7 @@ import {
   IV_PAGE_HEADER_COMPONENTS,
   IvSkeletonComponent,
   IvTextInputComponent,
+  IvToastService,
 } from '@invoria/ui';
 import { presentApiError } from '@invoria/core';
 import { LOAD_STATUS } from '@invoria/utils';
@@ -30,7 +28,6 @@ import type { CustomerRequest } from '@invoria/customers/models/customer-request
   imports: [
     ReactiveFormsModule,
     LucideAngularModule,
-    ToastModule,
     IV_ALERT_COMPONENTS,
     IV_BUTTON_COMPONENTS,
     IV_CARD_COMPONENTS,
@@ -46,7 +43,7 @@ export class CustomerFormPageComponent {
   protected readonly backIcon = ArrowLeft;
   private readonly store = inject(Store);
   private readonly customersApi = inject(CustomersApiService);
-  private readonly messageService = inject(MessageService);
+  private readonly toastService = inject(IvToastService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly formBuilder = inject(FormBuilder);
@@ -134,9 +131,12 @@ export class CustomerFormPageComponent {
       .subscribe({
         next: (response) => {
           if (!response.isSuccess || !response.result) {
-            this.messageService.add({
-              ...presentApiError(response.error).toast,
-            });
+            const toast = presentApiError(response.error).toast;
+            if (toast.severity === 'warn') {
+              this.toastService.warning(toast.detail, toast.summary);
+            } else {
+              this.toastService.error(toast.detail, toast.summary);
+            }
             void this.router.navigate(['/customers']);
             return;
           }
@@ -144,7 +144,12 @@ export class CustomerFormPageComponent {
           this.form.reset({ name: customerResult.name });
         },
         error: (error: unknown) => {
-          this.messageService.add({ ...presentApiError(error).toast });
+          const toast = presentApiError(error).toast;
+          if (toast.severity === 'warn') {
+            this.toastService.warning(toast.detail, toast.summary);
+          } else {
+            this.toastService.error(toast.detail, toast.summary);
+          }
           void this.router.navigate(['/customers']);
         },
       });

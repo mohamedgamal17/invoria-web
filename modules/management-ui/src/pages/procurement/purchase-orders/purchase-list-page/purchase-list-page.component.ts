@@ -2,8 +2,6 @@ import { ChangeDetectionStrategy, Component, inject, untracked } from '@angular/
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { ToastModule } from 'primeng/toast';
-
 import { Store } from '@ngrx/store';
 
 import type { PurchaseOrder } from '@invoria/procurement/purchase-orders/models/purchase-order.entity';
@@ -23,7 +21,6 @@ import { purchaseOrdersListSelectors } from '@invoria/procurement/purchase-order
   standalone: true,
   imports: [
     CommonModule,
-    ToastModule,
     PurchaseOrderHeaderComponent,
     PurchaseOrdersFilterPanelComponent,
     PurchaseOrderListComponent,

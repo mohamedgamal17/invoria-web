@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, inject, untracked } from '@angular/
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { Store } from '@ngrx/store';
-import { ToastModule } from 'primeng/toast';
 
 import { PaginationService } from '@invoria/utils';
 import { DEFAULT_PAGE_SIZE_OPTIONS, type PaginatorPageEvent } from '@invoria/utils';
@@ -29,7 +28,6 @@ import {
   selector: 'app-customers-page',
   standalone: true,
   imports: [
-    ToastModule,
     CustomerHeaderComponent,
     CustomerListComponent,
     CustomerFilterPanelComponent,

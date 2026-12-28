@@ -12,7 +12,6 @@ import { map } from 'rxjs';
 import { ArrowLeft, LucideAngularModule, ShoppingBag, User } from 'lucide-angular';
 
 import { Store } from '@ngrx/store';
-import { ToastModule } from 'primeng/toast';
 
 import type { OrdersListFilters } from '@invoria/sales';
 import type { UiOrder } from '@invoria/sales';
@@ -50,7 +49,6 @@ import { customerOrdersSelectors } from '@invoria/customers/store/customer-detai
   standalone: true,
   imports: [
     LucideAngularModule,
-    ToastModule,
     IV_ALERT_COMPONENTS,
     IV_BUTTON_COMPONENTS,
     IV_CARD_COMPONENTS,

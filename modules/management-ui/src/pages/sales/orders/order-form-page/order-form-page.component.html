@@ -1,17 +1,19 @@
 <section class="flex flex-col gap-8">
-  <div class="flex items-center justify-between">
-    <p-button
-      icon="pi pi-arrow-left"
-      label="Back to Orders"
-      [text]="true"
-      (onClick)="goBack()"
-    />
-    <h1 class="text-2xl font-bold text-foreground">
+  <iv-page-header variant="plain">
+    <iv-page-header-breadcrumb>
+      <iv-button variant="secondary" appearance="ghost" size="sm" (click)="goBack()">
+        <iv-button-icon>
+          <lucide-icon [img]="backIcon" [size]="15" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>Back to Orders</iv-button-label>
+      </iv-button>
+    </iv-page-header-breadcrumb>
+    <iv-page-header-title>
       {{ mode() === 'create' ? 'Create Order' : 'Edit Order' }}
-    </h1>
-  </div>
+    </iv-page-header-title>
+  </iv-page-header>
 
-  <p-card styleClass="border border-border">
+  <iv-card variant="default" padding="lg">
     @if (loading()) {
       <div class="text-sm text-muted-foreground">Loading order details...</div>
     } @else {
@@ -34,5 +36,5 @@
         (searchProducts)="searchProducts($event)"
       />
     }
-  </p-card>
+  </iv-card>
 </section>
