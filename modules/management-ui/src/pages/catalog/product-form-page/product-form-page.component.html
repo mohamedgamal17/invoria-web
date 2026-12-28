@@ -38,9 +38,7 @@
               [valid]="form.controls.name.touched ? form.controls.name.valid : null"
             />
             @if (form.controls.name.invalid && form.controls.name.touched) {
-              <iv-alert severity="danger" variant="subtle">
-                <iv-alert-description>Product name is required.</iv-alert-description>
-              </iv-alert>
+              <iv-input-error domId="productName-error">Product name is required.</iv-input-error>
             }
           </div>
 
@@ -55,9 +53,9 @@
               [min]="0.01"
             />
             @if (form.controls.price.invalid && form.controls.price.touched) {
-              <iv-alert severity="danger" variant="subtle">
-                <iv-alert-description>Price must be greater than zero.</iv-alert-description>
-              </iv-alert>
+              <iv-input-error domId="productPrice-error">
+                Price must be greater than zero.
+              </iv-input-error>
             }
           </div>
         </div>

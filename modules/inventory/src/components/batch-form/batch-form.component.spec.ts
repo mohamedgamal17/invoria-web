@@ -93,10 +93,21 @@ describe('BatchFormComponent', () => {
     component.batchForm.patchValue({ quantity: 0, purchasePrice: 0 });
 
     component.submit();
+    fixture.detectChanges();
+
+    const hostElement = fixture.nativeElement as HTMLElement;
+    const formErrors = Array.from(hostElement.querySelectorAll('iv-input-error')).map((element) =>
+      element.textContent?.trim(),
+    );
 
     expect(saveSpy).not.toHaveBeenCalled();
     expect(component.batchForm.controls.quantity.touched).toBe(true);
     expect(component.batchForm.controls.purchasePrice.touched).toBe(true);
+    expect(hostElement.querySelector('iv-alert')).toBeNull();
+    expect(formErrors).toEqual([
+      'Quantity must be at least 1.',
+      'Price must be greater than zero.',
+    ]);
   });
 
   it('should emit cancel via output', () => {

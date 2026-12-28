@@ -1,0 +1,27 @@
+@use './input-error.tokens' as *;
+
+:host {
+  display: block;
+}
+
+.iv-input-error {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  font-family: inherit;
+  font-weight: var(--iv-input-error-font-weight);
+  line-height: var(--iv-input-error-line-height);
+  color: var(--iv-input-error-color);
+
+  @each $size in xs, sm, md, lg, xl {
+    &--#{$size} {
+      font-size: var(--iv-input-error-font-#{$size});
+      gap: var(--iv-input-error-gap-#{$size});
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+}

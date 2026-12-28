@@ -1,0 +1,14 @@
+<p
+  [attr.id]="domId() || null"
+  [attr.aria-label]="ariaLabel() || null"
+  [class]="errorClasses()"
+  role="alert"
+  aria-live="polite"
+>
+  @if (showIcon()) {
+    <span class="iv-input-error__icon" aria-hidden="true">
+      <lucide-icon [img]="alertIcon" [size]="iconSize()" />
+    </span>
+  }
+  <span><ng-content /></span>
+</p>

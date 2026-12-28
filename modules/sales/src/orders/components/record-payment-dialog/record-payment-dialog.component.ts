@@ -27,6 +27,7 @@ import {
   IV_BUTTON_COMPONENTS,
   IV_DIALOG_COMPONENTS,
   IV_INPUT_COMPONENTS,
+  IvInputErrorComponent,
   IV_LABEL_COMPONENTS,
   IV_LISTBOX_COMPONENTS,
   IV_SELECT_COMPONENTS,
@@ -55,6 +56,7 @@ import type { UiOrder } from '@invoria/sales/orders/models/order-ui.model';
     IV_BUTTON_COMPONENTS,
     IV_DIALOG_COMPONENTS,
     IV_INPUT_COMPONENTS,
+    IvInputErrorComponent,
     IV_LABEL_COMPONENTS,
     IV_LISTBOX_COMPONENTS,
     IV_SELECT_COMPONENTS,
@@ -92,7 +94,9 @@ export class RecordPaymentDialogComponent implements OnChanges, OnInit {
   readonly isImmediatePayment = computed(() => this.order().paymentType === PaymentType.Immediate);
 
   /** Debt: outstanding above the money tolerance caps the payment; otherwise the cap is the order total. */
-  readonly hasOutstandingBalance = computed(() => (this.order().amountOutstanding ?? 0) > MONEY_EPS);
+  readonly hasOutstandingBalance = computed(
+    () => (this.order().amountOutstanding ?? 0) > MONEY_EPS,
+  );
 
   private readonly amountRule = computed<{
     min: number;

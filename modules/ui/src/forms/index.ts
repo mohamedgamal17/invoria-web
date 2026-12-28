@@ -19,10 +19,8 @@ export {
   type IvCheckboxContext,
   type IvCheckboxLabelPosition,
 } from './checkbox';
-export {
-  IvFloatLabelComponent,
-  type IvFloatLabelVariant,
-} from './float-label';
+export { IvFloatLabelComponent, type IvFloatLabelVariant } from './float-label';
+export { IvInputErrorComponent } from './input-error';
 export {
   IV_INPUT_COMPONENTS,
   IvBaseInputDirective,

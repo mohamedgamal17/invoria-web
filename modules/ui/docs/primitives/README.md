@@ -21,12 +21,12 @@ Low-level, token-driven UI building blocks exported from `@invoria/ui`. All prim
 
 ### Feedback & Status
 
-| Component                | Selector           | Import        | Summary                                                                    | Doc                                |
-| ------------------------ | ------------------ | ------------- | -------------------------------------------------------------------------- | ---------------------------------- |
-| `IvTagComponent`         | `<iv-tag>`         | `@invoria/ui` | Semantic tag/badge with tones, variants, dot, icon, and removable action   | [tag.md](tag.md)                   |
-| `IvAlertComponent`       | `<iv-alert>`       | `@invoria/ui` | Inline alert banner with severities, variants, title, actions, and close   | [alert.md](alert.md)               |
-| `IvProgressBarComponent` | `<iv-progress-bar>`| `@invoria/ui` | Accessible determinate and indeterminate progress indicator                | [progress-bar.md](progress-bar.md) |
-| `IvToastComponent`       | `<iv-toast>`       | `@invoria/ui` | Signal-backed global toast host powered by `IvToastService`                | [toast.md](toast.md)               |
+| Component                | Selector            | Import        | Summary                                                                  | Doc                                |
+| ------------------------ | ------------------- | ------------- | ------------------------------------------------------------------------ | ---------------------------------- |
+| `IvTagComponent`         | `<iv-tag>`          | `@invoria/ui` | Semantic tag/badge with tones, variants, dot, icon, and removable action | [tag.md](tag.md)                   |
+| `IvAlertComponent`       | `<iv-alert>`        | `@invoria/ui` | Inline alert banner with severities, variants, title, actions, and close | [alert.md](alert.md)               |
+| `IvProgressBarComponent` | `<iv-progress-bar>` | `@invoria/ui` | Accessible determinate and indeterminate progress indicator              | [progress-bar.md](progress-bar.md) |
+| `IvToastComponent`       | `<iv-toast>`        | `@invoria/ui` | Signal-backed global toast host powered by `IvToastService`              | [toast.md](toast.md)               |
 
 ### Forms & Inputs
 
@@ -34,6 +34,7 @@ Low-level, token-driven UI building blocks exported from `@invoria/ui`. All prim
 | ------------------------ | ------------------- | ------------- | ------------------------------------------------------------------------------------ | ---------------------------------- |
 | `IvLabelComponent`       | `<iv-label>`        | `@invoria/ui` | Form field label with `htmlFor`, required marker, disabled state, and icon           | [label.md](label.md)               |
 | `IvFloatLabelComponent`  | `<iv-float-label>`  | `@invoria/ui` | Floating label wrapper (`in`, `on`, `over`) for inputs and selects                   | [float-label.md](float-label.md)   |
+| `IvInputErrorComponent`  | `<iv-input-error>`  | `@invoria/ui` | Lightweight inline input validation error message with optional icon                 | [input-error.md](input-error.md)   |
 | `IvCheckboxComponent`    | `<iv-checkbox>`     | `@invoria/ui` | Checkbox with `checked`, `indeterminate`, `description`, `labelPosition`, and CVA    | [checkbox.md](checkbox.md)         |
 | `IvRadioGroupComponent`  | `<iv-radio-group>`  | `@invoria/ui` | Radio group coordinating `<iv-radio-option>` items with orientation, size, and CVA   | [radio-group.md](radio-group.md)   |
 | `IvTextInputComponent`   | `<iv-text-input>`   | `@invoria/ui` | Text/email/phone/url input with CVA, masks, prefix/suffix, clearable, and validation | [text-input.md](text-input.md)     |
@@ -61,11 +62,11 @@ Low-level, token-driven UI building blocks exported from `@invoria/ui`. All prim
 
 ### Overlays & Dialogs
 
-| Component                 | Selector             | Import        | Summary                                                                                      | Doc                                  |
-| ------------------------- | -------------------- | ------------- | -------------------------------------------------------------------------------------------- | ------------------------------------ |
-| `IvOverlayComponent`      | `<iv-overlay>`       | `@invoria/ui` | Generic portal primitive for dialogs, drawers, popovers, dropdowns, and anchored overlays    | [overlay.md](overlay.md)             |
-| `IvDialogComponent`       | `<iv-dialog>`        | `@invoria/ui` | Modal dialog with header/footer slots, close button, and optional drag/resize                | [dialog.md](dialog.md)               |
-| `IvTooltipDirective`      | `[ivTooltip]`        | `@invoria/ui` | Anchored portal tooltip triggered on hover and keyboard focus                                | [tooltip.md](tooltip.md)             |
+| Component            | Selector       | Import        | Summary                                                                                   | Doc                      |
+| -------------------- | -------------- | ------------- | ----------------------------------------------------------------------------------------- | ------------------------ |
+| `IvOverlayComponent` | `<iv-overlay>` | `@invoria/ui` | Generic portal primitive for dialogs, drawers, popovers, dropdowns, and anchored overlays | [overlay.md](overlay.md) |
+| `IvDialogComponent`  | `<iv-dialog>`  | `@invoria/ui` | Modal dialog with header/footer slots, close button, and optional drag/resize             | [dialog.md](dialog.md)   |
+| `IvTooltipDirective` | `[ivTooltip]`  | `@invoria/ui` | Anchored portal tooltip triggered on hover and keyboard focus                             | [tooltip.md](tooltip.md) |
 
 ---
 

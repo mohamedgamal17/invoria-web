@@ -17,10 +17,10 @@ Navigation entry point for humans and AI tools using or maintaining `@invoria/ui
 
 ## Component Category Indexes
 
-| Folder Index                                 | Layer                                   | Contents                                                                                                                     |
-| -------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| [primitives/README.md](primitives/README.md) | Design-system primitives (`<iv-*>`)     | 26 token-driven UI primitives (actions, surfaces, feedback, forms, lists, trees, menus, navigation, sidebar, overlays)       |
-| [components/README.md](components/README.md) | Molecules & organisms (`<iv-*>`)        | Generic layout-agnostic components (autocomplete, breadcrumb, tabs, stepper, step-bar, timeline, paginator, table, confirm dialog) |
+| Folder Index                                 | Layer                               | Contents                                                                                                                           |
+| -------------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| [primitives/README.md](primitives/README.md) | Design-system primitives (`<iv-*>`) | 26 token-driven UI primitives (actions, surfaces, feedback, forms, lists, trees, menus, navigation, sidebar, overlays)             |
+| [components/README.md](components/README.md) | Molecules & organisms (`<iv-*>`)    | Generic layout-agnostic components (autocomplete, breadcrumb, tabs, stepper, step-bar, timeline, paginator, table, confirm dialog) |
 
 ---
 
@@ -39,6 +39,7 @@ Navigation entry point for humans and AI tools using or maintaining `@invoria/ui
 | `<iv-toast>`           | `IvToastComponent`, `IvToastService`                                     | Feedback & Status  | [primitives/toast.md](primitives/toast.md)                     |
 | `<iv-label>`           | `IvLabelComponent`                                                       | Forms & Inputs     | [primitives/label.md](primitives/label.md)                     |
 | `<iv-float-label>`     | `IvFloatLabelComponent`                                                  | Forms & Inputs     | [primitives/float-label.md](primitives/float-label.md)         |
+| `<iv-input-error>`     | `IvInputErrorComponent`                                                  | Forms & Inputs     | [primitives/input-error.md](primitives/input-error.md)         |
 | `<iv-checkbox>`        | `IvCheckboxComponent`                                                    | Forms & Inputs     | [primitives/checkbox.md](primitives/checkbox.md)               |
 | `<iv-radio-group>`     | `IvRadioGroupComponent`, `IvRadioOptionComponent`                        | Forms & Inputs     | [primitives/radio-group.md](primitives/radio-group.md)         |
 | `<iv-text-input>`      | `IvTextInputComponent`                                                   | Forms & Inputs     | [primitives/text-input.md](primitives/text-input.md)           |
@@ -59,39 +60,39 @@ Navigation entry point for humans and AI tools using or maintaining `@invoria/ui
 
 ### `<iv-*>` Molecules & Organisms
 
-| Selector            | Exported Class / Bundle                                                                                      | Category           | Doc                                                      |
-| ------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------ | -------------------------------------------------------- |
-| `<iv-item>`         | `IV_ITEM_COMPONENTS` (`iv-item-media`, `content`, `title`, `description`, `trailing`)                        | Shared Composition | [shared-api.md](shared-api.md)                           |
-| `<iv-skeleton>`     | `IV_SKELETON_COMPONENTS` (`IvSkeletonComponent`)                                                             | Shared Composition | [shared-api.md](shared-api.md)                           |
-| `<iv-listbox>`      | `IV_LISTBOX_COMPONENTS` (`iv-option`, `iv-option-group`, `iv-option-group-label`)                            | Forms & Search     | [shared-api.md](shared-api.md)                           |
-| `<iv-autocomplete>` | `IV_AUTOCOMPLETE_COMPONENTS` (`IvAutocompleteComponent`)                                                     | Forms & Search     | [components/autocomplete.md](components/autocomplete.md) |
-| `<iv-breadcrumb>`   | `IV_BREADCRUMB_COMPONENTS` (`iv-breadcrumb-item`, `iv-breadcrumb-separator`)                                 | Navigation & Flows | [components/breadcrumb.md](components/breadcrumb.md)     |
-| `<iv-menu>`         | `IV_MENU_COMPONENTS` (`iv-menu-item`, `iv-menu-group`, `iv-menu-label`, `iv-menu-separator`)                 | Navigation & Menus | [primitives/menu.md](primitives/menu.md)                 |
-| `<iv-tabs>`         | `IV_TABS_COMPONENTS` (`iv-tab-list`, `iv-tab`, `iv-tab-panel`)                                               | Navigation & Flows | [components/tabs.md](components/tabs.md)                 |
-| `<iv-stepper>`      | `IV_STEPPER_COMPONENTS` (`iv-step`, `iv-step-panel`, `iv-step-bar`)                                          | Navigation & Flows | [components/stepper.md](components/stepper.md)           |
-| `<iv-timeline>`     | `IV_TIMELINE_COMPONENTS` (`iv-timeline-item`)                                                                | Navigation & Flows | [components/timeline.md](components/timeline.md)         |
-| `<iv-paginator>`    | `IvPaginatorComponent`                                                                                       | Data & Pagination  | [components/paginator.md](components/paginator.md)       |
-| `<iv-table>`        | `IV_TABLE_COMPONENTS` (`caption`, `header`, `body`, `row`, `head`, `cell`, `empty`, `footer`)                | Data & Pagination  | [components/table.md](components/table.md)               |
-| `<iv-empty-state>`  | `IV_EMPTY_STATE_COMPONENTS` (`media`, `title`, `description`, `actions`)                                     | Composites         | [shared-api.md](shared-api.md)                           |
-| `<iv-page-header>`  | `IV_PAGE_HEADER_COMPONENTS` (`breadcrumb`, `eyebrow`, `title`, `description`, `actions`)                     | Composites         | [shared-api.md](shared-api.md)                           |
-| `<iv-stat-card>`    | `IV_STAT_CARD_COMPONENTS` (`label`, `value`, `trend`, `media`, `footer`)                                     | Composites         | [shared-api.md](shared-api.md)                           |
-| `<iv-chart-card>`   | `IV_CHART_CARD_COMPONENTS` (`header`, `title`, `description`, `actions`, `empty`)                            | Composites         | [shared-api.md](shared-api.md)                           |
-| `<iv-filter-panel>` | `IV_FILTER_PANEL_COMPONENTS` (`header`, `fields`, `actions`)                                                 | Composites         | [shared-api.md](shared-api.md)                           |
-| `<iv-toolbar>`      | `IV_TOOLBAR_COMPONENTS` (`start`, `center`, `end`)                                                           | Composites         | [shared-api.md](shared-api.md)                           |
-| `<iv-confirm-dialog>` | `IvConfirmDialogComponent`, `IvConfirmDialogService`                                                       | Feedback & Overlays | [components/confirm-dialog.md](components/confirm-dialog.md) |
+| Selector              | Exported Class / Bundle                                                                       | Category            | Doc                                                          |
+| --------------------- | --------------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------ |
+| `<iv-item>`           | `IV_ITEM_COMPONENTS` (`iv-item-media`, `content`, `title`, `description`, `trailing`)         | Shared Composition  | [shared-api.md](shared-api.md)                               |
+| `<iv-skeleton>`       | `IV_SKELETON_COMPONENTS` (`IvSkeletonComponent`)                                              | Shared Composition  | [shared-api.md](shared-api.md)                               |
+| `<iv-listbox>`        | `IV_LISTBOX_COMPONENTS` (`iv-option`, `iv-option-group`, `iv-option-group-label`)             | Forms & Search      | [shared-api.md](shared-api.md)                               |
+| `<iv-autocomplete>`   | `IV_AUTOCOMPLETE_COMPONENTS` (`IvAutocompleteComponent`)                                      | Forms & Search      | [components/autocomplete.md](components/autocomplete.md)     |
+| `<iv-breadcrumb>`     | `IV_BREADCRUMB_COMPONENTS` (`iv-breadcrumb-item`, `iv-breadcrumb-separator`)                  | Navigation & Flows  | [components/breadcrumb.md](components/breadcrumb.md)         |
+| `<iv-menu>`           | `IV_MENU_COMPONENTS` (`iv-menu-item`, `iv-menu-group`, `iv-menu-label`, `iv-menu-separator`)  | Navigation & Menus  | [primitives/menu.md](primitives/menu.md)                     |
+| `<iv-tabs>`           | `IV_TABS_COMPONENTS` (`iv-tab-list`, `iv-tab`, `iv-tab-panel`)                                | Navigation & Flows  | [components/tabs.md](components/tabs.md)                     |
+| `<iv-stepper>`        | `IV_STEPPER_COMPONENTS` (`iv-step`, `iv-step-panel`, `iv-step-bar`)                           | Navigation & Flows  | [components/stepper.md](components/stepper.md)               |
+| `<iv-timeline>`       | `IV_TIMELINE_COMPONENTS` (`iv-timeline-item`)                                                 | Navigation & Flows  | [components/timeline.md](components/timeline.md)             |
+| `<iv-paginator>`      | `IvPaginatorComponent`                                                                        | Data & Pagination   | [components/paginator.md](components/paginator.md)           |
+| `<iv-table>`          | `IV_TABLE_COMPONENTS` (`caption`, `header`, `body`, `row`, `head`, `cell`, `empty`, `footer`) | Data & Pagination   | [components/table.md](components/table.md)                   |
+| `<iv-empty-state>`    | `IV_EMPTY_STATE_COMPONENTS` (`media`, `title`, `description`, `actions`)                      | Composites          | [shared-api.md](shared-api.md)                               |
+| `<iv-page-header>`    | `IV_PAGE_HEADER_COMPONENTS` (`breadcrumb`, `eyebrow`, `title`, `description`, `actions`)      | Composites          | [shared-api.md](shared-api.md)                               |
+| `<iv-stat-card>`      | `IV_STAT_CARD_COMPONENTS` (`label`, `value`, `trend`, `media`, `footer`)                      | Composites          | [shared-api.md](shared-api.md)                               |
+| `<iv-chart-card>`     | `IV_CHART_CARD_COMPONENTS` (`header`, `title`, `description`, `actions`, `empty`)             | Composites          | [shared-api.md](shared-api.md)                               |
+| `<iv-filter-panel>`   | `IV_FILTER_PANEL_COMPONENTS` (`header`, `fields`, `actions`)                                  | Composites          | [shared-api.md](shared-api.md)                               |
+| `<iv-toolbar>`        | `IV_TOOLBAR_COMPONENTS` (`start`, `center`, `end`)                                            | Composites          | [shared-api.md](shared-api.md)                               |
+| `<iv-confirm-dialog>` | `IvConfirmDialogComponent`, `IvConfirmDialogService`                                          | Feedback & Overlays | [components/confirm-dialog.md](components/confirm-dialog.md) |
 
 ### Feature-Owned Shared Widgets
 
 These presentational widgets are not exported by `@invoria/ui`; they live with the owning module and remain feature/shared-module components:
 
-| Selector                                   | Exported Class                             | Location                                                                 |
-| ------------------------------------------ | ------------------------------------------ | ------------------------------------------------------------------------ |
-| `<app-financial-obligation-list>`          | `FinancialObligationListComponent`         | `@invoria/financial/components/financial-obligation-list/`               |
-| `<app-financial-obligation-overview-card>` | `FinancialObligationOverviewCardComponent` | `@invoria/financial/components/financial-obligation-overview-card/`      |
-| `<app-settle-modal>`                       | `SettleModalComponent`                     | `@invoria/financial/components/settle-modal/`                            |
-| `<app-settlements-tab>`                    | `SettlementsTabComponent`                  | `@invoria/financial/components/settlements-tab/`                         |
-| `<app-name-filter-panel>`                  | `NameFilterPanelComponent`                 | `modules/management-ui/src/shared/name-filter-panel/`                    |
-| `<app-report-period-filter-panel>`         | `ReportPeriodFilterPanelComponent`         | `modules/management-ui/src/shared/report-period-filter-panel/`           |
+| Selector                                   | Exported Class                             | Location                                                            |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------------------------------- |
+| `<app-financial-obligation-list>`          | `FinancialObligationListComponent`         | `@invoria/financial/components/financial-obligation-list/`          |
+| `<app-financial-obligation-overview-card>` | `FinancialObligationOverviewCardComponent` | `@invoria/financial/components/financial-obligation-overview-card/` |
+| `<app-settle-modal>`                       | `SettleModalComponent`                     | `@invoria/financial/components/settle-modal/`                       |
+| `<app-settlements-tab>`                    | `SettlementsTabComponent`                  | `@invoria/financial/components/settlements-tab/`                    |
+| `<app-name-filter-panel>`                  | `NameFilterPanelComponent`                 | `modules/management-ui/src/shared/name-filter-panel/`               |
+| `<app-report-period-filter-panel>`         | `ReportPeriodFilterPanelComponent`         | `modules/management-ui/src/shared/report-period-filter-panel/`      |
 
 ---
 

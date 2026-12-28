@@ -1,5 +1,12 @@
 ﻿import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize, take } from 'rxjs';
@@ -7,12 +14,12 @@ import { finalize, take } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { ArrowLeft, LucideAngularModule } from 'lucide-angular';
 import {
-  IV_ALERT_COMPONENTS,
   IV_BUTTON_COMPONENTS,
   IV_CARD_COMPONENTS,
   IV_INPUT_COMPONENTS,
   IV_LABEL_COMPONENTS,
   IV_PAGE_HEADER_COMPONENTS,
+  IvInputErrorComponent,
   IvSkeletonComponent,
   IvToastService,
 } from '@invoria/ui';
@@ -37,12 +44,12 @@ const PHONE_MAX = 64;
     CommonModule,
     ReactiveFormsModule,
     LucideAngularModule,
-    IV_ALERT_COMPONENTS,
     IV_BUTTON_COMPONENTS,
     IV_CARD_COMPONENTS,
     IV_INPUT_COMPONENTS,
     IV_LABEL_COMPONENTS,
     IV_PAGE_HEADER_COMPONENTS,
+    IvInputErrorComponent,
     IvSkeletonComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -178,7 +185,11 @@ export class SupplierFormPageComponent {
       });
   }
 
-  private presentToast(toast: { severity: 'error' | 'warn'; summary: string; detail: string }): void {
+  private presentToast(toast: {
+    severity: 'error' | 'warn';
+    summary: string;
+    detail: string;
+  }): void {
     if (toast.severity === 'warn') {
       this.toastService.warning(toast.detail, toast.summary);
     } else {

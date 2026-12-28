@@ -1,0 +1,20 @@
+/* Input error component custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to :host so every iv-input-error instance inherits and can override them. */
+
+:host {
+  --iv-input-error-font-xs: var(--iv-font-size-xs);
+  --iv-input-error-font-sm: var(--iv-font-size-sm);
+  --iv-input-error-font-md: var(--iv-font-size-md);
+  --iv-input-error-font-lg: var(--iv-font-size-lg);
+  --iv-input-error-font-xl: var(--iv-font-size-xl);
+
+  --iv-input-error-gap-xs: var(--iv-space-1);
+  --iv-input-error-gap-sm: var(--iv-space-1);
+  --iv-input-error-gap-md: var(--iv-space-1-5);
+  --iv-input-error-gap-lg: var(--iv-space-1-5);
+  --iv-input-error-gap-xl: var(--iv-space-2);
+
+  --iv-input-error-color: var(--iv-color-danger);
+  --iv-input-error-font-weight: var(--iv-font-weight-medium);
+  --iv-input-error-line-height: 1.35;
+}

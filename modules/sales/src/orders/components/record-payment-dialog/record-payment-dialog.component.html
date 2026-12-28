@@ -10,78 +10,74 @@
   </iv-dialog-header>
 
   <iv-dialog-body>
-  <form
-    id="record-payment-form"
-    class="flex flex-col gap-5"
-    [formGroup]="recordPaymentForm"
-    (ngSubmit)="submitPayment()"
-  >
-    @if (formError()) {
-      <iv-alert severity="danger" variant="subtle">
-        <iv-alert-description>{{ formError() }}</iv-alert-description>
-      </iv-alert>
-    }
+    <form
+      id="record-payment-form"
+      class="flex flex-col gap-5"
+      [formGroup]="recordPaymentForm"
+      (ngSubmit)="submitPayment()"
+    >
+      @if (formError()) {
+        <iv-alert severity="danger" variant="subtle">
+          <iv-alert-description>{{ formError() }}</iv-alert-description>
+        </iv-alert>
+      }
 
-    @if (isImmediatePayment()) {
-      <p class="text-sm text-muted-foreground m-0">
-        Immediate payment: the full order total is due in one payment.
-      </p>
-    }
+      @if (isImmediatePayment()) {
+        <p class="text-sm text-muted-foreground m-0">
+          Immediate payment: the full order total is due in one payment.
+        </p>
+      }
 
-    <div class="flex flex-col gap-1.5">
-      <iv-label htmlFor="record-pay-amount" size="sm" [required]="true">
-        <iv-label-text>Amount</iv-label-text>
-      </iv-label>
-      <iv-number-input
-        domId="record-pay-amount"
-        formControlName="paidAmount"
-        mode="decimal"
-        [min]="recordPaidAmountMin()"
-        [max]="recordPaidAmountMax()"
-        [placeholder]="isImmediatePayment() ? '' : '0.00'"
-        [readonly]="isImmediatePayment()"
-        [valid]="
+      <div class="flex flex-col gap-1.5">
+        <iv-label htmlFor="record-pay-amount" size="sm" [required]="true">
+          <iv-label-text>Amount</iv-label-text>
+        </iv-label>
+        <iv-number-input
+          domId="record-pay-amount"
+          formControlName="paidAmount"
+          mode="decimal"
+          [min]="recordPaidAmountMin()"
+          [max]="recordPaidAmountMax()"
+          [placeholder]="isImmediatePayment() ? '' : '0.00'"
+          [readonly]="isImmediatePayment()"
+          [valid]="
+            recordPaymentForm.controls.paidAmount.touched
+              ? recordPaymentForm.controls.paidAmount.valid
+              : null
+          "
+        />
+        @if (
+          recordPaymentForm.controls.paidAmount.invalid &&
           recordPaymentForm.controls.paidAmount.touched
-            ? recordPaymentForm.controls.paidAmount.valid
-            : null
-        "
-      />
-      @if (
-        recordPaymentForm.controls.paidAmount.invalid &&
-        recordPaymentForm.controls.paidAmount.touched
-      ) {
-        @if (recordPaymentForm.controls.paidAmount.hasError('required')) {
-          <iv-alert severity="danger" variant="subtle">
-            <iv-alert-description>Enter a valid payment amount.</iv-alert-description>
-          </iv-alert>
-        } @else if (recordPaymentForm.controls.paidAmount.hasError('amountMismatch')) {
-          <iv-alert severity="danger" variant="subtle">
-            <iv-alert-description>
+        ) {
+          @if (recordPaymentForm.controls.paidAmount.hasError('required')) {
+            <iv-input-error domId="record-pay-amount-error">
+              Enter a valid payment amount.
+            </iv-input-error>
+          } @else if (recordPaymentForm.controls.paidAmount.hasError('amountMismatch')) {
+            <iv-input-error domId="record-pay-amount-error">
               Immediate payment must equal the full order total.
-            </iv-alert-description>
-          </iv-alert>
-        } @else {
-          <iv-alert severity="danger" variant="subtle">
-            <iv-alert-description>
+            </iv-input-error>
+          } @else {
+            <iv-input-error domId="record-pay-amount-error">
               Amount must be between {{ recordPaidAmountMin() | number: '1.2-2' }} and
               {{ recordPaidAmountMax() | number: '1.2-2' }}
-            </iv-alert-description>
-          </iv-alert>
+            </iv-input-error>
+          }
         }
-      }
-    </div>
+      </div>
 
-    <div class="flex flex-col gap-1.5">
-      <iv-label htmlFor="record-pay-method" size="sm">
-        <iv-label-text>Method</iv-label-text>
-      </iv-label>
-      <iv-select domId="record-pay-method" formControlName="paymentMethod">
-        @for (option of paymentMethodOptions; track option.value) {
-          <iv-option [value]="option.value">{{ option.label }}</iv-option>
-        }
-      </iv-select>
-    </div>
-  </form>
+      <div class="flex flex-col gap-1.5">
+        <iv-label htmlFor="record-pay-method" size="sm">
+          <iv-label-text>Method</iv-label-text>
+        </iv-label>
+        <iv-select domId="record-pay-method" formControlName="paymentMethod">
+          @for (option of paymentMethodOptions; track option.value) {
+            <iv-option [value]="option.value">{{ option.label }}</iv-option>
+          }
+        </iv-select>
+      </div>
+    </form>
   </iv-dialog-body>
 
   <iv-dialog-footer class="flex justify-end gap-2">

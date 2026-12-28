@@ -10,13 +10,14 @@ import {
   output,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AlertCircle, CheckCircle2, LucideAngularModule } from 'lucide-angular';
+import { CheckCircle2, LucideAngularModule } from 'lucide-angular';
 import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
 import {
   IV_BUTTON_COMPONENTS,
   IV_CARD_COMPONENTS,
   IV_DIALOG_COMPONENTS,
   IV_INPUT_COMPONENTS,
+  IvInputErrorComponent,
   IV_LABEL_COMPONENTS,
 } from '@invoria/ui';
 
@@ -31,6 +32,7 @@ import {
     IV_CARD_COMPONENTS,
     IV_DIALOG_COMPONENTS,
     IV_INPUT_COMPONENTS,
+    IvInputErrorComponent,
     IV_LABEL_COMPONENTS,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,7 +47,6 @@ export class SettleModalComponent {
   settle = output<number>();
   cancel = output<void>();
 
-  protected readonly alertIcon = AlertCircle;
   protected readonly checkIcon = CheckCircle2;
 
   private readonly formBuilder = inject(FormBuilder);

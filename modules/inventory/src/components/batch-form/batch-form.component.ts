@@ -11,10 +11,10 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
-  IV_ALERT_COMPONENTS,
   IV_BUTTON_COMPONENTS,
   IV_DIVIDER_COMPONENTS,
   IV_LABEL_COMPONENTS,
+  IvInputErrorComponent,
   IvInputPrefixComponent,
   IvInputSuffixComponent,
   IvNumberInputComponent,
@@ -29,10 +29,10 @@ import type { Batch, BatchFormSavePayload } from '../../models/batch.entity';
   imports: [
     ReactiveFormsModule,
     LucideAngularModule,
-    ...IV_ALERT_COMPONENTS,
     ...IV_BUTTON_COMPONENTS,
     ...IV_DIVIDER_COMPONENTS,
     ...IV_LABEL_COMPONENTS,
+    IvInputErrorComponent,
     IvInputPrefixComponent,
     IvInputSuffixComponent,
     IvNumberInputComponent,

@@ -6,11 +6,11 @@ import { ArrowLeft, LucideAngularModule } from 'lucide-angular';
 
 import { Store } from '@ngrx/store';
 import {
-  IV_ALERT_COMPONENTS,
   IV_BUTTON_COMPONENTS,
   IV_CARD_COMPONENTS,
   IV_LABEL_COMPONENTS,
   IV_PAGE_HEADER_COMPONENTS,
+  IvInputErrorComponent,
   IvSkeletonComponent,
   IvTextInputComponent,
   IvToastService,
@@ -28,11 +28,11 @@ import type { CustomerRequest } from '@invoria/customers/models/customer-request
   imports: [
     ReactiveFormsModule,
     LucideAngularModule,
-    IV_ALERT_COMPONENTS,
     IV_BUTTON_COMPONENTS,
     IV_CARD_COMPONENTS,
     IV_LABEL_COMPONENTS,
     IV_PAGE_HEADER_COMPONENTS,
+    IvInputErrorComponent,
     IvSkeletonComponent,
     IvTextInputComponent,
   ],

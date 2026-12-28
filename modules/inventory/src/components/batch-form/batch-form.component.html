@@ -16,11 +16,9 @@
         <iv-input-suffix>units</iv-input-suffix>
       </iv-number-input>
       @if (batchForm.controls.quantity.invalid && batchForm.controls.quantity.touched) {
-        <iv-alert severity="danger" variant="subtle">
-          <iv-alert-description>
-            Quantity must be at least {{ minQuantity() }}.
-          </iv-alert-description>
-        </iv-alert>
+        <iv-input-error domId="batch-quantity-error">
+          Quantity must be at least {{ minQuantity() }}.
+        </iv-input-error>
       }
     </div>
 
@@ -42,9 +40,9 @@
         <iv-input-prefix>{{ currencyCode() }}</iv-input-prefix>
       </iv-number-input>
       @if (batchForm.controls.purchasePrice.invalid && batchForm.controls.purchasePrice.touched) {
-        <iv-alert severity="danger" variant="subtle">
-          <iv-alert-description>Price must be greater than zero.</iv-alert-description>
-        </iv-alert>
+        <iv-input-error domId="batch-purchase-price-error">
+          Price must be greater than zero.
+        </iv-input-error>
       }
     </div>
 

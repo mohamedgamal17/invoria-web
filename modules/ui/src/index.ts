@@ -137,6 +137,7 @@ export {
   IvCheckboxDescriptionComponent,
   IvCheckboxLabelComponent,
   IvFloatLabelComponent,
+  IvInputErrorComponent,
   IvInputPrefixComponent,
   IvInputSuffixComponent,
   IvLabelComponent,

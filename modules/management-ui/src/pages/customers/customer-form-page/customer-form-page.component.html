@@ -47,15 +47,13 @@
             [valid]="form.controls.name.touched ? form.controls.name.valid : null"
           />
           @if (form.controls.name.invalid && form.controls.name.touched) {
-            <iv-alert severity="danger" variant="subtle">
-              <iv-alert-description>
-                @if (form.controls.name.hasError('maxlength')) {
-                  Customer name must be 120 characters or fewer.
-                } @else {
-                  Customer name is required.
-                }
-              </iv-alert-description>
-            </iv-alert>
+            <iv-input-error domId="customerName-error">
+              @if (form.controls.name.hasError('maxlength')) {
+                Customer name must be 120 characters or fewer.
+              } @else {
+                Customer name is required.
+              }
+            </iv-input-error>
           }
         </div>
 

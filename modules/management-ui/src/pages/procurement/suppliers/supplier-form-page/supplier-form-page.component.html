@@ -36,14 +36,12 @@
               [valid]="form.controls.name.touched ? form.controls.name.valid : null"
             />
             @if (form.controls.name.hasError('required') && form.controls.name.touched) {
-              <iv-alert severity="danger" variant="subtle">
-                <iv-alert-description>Name is required.</iv-alert-description>
-              </iv-alert>
+              <iv-input-error domId="supplierName-error">Name is required.</iv-input-error>
             }
             @if (form.controls.name.hasError('minlength') && form.controls.name.touched) {
-              <iv-alert severity="danger" variant="subtle">
-                <iv-alert-description>Name must be at least 3 characters.</iv-alert-description>
-              </iv-alert>
+              <iv-input-error domId="supplierName-error">
+                Name must be at least 3 characters.
+              </iv-input-error>
             }
           </div>
 
@@ -60,9 +58,9 @@
               [valid]="form.controls.contactEmail.touched ? form.controls.contactEmail.valid : null"
             />
             @if (form.controls.contactEmail.invalid && form.controls.contactEmail.touched) {
-              <iv-alert severity="danger" variant="subtle">
-                <iv-alert-description>Enter a valid email address.</iv-alert-description>
-              </iv-alert>
+              <iv-input-error domId="contactEmail-error">
+                Enter a valid email address.
+              </iv-input-error>
             }
           </div>
 
@@ -78,9 +76,7 @@
               [valid]="form.controls.phone.touched ? form.controls.phone.valid : null"
             />
             @if (form.controls.phone.invalid && form.controls.phone.touched) {
-              <iv-alert severity="danger" variant="subtle">
-                <iv-alert-description>Phone is too long.</iv-alert-description>
-              </iv-alert>
+              <iv-input-error domId="phone-error">Phone is too long.</iv-input-error>
             }
           </div>
         </div>
