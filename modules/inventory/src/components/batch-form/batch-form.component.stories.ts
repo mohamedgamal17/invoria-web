@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/angular';
+import { componentWrapperDecorator, type Meta, type StoryObj } from '@storybook/angular';
 import { BatchFormComponent } from './batch-form.component';
-import { BatchState, type Batch } from '../models/batch.entity';
+import { BatchState, type Batch } from '../../models/batch.entity';
 
 const sampleBatch: Batch = {
   id: 'bat_01',
@@ -19,6 +19,9 @@ const meta: Meta<BatchFormComponent> = {
   title: 'Inventory/BatchForm',
   component: BatchFormComponent,
   tags: ['autodocs'],
+  decorators: [
+    componentWrapperDecorator((story) => `<div class="mx-auto w-full max-w-md">${story}</div>`),
+  ],
 };
 
 export default meta;

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { ProductBatchesPanelComponent } from './product-batches-panel.component';
-import { BatchState, type Batch } from '../models/batch.entity';
+import { BatchState, type Batch } from '../../models/batch.entity';
 
 const sampleBatches: Batch[] = [
   {
@@ -46,6 +46,7 @@ export const Default: Story = {
     totalRecords: sampleBatches.length,
     first: 0,
     pageSize: 25,
+    currencyCode: 'EGP',
   },
 };
 
@@ -57,6 +58,7 @@ export const LoadingState: Story = {
     totalRecords: 0,
     first: 0,
     pageSize: 25,
+    currencyCode: 'EGP',
   },
 };
 
@@ -68,5 +70,6 @@ export const EmptyState: Story = {
     totalRecords: 0,
     first: 0,
     pageSize: 25,
+    currencyCode: 'EGP',
   },
 };

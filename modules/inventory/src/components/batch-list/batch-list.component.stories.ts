@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { BatchListComponent } from './batch-list.component';
-import { BatchState } from '../models/batch.entity';
-import type { Batch } from '../models/batch.entity';
+import { BatchState } from '../../models/batch.entity';
+import type { Batch } from '../../models/batch.entity';
 
 const sampleBatches: Batch[] = [
   {
