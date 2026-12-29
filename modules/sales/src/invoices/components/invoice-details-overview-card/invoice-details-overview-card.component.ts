@@ -1,11 +1,10 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import {
   Check,
   Copy,
   ExternalLink,
-  History,
   Info,
   LucideAngularModule,
   Wallet,
@@ -19,7 +18,6 @@ import type { Invoice } from '@invoria/sales/invoices/models/invoice.entity';
   selector: 'app-invoice-details-overview-card',
   standalone: true,
   imports: [
-    DatePipe,
     DecimalPipe,
     RouterLink,
     LucideAngularModule,
@@ -36,7 +34,6 @@ export class InvoiceDetailsOverviewCardComponent {
 
   protected readonly infoIcon = Info;
   protected readonly walletIcon = Wallet;
-  protected readonly historyIcon = History;
   protected readonly copyIcon = Copy;
   protected readonly checkIcon = Check;
   protected readonly externalLinkIcon = ExternalLink;

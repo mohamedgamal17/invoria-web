@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { LucideAngularModule, Pencil } from 'lucide-angular';
 import {
@@ -16,7 +15,6 @@ import { DEFAULT_CURRENCY_CODE, formatCurrency } from '@invoria/utils';
   selector: 'app-product-details-info-panel',
   standalone: true,
   imports: [
-    DatePipe,
     LucideAngularModule,
     ...IV_CARD_COMPONENTS,
     ...IV_STAT_CARD_COMPONENTS,

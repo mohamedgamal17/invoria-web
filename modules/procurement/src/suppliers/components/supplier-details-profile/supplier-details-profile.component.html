@@ -29,55 +29,23 @@
     </div>
   </iv-card>
 
-  <div class="grid gap-4 md:grid-cols-2">
-    <iv-card variant="default" padding="lg">
-      <iv-card-header>
-        <iv-card-title>Contact</iv-card-title>
-      </iv-card-header>
-      <iv-card-body>
-        <div class="space-y-4">
-          <div>
-            <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Email</div>
-            <div class="mt-1 break-all text-sm font-semibold leading-6 text-foreground">
-              {{ supplier().contactEmail || 'N/A' }}
-            </div>
-          </div>
-          <div>
-            <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Phone</div>
-            <div class="mt-1 text-sm font-semibold leading-6 text-foreground">{{ supplier().phone || 'N/A' }}</div>
+  <iv-card variant="default" padding="lg">
+    <iv-card-header>
+      <iv-card-title>Contact</iv-card-title>
+    </iv-card-header>
+    <iv-card-body>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Email</div>
+          <div class="mt-1 break-all text-sm font-semibold leading-6 text-foreground">
+            {{ supplier().contactEmail || 'N/A' }}
           </div>
         </div>
-      </iv-card-body>
-    </iv-card>
-
-    <iv-card variant="default" padding="lg">
-      <iv-card-header>
-        <iv-card-title>Audit</iv-card-title>
-      </iv-card-header>
-      <iv-card-body>
-        <div class="space-y-4">
-          <div>
-            <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Created At</div>
-            <div class="mt-1 text-sm font-semibold leading-6 text-foreground">
-              {{ supplier().createdAt | date: 'medium' }}
-            </div>
-          </div>
-          <div>
-            <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Created By</div>
-            <div class="mt-1 text-sm font-semibold leading-6 text-foreground">{{ supplier().createdBy || 'N/A' }}</div>
-          </div>
-          <div>
-            <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Last Modified</div>
-            <div class="mt-1 text-sm font-semibold leading-6 text-foreground">
-              {{ supplier().lastModifiedAt ? (supplier().lastModifiedAt | date: 'medium') : 'N/A' }}
-            </div>
-          </div>
-          <div>
-            <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Last Modified By</div>
-            <div class="mt-1 text-sm font-semibold leading-6 text-foreground">{{ supplier().lastModifiedBy || 'N/A' }}</div>
-          </div>
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Phone</div>
+          <div class="mt-1 text-sm font-semibold leading-6 text-foreground">{{ supplier().phone || 'N/A' }}</div>
         </div>
-      </iv-card-body>
-    </iv-card>
-  </div>
+      </div>
+    </iv-card-body>
+  </iv-card>
 </div>

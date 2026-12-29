@@ -42,15 +42,13 @@ describe('FinancialObligationOverviewCardComponent', () => {
     fixture.detectChanges();
   });
 
-  it('renders obligation information, status tag, financial summary, and audit trail', () => {
+  it('renders obligation information, status tag, and financial summary', () => {
     const element = fixture.nativeElement as HTMLElement;
     expect(element.textContent).toContain('Payable Information');
     expect(element.textContent).toContain('Alpha Industrial Supplies');
     expect(element.textContent).toContain('PO-2026-0042');
     expect(element.textContent).toContain('EGP 25,000.00');
     expect(element.textContent).toContain('EGP 8,500.00');
-    expect(element.textContent).toContain('admin');
-    expect(element.textContent).toContain('auditor');
     expect(element.querySelector('iv-tag')).not.toBeNull();
     expect(element.querySelector('p-tag')).toBeNull();
   });

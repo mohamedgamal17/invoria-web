@@ -1,4 +1,4 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   Copy,
   ExternalLink,
-  History,
   Info,
   LucideAngularModule,
   Wallet,
@@ -29,7 +28,6 @@ import { financialObligationStatusTone } from '../financial-obligation-status';
   selector: 'app-financial-obligation-overview-card',
   standalone: true,
   imports: [
-    DatePipe,
     DecimalPipe,
     RouterLink,
     LucideAngularModule,
@@ -54,7 +52,6 @@ export class FinancialObligationOverviewCardComponent {
 
   protected readonly infoIcon = Info;
   protected readonly walletIcon = Wallet;
-  protected readonly historyIcon = History;
   protected readonly copyIcon = Copy;
   protected readonly copiedIcon = Check;
   protected readonly externalLinkIcon = ExternalLink;

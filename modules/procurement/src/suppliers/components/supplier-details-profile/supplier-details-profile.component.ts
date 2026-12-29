@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { LucideAngularModule, Pencil } from 'lucide-angular';
 import { IV_BUTTON_COMPONENTS, IV_CARD_COMPONENTS } from '@invoria/ui';
@@ -8,7 +7,7 @@ import type { Supplier } from '@invoria/procurement/suppliers/models/supplier.en
 @Component({
   selector: 'app-supplier-details-profile',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule, IV_BUTTON_COMPONENTS, IV_CARD_COMPONENTS],
+  imports: [LucideAngularModule, IV_BUTTON_COMPONENTS, IV_CARD_COMPONENTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './supplier-details-profile.component.html',
 })

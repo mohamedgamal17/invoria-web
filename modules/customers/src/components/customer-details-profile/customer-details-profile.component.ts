@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { LucideAngularModule, Pencil } from 'lucide-angular';
 import { IV_BUTTON_COMPONENTS, IV_CARD_COMPONENTS, IvDividerComponent } from '@invoria/ui';
 
@@ -9,7 +8,6 @@ import type { Customer } from '@invoria/customers/models/customer.entity';
   selector: 'app-customer-details-profile',
   standalone: true,
   imports: [
-    DatePipe,
     LucideAngularModule,
     IV_BUTTON_COMPONENTS,
     IV_CARD_COMPONENTS,
