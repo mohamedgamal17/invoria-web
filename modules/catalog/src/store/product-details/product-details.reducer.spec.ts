@@ -97,9 +97,9 @@ describe('productDetailsReducer', () => {
 
     it('switches the tab', () => {
       const next = productDetailsReducer(loadedState(), {
-        ...PRODUCT_DETAILS_ACTIONS.setActiveTab({ activeTab: ProductDetailsTab.Orders }),
+        ...PRODUCT_DETAILS_ACTIONS.setActiveTab({ activeTab: ProductDetailsTab.Batches }),
       });
-      expect(next.activeTab).toBe(ProductDetailsTab.Orders);
+      expect(next.activeTab).toBe(ProductDetailsTab.Batches);
     });
   });
 

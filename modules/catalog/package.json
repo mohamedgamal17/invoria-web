@@ -12,7 +12,6 @@
     "@invoria/utils": "*",
     "@invoria/ui": "*",
     "@invoria/inventory": "*",
-    "@invoria/sales": "*",
     "@invoria/event-bus": "*"
   },
   "peerDependencies": {

@@ -17,7 +17,6 @@ export const PRODUCT_DETAILS_FEATURE_KEY = 'productDetails';
 export enum ProductDetailsTab {
   Info = 'info',
   Batches = 'batches',
-  Orders = 'orders',
 }
 
 export interface ProductDetailsState {

@@ -8,7 +8,7 @@ Product catalog feature module containing product listings, creation, edit, deta
   - `/products` (`ProductsPageComponent`): Paginated product list.
   - `/products/new` (`ProductFormPageComponent`): Create new product.
   - `/products/:id/edit` (`ProductFormPageComponent`): Edit product.
-  - `/products/:id` (`ProductDetailsPageComponent`): Product detail tabs (Info, Batches from `@invoria/inventory`, Orders from `@invoria/sales`).
+  - `/products/:id` (`ProductDetailsPageComponent`): Product detail tabs (Info, Batches from `@invoria/inventory`).
   - `/products/:id/batches`: Redirects to `/products/:id?tab=batches`.
 
 ## State Management
@@ -16,7 +16,6 @@ Product catalog feature module containing product listings, creation, edit, deta
 - `productsList`: Paginated product directory.
 - `productDetails`: Single active product entity.
 - `productBatches`: Embedded batch history for the current product.
-- `productOrders`: Embedded order summary for the current product.
 - `productsMutations`: Optimistic create/update sync.
 
 ## Event Bus Integration
