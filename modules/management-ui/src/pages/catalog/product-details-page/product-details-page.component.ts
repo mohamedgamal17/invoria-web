@@ -32,6 +32,7 @@ import {
   type PaginatorPageEvent,
 } from '@invoria/utils';
 import { NavbarBreadcrumbService } from '../../../layout/navbar-breadcrumb.service';
+import { AuditCardComponent } from '../../../shared/audit-card/audit-card.component';
 import { ProductDetailsInfoPanelComponent } from '@invoria/catalog/components/product-details-info-panel/product-details-info-panel.component';
 import { ProductBatchesPanelComponent } from '@invoria/inventory';
 import type { SaveBatchEvent } from '@invoria/inventory';
@@ -67,6 +68,7 @@ import { productBatchesSelectors } from '@invoria/catalog/store/product-details-
     IV_TOOLBAR_COMPONENTS,
     ProductDetailsInfoPanelComponent,
     ProductBatchesPanelComponent,
+    AuditCardComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './product-details-page.component.html',

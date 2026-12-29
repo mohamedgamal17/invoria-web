@@ -31,10 +31,7 @@
     </iv-alert>
   } @else if (displayOrder(); as order) {
     <div class="space-y-4">
-      <app-order-progress
-        [status]="order.status"
-        [orderAllocated]="order.orderAllocated"
-      />
+      <app-order-progress [status]="order.status" [orderAllocated]="order.orderAllocated" />
       <iv-page-header variant="card">
         <iv-page-header-eyebrow>Order</iv-page-header-eyebrow>
         <iv-page-header-title>{{ order.orderNumber }}</iv-page-header-title>
@@ -123,8 +120,17 @@
         <iv-tab [value]="tabs.Returns">Returns</iv-tab>
       </iv-tab-list>
       <iv-tab-panel [value]="tabs.Summary">
-        <div class="pt-5">
-          <app-order-summary-card [order]="order" [currencyCode]="currencyCode" />
+        <div class="grid grid-cols-1 gap-5 pt-5 lg:grid-cols-3 lg:items-start">
+          <app-order-summary-card
+            class="min-w-0 lg:col-span-2"
+            [order]="order"
+            [currencyCode]="currencyCode"
+          />
+          <app-audit-card
+            class="min-w-0 lg:col-span-1"
+            [createdAt]="order.createdAt"
+            [lastModifiedAt]="order.lastModifiedAt"
+          />
         </div>
       </iv-tab-panel>
       <iv-tab-panel [value]="tabs.LineItems">

@@ -84,11 +84,17 @@
         <iv-tab [value]="tabs.History">Status history</iv-tab>
       </iv-tab-list>
       <iv-tab-panel [value]="tabs.Overview">
-        <div class="pt-5 w-full">
+        <div class="grid grid-cols-1 gap-5 pt-5 w-full lg:grid-cols-3 lg:items-start">
           <app-purchase-order-details-overview-tab
+            class="min-w-0 lg:col-span-2"
             [purchaseOrder]="po"
             [currencyCode]="currencyCode"
             [supplierLine]="supplierLine(po)"
+          />
+          <app-audit-card
+            class="min-w-0 lg:col-span-1"
+            [createdAt]="po.createdAt"
+            [lastModifiedAt]="po.lastModifiedAt"
           />
         </div>
       </iv-tab-panel>

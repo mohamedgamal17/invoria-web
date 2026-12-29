@@ -24,6 +24,7 @@ import {
 } from '@invoria/ui';
 import { DEFAULT_CURRENCY_CODE, LOAD_STATUS, parseStringEnumTab, UrlStateService } from '@invoria/utils';
 import { FinancialObligationOverviewCardComponent } from '@invoria/financial/components/financial-obligation-overview-card/financial-obligation-overview-card.component';
+import { AuditCardComponent } from '../../../../shared/audit-card/audit-card.component';
 import { SettleModalComponent } from '@invoria/financial/components/settle-modal/settle-modal.component';
 import { SettlementsTabComponent } from '@invoria/financial/components/settlements-tab/settlements-tab.component';
 import type { Payable } from '@invoria/financial/payables/models/payable.entity';
@@ -59,6 +60,7 @@ import { payableDetailsSelectors } from '@invoria/financial/payables/store/payab
     FinancialObligationOverviewCardComponent,
     SettlementsTabComponent,
     SettleModalComponent,
+    AuditCardComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './payable-details-page.component.html',

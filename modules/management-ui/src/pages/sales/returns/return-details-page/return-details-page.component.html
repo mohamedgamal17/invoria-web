@@ -54,7 +54,14 @@
       </iv-page-header>
     </div>
 
-    <app-return-details-info [return]="ret" />
+    <div class="grid grid-cols-1 gap-5 lg:grid-cols-3 lg:items-start">
+      <app-return-details-info class="min-w-0 lg:col-span-2" [return]="ret" />
+      <app-audit-card
+        class="min-w-0 lg:col-span-1"
+        [createdAt]="ret.createdAt"
+        [lastModifiedAt]="ret.lastModifiedAt"
+      />
+    </div>
 
     <app-return-details-lines [returnLines]="ret.returnLines" />
   }

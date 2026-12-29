@@ -52,6 +52,7 @@ import { PURCHASE_ORDER_DETAILS_ACTIONS } from '@invoria/procurement/purchase-or
 import { PurchaseOrderDetailsTab } from '@invoria/procurement/purchase-orders/store/purchase-order-details/purchase-order-details.reducer';
 import { purchaseOrderDetailsSelectors } from '@invoria/procurement/purchase-orders/store/purchase-order-details/purchase-order-details.selectors';
 import { PurchaseOrderDetailsOverviewTabComponent } from '@invoria/procurement/purchase-orders/components/purchase-order-details-overview-tab/purchase-order-details-overview-tab.component';
+import { AuditCardComponent } from '../../../../shared/audit-card/audit-card.component';
 import { PurchaseOrderDetailsLinesTabComponent } from '@invoria/procurement/purchase-orders/components/purchase-order-details-lines-tab/purchase-order-details-lines-tab.component';
 import {
   PurchaseOrderDetailsHistoryTabComponent,
@@ -74,6 +75,7 @@ import {
     PurchaseOrderDetailsOverviewTabComponent,
     PurchaseOrderDetailsLinesTabComponent,
     PurchaseOrderDetailsHistoryTabComponent,
+    AuditCardComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './purchase-order-details-page.component.html',

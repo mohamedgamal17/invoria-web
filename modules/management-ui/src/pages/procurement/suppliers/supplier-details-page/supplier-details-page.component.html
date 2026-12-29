@@ -42,8 +42,17 @@
         <iv-tab [value]="tabs.PurchaseOrders">Purchase orders</iv-tab>
       </iv-tab-list>
       <iv-tab-panel [value]="tabs.Profile">
-        <div class="pt-5">
-          <app-supplier-details-profile [supplier]="supplier" (edit)="goToEdit()" />
+        <div class="grid grid-cols-1 gap-5 pt-5 lg:grid-cols-3 lg:items-start">
+          <app-supplier-details-profile
+            class="min-w-0 lg:col-span-2"
+            [supplier]="supplier"
+            (edit)="goToEdit()"
+          />
+          <app-audit-card
+            class="min-w-0 lg:col-span-1"
+            [createdAt]="supplier.createdAt"
+            [lastModifiedAt]="supplier.lastModifiedAt"
+          />
         </div>
       </iv-tab-panel>
       <iv-tab-panel [value]="tabs.PurchaseOrders">

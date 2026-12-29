@@ -20,6 +20,7 @@ import { type PaginatorPageEvent } from '@invoria/utils';
 import { UrlStateService } from '@invoria/utils';
 import { CustomerDetailsOrdersTabComponent } from '@invoria/customers/components/customer-details-orders-tab/customer-details-orders-tab.component';
 import { CustomerDetailsProfileComponent } from '@invoria/customers/components/customer-details-profile/customer-details-profile.component';
+import { AuditCardComponent } from '../../../shared/audit-card/audit-card.component';
 import {
   IV_ALERT_COMPONENTS,
   IV_BUTTON_COMPONENTS,
@@ -57,6 +58,7 @@ import { customerOrdersSelectors } from '@invoria/customers/store/customer-detai
     IvSkeletonComponent,
     CustomerDetailsProfileComponent,
     CustomerDetailsOrdersTabComponent,
+    AuditCardComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './customer-details-page.component.html',

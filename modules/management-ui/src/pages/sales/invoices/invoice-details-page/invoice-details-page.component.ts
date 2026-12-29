@@ -24,6 +24,7 @@ import {
 } from '@invoria/ui';
 import { DEFAULT_CURRENCY_CODE, parseStringEnumTab, UrlStateService } from '@invoria/utils';
 import { InvoiceDetailsOverviewCardComponent } from '@invoria/sales/invoices/components/invoice-details-overview-card/invoice-details-overview-card.component';
+import { AuditCardComponent } from '../../../../shared/audit-card/audit-card.component';
 import { InvoiceDetailsItemsTabComponent } from '@invoria/sales/invoices/components/invoice-details-items-tab/invoice-details-items-tab.component';
 import { INVOICE_DETAILS_ACTIONS } from '@invoria/sales/invoices/store/invoice-details/invoice-details.actions';
 import { InvoiceDetailsTab } from '@invoria/sales/invoices/store/invoice-details/invoice-details.reducer';
@@ -53,6 +54,7 @@ import { invoiceDetailsSelectors } from '@invoria/sales/invoices/store/invoice-d
     IV_TOOLBAR_COMPONENTS,
     InvoiceDetailsOverviewCardComponent,
     InvoiceDetailsItemsTabComponent,
+    AuditCardComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './invoice-details-page.component.html',

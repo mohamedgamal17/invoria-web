@@ -69,8 +69,17 @@
       </iv-tab-list>
 
       <iv-tab-panel [value]="tabs.Profile">
-        <div class="pt-5">
-          <app-customer-details-profile [customer]="customer" (edit)="goToEdit()" />
+        <div class="grid grid-cols-1 gap-5 pt-5 lg:grid-cols-3 lg:items-start">
+          <app-customer-details-profile
+            class="min-w-0 lg:col-span-2"
+            [customer]="customer"
+            (edit)="goToEdit()"
+          />
+          <app-audit-card
+            class="min-w-0 lg:col-span-1"
+            [createdAt]="customer.createdAt"
+            [lastModifiedAt]="customer.lastModifiedAt"
+          />
         </div>
       </iv-tab-panel>
 

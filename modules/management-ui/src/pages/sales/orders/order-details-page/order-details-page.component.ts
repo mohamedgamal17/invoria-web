@@ -48,6 +48,7 @@ import { OrderDetailsLineItemsTabComponent } from '@invoria/sales/orders/compone
 import { OrderDetailsPaymentTabComponent } from '@invoria/sales/orders/components/order-details-payment-tab/order-details-payment-tab.component';
 import { OrderDetailsReturnItemsTabComponent } from '@invoria/sales/orders/components/order-details-return-items-tab/order-details-return-items-tab.component';
 import { OrderSummaryCardComponent } from '@invoria/sales/orders/components/order-summary-card/order-summary-card.component';
+import { AuditCardComponent } from '../../../../shared/audit-card/audit-card.component';
 import { OrderProgressComponent } from '@invoria/sales/orders/components/order-progress/order-progress.component';
 import { RecordPaymentDialogComponent } from '@invoria/sales/orders/components/record-payment-dialog/record-payment-dialog.component';
 import { OrderReturnItemsDialogComponent } from '@invoria/sales/orders/components/order-return-items-dialog/order-return-items-dialog.component';
@@ -81,6 +82,7 @@ import { orderDetailsSelectors } from '@invoria/sales/orders/store/order-details
     OrderReturnItemsDialogComponent,
     OrderSummaryCardComponent,
     OrderProgressComponent,
+    AuditCardComponent,
     RecordPaymentDialogComponent,
     RouterLink,
     IV_ALERT_COMPONENTS,

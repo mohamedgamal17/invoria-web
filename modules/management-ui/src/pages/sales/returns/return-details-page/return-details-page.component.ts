@@ -41,6 +41,7 @@ import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
 import { ReturnDetailsInfoComponent } from '@invoria/sales/returns/components/return-details-info/return-details-info.component';
 import { ReturnDetailsLinesComponent } from '@invoria/sales/returns/components/return-details-lines/return-details-lines.component';
 import { ReturnProgressComponent } from '@invoria/sales/returns/components/return-progress/return-progress.component';
+import { AuditCardComponent } from '../../../../shared/audit-card/audit-card.component';
 
 @Component({
   selector: 'app-return-details-page',
@@ -56,6 +57,7 @@ import { ReturnProgressComponent } from '@invoria/sales/returns/components/retur
     ReturnDetailsInfoComponent,
     ReturnDetailsLinesComponent,
     ReturnProgressComponent,
+    AuditCardComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './return-details-page.component.html',

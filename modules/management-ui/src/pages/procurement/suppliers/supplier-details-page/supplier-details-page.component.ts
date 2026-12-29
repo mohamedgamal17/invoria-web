@@ -28,6 +28,7 @@ import { type PaginatorPageEvent } from '@invoria/utils';
 import { PaginationService } from '@invoria/utils';
 import { UrlStateService } from '@invoria/utils';
 import { SupplierDetailsProfileComponent } from '@invoria/procurement/suppliers/components/supplier-details-profile/supplier-details-profile.component';
+import { AuditCardComponent } from '../../../../shared/audit-card/audit-card.component';
 import { SupplierDetailsPurchaseOrdersTabComponent } from '@invoria/procurement/suppliers/components/supplier-details-purchase-orders-tab/supplier-details-purchase-orders-tab.component';
 import { SUPPLIER_DETAILS_ACTIONS } from '@invoria/procurement/suppliers/store/supplier-details/supplier-details.actions';
 import { SupplierDetailsTab } from '@invoria/procurement/suppliers/store/supplier-details/supplier-details.reducer';
@@ -59,6 +60,7 @@ import { supplierPurchaseOrdersSelectors } from '@invoria/procurement/suppliers/
     IV_TOOLBAR_COMPONENTS,
     SupplierDetailsProfileComponent,
     SupplierDetailsPurchaseOrdersTabComponent,
+    AuditCardComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './supplier-details-page.component.html',
