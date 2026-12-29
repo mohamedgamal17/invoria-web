@@ -1,6 +1,5 @@
 import { Meta, Story } from '@storybook/addon-docs/blocks';
 import * as ProductDetailsInfoPanel from '../../../../modules/catalog/src/components/product-details-info-panel/product-details-info-panel.component.stories';
-import * as ProductDetailsOrdersPanel from '../../../../modules/catalog/src/components/product-details-orders-panel/product-details-orders-panel.component.stories';
 import * as ProductList from '../../../../modules/catalog/src/components/product-list/product-list.component.stories';
 import * as ProductsBreadcrumb from '../../../../modules/catalog/src/components/products-breadcrumb/products-breadcrumb.component.stories';
 
@@ -13,7 +12,7 @@ import * as ProductsBreadcrumb from '../../../../modules/catalog/src/components/
 Organized, responsive preview of every presentational component in the `Catalog` module. Wide tables, panels, headers, and forms span the full row for readability, while compact primitives adapt to a multi-column grid.
 
 <div className="sb-gallery-stats">
-  <span className="sb-gallery-count">4 components</span>
+  <span className="sb-gallery-count">3 components</span>
   <span className="sb-gallery-count">3 categories</span>
   <span className="sb-gallery-count">1 module</span>
 </div>
@@ -21,13 +20,13 @@ Organized, responsive preview of every presentational component in the `Catalog`
 <ul className="sb-gallery-toc">
   <li><a href="#catalog-headers-navigation">Headers & Navigation <span className="sb-gallery-count">1</span></a></li>
   <li><a href="#catalog-lists-tables">Lists & Tables <span className="sb-gallery-count">1</span></a></li>
-  <li><a href="#catalog-panels-cards">Panels & Cards <span className="sb-gallery-count">2</span></a></li>
+  <li><a href="#catalog-panels-cards">Panels & Cards <span className="sb-gallery-count">1</span></a></li>
 </ul>
 
 <section className="sb-gallery-module" id="catalog">
   <div className="sb-gallery-module-header">
     <h2>Catalog</h2>
-    <span className="sb-gallery-count">4 components</span>
+    <span className="sb-gallery-count">3 components</span>
   </div>
 
 <div className="sb-gallery-category" id="catalog-headers-navigation">
@@ -81,7 +80,7 @@ Organized, responsive preview of every presentational component in the `Catalog`
 <div className="sb-gallery-category" id="catalog-panels-cards">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Panels & Cards</h3>
-    <span className="sb-gallery-count">2</span>
+    <span className="sb-gallery-count">1</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
@@ -97,23 +96,12 @@ Organized, responsive preview of every presentational component in the `Catalog`
       <Story of={ProductDetailsInfoPanel.Default} meta={ProductDetailsInfoPanel} />
     </div>
   </div>
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-catalog-productdetailsorderspanel">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Product Details Orders Panel</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">WithOrders</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ProductDetailsOrdersPanel.WithOrders} meta={ProductDetailsOrdersPanel} />
-    </div>
-  </div>
     </div>
   </div>
   </div>
 </div>
 </section>
 
-<p className="sb-hint">Total components rendered: 4.</p>
+<p className="sb-hint">Total components rendered: 3.</p>
 
 </div>

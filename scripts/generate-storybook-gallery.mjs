@@ -53,7 +53,6 @@ const FULL_WIDTH_BASES = new Set([
   'navigation-menu',
   'settlements-tab',
   'product-details-info-panel',
-  'product-details-orders-panel',
   'financial-obligation-list',
   'financial-obligation-overview-card',
   'name-filter-panel',

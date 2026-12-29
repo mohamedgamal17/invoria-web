@@ -49,6 +49,7 @@ import * as FilterFields from '../../../../modules/ui/src/filter-panel/filter-fi
 import * as FilterHeader from '../../../../modules/ui/src/filter-panel/filter-header/filter-header.component.stories';
 import * as FilterPanel from '../../../../modules/ui/src/filter-panel/filter-panel/filter-panel.component.stories';
 import * as FloatLabel from '../../../../modules/ui/src/forms/float-label/float-label.component.stories';
+import * as InputError from '../../../../modules/ui/src/forms/input-error/input-error.component.stories';
 import * as InputPrefix from '../../../../modules/ui/src/forms/inputs/input-prefix/input-prefix.component.stories';
 import * as InputSuffix from '../../../../modules/ui/src/forms/inputs/input-suffix/input-suffix.component.stories';
 import * as IvItem from '../../../../modules/ui/src/common/item/iv-item/iv-item.component.stories';
@@ -172,7 +173,7 @@ import * as TreeItemLabel from '../../../../modules/ui/src/tree/tree-item-label/
 Organized, responsive preview of every presentational component in the `Ui` module. Wide tables, panels, headers, and forms span the full row for readability, while compact primitives adapt to a multi-column grid.
 
 <div className="sb-gallery-stats">
-  <span className="sb-gallery-count">163 components</span>
+  <span className="sb-gallery-count">164 components</span>
   <span className="sb-gallery-count">6 categories</span>
   <span className="sb-gallery-count">1 module</span>
 </div>
@@ -181,7 +182,7 @@ Organized, responsive preview of every presentational component in the `Ui` modu
   <li><a href="#ui-headers-navigation">Headers & Navigation <span className="sb-gallery-count">37</span></a></li>
   <li><a href="#ui-lists-tables">Lists & Tables <span className="sb-gallery-count">15</span></a></li>
   <li><a href="#ui-panels-cards">Panels & Cards <span className="sb-gallery-count">15</span></a></li>
-  <li><a href="#ui-forms-filters">Forms & Filters <span className="sb-gallery-count">30</span></a></li>
+  <li><a href="#ui-forms-filters">Forms & Filters <span className="sb-gallery-count">31</span></a></li>
   <li><a href="#ui-data-visualization-progress">Data Visualization & Progress <span className="sb-gallery-count">21</span></a></li>
   <li><a href="#ui-feedback-overlays">Feedback & Overlays <span className="sb-gallery-count">45</span></a></li>
 </ul>
@@ -189,7 +190,7 @@ Organized, responsive preview of every presentational component in the `Ui` modu
 <section className="sb-gallery-module" id="ui">
   <div className="sb-gallery-module-header">
     <h2>Ui</h2>
-    <span className="sb-gallery-count">163 components</span>
+    <span className="sb-gallery-count">164 components</span>
   </div>
 
 <div className="sb-gallery-category" id="ui-headers-navigation">
@@ -1004,7 +1005,7 @@ Organized, responsive preview of every presentational component in the `Ui` modu
 <div className="sb-gallery-category" id="ui-forms-filters">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Forms & Filters</h3>
-    <span className="sb-gallery-count">30</span>
+    <span className="sb-gallery-count">31</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
@@ -1211,6 +1212,17 @@ Organized, responsive preview of every presentational component in the `Ui` modu
     </div>
     <div className="sb-gallery-story">
       <Story of={Checkbox.Default} meta={Checkbox} />
+    </div>
+  </div>
+  <div className="sb-gallery-card" id="card-ui-inputerror">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Input Error</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={InputError.Default} meta={InputError} />
     </div>
   </div>
   <div className="sb-gallery-card" id="card-ui-labeltext">
@@ -2115,6 +2127,6 @@ Organized, responsive preview of every presentational component in the `Ui` modu
 </div>
 </section>
 
-<p className="sb-hint">Total components rendered: 163.</p>
+<p className="sb-hint">Total components rendered: 164.</p>
 
 </div>

@@ -49,6 +49,7 @@ import * as FilterFields from '../../modules/ui/src/filter-panel/filter-fields/f
 import * as FilterHeader from '../../modules/ui/src/filter-panel/filter-header/filter-header.component.stories';
 import * as FilterPanel from '../../modules/ui/src/filter-panel/filter-panel/filter-panel.component.stories';
 import * as FloatLabel from '../../modules/ui/src/forms/float-label/float-label.component.stories';
+import * as InputError from '../../modules/ui/src/forms/input-error/input-error.component.stories';
 import * as InputPrefix from '../../modules/ui/src/forms/inputs/input-prefix/input-prefix.component.stories';
 import * as InputSuffix from '../../modules/ui/src/forms/inputs/input-suffix/input-suffix.component.stories';
 import * as IvItem from '../../modules/ui/src/common/item/iv-item/iv-item.component.stories';
@@ -165,7 +166,6 @@ import * as TreeItemLabel from '../../modules/ui/src/tree/tree-item-label/tree-i
 import * as NameFilterPanel from '../../modules/management-ui/src/shared/name-filter-panel/name-filter-panel.component.stories';
 import * as ReportPeriodFilterPanel from '../../modules/management-ui/src/shared/report-period-filter-panel/report-period-filter-panel.component.stories';
 import * as ProductDetailsInfoPanel from '../../modules/catalog/src/components/product-details-info-panel/product-details-info-panel.component.stories';
-import * as ProductDetailsOrdersPanel from '../../modules/catalog/src/components/product-details-orders-panel/product-details-orders-panel.component.stories';
 import * as ProductList from '../../modules/catalog/src/components/product-list/product-list.component.stories';
 import * as ProductsBreadcrumb from '../../modules/catalog/src/components/products-breadcrumb/products-breadcrumb.component.stories';
 import * as CustomerDetailsOrdersTab from '../../modules/customers/src/components/customer-details-orders-tab/customer-details-orders-tab.component.stories';
@@ -231,9 +231,9 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/StatCard â
 </div>
 
 <ul className="sb-gallery-toc">
-  <li><a href="#ui">Ui <span className="sb-gallery-count">163</span></a></li>
+  <li><a href="#ui">Ui <span className="sb-gallery-count">164</span></a></li>
   <li><a href="#management-ui">Management Ui <span className="sb-gallery-count">2</span></a></li>
-  <li><a href="#catalog">Catalog <span className="sb-gallery-count">4</span></a></li>
+  <li><a href="#catalog">Catalog <span className="sb-gallery-count">3</span></a></li>
   <li><a href="#customers">Customers <span className="sb-gallery-count">4</span></a></li>
   <li><a href="#financial">Financial <span className="sb-gallery-count">5</span></a></li>
   <li><a href="#inventory">Inventory <span className="sb-gallery-count">3</span></a></li>
@@ -244,7 +244,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/StatCard â
 <section className="sb-gallery-module" id="ui">
   <div className="sb-gallery-module-header">
     <h2>Ui</h2>
-    <span className="sb-gallery-count">163 components</span>
+    <span className="sb-gallery-count">164 components</span>
   </div>
 
 <div className="sb-gallery-category" id="ui-headers-navigation">
@@ -1059,7 +1059,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/StatCard â
 <div className="sb-gallery-category" id="ui-forms-filters">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Forms & Filters</h3>
-    <span className="sb-gallery-count">30</span>
+    <span className="sb-gallery-count">31</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
@@ -1266,6 +1266,17 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/StatCard â
     </div>
     <div className="sb-gallery-story">
       <Story of={Checkbox.Default} meta={Checkbox} />
+    </div>
+  </div>
+  <div className="sb-gallery-card" id="card-ui-inputerror">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Input Error</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={InputError.Default} meta={InputError} />
     </div>
   </div>
   <div className="sb-gallery-card" id="card-ui-labeltext">
@@ -2215,7 +2226,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/StatCard â
 <section className="sb-gallery-module" id="catalog">
   <div className="sb-gallery-module-header">
     <h2>Catalog</h2>
-    <span className="sb-gallery-count">4 components</span>
+    <span className="sb-gallery-count">3 components</span>
   </div>
 
 <div className="sb-gallery-category" id="catalog-headers-navigation">
@@ -2269,7 +2280,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/StatCard â
 <div className="sb-gallery-category" id="catalog-panels-cards">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Panels & Cards</h3>
-    <span className="sb-gallery-count">2</span>
+    <span className="sb-gallery-count">1</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
@@ -2283,17 +2294,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/StatCard â
     </div>
     <div className="sb-gallery-story">
       <Story of={ProductDetailsInfoPanel.Default} meta={ProductDetailsInfoPanel} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-catalog-productdetailsorderspanel">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Product Details Orders Panel</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">WithOrders</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={ProductDetailsOrdersPanel.WithOrders} meta={ProductDetailsOrdersPanel} />
     </div>
   </div>
     </div>
