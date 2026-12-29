@@ -1,0 +1,53 @@
+<iv-card variant="default" padding="lg">
+  <div class="flex flex-col gap-5">
+    <div class="flex items-center gap-3">
+      <div
+        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-surface-2 text-primary"
+      >
+        <lucide-icon [img]="historyIcon" [size]="16" aria-hidden="true" />
+      </div>
+      <div class="min-w-0">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          {{ eyebrow() }}
+        </div>
+        <h3 class="text-sm font-semibold text-foreground m-0">{{ title() }}</h3>
+      </div>
+    </div>
+
+    <div
+      class="grid grid-cols-1 divide-y divide-border-subtle border-t border-border-subtle pt-4 md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-1 lg:divide-x-0 lg:divide-y"
+    >
+      <div class="flex items-start gap-3 pb-4 md:pb-0 md:pr-8 lg:pb-4 lg:pr-0">
+        <div
+          class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
+        >
+          <lucide-icon [img]="createdIcon" [size]="14" aria-hidden="true" />
+        </div>
+        <div class="min-w-0 flex-1 space-y-1">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Created
+          </div>
+          <div class="text-sm font-semibold tabular-nums text-foreground">
+            {{ createdAt() ? (createdAt() | date: 'medium') : '—' }}
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3 pt-4 md:pt-0 md:pl-8 lg:pt-4 lg:pl-0">
+        <div
+          class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-2 text-muted-foreground"
+        >
+          <lucide-icon [img]="modifiedIcon" [size]="14" aria-hidden="true" />
+        </div>
+        <div class="min-w-0 flex-1 space-y-1">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Last Modified
+          </div>
+          <div class="text-sm font-semibold tabular-nums text-foreground">
+            {{ lastModifiedAt() ? (lastModifiedAt() | date: 'medium') : '—' }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</iv-card>
