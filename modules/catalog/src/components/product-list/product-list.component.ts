@@ -44,6 +44,7 @@ export class ProductListComponent {
   protected readonly currencyCode = signal(DEFAULT_CURRENCY_CODE);
   protected readonly arrowRightIcon = ArrowRight;
   protected readonly emptyIcon = Package;
+  protected readonly productIcon = Package;
   protected readonly resetIcon = RotateCcw;
 
   products = input.required<Product[]>();

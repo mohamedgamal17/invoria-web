@@ -97,6 +97,28 @@ describe('ProductListComponent', () => {
     fixture.componentRef.setInput('isListLoading', false);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelectorAll('iv-empty-state').length).toBeGreaterThanOrEqual(1);
+    expect(fixture.nativeElement.querySelectorAll('iv-empty-state').length).toBeGreaterThanOrEqual(
+      1,
+    );
+  });
+
+  it('should render a product icon badge beside the product name in mobile and desktop views', () => {
+    const iconBadges = fixture.nativeElement.querySelectorAll(
+      'div[aria-hidden="true"].bg-secondary\\/10.text-secondary lucide-icon',
+    );
+    expect(iconBadges.length).toBe(2);
+  });
+
+  it('should render view buttons with secondary outline appearance', () => {
+    const viewButtons = (
+      Array.from(
+        fixture.nativeElement.querySelectorAll('iv-button button.iv-btn'),
+      ) as HTMLButtonElement[]
+    ).filter((button) => button.textContent?.includes('View'));
+    expect(viewButtons.length).toBe(2);
+    for (const button of viewButtons) {
+      expect(button.classList.contains('iv-btn--secondary')).toBe(true);
+      expect(button.classList.contains('iv-btn--outline')).toBe(true);
+    }
   });
 });
