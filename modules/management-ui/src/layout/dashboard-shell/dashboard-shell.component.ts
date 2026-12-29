@@ -4,6 +4,7 @@ import { RouterOutlet } from '@angular/router';
 import { NavigationLoadingService } from '@invoria/core';
 import { DashboardNavbarComponent } from '../dashboard-navbar/dashboard-navbar.component';
 import { DashboardSidebarComponent } from '../dashboard-sidebar/dashboard-sidebar.component';
+import { NavbarBreadcrumbService } from '../navbar-breadcrumb.service';
 
 @Component({
   selector: 'app-dashboard-shell',
@@ -19,6 +20,7 @@ export class DashboardShellComponent {
   readonly isMobileSidebarOpen = signal(false);
   readonly isSidebarCollapsed = signal(false);
   readonly navigationLoading = inject(NavigationLoadingService);
+  readonly breadcrumbService = inject(NavbarBreadcrumbService);
 
   openMobileSidebar(): void {
     if (!this.isMobileSidebarOpen() && typeof document !== 'undefined') {

@@ -1,25 +1,22 @@
-.nav-user-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 0.25rem 0.625rem 0.25rem 0.25rem;
-  border-radius: 9999px;
-  border: 1px solid var(--c-border);
-  background-color: var(--c-surface-2);
-  cursor: pointer;
-  transition:
-    background-color var(--m-duration-200) var(--m-ease-standard),
-    box-shadow var(--m-duration-200) var(--m-ease-standard),
-    border-color var(--m-duration-200) var(--m-ease-standard);
+.route-progress-indicator {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--c-primary), transparent 80%) 0%,
+    color-mix(in srgb, var(--c-primary), transparent 10%) 50%,
+    var(--c-primary) 100%
+  );
+  animation: route-progress-indeterminate 1.2s ease-in-out infinite;
 }
 
-.nav-user-btn:hover {
-  background-color: var(--c-muted);
-  border-color: var(--c-border);
-  box-shadow: var(--sh-sm);
-}
+@keyframes route-progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
 
-.nav-user-btn:focus-visible {
-  outline: 2px solid var(--c-focus);
-  outline-offset: 2px;
+  100% {
+    transform: translateX(260%);
+  }
 }

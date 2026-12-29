@@ -1,11 +1,12 @@
-<header class="sticky top-0 z-30 border-b border-border-outer bg-surface/85 backdrop-blur">
-  <div class="mx-auto flex h-14 w-full max-w-7xl items-center gap-2 px-4 md:px-6">
+<header
+  class="relative flex h-14 items-center gap-2 overflow-hidden rounded-xl border border-border-outer bg-surface-2 px-3 shadow-md md:px-4"
+>
+  <div class="md:hidden">
     <iv-button
       variant="secondary"
       appearance="ghost"
       size="sm"
       shape="rounded"
-      styleClass="md:hidden"
       ariaLabel="Open navigation menu"
       (click)="menuClick.emit()"
     >
@@ -13,13 +14,14 @@
         <lucide-icon [img]="menuIcon" [size]="18" aria-hidden="true" />
       </iv-button-icon>
     </iv-button>
+  </div>
 
+  <div class="hidden md:inline-flex">
     <iv-button
       variant="secondary"
       appearance="ghost"
       size="sm"
       shape="rounded"
-      styleClass="hidden md:inline-flex"
       [ariaLabel]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
       [attr.aria-pressed]="collapsed()"
       (click)="collapseToggle.emit()"
@@ -32,82 +34,47 @@
         />
       </iv-button-icon>
     </iv-button>
+  </div>
 
+  @if (breadcrumbs().length > 0) {
+    <span class="h-5 w-px shrink-0 bg-border-subtle" aria-hidden="true"></span>
+    <div class="min-w-0 flex-1 overflow-hidden">
+      <iv-breadcrumb [maxItems]="3" styleClass="min-w-0 truncate">
+        @for (item of breadcrumbs(); track $index; let isLast = $last) {
+          <iv-breadcrumb-item [routerLink]="!isLast && item.routerLink ? item.routerLink : null">
+            {{ item.label }}
+          </iv-breadcrumb-item>
+        }
+      </iv-breadcrumb>
+    </div>
+  } @else {
     <div class="flex-1"></div>
+  }
 
-    <iv-button
-      variant="secondary"
-      appearance="ghost"
-      size="sm"
-      shape="rounded"
-      [ariaLabel]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
-      (click)="theme.toggleDark()"
-    >
-      <iv-button-icon>
-        <lucide-icon
-          [img]="theme.isDark() ? sunIcon : moonIcon"
-          [size]="18"
-          class="transition-transform duration-200"
-          aria-hidden="true"
-        />
-      </iv-button-icon>
-    </iv-button>
-
-    <button
-      #userMenuTrigger
-      type="button"
-      class="nav-user-btn"
-      aria-haspopup="menu"
-      [attr.aria-expanded]="isUserMenuVisible()"
-      aria-label="Open user menu"
-      (click)="userMenu.toggle(userMenuTrigger)"
-    >
-      <span
-        class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground shadow-sm shadow-primary/25"
-      >
-        {{ user.initials }}
-      </span>
-      <span class="hidden min-w-0 flex-col items-start leading-tight sm:flex">
-        <span class="max-w-36 truncate text-xs font-semibold text-foreground">{{ user.name }}</span>
-        <span class="max-w-36 truncate text-2xs text-muted-foreground">{{ user.email }}</span>
-      </span>
+  <iv-button
+    variant="secondary"
+    appearance="ghost"
+    size="sm"
+    shape="rounded"
+    [ariaLabel]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+    (click)="theme.toggleDark()"
+  >
+    <iv-button-icon>
       <lucide-icon
-        [img]="chevronDownIcon"
-        [size]="14"
-        class="hidden shrink-0 text-muted-foreground transition-transform duration-200 sm:block"
-        [class.rotate-180]="isUserMenuVisible()"
+        [img]="theme.isDark() ? sunIcon : moonIcon"
+        [size]="18"
+        class="transition-transform duration-200"
         aria-hidden="true"
       />
-    </button>
+    </iv-button-icon>
+  </iv-button>
 
-    <iv-menu
-      #userMenu
-      [(open)]="isUserMenuVisible"
-      [anchor]="userMenuTrigger"
-      placement="bottom-end"
-      [offset]="8"
-      ariaLabel="User menu"
+  @if (loading()) {
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 overflow-hidden"
+      aria-hidden="true"
     >
-      <iv-menu-label>{{ user.name }}</iv-menu-label>
-      <iv-menu-item>
-        <iv-item-media>
-          <lucide-icon [img]="userIcon" [size]="15" aria-hidden="true" />
-        </iv-item-media>
-        <iv-item-title>Profile</iv-item-title>
-      </iv-menu-item>
-      <iv-menu-item>
-        <iv-item-media>
-          <lucide-icon [img]="settingsIcon" [size]="15" aria-hidden="true" />
-        </iv-item-media>
-        <iv-item-title>Settings</iv-item-title>
-      </iv-menu-item>
-      <iv-menu-separator />
-      <iv-menu-item styleClass="text-danger">
-        <iv-item-media>
-          <lucide-icon [img]="logOutIcon" [size]="15" aria-hidden="true" />
-        </iv-item-media>
-        <iv-item-title>Log out</iv-item-title>
-      </iv-menu-item>
-    </iv-menu>
-  </div>
+      <div class="route-progress-indicator"></div>
+    </div>
+  }
 </header>

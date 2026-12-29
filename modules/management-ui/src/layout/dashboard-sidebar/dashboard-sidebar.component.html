@@ -1,5 +1,5 @@
 <aside
-  class="sticky top-0 z-20 flex h-dvh shrink-0 flex-col overflow-hidden border-r border-border-outer bg-surface-2 transition-all duration-300 ease-in-out"
+  class="z-20 flex h-full shrink-0 flex-col overflow-hidden rounded-xl border border-border-outer bg-surface-2 shadow-md transition-all duration-300 ease-in-out md:sticky md:top-3 md:h-[calc(100dvh-1.5rem)]"
   [class.w-64]="!collapsed()"
   [class.w-20]="collapsed()"
 >
@@ -15,7 +15,9 @@
     </div>
     @if (!collapsed()) {
       <div class="flex min-w-0 flex-col">
-        <span class="whitespace-nowrap text-sm font-bold tracking-tight text-foreground">Invoria</span>
+        <span class="whitespace-nowrap text-sm font-bold tracking-tight text-foreground"
+          >Invoria</span
+        >
         <span
           class="whitespace-nowrap text-2xs font-medium uppercase tracking-widest text-muted-foreground"
           >Operations Admin</span
@@ -27,7 +29,7 @@
   <div class="custom-scrollbar flex-1 overflow-y-auto py-3">
     @if (collapsed()) {
       <nav class="space-y-1 px-2" aria-label="Main navigation">
-        @for (item of flatItems(); track item.path) {
+        @for (item of collapsedItems(); track item.path) {
           <a
             [routerLink]="item.path"
             routerLinkActive="active"
@@ -66,7 +68,9 @@
               <span class="whitespace-nowrap">{{ entry.label }}</span>
             </a>
           } @else {
-            <div class="mt-3 border-t border-border-subtle pt-3 first:mt-0 first:border-t-0 first:pt-0">
+            <div
+              class="mt-3 border-t border-border-subtle pt-3 first:mt-0 first:border-t-0 first:pt-0"
+            >
               <button
                 type="button"
                 class="group-header"

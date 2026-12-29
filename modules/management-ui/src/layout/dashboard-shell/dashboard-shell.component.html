@@ -1,6 +1,9 @@
 <div class="min-h-dvh bg-surface text-foreground invoria-gradient-surface">
   <div class="grid min-h-dvh grid-cols-1 md:grid-cols-[auto_1fr]">
-    <app-dashboard-sidebar class="hidden md:block" [collapsed]="isSidebarCollapsed()" />
+    <app-dashboard-sidebar
+      class="hidden md:block md:p-3 md:pr-0"
+      [collapsed]="isSidebarCollapsed()"
+    />
 
     @if (isMobileSidebarOpen()) {
       <div
@@ -9,23 +12,21 @@
         aria-hidden="true"
       ></div>
       <app-dashboard-sidebar
-        class="mobile-drawer fixed inset-y-0 left-0 z-50 md:hidden"
+        class="mobile-drawer fixed inset-y-3 left-3 z-50 md:hidden"
         [collapsed]="false"
         (navigate)="closeMobileSidebar()"
       />
     }
 
-    <div class="min-w-0">
+    <div class="flex min-w-0 flex-col">
       <app-dashboard-navbar
+        class="sticky top-3 z-30 mx-3 mt-3 block"
         [collapsed]="isSidebarCollapsed()"
+        [loading]="navigationLoading.isLoading()"
+        [breadcrumbs]="breadcrumbService.items()"
         (collapseToggle)="toggleSidebarCollapsed()"
         (menuClick)="openMobileSidebar()"
       />
-      <div class="relative h-1 overflow-hidden bg-foreground/10" aria-hidden="true">
-        @if (navigationLoading.isLoading()) {
-          <div class="route-progress-indicator"></div>
-        }
-      </div>
       <main class="mx-auto w-full max-w-7xl p-4 md:p-6">
         <router-outlet />
       </main>

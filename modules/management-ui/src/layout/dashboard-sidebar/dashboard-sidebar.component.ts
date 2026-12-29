@@ -65,8 +65,10 @@ export class DashboardSidebarComponent {
 
   private readonly router = inject(Router);
 
-  protected readonly flatItems = computed<NavItem[]>(() =>
-    this.navSections.flatMap((section) => ('children' in section ? section.children : [section])),
+  protected readonly collapsedItems = computed<NavItem[]>(() =>
+    this.navSections
+      .flatMap((section) => ('children' in section ? section.children : [section]))
+      .filter((item) => item.showWhenCollapsed !== false),
   );
 
   constructor() {

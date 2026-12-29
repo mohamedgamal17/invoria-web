@@ -8,7 +8,7 @@ import { DashboardSidebarComponent } from './dashboard-sidebar.component';
 
 @Component({
   imports: [DashboardSidebarComponent, RouterOutlet],
-  template: '<app-dashboard-sidebar /><router-outlet />'
+  template: '<app-dashboard-sidebar /><router-outlet />',
 })
 class SidebarNavTestHost {}
 
@@ -19,7 +19,7 @@ const routes: Routes = [
   { path: '', pathMatch: 'full', component: StubPageComponent },
   { path: 'products', component: StubPageComponent },
   { path: 'customers', component: StubPageComponent },
-  { path: 'customers/:id', component: StubPageComponent }
+  { path: 'customers/:id', component: StubPageComponent },
 ];
 
 describe('DashboardSidebarComponent', () => {
@@ -27,7 +27,9 @@ describe('DashboardSidebarComponent', () => {
   let router: Router;
 
   function sidebar(): DashboardSidebarComponent {
-    const debug = fixture.debugElement.children.find((child) => child.componentInstance instanceof DashboardSidebarComponent);
+    const debug = fixture.debugElement.children.find(
+      (child) => child.componentInstance instanceof DashboardSidebarComponent,
+    );
     return debug!.componentInstance as DashboardSidebarComponent;
   }
 
@@ -35,7 +37,7 @@ describe('DashboardSidebarComponent', () => {
     TestBed.resetTestingModule();
     await TestBed.configureTestingModule({
       imports: [SidebarNavTestHost, StubPageComponent, NoopAnimationsModule],
-      providers: [provideRouter(routes)]
+      providers: [provideRouter(routes)],
     }).compileComponents();
 
     fixture = TestBed.createComponent(SidebarNavTestHost);
@@ -104,5 +106,39 @@ describe('DashboardSidebarComponent', () => {
     expect(sidebarInstance['activeGroupLabel']()).toBeNull();
     expect(sidebarInstance['isGroupActive']('CRM')).toBe(false);
     expect(sidebarInstance['isGroupActive']('Inventory')).toBe(false);
+  });
+
+  it('collapsedItems includes listing pages and excludes report and metrics items', () => {
+    const sidebarInstance = sidebar();
+    const paths = sidebarInstance['collapsedItems']().map((item) => item.path);
+
+    expect(paths).toContain('/');
+    expect(paths).toContain('/products');
+    expect(paths).toContain('/returns');
+    expect(paths).toContain('/orders');
+    expect(paths).toContain('/invoices');
+    expect(paths).toContain('/procurement');
+    expect(paths).toContain('/suppliers');
+    expect(paths).toContain('/receivables');
+    expect(paths).toContain('/payables');
+    expect(paths).toContain('/customers');
+
+    expect(paths).not.toContain('/orders/reports/sales');
+    expect(paths).not.toContain('/orders/reports/sales/metrics');
+    expect(paths).not.toContain('/orders/reports/profit');
+    expect(paths).not.toContain('/orders/reports/profit/metrics');
+    expect(paths).not.toContain('/procurement/reports/sales');
+    expect(paths).not.toContain('/procurement/reports/sales/metrics');
+    expect(paths).not.toContain('/procurement/reports/completion');
+    expect(paths).not.toContain('/procurement/reports/completion/metrics');
+  });
+
+  it('renders only collapsedItems links when collapsed is true', () => {
+    const collapsedFixture = TestBed.createComponent(DashboardSidebarComponent);
+    collapsedFixture.componentRef.setInput('collapsed', true);
+    collapsedFixture.detectChanges();
+
+    const links = collapsedFixture.nativeElement.querySelectorAll('nav a');
+    expect(links.length).toBe(collapsedFixture.componentInstance['collapsedItems']().length);
   });
 });
