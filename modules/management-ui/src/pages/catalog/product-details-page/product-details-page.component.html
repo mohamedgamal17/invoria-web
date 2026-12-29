@@ -1,6 +1,4 @@
 <section class="flex flex-col gap-8">
-  <app-products-breadcrumb [items]="breadcrumbItems()" />
-
   <iv-toolbar variant="plain">
     <iv-toolbar-start>
       <iv-button variant="secondary" appearance="ghost" size="sm" (click)="backToList()">
@@ -51,7 +49,9 @@
         <div class="pt-6">
           <iv-card variant="default" padding="lg">
             <iv-card-header>
-              <span class="text-xs font-bold uppercase tracking-widest text-primary">Inventory</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-primary"
+                >Inventory</span
+              >
               <iv-card-description>
                 Manage batches and stock for this product.
               </iv-card-description>

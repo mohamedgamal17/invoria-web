@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   computed,
   effect,
   inject,
@@ -28,7 +29,7 @@ import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
 import { LOAD_STATUS } from '@invoria/utils';
 import { PRODUCT_MUTATIONS_ACTIONS } from '@invoria/catalog/store/products-mutations/products-mutations.actions';
 import { productsMutationsFeature } from '@invoria/catalog/store/products-mutations/products-mutations.reducer';
-import { ProductsBreadcrumbComponent } from '@invoria/catalog/components/products-breadcrumb/products-breadcrumb.component';
+import { NavbarBreadcrumbService } from '../../../layout/navbar-breadcrumb.service';
 import { ProductsApiService } from '@invoria/catalog/services/products-api.service';
 import type { CreateProductRequest } from '@invoria/catalog/models/create-product.request';
 import type { UpdateProductRequest } from '@invoria/catalog/models/update-product.request';
@@ -47,7 +48,6 @@ import type { UpdateProductRequest } from '@invoria/catalog/models/update-produc
     IV_PAGE_HEADER_COMPONENTS,
     IvInputErrorComponent,
     IvSkeletonComponent,
-    ProductsBreadcrumbComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './product-form-page.component.html',
@@ -60,6 +60,8 @@ export class ProductFormPageComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly formBuilder = inject(FormBuilder);
+  private readonly breadcrumbService = inject(NavbarBreadcrumbService);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly currencyCode = DEFAULT_CURRENCY_CODE;
 
@@ -92,22 +94,30 @@ export class ProductFormPageComponent {
     price: this.formBuilder.nonNullable.control(0, [Validators.required, Validators.min(0.01)]),
   });
 
-  readonly breadcrumbItems = computed(() => {
-    const mode = this.mode();
-    if (mode === 'create') {
-      return [{ label: 'Products', routerLink: ['/products'] as string[] }, { label: 'Create' }];
-    }
-    const name = this.loadedName();
-    return [
-      { label: 'Products', routerLink: ['/products'] as string[] },
-      { label: name || 'Product', routerLink: ['/products', this.productId() ?? ''] },
-      { label: 'Edit' },
-    ];
-  });
-
   private readonly loadedName = signal('');
 
   constructor() {
+    this.destroyRef.onDestroy(() => this.breadcrumbService.clearOverride());
+
+    effect(() => {
+      const mode = this.mode();
+      if (mode === 'create') {
+        this.breadcrumbService.setOverride([
+          { label: 'Inventory' },
+          { label: 'Products', routerLink: ['/products'] },
+          { label: 'Create' },
+        ]);
+        return;
+      }
+      const name = this.loadedName();
+      this.breadcrumbService.setOverride([
+        { label: 'Inventory' },
+        { label: 'Products', routerLink: ['/products'] },
+        { label: name || 'Product', routerLink: ['/products', this.productId() ?? ''] },
+        { label: 'Edit' },
+      ]);
+    });
+
     effect(() => {
       if (this.saving()) {
         this.form.disable({ emitEvent: false });

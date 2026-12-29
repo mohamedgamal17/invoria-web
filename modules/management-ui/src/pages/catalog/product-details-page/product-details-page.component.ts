@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   computed,
   effect,
   inject,
@@ -30,7 +31,7 @@ import {
   UrlStateService,
   type PaginatorPageEvent,
 } from '@invoria/utils';
-import { ProductsBreadcrumbComponent } from '@invoria/catalog/components/products-breadcrumb/products-breadcrumb.component';
+import { NavbarBreadcrumbService } from '../../../layout/navbar-breadcrumb.service';
 import { ProductDetailsInfoPanelComponent } from '@invoria/catalog/components/product-details-info-panel/product-details-info-panel.component';
 import { ProductBatchesPanelComponent } from '@invoria/inventory';
 import type { SaveBatchEvent } from '@invoria/inventory';
@@ -64,7 +65,6 @@ import { productBatchesSelectors } from '@invoria/catalog/store/product-details-
     IV_SKELETON_COMPONENTS,
     IV_TABS_COMPONENTS,
     IV_TOOLBAR_COMPONENTS,
-    ProductsBreadcrumbComponent,
     ProductDetailsInfoPanelComponent,
     ProductBatchesPanelComponent,
   ],
@@ -81,6 +81,8 @@ export class ProductDetailsPageComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly urlState = inject(UrlStateService);
+  private readonly breadcrumbService = inject(NavbarBreadcrumbService);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS;
 
@@ -108,18 +110,24 @@ export class ProductDetailsPageComponent {
 
   readonly totalRecords = computed(() => this.batchesPaging().totalCount);
 
-  readonly breadcrumbItems = computed(() => {
-    const product = this.product();
-    const label = product ? product.name.trim() || 'Product' : 'Product';
-    return [{ label: 'Products', routerLink: ['/products'] as string[] }, { label }];
-  });
-
   private readonly productId = toSignal(
     this.route.paramMap.pipe(map((params) => params.get('id') ?? '')),
     { initialValue: this.route.snapshot.paramMap.get('id') ?? '' },
   );
 
   constructor() {
+    this.destroyRef.onDestroy(() => this.breadcrumbService.clearOverride());
+
+    effect(() => {
+      const product = this.product();
+      const label = product ? product.name.trim() || 'Product' : 'Product';
+      this.breadcrumbService.setOverride([
+        { label: 'Inventory' },
+        { label: 'Products', routerLink: ['/products'] },
+        { label },
+      ]);
+    });
+
     // Trigger the details state module whenever the `:id` param changes.
     effect(() => {
       const id = this.productId();

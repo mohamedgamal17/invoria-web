@@ -15,10 +15,6 @@ import {
   type NameListFilters,
 } from '../../../shared/name-filter-panel/name-filter-panel.component';
 import { ProductListComponent } from '@invoria/catalog/components/product-list/product-list.component';
-import {
-  ProductsBreadcrumbComponent,
-  type ProductsBreadcrumbItem,
-} from '@invoria/catalog/components/products-breadcrumb/products-breadcrumb.component';
 
 /**
  * Smart page (container) for the products list. It owns only:
@@ -38,7 +34,6 @@ import {
     ...IV_BUTTON_COMPONENTS,
     LucideAngularModule,
     ProductListComponent,
-    ProductsBreadcrumbComponent,
     NameFilterPanelComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -47,7 +42,6 @@ import {
 export class ProductsPageComponent {
   protected readonly plusIcon = Plus;
   readonly pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS;
-  readonly breadcrumbItems: ProductsBreadcrumbItem[] = [{ label: 'Products' }];
 
   private readonly store = inject(Store);
   private readonly pagination = inject(PaginationService);
