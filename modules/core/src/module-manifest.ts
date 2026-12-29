@@ -10,6 +10,8 @@ export interface ModuleNavItem {
   readonly path: string;
   /** Lucide icon for the sidebar. */
   readonly icon: LucideIconData;
+  /** Whether to show this item when the sidebar is collapsed (defaults to true). */
+  readonly showWhenCollapsed?: boolean;
 }
 
 /**
