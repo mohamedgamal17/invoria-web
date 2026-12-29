@@ -42,7 +42,6 @@
       <iv-tab-list>
         <iv-tab [value]="tabs.Info">Info</iv-tab>
         <iv-tab [value]="tabs.Batches">Batches</iv-tab>
-        <iv-tab [value]="tabs.Orders">Orders</iv-tab>
       </iv-tab-list>
       <iv-tab-panel [value]="tabs.Info">
         <app-product-details-info-panel [product]="product" (edit)="goToEdit()" />
@@ -72,18 +71,6 @@
               />
             </iv-card-body>
           </iv-card>
-        </div>
-      </iv-tab-panel>
-
-      <iv-tab-panel [value]="tabs.Orders">
-        <div class="pt-6">
-          <app-product-details-orders-panel
-            [rows]="productOrderRows()"
-            [aggregate]="productOrdersAggregate()"
-            [loading]="productOrdersLoading()"
-            (viewOrder)="onViewProductOrder($event)"
-            (reload)="onReloadProductOrders()"
-          />
         </div>
       </iv-tab-panel>
     </iv-tabs>

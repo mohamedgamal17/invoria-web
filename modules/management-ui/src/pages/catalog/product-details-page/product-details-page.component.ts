@@ -32,7 +32,6 @@ import {
 } from '@invoria/utils';
 import { ProductsBreadcrumbComponent } from '@invoria/catalog/components/products-breadcrumb/products-breadcrumb.component';
 import { ProductDetailsInfoPanelComponent } from '@invoria/catalog/components/product-details-info-panel/product-details-info-panel.component';
-import { ProductDetailsOrdersPanelComponent } from '@invoria/catalog/components/product-details-orders-panel/product-details-orders-panel.component';
 import { ProductBatchesPanelComponent } from '@invoria/inventory';
 import type { SaveBatchEvent } from '@invoria/inventory';
 import type { Product } from '@invoria/catalog/models/product.entity';
@@ -43,9 +42,6 @@ import { ProductDetailsTab } from '@invoria/catalog/store/product-details/produc
 import { productDetailsSelectors } from '@invoria/catalog/store/product-details/product-details.selectors';
 import { PRODUCT_BATCHES_ACTIONS } from '@invoria/catalog/store/product-details-batches/product-details-batches.actions';
 import { productBatchesSelectors } from '@invoria/catalog/store/product-details-batches/product-details-batches.selectors';
-import { PRODUCT_ORDERS_ACTIONS } from '@invoria/catalog/store/product-details-orders/product-details-orders.actions';
-import { productOrdersSelectors } from '@invoria/catalog/store/product-details-orders/product-details-orders.selectors';
-import type { ProductOrderRowSummary } from '@invoria/catalog/models/product-order-summary';
 
 /**
  * Smart page (container) for product details. It owns only:
@@ -71,7 +67,6 @@ import type { ProductOrderRowSummary } from '@invoria/catalog/models/product-ord
     ProductsBreadcrumbComponent,
     ProductDetailsInfoPanelComponent,
     ProductBatchesPanelComponent,
-    ProductDetailsOrdersPanelComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './product-details-page.component.html',
@@ -112,11 +107,6 @@ export class ProductDetailsPageComponent {
   readonly pageIndex = this.store.selectSignal(productBatchesSelectors.selectPageIndex);
 
   readonly totalRecords = computed(() => this.batchesPaging().totalCount);
-
-  // --- Orders store (lazy tab gate + product-level order summaries) --------
-  readonly productOrderRows = this.store.selectSignal(productOrdersSelectors.selectRows);
-  readonly productOrdersAggregate = this.store.selectSignal(productOrdersSelectors.selectAggregate);
-  readonly productOrdersLoading = this.store.selectSignal(productOrdersSelectors.selectIsLoading);
 
   readonly breadcrumbItems = computed(() => {
     const product = this.product();
@@ -168,9 +158,6 @@ export class ProductDetailsPageComponent {
     if (next === ProductDetailsTab.Batches) {
       this.store.dispatch(PRODUCT_BATCHES_ACTIONS.batchesTabOpened());
     }
-    if (next === ProductDetailsTab.Orders) {
-      this.store.dispatch(PRODUCT_ORDERS_ACTIONS.ordersTabOpened());
-    }
     this.replaceUrlQuery(next);
   }
 
@@ -197,14 +184,6 @@ export class ProductDetailsPageComponent {
         PRODUCT_BATCHES_ACTIONS.updateBatch({ id: event.batch.id, payload: event.payload }),
       );
     }
-  }
-
-  onViewProductOrder(row: ProductOrderRowSummary): void {
-    void this.router.navigate(['/orders', row.orderId]);
-  }
-
-  onReloadProductOrders(): void {
-    this.store.dispatch(PRODUCT_ORDERS_ACTIONS.reloadOrders());
   }
 
   deleteProduct(): void {
