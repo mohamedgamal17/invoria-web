@@ -52,29 +52,6 @@ describe('BatchListComponent', () => {
     );
   });
 
-  it('should compute availability percent safely', () => {
-    expect(component.getAvailabilityPercent(mockBatch)).toBe(75);
-    expect(
-      component.getAvailabilityPercent({ ...mockBatch, quantity: 0, reservedQuantity: 0 }),
-    ).toBe(0);
-    expect(
-      component.getAvailabilityPercent({ ...mockBatch, quantity: 20, reservedQuantity: 20 }),
-    ).toBe(0);
-  });
-
-  it('should return correct availability progress bar tone', () => {
-    expect(component.getAvailabilityTone(mockBatch)).toBe('success');
-    expect(
-      component.getAvailabilityTone({ ...mockBatch, quantity: 20, reservedQuantity: 17 }),
-    ).toBe('warning');
-    expect(
-      component.getAvailabilityTone({ ...mockBatch, quantity: 20, reservedQuantity: 20 }),
-    ).toBe('danger');
-    expect(component.getAvailabilityTone({ ...mockBatch, state: BatchState.Disabled })).toBe(
-      'danger',
-    );
-  });
-
   it('should return correct tag tone for batch states', () => {
     expect(component.getTagTone(BatchState.Active)).toBe('success');
     expect(component.getTagTone(BatchState.Depleted)).toBe('neutral');

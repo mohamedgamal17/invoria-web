@@ -1,7 +1,7 @@
-<div class="grid gap-5 pt-5">
+<div class="grid max-w-5xl gap-5 pt-5">
   <iv-card variant="default" padding="lg">
     <iv-card-header>
-      <div class="flex flex-col gap-1.5 min-w-0">
+      <div class="flex min-w-0 flex-col gap-1.5">
         <div class="flex flex-wrap items-center gap-2.5">
           <iv-card-title class="break-words">{{ product().name }}</iv-card-title>
           <iv-tag [tone]="stockTone()" variant="subtle" size="sm" rounded="pill">
@@ -22,26 +22,109 @@
     </iv-card-header>
 
     <iv-card-body>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <iv-stat-card tone="primary">
-          <iv-stat-label>Unit Price</iv-stat-label>
-          <iv-stat-value class="tabular-nums">{{ formattedPrice() }}</iv-stat-value>
-        </iv-stat-card>
+      <iv-divider />
 
-        <iv-stat-card [tone]="stockStatTone()">
-          <iv-stat-label>Available Stock</iv-stat-label>
-          <iv-stat-value class="tabular-nums">{{ availableQuantity() }}</iv-stat-value>
-        </iv-stat-card>
+      <div class="grid grid-cols-1 gap-6 pt-5 lg:grid-cols-12 lg:items-stretch lg:gap-0">
+        <section
+          aria-labelledby="product-pricing-heading"
+          class="flex min-w-0 flex-col gap-3 lg:col-span-4 lg:pr-6"
+        >
+          <div class="flex items-center gap-2">
+            <lucide-icon
+              [img]="pricingIcon"
+              [size]="16"
+              class="text-muted-foreground"
+              aria-hidden="true"
+            />
+            <h3 id="product-pricing-heading" class="text-sm font-semibold text-foreground">
+              Pricing
+            </h3>
+          </div>
 
-        <iv-stat-card tone="neutral">
-          <iv-stat-label>Actual Stock</iv-stat-label>
-          <iv-stat-value class="tabular-nums">{{ product().stock.actualQuantity }}</iv-stat-value>
-        </iv-stat-card>
+          <div
+            class="flex flex-col gap-1 rounded-lg border border-border-subtle bg-surface-2/60 p-4"
+            data-testid="pricing-summary"
+          >
+            <span class="text-xs font-medium text-muted-foreground">Unit Price</span>
+            <span class="text-lg font-semibold leading-snug text-foreground tabular-nums">
+              {{ formattedPrice() }}
+            </span>
+            <span class="text-xs text-muted-foreground">Per unit</span>
+          </div>
+        </section>
 
-        <iv-stat-card tone="neutral">
-          <iv-stat-label>Reserved Stock</iv-stat-label>
-          <iv-stat-value class="tabular-nums">{{ product().stock.reservedQuantity }}</iv-stat-value>
-        </iv-stat-card>
+        <section
+          aria-labelledby="product-inventory-heading"
+          class="flex min-w-0 flex-col gap-3 border-t border-border-subtle pt-6 lg:col-span-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6"
+        >
+          <div class="flex items-center gap-2">
+            <lucide-icon
+              [img]="inventoryIcon"
+              [size]="16"
+              class="text-muted-foreground"
+              aria-hidden="true"
+            />
+            <h3 id="product-inventory-heading" class="text-sm font-semibold text-foreground">
+              Inventory
+            </h3>
+          </div>
+
+          <div
+            class="grid grid-cols-1 divide-y divide-border-subtle overflow-hidden rounded-lg border border-border-subtle bg-surface-2/60 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+            data-testid="inventory-summary"
+          >
+            <div class="flex min-w-0 flex-col gap-1 p-4" data-testid="inventory-available">
+              <div class="flex items-center gap-1.5">
+                <lucide-icon
+                  [img]="availableStockIcon()"
+                  [size]="15"
+                  [class]="availableValueClass()"
+                  aria-hidden="true"
+                />
+                <span class="text-xs font-medium text-muted-foreground">Available</span>
+              </div>
+              <span
+                class="text-lg font-semibold leading-snug tabular-nums"
+                [class]="availableValueClass()"
+              >
+                {{ formattedAvailableQuantity() }}
+              </span>
+              <span class="text-xs text-muted-foreground">Ready to sell</span>
+            </div>
+
+            <div class="flex min-w-0 flex-col gap-1 p-4" data-testid="inventory-actual">
+              <div class="flex items-center gap-1.5">
+                <lucide-icon
+                  [img]="actualStockIcon"
+                  [size]="15"
+                  class="text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <span class="text-xs font-medium text-muted-foreground">Actual</span>
+              </div>
+              <span class="text-lg font-semibold leading-snug text-foreground tabular-nums">
+                {{ formattedActualQuantity() }}
+              </span>
+              <span class="text-xs text-muted-foreground">Total on hand</span>
+            </div>
+
+            <div class="flex min-w-0 flex-col gap-1 p-4" data-testid="inventory-reserved">
+              <div class="flex items-center gap-1.5">
+                <lucide-icon
+                  [img]="reservedStockIcon"
+                  [size]="15"
+                  class="text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <span class="text-xs font-medium text-muted-foreground">Reserved</span>
+              </div>
+              <span class="text-lg font-semibold leading-snug text-foreground tabular-nums">
+                {{ formattedReservedQuantity() }}
+              </span>
+              <span class="text-xs text-muted-foreground">Held for orders</span>
+            </div>
+          </div>
+        </section>
       </div>
     </iv-card-body>
   </iv-card>

@@ -54,10 +54,7 @@
           @for (skeletonRow of skeletonRows; track skeletonRow) {
             <iv-table-row>
               <iv-table-cell>
-                <div class="flex flex-col gap-1.5">
-                  <iv-skeleton width="3rem" height="1.25rem" />
-                  <iv-skeleton width="5rem" height="0.4rem" />
-                </div>
+                <iv-skeleton width="3rem" height="1.25rem" />
               </iv-table-cell>
               <iv-table-cell>
                 <iv-skeleton width="2.5rem" height="1rem" />
@@ -82,22 +79,9 @@
           @for (batch of batches(); track batch.id) {
             <iv-table-row>
               <iv-table-cell>
-                <div class="flex min-w-28 flex-col gap-1">
-                  <div class="flex items-baseline gap-1.5">
-                    <span class="text-base font-bold tabular-nums text-foreground">
-                      {{ formatCount(getAvailableQuantity(batch)) }}
-                    </span>
-                    <span class="text-xs font-medium text-muted-foreground">
-                      ({{ getAvailabilityPercent(batch) }}%)
-                    </span>
-                  </div>
-                  <iv-progress-bar
-                    size="xs"
-                    [value]="getAvailabilityPercent(batch)"
-                    [tone]="getAvailabilityTone(batch)"
-                    [ariaLabel]="'Available stock percentage'"
-                  />
-                </div>
+                <span class="text-base font-bold tabular-nums text-foreground">
+                  {{ formatCount(getAvailableQuantity(batch)) }}
+                </span>
               </iv-table-cell>
               <iv-table-cell>
                 <span class="tabular-nums text-foreground">
@@ -166,7 +150,6 @@
                 </div>
                 <iv-skeleton width="4.5rem" height="1.5rem" />
               </div>
-              <iv-skeleton width="100%" height="0.4rem" />
               <div class="grid grid-cols-3 gap-2 border-y border-border py-2.5">
                 <div class="flex flex-col gap-1.5">
                   <iv-skeleton width="3rem" height="0.65rem" />
@@ -191,39 +174,21 @@
         @for (batch of batches(); track batch.id) {
           <iv-card variant="outlined" padding="sm">
             <div class="flex flex-col gap-3">
-              <div class="flex flex-col gap-2">
-                <div class="flex items-start justify-between gap-3">
-                  <div class="flex flex-col gap-0.5">
-                    <span
-                      class="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
-                    >
-                      Available
-                    </span>
-                    <div class="flex items-baseline gap-1.5">
-                      <span class="text-xl font-bold tabular-nums text-foreground">
-                        {{ formatCount(getAvailableQuantity(batch)) }}
-                      </span>
-                      <span class="text-xs font-medium text-muted-foreground">
-                        ({{ getAvailabilityPercent(batch) }}%)
-                      </span>
-                    </div>
-                  </div>
-                  <iv-tag
-                    [tone]="getTagTone(batch.state)"
-                    variant="subtle"
-                    rounded="pill"
-                    size="sm"
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-0.5">
+                  <span
+                    class="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                   >
-                    <iv-tag-dot />
-                    {{ batch.state }}
-                  </iv-tag>
+                    Available
+                  </span>
+                  <span class="text-xl font-bold tabular-nums text-foreground">
+                    {{ formatCount(getAvailableQuantity(batch)) }}
+                  </span>
                 </div>
-                <iv-progress-bar
-                  size="xs"
-                  [value]="getAvailabilityPercent(batch)"
-                  [tone]="getAvailabilityTone(batch)"
-                  [ariaLabel]="'Available stock percentage'"
-                />
+                <iv-tag [tone]="getTagTone(batch.state)" variant="subtle" rounded="pill" size="sm">
+                  <iv-tag-dot />
+                  {{ batch.state }}
+                </iv-tag>
               </div>
 
               <div class="grid grid-cols-3 gap-2 border-y border-border py-2.5 text-sm">

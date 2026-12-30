@@ -58,3 +58,18 @@ export const OutOfStock: Story = {
     },
   },
 };
+
+export const LargeValuesLongTitle: Story = {
+  args: {
+    product: {
+      ...sampleProduct,
+      id: 'prd_enterprise_ergonomic_conference_table_2026_edition',
+      name: 'Executive Modular Conference Table with Integrated Power & Cable Management',
+      price: 128500,
+      stock: {
+        actualQuantity: 12500,
+        reservedQuantity: 3420,
+      },
+    },
+  },
+};

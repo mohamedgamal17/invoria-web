@@ -1,15 +1,24 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { LucideAngularModule, Pencil } from 'lucide-angular';
+import {
+  Banknote,
+  Boxes,
+  Lock,
+  LucideAngularModule,
+  PackageCheck,
+  PackageX,
+  Pencil,
+  TriangleAlert,
+  Warehouse,
+} from 'lucide-angular';
 import {
   IV_BUTTON_COMPONENTS,
   IV_CARD_COMPONENTS,
-  IV_STAT_CARD_COMPONENTS,
   IV_TAG_COMPONENTS,
-  type IvStatTone,
+  IvDividerComponent,
   type IvTagTone,
 } from '@invoria/ui';
 import type { Product } from '@invoria/catalog/models/product.entity';
-import { DEFAULT_CURRENCY_CODE, formatCurrency } from '@invoria/utils';
+import { DEFAULT_CURRENCY_CODE, formatCurrency, formatNumber } from '@invoria/utils';
 
 @Component({
   selector: 'app-product-details-info-panel',
@@ -17,15 +26,19 @@ import { DEFAULT_CURRENCY_CODE, formatCurrency } from '@invoria/utils';
   imports: [
     LucideAngularModule,
     ...IV_CARD_COMPONENTS,
-    ...IV_STAT_CARD_COMPONENTS,
     ...IV_TAG_COMPONENTS,
     ...IV_BUTTON_COMPONENTS,
+    IvDividerComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './product-details-info-panel.component.html',
 })
 export class ProductDetailsInfoPanelComponent {
   protected readonly editIcon = Pencil;
+  protected readonly pricingIcon = Banknote;
+  protected readonly inventoryIcon = Boxes;
+  protected readonly actualStockIcon = Warehouse;
+  protected readonly reservedStockIcon = Lock;
   protected readonly currencyCode = signal(DEFAULT_CURRENCY_CODE);
 
   readonly product = input.required<Product>();
@@ -46,12 +59,35 @@ export class ProductDetailsInfoPanelComponent {
     return 'success';
   });
 
-  readonly stockStatTone = computed<IvStatTone>(() => {
+  readonly availableValueClass = computed(() => {
     const tone = this.stockTone();
-    if (tone === 'danger' || tone === 'warning' || tone === 'success') {
-      return tone;
+    if (tone === 'danger') {
+      return 'text-danger';
     }
-    return 'neutral';
+    if (tone === 'warning') {
+      return 'text-warning';
+    }
+    return 'text-success';
+  });
+
+  readonly formattedAvailableQuantity = computed(() => formatNumber(this.availableQuantity()));
+
+  readonly formattedActualQuantity = computed(() =>
+    formatNumber(this.product().stock.actualQuantity),
+  );
+
+  readonly formattedReservedQuantity = computed(() =>
+    formatNumber(this.product().stock.reservedQuantity),
+  );
+
+  readonly availableStockIcon = computed(() => {
+    if (this.product().stock.actualQuantity === 0) {
+      return PackageX;
+    }
+    if (this.availableQuantity() <= 0) {
+      return TriangleAlert;
+    }
+    return PackageCheck;
   });
 
   readonly stockStatusLabel = computed(() => {
@@ -64,5 +100,7 @@ export class ProductDetailsInfoPanelComponent {
     return 'In stock';
   });
 
-  readonly formattedPrice = computed(() => formatCurrency(this.product().price, this.currencyCode()));
+  readonly formattedPrice = computed(() =>
+    formatCurrency(this.product().price, this.currencyCode()),
+  );
 }
