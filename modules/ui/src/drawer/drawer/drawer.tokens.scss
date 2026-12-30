@@ -1,0 +1,51 @@
+/* Drawer component custom tokens — derived from global @invoria/ui design tokens.
+   Scoped to :host, .iv-drawer-overlay-root, and .iv-drawer-panel so tokens cascade
+   properly when portaled to document.body and automatically adapt to .dark theme. */
+
+:host,
+.iv-drawer-overlay-root,
+.iv-drawer-panel {
+  /* Horizontal width presets (left / right / start / end) */
+  --iv-drawer-width-xs: 18rem;
+  --iv-drawer-width-sm: 22rem;
+  --iv-drawer-width-md: 28rem;
+  --iv-drawer-width-lg: 38rem;
+  --iv-drawer-width-xl: 52rem;
+  --iv-drawer-width-full: 100vw;
+
+  /* Vertical height presets (top / bottom) */
+  --iv-drawer-height-xs: 14rem;
+  --iv-drawer-height-sm: 20rem;
+  --iv-drawer-height-md: 26rem;
+  --iv-drawer-height-lg: 36rem;
+  --iv-drawer-height-xl: 46rem;
+  --iv-drawer-height-full: 100vh;
+
+  /* Surface, borders, shadow & radius */
+  --iv-drawer-bg: var(--iv-color-surface);
+  --iv-drawer-fg: var(--iv-color-foreground);
+  --iv-drawer-border: var(--iv-color-border-outer);
+  --iv-drawer-divider: var(--iv-color-border-subtle);
+  --iv-drawer-shadow: var(--iv-shadow-overlay);
+  --iv-drawer-radius: var(--iv-radius-xl);
+  --iv-drawer-floating-offset: var(--iv-space-3);
+  --iv-drawer-backdrop-blur: 0px;
+
+  /* Section spacing */
+  --iv-drawer-header-padding: var(--iv-space-4) var(--iv-space-5);
+  --iv-drawer-body-padding: var(--iv-space-4) var(--iv-space-5);
+  --iv-drawer-footer-padding: var(--iv-space-3) var(--iv-space-5);
+
+  /* Close button & sheet handle */
+  --iv-drawer-close-size: var(--iv-size-8);
+  --iv-drawer-close-color: var(--iv-color-muted-foreground);
+  --iv-drawer-close-hover-bg: var(--iv-color-secondary-subtle);
+  --iv-drawer-close-hover-color: var(--iv-color-foreground);
+  --iv-drawer-handle-color: var(--iv-color-border);
+
+  /* Motion */
+  --iv-drawer-enter-duration: 320ms;
+  --iv-drawer-leave-duration: 240ms;
+  --iv-drawer-enter-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --iv-drawer-leave-ease: cubic-bezier(0.4, 0, 1, 1);
+}

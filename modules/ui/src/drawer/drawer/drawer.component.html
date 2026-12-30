@@ -1,0 +1,57 @@
+<iv-overlay
+  [(open)]="visible"
+  [backdrop]="backdrop()"
+  [lockScroll]="lockScroll()"
+  role="dialog"
+  [ariaModal]="backdrop()"
+  [autoFocus]="true"
+  layer="modal"
+  [closeDuration]="closeDuration()"
+  [closeOnEscape]="effectiveCloseOnEscape()"
+  [closeOnOutsideClick]="effectiveCloseOnOutsideClick()"
+  [closeOnBackdropClick]="effectiveCloseOnBackdropClick()"
+  [ariaLabel]="effectiveAriaLabel()"
+  [panelId]="domId() || ''"
+  [rootStyleClass]="computedRootClass()"
+  backdropClass="iv-drawer-backdrop"
+  [styleClass]="computedPanelClass()"
+  (beforeOpen)="beforeOpen.emit()"
+  (opened)="opened.emit()"
+  (beforeClose)="onOverlayBeforeClose($event)"
+  (closed)="onOverlayClosed($event)"
+  (visibleChange)="visibleChange.emit($event)"
+  (outsideClick)="outsideClick.emit($event)"
+  (backdropClick)="backdropClick.emit($event)"
+  (escapeKeyClose)="escapeKeyClose.emit($event)"
+>
+  <div class="iv-drawer-surface">
+    @if (showHandle()) {
+      <div class="iv-drawer-handle" aria-hidden="true"></div>
+    }
+
+    <div class="iv-drawer-header" [class.iv-drawer-header--slot-only]="!closable()">
+      <div class="iv-drawer-header-content">
+        <ng-content select="iv-drawer-header, [ivDrawerHeader]" />
+      </div>
+      @if (closable()) {
+        <button
+          type="button"
+          class="iv-drawer-close"
+          [attr.aria-label]="closeAriaLabel()"
+          (click)="close()"
+        >
+          <lucide-icon [img]="closeIcon" [size]="16" aria-hidden="true" />
+        </button>
+      }
+    </div>
+
+    <div class="iv-drawer-body">
+      <ng-content select="iv-drawer-body" />
+      <ng-content />
+    </div>
+
+    <div class="iv-drawer-footer">
+      <ng-content select="iv-drawer-footer, [ivDrawerFooter]" />
+    </div>
+  </div>
+</iv-overlay>

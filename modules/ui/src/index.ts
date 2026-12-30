@@ -100,6 +100,19 @@ export {
   type IvDividerVariant,
 } from './divider';
 export {
+  IV_DRAWER_COMPONENTS,
+  IvDrawerBodyComponent,
+  IvDrawerComponent,
+  IvDrawerDescriptionComponent,
+  IvDrawerFooterComponent,
+  IvDrawerHeaderComponent,
+  IvDrawerTitleComponent,
+  type IvDrawerCloseReason,
+  type IvDrawerPosition,
+  type IvDrawerSize,
+  type IvDrawerVariant,
+} from './drawer';
+export {
   IV_EMPTY_STATE_COMPONENTS,
   IvEmptyActionsComponent,
   IvEmptyDescriptionComponent,

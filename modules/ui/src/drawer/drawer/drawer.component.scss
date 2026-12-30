@@ -1,0 +1,516 @@
+@use './drawer.tokens' as *;
+
+:host {
+  display: contents;
+}
+
+.iv-drawer-overlay-root {
+  padding: 0;
+
+  .iv-drawer-backdrop {
+    backdrop-filter: blur(var(--iv-drawer-backdrop-blur));
+    animation: iv-drawer-backdrop-enter var(--iv-drawer-enter-duration) var(--iv-drawer-enter-ease)
+      both;
+  }
+
+  &.iv-overlay-root--closing .iv-drawer-backdrop {
+    animation: iv-drawer-backdrop-leave var(--iv-drawer-leave-duration) var(--iv-drawer-leave-ease)
+      both;
+  }
+
+  /* Viewport edge alignment */
+  &--pos-left {
+    align-items: stretch;
+    justify-content: flex-start;
+
+    .iv-drawer-panel {
+      animation: iv-drawer-enter-left var(--iv-drawer-enter-duration) var(--iv-drawer-enter-ease)
+        both;
+    }
+
+    &.iv-overlay-root--closing .iv-drawer-panel {
+      animation: iv-drawer-leave-left var(--iv-drawer-leave-duration) var(--iv-drawer-leave-ease)
+        both;
+    }
+  }
+
+  &--pos-right {
+    align-items: stretch;
+    justify-content: flex-end;
+
+    .iv-drawer-panel {
+      animation: iv-drawer-enter-right var(--iv-drawer-enter-duration) var(--iv-drawer-enter-ease)
+        both;
+    }
+
+    &.iv-overlay-root--closing .iv-drawer-panel {
+      animation: iv-drawer-leave-right var(--iv-drawer-leave-duration) var(--iv-drawer-leave-ease)
+        both;
+    }
+  }
+
+  &--pos-top {
+    align-items: flex-start;
+    justify-content: stretch;
+
+    .iv-drawer-panel {
+      animation: iv-drawer-enter-top var(--iv-drawer-enter-duration) var(--iv-drawer-enter-ease)
+        both;
+    }
+
+    &.iv-overlay-root--closing .iv-drawer-panel {
+      animation: iv-drawer-leave-top var(--iv-drawer-leave-duration) var(--iv-drawer-leave-ease)
+        both;
+    }
+  }
+
+  &--pos-bottom {
+    align-items: flex-end;
+    justify-content: stretch;
+
+    .iv-drawer-panel {
+      animation: iv-drawer-enter-bottom var(--iv-drawer-enter-duration) var(--iv-drawer-enter-ease)
+        both;
+    }
+
+    &.iv-overlay-root--closing .iv-drawer-panel {
+      animation: iv-drawer-leave-bottom var(--iv-drawer-leave-duration) var(--iv-drawer-leave-ease)
+        both;
+    }
+  }
+
+  /* RTL-aware logical positions */
+  &--pos-start {
+    align-items: stretch;
+    justify-content: flex-start;
+
+    .iv-drawer-panel {
+      animation: iv-drawer-enter-left var(--iv-drawer-enter-duration) var(--iv-drawer-enter-ease)
+        both;
+    }
+
+    &.iv-overlay-root--closing .iv-drawer-panel {
+      animation: iv-drawer-leave-left var(--iv-drawer-leave-duration) var(--iv-drawer-leave-ease)
+        both;
+    }
+
+    &:dir(rtl) {
+      .iv-drawer-panel {
+        animation: iv-drawer-enter-right var(--iv-drawer-enter-duration) var(--iv-drawer-enter-ease)
+          both;
+      }
+
+      &.iv-overlay-root--closing .iv-drawer-panel {
+        animation: iv-drawer-leave-right var(--iv-drawer-leave-duration) var(--iv-drawer-leave-ease)
+          both;
+      }
+    }
+  }
+
+  &--pos-end {
+    align-items: stretch;
+    justify-content: flex-end;
+
+    .iv-drawer-panel {
+      animation: iv-drawer-enter-right var(--iv-drawer-enter-duration) var(--iv-drawer-enter-ease)
+        both;
+    }
+
+    &.iv-overlay-root--closing .iv-drawer-panel {
+      animation: iv-drawer-leave-right var(--iv-drawer-leave-duration) var(--iv-drawer-leave-ease)
+        both;
+    }
+
+    &:dir(rtl) {
+      .iv-drawer-panel {
+        animation: iv-drawer-enter-left var(--iv-drawer-enter-duration) var(--iv-drawer-enter-ease)
+          both;
+      }
+
+      &.iv-overlay-root--closing .iv-drawer-panel {
+        animation: iv-drawer-leave-left var(--iv-drawer-leave-duration) var(--iv-drawer-leave-ease)
+          both;
+      }
+    }
+  }
+
+  /* Floating variant adds inset viewport margin */
+  &--variant-floating {
+    padding: var(--iv-drawer-floating-offset);
+  }
+}
+
+.iv-drawer-overlay-root .iv-overlay-panel.iv-drawer-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  max-width: 100%;
+  max-height: 100%;
+  will-change: transform;
+
+  /* Horizontal edge sizing (left, right, start, end) */
+  &.iv-drawer-panel--pos-left,
+  &.iv-drawer-panel--pos-right,
+  &.iv-drawer-panel--pos-start,
+  &.iv-drawer-panel--pos-end {
+    height: 100%;
+    max-width: 100vw;
+
+    &.iv-drawer-panel--size-xs {
+      width: min(var(--iv-drawer-width-xs), 100%);
+    }
+
+    &.iv-drawer-panel--size-sm {
+      width: min(var(--iv-drawer-width-sm), 100%);
+    }
+
+    &.iv-drawer-panel--size-md {
+      width: min(var(--iv-drawer-width-md), 100%);
+    }
+
+    &.iv-drawer-panel--size-lg {
+      width: min(var(--iv-drawer-width-lg), 100%);
+    }
+
+    &.iv-drawer-panel--size-xl {
+      width: min(var(--iv-drawer-width-xl), 100%);
+    }
+
+    &.iv-drawer-panel--size-full {
+      width: min(var(--iv-drawer-width-full), 100%);
+    }
+  }
+
+  /* Vertical edge sizing (top, bottom) */
+  &.iv-drawer-panel--pos-top,
+  &.iv-drawer-panel--pos-bottom {
+    width: 100%;
+    max-height: 100vh;
+
+    &.iv-drawer-panel--size-xs {
+      height: min(var(--iv-drawer-height-xs), 100%);
+    }
+
+    &.iv-drawer-panel--size-sm {
+      height: min(var(--iv-drawer-height-sm), 100%);
+    }
+
+    &.iv-drawer-panel--size-md {
+      height: min(var(--iv-drawer-height-md), 100%);
+    }
+
+    &.iv-drawer-panel--size-lg {
+      height: min(var(--iv-drawer-height-lg), 100%);
+    }
+
+    &.iv-drawer-panel--size-xl {
+      height: min(var(--iv-drawer-height-xl), 100%);
+    }
+
+    &.iv-drawer-panel--size-full {
+      height: min(var(--iv-drawer-height-full), 100%);
+    }
+  }
+}
+
+.iv-drawer-surface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--iv-drawer-bg);
+  color: var(--iv-drawer-fg);
+  box-shadow: var(--iv-drawer-shadow);
+  box-sizing: border-box;
+}
+
+/* Edge-specific borders, radii, and mobile safe-area insets */
+.iv-drawer-panel--pos-left .iv-drawer-surface {
+  border-right: var(--iv-border-width-thin) solid var(--iv-drawer-border);
+  border-top-right-radius: var(--iv-drawer-radius);
+  border-bottom-right-radius: var(--iv-drawer-radius);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+.iv-drawer-panel--pos-right .iv-drawer-surface {
+  border-left: var(--iv-border-width-thin) solid var(--iv-drawer-border);
+  border-top-left-radius: var(--iv-drawer-radius);
+  border-bottom-left-radius: var(--iv-drawer-radius);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.iv-drawer-panel--pos-start .iv-drawer-surface {
+  border-inline-end: var(--iv-border-width-thin) solid var(--iv-drawer-border);
+  border-start-end-radius: var(--iv-drawer-radius);
+  border-end-end-radius: var(--iv-drawer-radius);
+  padding-inline-start: env(safe-area-inset-left, 0px);
+}
+
+.iv-drawer-panel--pos-end .iv-drawer-surface {
+  border-inline-start: var(--iv-border-width-thin) solid var(--iv-drawer-border);
+  border-start-start-radius: var(--iv-drawer-radius);
+  border-end-start-radius: var(--iv-drawer-radius);
+  padding-inline-end: env(safe-area-inset-right, 0px);
+}
+
+.iv-drawer-panel--pos-top .iv-drawer-surface {
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-drawer-border);
+  border-bottom-left-radius: var(--iv-drawer-radius);
+  border-bottom-right-radius: var(--iv-drawer-radius);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.iv-drawer-panel--pos-bottom .iv-drawer-surface {
+  border-top: var(--iv-border-width-thin) solid var(--iv-drawer-border);
+  border-top-left-radius: var(--iv-drawer-radius);
+  border-top-right-radius: var(--iv-drawer-radius);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Full size removes edge rounding for seamless viewport coverage */
+.iv-drawer-panel--size-full .iv-drawer-surface {
+  border-radius: 0;
+  border: none;
+}
+
+/* Floating variant wraps surface in a clean detached rounded card */
+.iv-drawer-panel--variant-floating .iv-drawer-surface {
+  border: var(--iv-border-width-thin) solid var(--iv-drawer-border);
+  border-radius: var(--iv-drawer-radius);
+}
+
+/* Visual sheet handle bar */
+.iv-drawer-handle {
+  flex-shrink: 0;
+  background-color: var(--iv-drawer-handle-color);
+  border-radius: var(--iv-radius-pill);
+  opacity: 0.75;
+}
+
+.iv-drawer-panel--pos-bottom .iv-drawer-handle {
+  width: 2.75rem;
+  height: 0.25rem;
+  margin: var(--iv-space-2-5) auto var(--iv-space-1);
+}
+
+.iv-drawer-panel--pos-top .iv-drawer-handle {
+  order: 4;
+  width: 2.75rem;
+  height: 0.25rem;
+  margin: var(--iv-space-1) auto var(--iv-space-2-5);
+}
+
+.iv-drawer-panel--pos-left .iv-drawer-handle,
+.iv-drawer-panel--pos-right .iv-drawer-handle,
+.iv-drawer-panel--pos-start .iv-drawer-handle,
+.iv-drawer-panel--pos-end .iv-drawer-handle {
+  position: absolute;
+  top: 50%;
+  width: 0.25rem;
+  height: 2.75rem;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.iv-drawer-panel--pos-left .iv-drawer-handle {
+  right: var(--iv-space-1-5);
+}
+
+.iv-drawer-panel--pos-right .iv-drawer-handle {
+  left: var(--iv-space-1-5);
+}
+
+.iv-drawer-panel--pos-start .iv-drawer-handle {
+  inset-inline-end: var(--iv-space-1-5);
+}
+
+.iv-drawer-panel--pos-end .iv-drawer-handle {
+  inset-inline-start: var(--iv-space-1-5);
+}
+
+/* Header, body & footer chrome */
+.iv-drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--iv-space-3);
+  padding: var(--iv-drawer-header-padding);
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-drawer-divider);
+  flex-shrink: 0;
+
+  &--slot-only:has(.iv-drawer-header-content:empty) {
+    display: none;
+  }
+}
+
+.iv-drawer-header-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iv-space-1);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.iv-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--iv-drawer-close-size);
+  height: var(--iv-drawer-close-size);
+  border-radius: var(--iv-radius-md);
+  border: none;
+  background: transparent;
+  color: var(--iv-drawer-close-color);
+  cursor: pointer;
+  transition:
+    background-color var(--iv-duration-fast) var(--iv-ease-standard),
+    color var(--iv-duration-fast) var(--iv-ease-standard);
+
+  &:hover {
+    background-color: var(--iv-drawer-close-hover-bg);
+    color: var(--iv-drawer-close-hover-color);
+  }
+
+  &:focus-visible {
+    outline: var(--iv-focus-ring-width) solid var(--iv-color-focus-ring);
+    outline-offset: 1px;
+  }
+}
+
+.iv-drawer-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--iv-drawer-body-padding);
+}
+
+.iv-drawer-panel--variant-flush .iv-drawer-body {
+  padding: 0;
+}
+
+.iv-drawer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--iv-space-2);
+  padding: var(--iv-drawer-footer-padding);
+  border-top: var(--iv-border-width-thin) solid var(--iv-drawer-divider);
+  flex-shrink: 0;
+
+  &:empty {
+    display: none;
+  }
+}
+
+/* Reduced motion safeguard */
+@media (prefers-reduced-motion: reduce) {
+  .iv-drawer-overlay-root .iv-drawer-backdrop,
+  .iv-drawer-overlay-root .iv-drawer-panel {
+    animation: none !important;
+  }
+}
+
+/* Keyframes — GPU-accelerated translate3d slides */
+@keyframes iv-drawer-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes iv-drawer-backdrop-leave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes iv-drawer-enter-left {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iv-drawer-leave-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes iv-drawer-enter-right {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iv-drawer-leave-right {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes iv-drawer-enter-top {
+  from {
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iv-drawer-leave-top {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+@keyframes iv-drawer-enter-bottom {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iv-drawer-leave-bottom {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 100%, 0);
+  }
+}
