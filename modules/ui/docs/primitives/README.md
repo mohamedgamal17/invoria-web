@@ -66,6 +66,7 @@ Low-level, token-driven UI building blocks exported from `@invoria/ui`. All prim
 | -------------------- | -------------- | ------------- | ----------------------------------------------------------------------------------------- | ------------------------ |
 | `IvOverlayComponent` | `<iv-overlay>` | `@invoria/ui` | Generic portal primitive for dialogs, drawers, popovers, dropdowns, and anchored overlays | [overlay.md](overlay.md) |
 | `IvDialogComponent`  | `<iv-dialog>`  | `@invoria/ui` | Modal dialog with header/footer slots, close button, and optional drag/resize             | [dialog.md](dialog.md)   |
+| `IvDrawerComponent`  | `<iv-drawer>`  | `@invoria/ui` | Composable slide-over drawer supporting all edges, variants, and smooth animations        | [drawer.md](drawer.md)   |
 | `IvTooltipDirective` | `[ivTooltip]`  | `@invoria/ui` | Anchored portal tooltip triggered on hover and keyboard focus                             | [tooltip.md](tooltip.md) |
 
 ---

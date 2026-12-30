@@ -24,6 +24,7 @@ IvBaseComponent
         ├── IvOverlayComponent
         ├── IvOverlayPanelComponent
         ├── IvDialogComponent
+        ├── IvDrawerComponent
         └── IvMenuComponent
 ```
 
@@ -137,7 +138,7 @@ Extends [`IvBaseFormControl<TValue>`](#3-ivbaseformcontroltvalue) for text and n
 
 Source: [`base-overlay.directive.ts`](../src/common/base-overlay/base-overlay.directive.ts)
 
-Extends [`IvBaseInteractiveComponent`](#2-ivbaseinteractivecomponent) for overlay-family components (`iv-overlay`, `iv-overlay-panel`, `iv-dialog`, `iv-menu`).
+Extends [`IvBaseInteractiveComponent`](#2-ivbaseinteractivecomponent) for overlay-family components (`iv-overlay`, `iv-overlay-panel`, `iv-dialog`, `iv-drawer`, `iv-menu`).
 
 ### Inputs
 

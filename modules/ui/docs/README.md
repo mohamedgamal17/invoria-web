@@ -19,7 +19,7 @@ Navigation entry point for humans and AI tools using or maintaining `@invoria/ui
 
 | Folder Index                                 | Layer                               | Contents                                                                                                                           |
 | -------------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| [primitives/README.md](primitives/README.md) | Design-system primitives (`<iv-*>`) | 26 token-driven UI primitives (actions, surfaces, feedback, forms, lists, trees, menus, navigation, sidebar, overlays)             |
+| [primitives/README.md](primitives/README.md) | Design-system primitives (`<iv-*>`) | 27 token-driven UI primitives (actions, surfaces, feedback, forms, lists, trees, menus, navigation, sidebar, overlays)             |
 | [components/README.md](components/README.md) | Molecules & organisms (`<iv-*>`)    | Generic layout-agnostic components (autocomplete, breadcrumb, tabs, stepper, step-bar, timeline, paginator, table, confirm dialog) |
 
 ---
@@ -56,6 +56,7 @@ Navigation entry point for humans and AI tools using or maintaining `@invoria/ui
 | `<iv-sidebar-section>` | `IvSidebarSectionComponent`                                              | Navigation & Menus | [primitives/sidebar-section.md](primitives/sidebar-section.md) |
 | `<iv-overlay>`         | `IvOverlayComponent`, `IvOverlayStackService`, `computeAnchoredPosition` | Overlays & Dialogs | [primitives/overlay.md](primitives/overlay.md)                 |
 | `<iv-dialog>`          | `IvDialogComponent`                                                      | Overlays & Dialogs | [primitives/dialog.md](primitives/dialog.md)                   |
+| `<iv-drawer>`          | `IvDrawerComponent` (`IV_DRAWER_COMPONENTS`)                             | Overlays & Dialogs | [primitives/drawer.md](primitives/drawer.md)                   |
 | `[ivTooltip]`          | `IvTooltipDirective`, `IvTooltipComponent`                               | Overlays & Dialogs | [primitives/tooltip.md](primitives/tooltip.md)                 |
 
 ### `<iv-*>` Molecules & Organisms
