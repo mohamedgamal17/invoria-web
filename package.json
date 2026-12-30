@@ -35,7 +35,7 @@
     "test:procurement": "npx ng test --watch=false --include=\"modules/procurement/src/**/*.spec.ts\"",
     "test:management-ui": "npx ng test --watch=false --include=\"modules/management-ui/src/**/*.spec.ts\"",
     "test:shell": "npx ng test --watch=false --include=\"modules/shell/src/**/*.spec.ts\"",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc -b tsconfig.json --noEmit",
     "typecheck:workspaces": "npm run typecheck --workspaces --if-present",
     "format": "npx prettier --write",
     "gallery": "node scripts/generate-storybook-gallery.mjs",
