@@ -39,6 +39,12 @@ import * as DialogHeader from '../../../../modules/ui/src/dialog/dialog-header/d
 import * as DialogTitle from '../../../../modules/ui/src/dialog/dialog-title/dialog-title.component.stories';
 import * as Divider from '../../../../modules/ui/src/divider/divider/divider.component.stories';
 import * as DividerLabel from '../../../../modules/ui/src/divider/divider-label/divider-label.component.stories';
+import * as Drawer from '../../../../modules/ui/src/drawer/drawer/drawer.component.stories';
+import * as DrawerBody from '../../../../modules/ui/src/drawer/drawer-body/drawer-body.component.stories';
+import * as DrawerDescription from '../../../../modules/ui/src/drawer/drawer-description/drawer-description.component.stories';
+import * as DrawerFooter from '../../../../modules/ui/src/drawer/drawer-footer/drawer-footer.component.stories';
+import * as DrawerHeader from '../../../../modules/ui/src/drawer/drawer-header/drawer-header.component.stories';
+import * as DrawerTitle from '../../../../modules/ui/src/drawer/drawer-title/drawer-title.component.stories';
 import * as EmptyActions from '../../../../modules/ui/src/empty-state/empty-actions/empty-actions.component.stories';
 import * as EmptyDescription from '../../../../modules/ui/src/empty-state/empty-description/empty-description.component.stories';
 import * as EmptyMedia from '../../../../modules/ui/src/empty-state/empty-media/empty-media.component.stories';
@@ -173,30 +179,30 @@ import * as TreeItemLabel from '../../../../modules/ui/src/tree/tree-item-label/
 Organized, responsive preview of every presentational component in the `Ui` module. Wide tables, panels, headers, and forms span the full row for readability, while compact primitives adapt to a multi-column grid.
 
 <div className="sb-gallery-stats">
-  <span className="sb-gallery-count">164 components</span>
+  <span className="sb-gallery-count">170 components</span>
   <span className="sb-gallery-count">6 categories</span>
   <span className="sb-gallery-count">1 module</span>
 </div>
 
 <ul className="sb-gallery-toc">
-  <li><a href="#ui-headers-navigation">Headers & Navigation <span className="sb-gallery-count">37</span></a></li>
+  <li><a href="#ui-headers-navigation">Headers & Navigation <span className="sb-gallery-count">38</span></a></li>
   <li><a href="#ui-lists-tables">Lists & Tables <span className="sb-gallery-count">15</span></a></li>
   <li><a href="#ui-panels-cards">Panels & Cards <span className="sb-gallery-count">15</span></a></li>
   <li><a href="#ui-forms-filters">Forms & Filters <span className="sb-gallery-count">31</span></a></li>
   <li><a href="#ui-data-visualization-progress">Data Visualization & Progress <span className="sb-gallery-count">21</span></a></li>
-  <li><a href="#ui-feedback-overlays">Feedback & Overlays <span className="sb-gallery-count">45</span></a></li>
+  <li><a href="#ui-feedback-overlays">Feedback & Overlays <span className="sb-gallery-count">50</span></a></li>
 </ul>
 
 <section className="sb-gallery-module" id="ui">
   <div className="sb-gallery-module-header">
     <h2>Ui</h2>
-    <span className="sb-gallery-count">164 components</span>
+    <span className="sb-gallery-count">170 components</span>
   </div>
 
 <div className="sb-gallery-category" id="ui-headers-navigation">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
-    <span className="sb-gallery-count">37</span>
+    <span className="sb-gallery-count">38</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
@@ -551,6 +557,17 @@ Organized, responsive preview of every presentational component in the `Ui` modu
     </div>
     <div className="sb-gallery-story">
       <Story of={DialogHeader.Default} meta={DialogHeader} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-drawerheader">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Drawer Header</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={DrawerHeader.Default} meta={DrawerHeader} />
     </div>
   </div>
   <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-filterheader">
@@ -1615,7 +1632,7 @@ Organized, responsive preview of every presentational component in the `Ui` modu
 <div className="sb-gallery-category" id="ui-feedback-overlays">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Feedback & Overlays</h3>
-    <span className="sb-gallery-count">45</span>
+    <span className="sb-gallery-count">50</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
@@ -1740,6 +1757,28 @@ Organized, responsive preview of every presentational component in the `Ui` modu
     </div>
     <div className="sb-gallery-story">
       <Story of={DividerLabel.Default} meta={DividerLabel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact" id="card-ui-drawerdescription">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Drawer Description</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={DrawerDescription.Default} meta={DrawerDescription} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact" id="card-ui-drawertitle">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Drawer Title</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={DrawerTitle.Default} meta={DrawerTitle} />
     </div>
   </div>
   <div className="sb-gallery-card sb-gallery-card--compact" id="card-ui-emptyactions">
@@ -1978,6 +2017,39 @@ Organized, responsive preview of every presentational component in the `Ui` modu
       <Story of={DialogFooter.Default} meta={DialogFooter} />
     </div>
   </div>
+  <div className="sb-gallery-card" id="card-ui-drawer">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Drawer</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={Drawer.Default} meta={Drawer} />
+    </div>
+  </div>
+  <div className="sb-gallery-card" id="card-ui-drawerbody">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Drawer Body</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={DrawerBody.Default} meta={DrawerBody} />
+    </div>
+  </div>
+  <div className="sb-gallery-card" id="card-ui-drawerfooter">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Drawer Footer</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={DrawerFooter.Default} meta={DrawerFooter} />
+    </div>
+  </div>
   <div className="sb-gallery-card" id="card-ui-emptystate">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Empty State</div>
@@ -2127,6 +2199,6 @@ Organized, responsive preview of every presentational component in the `Ui` modu
 </div>
 </section>
 
-<p className="sb-hint">Total components rendered: 164.</p>
+<p className="sb-hint">Total components rendered: 170.</p>
 
 </div>

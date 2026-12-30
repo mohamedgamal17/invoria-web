@@ -39,6 +39,12 @@ import * as DialogHeader from '../../modules/ui/src/dialog/dialog-header/dialog-
 import * as DialogTitle from '../../modules/ui/src/dialog/dialog-title/dialog-title.component.stories';
 import * as Divider from '../../modules/ui/src/divider/divider/divider.component.stories';
 import * as DividerLabel from '../../modules/ui/src/divider/divider-label/divider-label.component.stories';
+import * as Drawer from '../../modules/ui/src/drawer/drawer/drawer.component.stories';
+import * as DrawerBody from '../../modules/ui/src/drawer/drawer-body/drawer-body.component.stories';
+import * as DrawerDescription from '../../modules/ui/src/drawer/drawer-description/drawer-description.component.stories';
+import * as DrawerFooter from '../../modules/ui/src/drawer/drawer-footer/drawer-footer.component.stories';
+import * as DrawerHeader from '../../modules/ui/src/drawer/drawer-header/drawer-header.component.stories';
+import * as DrawerTitle from '../../modules/ui/src/drawer/drawer-title/drawer-title.component.stories';
 import * as EmptyActions from '../../modules/ui/src/empty-state/empty-actions/empty-actions.component.stories';
 import * as EmptyDescription from '../../modules/ui/src/empty-state/empty-description/empty-description.component.stories';
 import * as EmptyMedia from '../../modules/ui/src/empty-state/empty-media/empty-media.component.stories';
@@ -163,6 +169,7 @@ import * as TreeItem from '../../modules/ui/src/tree/tree-item/tree-item.compone
 import * as TreeItemBadge from '../../modules/ui/src/tree/tree-item-badge/tree-item-badge.component.stories';
 import * as TreeItemIcon from '../../modules/ui/src/tree/tree-item-icon/tree-item-icon.component.stories';
 import * as TreeItemLabel from '../../modules/ui/src/tree/tree-item-label/tree-item-label.component.stories';
+import * as AuditCard from '../../modules/management-ui/src/shared/audit-card/audit-card.component.stories';
 import * as NameFilterPanel from '../../modules/management-ui/src/shared/name-filter-panel/name-filter-panel.component.stories';
 import * as ReportPeriodFilterPanel from '../../modules/management-ui/src/shared/report-period-filter-panel/report-period-filter-panel.component.stories';
 import * as ProductDetailsInfoPanel from '../../modules/catalog/src/components/product-details-info-panel/product-details-info-panel.component.stories';
@@ -225,14 +232,14 @@ An organized, responsive visual index of every presentational component in Invor
 Use the Storybook sidebar to open any component's docs page (e.g. `UI/StatCard â€º Docs`) and inspect every variant.
 
 <div className="sb-gallery-stats">
-  <span className="sb-gallery-count">214 components</span>
-  <span className="sb-gallery-count">26 categories</span>
+  <span className="sb-gallery-count">221 components</span>
+  <span className="sb-gallery-count">27 categories</span>
   <span className="sb-gallery-count">8 modules</span>
 </div>
 
 <ul className="sb-gallery-toc">
-  <li><a href="#ui">Ui <span className="sb-gallery-count">164</span></a></li>
-  <li><a href="#management-ui">Management Ui <span className="sb-gallery-count">2</span></a></li>
+  <li><a href="#ui">Ui <span className="sb-gallery-count">170</span></a></li>
+  <li><a href="#management-ui">Management Ui <span className="sb-gallery-count">3</span></a></li>
   <li><a href="#catalog">Catalog <span className="sb-gallery-count">3</span></a></li>
   <li><a href="#customers">Customers <span className="sb-gallery-count">4</span></a></li>
   <li><a href="#financial">Financial <span className="sb-gallery-count">5</span></a></li>
@@ -244,13 +251,13 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/StatCard â
 <section className="sb-gallery-module" id="ui">
   <div className="sb-gallery-module-header">
     <h2>Ui</h2>
-    <span className="sb-gallery-count">164 components</span>
+    <span className="sb-gallery-count">170 components</span>
   </div>
 
 <div className="sb-gallery-category" id="ui-headers-navigation">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Headers & Navigation</h3>
-    <span className="sb-gallery-count">37</span>
+    <span className="sb-gallery-count">38</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
@@ -605,6 +612,17 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/StatCard â
     </div>
     <div className="sb-gallery-story">
       <Story of={DialogHeader.Default} meta={DialogHeader} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-drawerheader">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Drawer Header</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={DrawerHeader.Default} meta={DrawerHeader} />
     </div>
   </div>
   <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-filterheader">
@@ -1669,7 +1687,7 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/StatCard â
 <div className="sb-gallery-category" id="ui-feedback-overlays">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Feedback & Overlays</h3>
-    <span className="sb-gallery-count">45</span>
+    <span className="sb-gallery-count">50</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
@@ -1794,6 +1812,28 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/StatCard â
     </div>
     <div className="sb-gallery-story">
       <Story of={DividerLabel.Default} meta={DividerLabel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact" id="card-ui-drawerdescription">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Drawer Description</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={DrawerDescription.Default} meta={DrawerDescription} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact" id="card-ui-drawertitle">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Drawer Title</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={DrawerTitle.Default} meta={DrawerTitle} />
     </div>
   </div>
   <div className="sb-gallery-card sb-gallery-card--compact" id="card-ui-emptyactions">
@@ -2032,6 +2072,39 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/StatCard â
       <Story of={DialogFooter.Default} meta={DialogFooter} />
     </div>
   </div>
+  <div className="sb-gallery-card" id="card-ui-drawer">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Drawer</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={Drawer.Default} meta={Drawer} />
+    </div>
+  </div>
+  <div className="sb-gallery-card" id="card-ui-drawerbody">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Drawer Body</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={DrawerBody.Default} meta={DrawerBody} />
+    </div>
+  </div>
+  <div className="sb-gallery-card" id="card-ui-drawerfooter">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Drawer Footer</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={DrawerFooter.Default} meta={DrawerFooter} />
+    </div>
+  </div>
   <div className="sb-gallery-card" id="card-ui-emptystate">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Empty State</div>
@@ -2184,8 +2257,32 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/StatCard â
 <section className="sb-gallery-module" id="management-ui">
   <div className="sb-gallery-module-header">
     <h2>Management Ui</h2>
-    <span className="sb-gallery-count">2 components</span>
+    <span className="sb-gallery-count">3 components</span>
   </div>
+
+<div className="sb-gallery-category" id="management-ui-panels-cards">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Panels & Cards</h3>
+    <span className="sb-gallery-count">1</span>
+  </div>
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-group">
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-management-ui-auditcard">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Audit Card</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={AuditCard.Default} meta={AuditCard} />
+    </div>
+  </div>
+    </div>
+  </div>
+  </div>
+</div>
 
 <div className="sb-gallery-category" id="management-ui-forms-filters">
   <div className="sb-gallery-category-header">
@@ -3081,6 +3178,6 @@ Use the Storybook sidebar to open any component's docs page (e.g. `UI/StatCard â
 </div>
 </section>
 
-<p className="sb-hint">Total components rendered: 214.</p>
+<p className="sb-hint">Total components rendered: 221.</p>
 
 </div>

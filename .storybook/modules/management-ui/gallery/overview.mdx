@@ -1,4 +1,5 @@
 import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as AuditCard from '../../../../modules/management-ui/src/shared/audit-card/audit-card.component.stories';
 import * as NameFilterPanel from '../../../../modules/management-ui/src/shared/name-filter-panel/name-filter-panel.component.stories';
 import * as ReportPeriodFilterPanel from '../../../../modules/management-ui/src/shared/report-period-filter-panel/report-period-filter-panel.component.stories';
 
@@ -11,20 +12,45 @@ import * as ReportPeriodFilterPanel from '../../../../modules/management-ui/src/
 Organized, responsive preview of every presentational component in the `Management Ui` module. Wide tables, panels, headers, and forms span the full row for readability, while compact primitives adapt to a multi-column grid.
 
 <div className="sb-gallery-stats">
-  <span className="sb-gallery-count">2 components</span>
-  <span className="sb-gallery-count">1 categories</span>
+  <span className="sb-gallery-count">3 components</span>
+  <span className="sb-gallery-count">2 categories</span>
   <span className="sb-gallery-count">1 module</span>
 </div>
 
 <ul className="sb-gallery-toc">
+  <li><a href="#management-ui-panels-cards">Panels & Cards <span className="sb-gallery-count">1</span></a></li>
   <li><a href="#management-ui-forms-filters">Forms & Filters <span className="sb-gallery-count">2</span></a></li>
 </ul>
 
 <section className="sb-gallery-module" id="management-ui">
   <div className="sb-gallery-module-header">
     <h2>Management Ui</h2>
-    <span className="sb-gallery-count">2 components</span>
+    <span className="sb-gallery-count">3 components</span>
   </div>
+
+<div className="sb-gallery-category" id="management-ui-panels-cards">
+  <div className="sb-gallery-category-header">
+    <h3 className="sb-gallery-category-title">Panels & Cards</h3>
+    <span className="sb-gallery-count">1</span>
+  </div>
+  <div className="sb-gallery-category-body">
+  <div className="sb-gallery-group">
+    <div className="sb-gallery-stack">
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-management-ui-auditcard">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Audit Card</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={AuditCard.Default} meta={AuditCard} />
+    </div>
+  </div>
+    </div>
+  </div>
+  </div>
+</div>
 
 <div className="sb-gallery-category" id="management-ui-forms-filters">
   <div className="sb-gallery-category-header">
@@ -62,6 +88,6 @@ Organized, responsive preview of every presentational component in the `Manageme
 </div>
 </section>
 
-<p className="sb-hint">Total components rendered: 2.</p>
+<p className="sb-hint">Total components rendered: 3.</p>
 
 </div>
