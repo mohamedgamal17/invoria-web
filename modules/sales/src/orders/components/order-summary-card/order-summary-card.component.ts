@@ -12,7 +12,6 @@ import {
 import type { UiOrder } from '@invoria/sales/orders/models/order-ui.model';
 import { OrderSummaryPricesComponent } from './order-summary-prices.component';
 import { OrderSummaryPaymentComponent } from './order-summary-payment.component';
-import { OrderSummaryReferencesComponent } from './order-summary-references.component';
 
 @Component({
   selector: 'app-order-summary-card',
@@ -25,7 +24,6 @@ import { OrderSummaryReferencesComponent } from './order-summary-references.comp
     IV_TAG_COMPONENTS,
     OrderSummaryPricesComponent,
     OrderSummaryPaymentComponent,
-    OrderSummaryReferencesComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './order-summary-card.component.html',
@@ -48,4 +46,12 @@ export class OrderSummaryCardComponent {
     }
     return 'neutral';
   });
+
+  readonly allocationLabel = computed(() =>
+    this.order().orderAllocated ? 'Allocated' : 'Pending allocation',
+  );
+
+  readonly allocationTone = computed<IvTagTone>(() =>
+    this.order().orderAllocated ? 'success' : 'warning',
+  );
 }
