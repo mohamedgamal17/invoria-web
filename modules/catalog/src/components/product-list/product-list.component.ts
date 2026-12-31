@@ -1,15 +1,25 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { ArrowRight, LucideAngularModule, Package, RotateCcw } from 'lucide-angular';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { Eye, LucideAngularModule, MoreVertical, Package, Pencil, RotateCcw } from 'lucide-angular';
 import {
   IV_BUTTON_COMPONENTS,
   IV_CARD_COMPONENTS,
   IV_EMPTY_STATE_COMPONENTS,
+  IV_ITEM_COMPONENTS,
+  IV_MENU_COMPONENTS,
   IV_PAGINATOR_COMPONENTS,
   IV_SKELETON_COMPONENTS,
   IV_TABLE_COMPONENTS,
   IV_TAG_COMPONENTS,
-  IvTooltipDirective,
+  IvMenuComponent,
   type IvPaginatorPageEvent,
   type IvTagTone,
 } from '@invoria/ui';
@@ -20,6 +30,7 @@ import {
   type PaginatorPageEvent,
 } from '@invoria/utils';
 import type { Product } from '@invoria/catalog/models/product.entity';
+import { ProductSummaryDrawerComponent } from '../product-summary-drawer/product-summary-drawer.component';
 
 @Component({
   selector: 'app-product-list',
@@ -27,14 +38,16 @@ import type { Product } from '@invoria/catalog/models/product.entity';
   imports: [
     DatePipe,
     LucideAngularModule,
-    IvTooltipDirective,
     ...IV_CARD_COMPONENTS,
     ...IV_TABLE_COMPONENTS,
     ...IV_PAGINATOR_COMPONENTS,
     ...IV_SKELETON_COMPONENTS,
     ...IV_EMPTY_STATE_COMPONENTS,
+    ...IV_ITEM_COMPONENTS,
+    ...IV_MENU_COMPONENTS,
     ...IV_TAG_COMPONENTS,
     ...IV_BUTTON_COMPONENTS,
+    ProductSummaryDrawerComponent,
   ],
   templateUrl: './product-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -42,7 +55,9 @@ import type { Product } from '@invoria/catalog/models/product.entity';
 })
 export class ProductListComponent {
   protected readonly currencyCode = signal(DEFAULT_CURRENCY_CODE);
-  protected readonly arrowRightIcon = ArrowRight;
+  protected readonly viewIcon = Eye;
+  protected readonly moreActionsIcon = MoreVertical;
+  protected readonly editIcon = Pencil;
   protected readonly emptyIcon = Package;
   protected readonly productIcon = Package;
   protected readonly resetIcon = RotateCcw;
@@ -59,8 +74,70 @@ export class ProductListComponent {
   );
 
   viewProduct = output<Product>();
+  editProduct = output<Product>();
   pageChange = output<PaginatorPageEvent>();
   clearFilters = output<void>();
+
+  private readonly actionsMenu = viewChild<IvMenuComponent>('actionsMenu');
+
+  readonly selectedProduct = signal<Product | null>(null);
+  readonly isSummaryDrawerOpen = signal(false);
+  readonly activeMenuProduct = signal<Product | null>(null);
+  readonly isActionsMenuOpen = signal(false);
+
+  openProductSummary(product: Product): void {
+    this.selectedProduct.set(product);
+    this.isSummaryDrawerOpen.set(true);
+  }
+
+  isProductMenuOpen(product: Product): boolean {
+    return this.isActionsMenuOpen() && this.activeMenuProduct()?.id === product.id;
+  }
+
+  onActionsTriggerClick(event: Event, product: Product): void {
+    event.stopPropagation();
+    const triggerElement = event.currentTarget as HTMLElement;
+
+    if (this.isActionsMenuOpen() && this.activeMenuProduct()?.id === product.id) {
+      this.actionsMenu()?.hide();
+      return;
+    }
+
+    this.activeMenuProduct.set(product);
+    this.actionsMenu()?.show(triggerElement);
+  }
+
+  onActionsMenuClosed(): void {
+    this.activeMenuProduct.set(null);
+  }
+
+  onMenuViewDetails(): void {
+    const product = this.activeMenuProduct();
+    if (!product) {
+      return;
+    }
+    this.viewProduct.emit(product);
+  }
+
+  onMenuEditProduct(): void {
+    const product = this.activeMenuProduct();
+    if (!product) {
+      return;
+    }
+    this.editProduct.emit(product);
+  }
+
+  onSummaryViewFullDetails(product: Product): void {
+    this.viewProduct.emit(product);
+  }
+
+  onSummaryEditProduct(product: Product): void {
+    this.editProduct.emit(product);
+  }
+
+  isProductSelected(product: Product): boolean {
+    return this.isSummaryDrawerOpen() && this.selectedProduct()?.id === product.id;
+  }
 
   getStockSeverity(product: Product): 'success' | 'warn' | 'danger' {
     if (product.stock.actualQuantity === 0) return 'danger';
@@ -78,11 +155,6 @@ export class ProductListComponent {
     const available = product.stock.actualQuantity - product.stock.reservedQuantity;
     if (available <= 0) return 'Fully reserved';
     return 'In stock';
-  }
-
-  formatQuantitySummary(actualQuantity: number, reservedQuantity: number): string {
-    const available = actualQuantity - reservedQuantity;
-    return `Actual ${actualQuantity}, Reserved ${reservedQuantity}, Available ${available}`;
   }
 
   availableQuantity(product: Product): number {
