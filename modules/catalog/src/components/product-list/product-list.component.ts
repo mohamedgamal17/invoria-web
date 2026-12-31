@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -8,22 +8,36 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { Eye, LucideAngularModule, MoreVertical, Package, Pencil, RotateCcw } from 'lucide-angular';
+import {
+  Eye,
+  LucideAngularModule,
+  MoreVertical,
+  Package,
+  Pencil,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+  X,
+} from 'lucide-angular';
 import {
   IV_BUTTON_COMPONENTS,
   IV_CARD_COMPONENTS,
   IV_EMPTY_STATE_COMPONENTS,
+  IV_INPUT_COMPONENTS,
   IV_ITEM_COMPONENTS,
+  IV_LABEL_COMPONENTS,
   IV_MENU_COMPONENTS,
   IV_PAGINATOR_COMPONENTS,
   IV_SKELETON_COMPONENTS,
   IV_TABLE_COMPONENTS,
+  IV_TABLE_FILTER_COMPONENTS,
   IV_TAG_COMPONENTS,
   IvMenuComponent,
   type IvPaginatorPageEvent,
   type IvTagTone,
 } from '@invoria/ui';
 import {
+  createDebouncedInput,
   DEFAULT_CURRENCY_CODE,
   DEFAULT_PAGE_SIZE_OPTIONS,
   formatCurrency,
@@ -37,9 +51,13 @@ import { ProductSummaryDrawerComponent } from '../product-summary-drawer/product
   standalone: true,
   imports: [
     DatePipe,
+    NgTemplateOutlet,
     LucideAngularModule,
     ...IV_CARD_COMPONENTS,
     ...IV_TABLE_COMPONENTS,
+    ...IV_TABLE_FILTER_COMPONENTS,
+    ...IV_INPUT_COMPONENTS,
+    ...IV_LABEL_COMPONENTS,
     ...IV_PAGINATOR_COMPONENTS,
     ...IV_SKELETON_COMPONENTS,
     ...IV_EMPTY_STATE_COMPONENTS,
@@ -61,6 +79,9 @@ export class ProductListComponent {
   protected readonly emptyIcon = Package;
   protected readonly productIcon = Package;
   protected readonly resetIcon = RotateCcw;
+  protected readonly filterIcon = SlidersHorizontal;
+  protected readonly searchIcon = Search;
+  protected readonly clearIcon = X;
 
   products = input.required<Product[]>();
   totalRecords = input.required<number>();
@@ -68,6 +89,7 @@ export class ProductListComponent {
   pageSize = input.required<number>();
   isListLoading = input.required<boolean>();
   pageSizeOptions = input<number[]>(DEFAULT_PAGE_SIZE_OPTIONS);
+  nameFilter = input<string>('');
 
   readonly skeletonRows = computed(() =>
     Array.from({ length: Math.min(Math.max(this.pageSize(), 3), 8) }, (_, index) => index),
@@ -76,7 +98,15 @@ export class ProductListComponent {
   viewProduct = output<Product>();
   editProduct = output<Product>();
   pageChange = output<PaginatorPageEvent>();
+  filtersChange = output<{ name: string }>();
   clearFilters = output<void>();
+
+  private readonly debouncedName = createDebouncedInput(this.nameFilter, (nameValue: string) =>
+    this.filtersChange.emit({ name: nameValue }),
+  );
+
+  readonly localName = this.debouncedName.value;
+  readonly activeFilterCount = computed(() => (this.localName().trim() ? 1 : 0));
 
   private readonly actionsMenu = viewChild<IvMenuComponent>('actionsMenu');
 
@@ -172,5 +202,13 @@ export class ProductListComponent {
       page: event.page,
       pageCount: event.pageCount,
     });
+  }
+
+  onNameInput(value: string): void {
+    this.debouncedName.set(value);
+  }
+
+  onClearFilters(): void {
+    this.clearFilters.emit();
   }
 }

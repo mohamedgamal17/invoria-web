@@ -1,5 +1,10 @@
-<iv-filter-panel>
-  <iv-filter-header>
+<iv-table-filter
+  variant="surface"
+  [activeCount]="activeCount()"
+  [collapsible]="true"
+  [loading]="loading()"
+>
+  <iv-table-filter-header>
     <div class="flex items-center gap-2 text-foreground">
       <lucide-icon
         [img]="filterIcon"
@@ -11,9 +16,9 @@
         Filters
       </span>
     </div>
-  </iv-filter-header>
+  </iv-table-filter-header>
 
-  <iv-filter-fields>
+  <iv-table-filter-fields>
     <div class="flex flex-col gap-1.5">
       <iv-label htmlFor="payables-filter-supplier" size="sm" [disabled]="loading()">
         <iv-label-text>Supplier</iv-label-text>
@@ -76,9 +81,9 @@
         }
       </iv-select>
     </div>
-  </iv-filter-fields>
+  </iv-table-filter-fields>
 
-  <iv-filter-actions>
+  <iv-table-filter-actions>
     <iv-button
       variant="secondary"
       appearance="ghost"
@@ -91,5 +96,5 @@
       </iv-button-icon>
       <iv-button-label>Clear filters</iv-button-label>
     </iv-button>
-  </iv-filter-actions>
-</iv-filter-panel>
+  </iv-table-filter-actions>
+</iv-table-filter>

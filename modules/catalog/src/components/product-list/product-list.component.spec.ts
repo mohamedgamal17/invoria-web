@@ -261,4 +261,25 @@ describe('ProductListComponent', () => {
 
     expect(editSpy).toHaveBeenCalledWith(mockProduct);
   });
+
+  it('should render embedded iv-table-filter inside the desktop iv-table card', () => {
+    const embeddedFilter = (fixture.nativeElement as HTMLElement).querySelector(
+      'iv-table iv-table-filter section',
+    );
+    expect(embeddedFilter).not.toBeNull();
+    expect(embeddedFilter?.classList.contains('iv-table-filter--embedded')).toBe(true);
+  });
+
+  it('should debounce filtersChange and track activeFilterCount', async () => {
+    vi.useFakeTimers();
+    const filtersSpy = vi.spyOn(component.filtersChange, 'emit');
+
+    component.onNameInput('widget');
+    fixture.detectChanges();
+    expect(component.activeFilterCount()).toBe(1);
+    expect(filtersSpy).not.toHaveBeenCalled();
+
+    await vi.advanceTimersByTimeAsync(700);
+    expect(filtersSpy).toHaveBeenCalledWith({ name: 'widget' });
+  });
 });

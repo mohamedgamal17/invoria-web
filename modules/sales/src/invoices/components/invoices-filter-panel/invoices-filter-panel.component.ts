@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { Filter, LucideAngularModule, Receipt, Users, X } from 'lucide-angular';
 
 import {
   IV_BUTTON_COMPONENTS,
-  IV_FILTER_PANEL_COMPONENTS,
   IV_INPUT_COMPONENTS,
   IV_LABEL_COMPONENTS,
+  IV_TABLE_FILTER_COMPONENTS,
 } from '@invoria/ui';
 import { createDebouncedInput } from '@invoria/utils';
 import type { InvoicesListFilters } from '@invoria/sales/invoices/models/invoices-list.filters';
@@ -16,9 +16,9 @@ import type { InvoicesListFilters } from '@invoria/sales/invoices/models/invoice
   imports: [
     LucideAngularModule,
     IV_BUTTON_COMPONENTS,
-    IV_FILTER_PANEL_COMPONENTS,
     IV_INPUT_COMPONENTS,
     IV_LABEL_COMPONENTS,
+    IV_TABLE_FILTER_COMPONENTS,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './invoices-filter-panel.component.html',
@@ -46,6 +46,13 @@ export class InvoicesFilterPanelComponent {
 
   readonly localCustomerId = this.debouncedCustomerId.value;
   readonly localOrderId = this.debouncedOrderId.value;
+
+  readonly activeCount = computed(() => {
+    let count = 0;
+    if (this.localCustomerId().trim()) count += 1;
+    if (this.localOrderId().trim()) count += 1;
+    return count;
+  });
 
   onCustomerIdInput(value: string): void {
     this.debouncedCustomerId.set(value);

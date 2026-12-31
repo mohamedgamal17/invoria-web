@@ -1,14 +1,14 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { Filter, LucideAngularModule, Search, X } from 'lucide-angular';
 
 import {
   IV_BUTTON_COMPONENTS,
-  IV_FILTER_PANEL_COMPONENTS,
   IV_INPUT_COMPONENTS,
   IV_LABEL_COMPONENTS,
   IV_LISTBOX_COMPONENTS,
   IV_SELECT_COMPONENTS,
+  IV_TABLE_FILTER_COMPONENTS,
 } from '@invoria/ui';
 import {
   buildSelectOptions,
@@ -27,11 +27,11 @@ import { purchaseStateLabel } from '@invoria/procurement/purchase-orders/models/
     CommonModule,
     LucideAngularModule,
     IV_BUTTON_COMPONENTS,
-    IV_FILTER_PANEL_COMPONENTS,
     IV_INPUT_COMPONENTS,
     IV_LABEL_COMPONENTS,
     IV_LISTBOX_COMPONENTS,
     IV_SELECT_COMPONENTS,
+    IV_TABLE_FILTER_COMPONENTS,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './purchase-orders-filter-panel.component.html',
@@ -53,6 +53,13 @@ export class PurchaseOrdersFilterPanelComponent {
   );
 
   readonly localPurchaseNumber = this.debouncedPurchaseNumber.value;
+
+  readonly activeCount = computed(() => {
+    let count = 0;
+    if (this.localPurchaseNumber().trim()) count += 1;
+    if (this.status() !== null) count += 1;
+    return count;
+  });
 
   readonly statusOptions: SelectOption<number | null>[] = buildSelectOptions(
     numericEnumValues(PurchaseState),

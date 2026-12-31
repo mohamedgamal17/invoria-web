@@ -1,12 +1,12 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { Filter, LucideAngularModule, X } from 'lucide-angular';
 
 import {
   IV_BUTTON_COMPONENTS,
-  IV_FILTER_PANEL_COMPONENTS,
   IV_LABEL_COMPONENTS,
   IV_LISTBOX_COMPONENTS,
   IV_SELECT_COMPONENTS,
+  IV_TABLE_FILTER_COMPONENTS,
   type IvSelectOption,
 } from '@invoria/ui';
 import { buildSelectOptions, numericEnumValues } from '@invoria/utils';
@@ -19,10 +19,10 @@ import type { ReturnsListFilters } from '@invoria/sales/returns/models/returns-l
   imports: [
     LucideAngularModule,
     IV_BUTTON_COMPONENTS,
-    IV_FILTER_PANEL_COMPONENTS,
     IV_LABEL_COMPONENTS,
     IV_LISTBOX_COMPONENTS,
     IV_SELECT_COMPONENTS,
+    IV_TABLE_FILTER_COMPONENTS,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './returns-filter-panel.component.html',
@@ -36,6 +36,8 @@ export class ReturnsFilterPanelComponent {
 
   protected readonly filterIcon = Filter;
   protected readonly clearIcon = X;
+
+  readonly activeCount = computed(() => (this.type() !== null ? 1 : 0));
 
   readonly typeOptions: IvSelectOption<number | null>[] = buildSelectOptions(
     numericEnumValues(ReturnType),

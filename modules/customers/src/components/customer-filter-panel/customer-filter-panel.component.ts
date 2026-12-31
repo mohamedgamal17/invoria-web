@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { LucideAngularModule, Search, SlidersHorizontal, X } from 'lucide-angular';
 import { createDebouncedInput } from '@invoria/utils';
 import {
   IV_BUTTON_COMPONENTS,
-  IV_FILTER_PANEL_COMPONENTS,
   IV_INPUT_COMPONENTS,
   IV_LABEL_COMPONENTS,
+  IV_TABLE_FILTER_COMPONENTS,
   IvTextInputComponent,
 } from '@invoria/ui';
 
@@ -19,9 +19,9 @@ export interface CustomerListFilters {
   imports: [
     LucideAngularModule,
     IV_BUTTON_COMPONENTS,
-    IV_FILTER_PANEL_COMPONENTS,
     IV_INPUT_COMPONENTS,
     IV_LABEL_COMPONENTS,
+    IV_TABLE_FILTER_COMPONENTS,
     IvTextInputComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,6 +45,7 @@ export class CustomerFilterPanelComponent {
   );
 
   readonly localName = this.debouncedName.value;
+  readonly activeCount = computed(() => (this.localName().trim() ? 1 : 0));
 
   onNameInput(value: string): void {
     this.debouncedName.set(value);

@@ -1,13 +1,13 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { Filter, LucideAngularModule, Search, X } from 'lucide-angular';
 
 import {
   IV_BUTTON_COMPONENTS,
-  IV_FILTER_PANEL_COMPONENTS,
   IV_INPUT_COMPONENTS,
   IV_LABEL_COMPONENTS,
   IV_LISTBOX_COMPONENTS,
   IV_SELECT_COMPONENTS,
+  IV_TABLE_FILTER_COMPONENTS,
   type IvSelectOption,
 } from '@invoria/ui';
 import { buildSelectOptions, createDebouncedInput, numericEnumValues } from '@invoria/utils';
@@ -27,11 +27,11 @@ import type { OrdersListFilters } from '@invoria/sales/orders/models/orders-list
   imports: [
     LucideAngularModule,
     IV_BUTTON_COMPONENTS,
-    IV_FILTER_PANEL_COMPONENTS,
     IV_INPUT_COMPONENTS,
     IV_LABEL_COMPONENTS,
     IV_LISTBOX_COMPONENTS,
     IV_SELECT_COMPONENTS,
+    IV_TABLE_FILTER_COMPONENTS,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './orders-filter-panel.component.html',
@@ -55,6 +55,15 @@ export class OrdersFilterPanelComponent {
   );
 
   readonly localOrderNumber = this.debouncedOrderNumber.value;
+
+  readonly activeCount = computed(() => {
+    let count = 0;
+    if (this.localOrderNumber().trim()) count += 1;
+    if (this.status() !== null) count += 1;
+    if (this.paymentStatus() !== null) count += 1;
+    if (this.paymentType() !== null) count += 1;
+    return count;
+  });
 
   readonly statusOptions: IvSelectOption<number | null>[] = buildSelectOptions(
     numericEnumValues(OrderStatus),

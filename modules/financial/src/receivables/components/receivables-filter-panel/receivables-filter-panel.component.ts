@@ -4,11 +4,11 @@ import { LucideAngularModule, Receipt, SlidersHorizontal, Users, X } from 'lucid
 import { createDebouncedInput } from '@invoria/utils';
 import {
   IV_BUTTON_COMPONENTS,
-  IV_FILTER_PANEL_COMPONENTS,
   IV_INPUT_COMPONENTS,
   IV_LABEL_COMPONENTS,
   IV_LISTBOX_COMPONENTS,
   IV_SELECT_COMPONENTS,
+  IV_TABLE_FILTER_COMPONENTS,
   type IvSelectOption,
 } from '@invoria/ui';
 import type { ReceivablesListFilters } from '@invoria/financial/receivables/models/receivables-list.filters';
@@ -19,11 +19,11 @@ import type { ReceivablesListFilters } from '@invoria/financial/receivables/mode
   imports: [
     LucideAngularModule,
     IV_BUTTON_COMPONENTS,
-    IV_FILTER_PANEL_COMPONENTS,
     IV_INPUT_COMPONENTS,
     IV_LABEL_COMPONENTS,
     IV_LISTBOX_COMPONENTS,
     IV_SELECT_COMPONENTS,
+    IV_TABLE_FILTER_COMPONENTS,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './receivables-filter-panel.component.html',
@@ -62,6 +62,14 @@ export class ReceivablesFilterPanelComponent {
   protected readonly hasActiveFilters = computed(
     () => Boolean(this.localPartyId()) || Boolean(this.localSourceId()) || this.isPaid() !== null,
   );
+
+  protected readonly activeCount = computed(() => {
+    let count = 0;
+    if (this.localPartyId()) count += 1;
+    if (this.localSourceId()) count += 1;
+    if (this.isPaid() !== null) count += 1;
+    return count;
+  });
 
   onPartyIdInput(value: string): void {
     this.debouncedPartyId.set(value);
