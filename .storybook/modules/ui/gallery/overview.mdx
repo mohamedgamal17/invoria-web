@@ -50,10 +50,6 @@ import * as EmptyDescription from '../../../../modules/ui/src/empty-state/empty-
 import * as EmptyMedia from '../../../../modules/ui/src/empty-state/empty-media/empty-media.component.stories';
 import * as EmptyState from '../../../../modules/ui/src/empty-state/empty-state/empty-state.component.stories';
 import * as EmptyTitle from '../../../../modules/ui/src/empty-state/empty-title/empty-title.component.stories';
-import * as FilterActions from '../../../../modules/ui/src/filter-panel/filter-actions/filter-actions.component.stories';
-import * as FilterFields from '../../../../modules/ui/src/filter-panel/filter-fields/filter-fields.component.stories';
-import * as FilterHeader from '../../../../modules/ui/src/filter-panel/filter-header/filter-header.component.stories';
-import * as FilterPanel from '../../../../modules/ui/src/filter-panel/filter-panel/filter-panel.component.stories';
 import * as FloatLabel from '../../../../modules/ui/src/forms/float-label/float-label.component.stories';
 import * as InputError from '../../../../modules/ui/src/forms/input-error/input-error.component.stories';
 import * as InputPrefix from '../../../../modules/ui/src/forms/inputs/input-prefix/input-prefix.component.stories';
@@ -145,6 +141,10 @@ import * as TableBody from '../../../../modules/ui/src/table/table-body/table-bo
 import * as TableCaption from '../../../../modules/ui/src/table/table-caption/table-caption.component.stories';
 import * as TableCell from '../../../../modules/ui/src/table/table-cell/table-cell.component.stories';
 import * as TableEmpty from '../../../../modules/ui/src/table/table-empty/table-empty.component.stories';
+import * as TableFilter from '../../../../modules/ui/src/table/table-filter/table-filter/table-filter.component.stories';
+import * as TableFilterActions from '../../../../modules/ui/src/table/table-filter/table-filter-actions/table-filter-actions.component.stories';
+import * as TableFilterFields from '../../../../modules/ui/src/table/table-filter/table-filter-fields/table-filter-fields.component.stories';
+import * as TableFilterHeader from '../../../../modules/ui/src/table/table-filter/table-filter-header/table-filter-header.component.stories';
 import * as TableFooter from '../../../../modules/ui/src/table/table-footer/table-footer.component.stories';
 import * as TableHead from '../../../../modules/ui/src/table/table-head/table-head.component.stories';
 import * as TableHeader from '../../../../modules/ui/src/table/table-header/table-header.component.stories';
@@ -186,11 +186,11 @@ Organized, responsive preview of every presentational component in the `Ui` modu
 
 <ul className="sb-gallery-toc">
   <li><a href="#ui-headers-navigation">Headers & Navigation <span className="sb-gallery-count">38</span></a></li>
-  <li><a href="#ui-lists-tables">Lists & Tables <span className="sb-gallery-count">15</span></a></li>
-  <li><a href="#ui-panels-cards">Panels & Cards <span className="sb-gallery-count">15</span></a></li>
+  <li><a href="#ui-lists-tables">Lists & Tables <span className="sb-gallery-count">18</span></a></li>
+  <li><a href="#ui-panels-cards">Panels & Cards <span className="sb-gallery-count">14</span></a></li>
   <li><a href="#ui-forms-filters">Forms & Filters <span className="sb-gallery-count">31</span></a></li>
   <li><a href="#ui-data-visualization-progress">Data Visualization & Progress <span className="sb-gallery-count">21</span></a></li>
-  <li><a href="#ui-feedback-overlays">Feedback & Overlays <span className="sb-gallery-count">50</span></a></li>
+  <li><a href="#ui-feedback-overlays">Feedback & Overlays <span className="sb-gallery-count">48</span></a></li>
 </ul>
 
 <section className="sb-gallery-module" id="ui">
@@ -570,17 +570,6 @@ Organized, responsive preview of every presentational component in the `Ui` modu
       <Story of={DrawerHeader.Default} meta={DrawerHeader} />
     </div>
   </div>
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-filterheader">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Filter Header</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={FilterHeader.Default} meta={FilterHeader} />
-    </div>
-  </div>
   <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-navigationmenu">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Navigation Menu</div>
@@ -625,6 +614,17 @@ Organized, responsive preview of every presentational component in the `Ui` modu
       <Story of={TabPanel.LazyPanel} meta={TabPanel} />
     </div>
   </div>
+  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-tablefilterheader">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Table Filter Header</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={TableFilterHeader.Default} meta={TableFilterHeader} />
+    </div>
+  </div>
   <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-tableheader">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Table Header</div>
@@ -644,7 +644,7 @@ Organized, responsive preview of every presentational component in the `Ui` modu
 <div className="sb-gallery-category" id="ui-lists-tables">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Lists & Tables</h3>
-    <span className="sb-gallery-count">15</span>
+    <span className="sb-gallery-count">18</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
@@ -681,6 +681,17 @@ Organized, responsive preview of every presentational component in the `Ui` modu
     </div>
     <div className="sb-gallery-story">
       <Story of={ListItemLabel.Default} meta={ListItemLabel} />
+    </div>
+  </div>
+  <div className="sb-gallery-card sb-gallery-card--compact" id="card-ui-tablefilteractions">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Table Filter Actions</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={TableFilterActions.Default} meta={TableFilterActions} />
     </div>
   </div>
     </div>
@@ -776,6 +787,28 @@ Organized, responsive preview of every presentational component in the `Ui` modu
       <Story of={TableEmpty.Default} meta={TableEmpty} />
     </div>
   </div>
+  <div className="sb-gallery-card" id="card-ui-tablefilter">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Table Filter</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={TableFilter.Default} meta={TableFilter} />
+    </div>
+  </div>
+  <div className="sb-gallery-card" id="card-ui-tablefilterfields">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Table Filter Fields</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={TableFilterFields.Default} meta={TableFilterFields} />
+    </div>
+  </div>
   <div className="sb-gallery-card" id="card-ui-tablefooter">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Table Footer</div>
@@ -833,7 +866,7 @@ Organized, responsive preview of every presentational component in the `Ui` modu
 <div className="sb-gallery-category" id="ui-panels-cards">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Panels & Cards</h3>
-    <span className="sb-gallery-count">15</span>
+    <span className="sb-gallery-count">14</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
@@ -992,17 +1025,6 @@ Organized, responsive preview of every presentational component in the `Ui` modu
   <div className="sb-gallery-group">
     <div className="sb-gallery-group-label">Full-width views</div>
     <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-filterpanel">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Filter Panel</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={FilterPanel.Default} meta={FilterPanel} />
-    </div>
-  </div>
   <div className="sb-gallery-card sb-gallery-card--full" id="card-ui-steppanel">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Step Panel</div>
@@ -1632,7 +1654,7 @@ Organized, responsive preview of every presentational component in the `Ui` modu
 <div className="sb-gallery-category" id="ui-feedback-overlays">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Feedback & Overlays</h3>
-    <span className="sb-gallery-count">50</span>
+    <span className="sb-gallery-count">48</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
@@ -1823,17 +1845,6 @@ Organized, responsive preview of every presentational component in the `Ui` modu
     </div>
     <div className="sb-gallery-story">
       <Story of={EmptyTitle.Default} meta={EmptyTitle} />
-    </div>
-  </div>
-  <div className="sb-gallery-card sb-gallery-card--compact" id="card-ui-filteractions">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Filter Actions</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={FilterActions.Default} meta={FilterActions} />
     </div>
   </div>
   <div className="sb-gallery-card sb-gallery-card--compact" id="card-ui-ivitemdescription">
@@ -2059,17 +2070,6 @@ Organized, responsive preview of every presentational component in the `Ui` modu
     </div>
     <div className="sb-gallery-story">
       <Story of={EmptyState.Default} meta={EmptyState} />
-    </div>
-  </div>
-  <div className="sb-gallery-card" id="card-ui-filterfields">
-    <div className="sb-gallery-card-header">
-      <div className="sb-gallery-title">Filter Fields</div>
-      <div className="sb-gallery-card-meta">
-        <span className="sb-gallery-badge">Default</span>
-      </div>
-    </div>
-    <div className="sb-gallery-story">
-      <Story of={FilterFields.Default} meta={FilterFields} />
     </div>
   </div>
   <div className="sb-gallery-card" id="card-ui-ivitem">

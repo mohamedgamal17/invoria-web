@@ -3,6 +3,7 @@ import * as CustomerDetailsOrdersTab from '../../../../modules/customers/src/com
 import * as CustomerDetailsProfile from '../../../../modules/customers/src/components/customer-details-profile/customer-details-profile.component.stories';
 import * as CustomerFilterPanel from '../../../../modules/customers/src/components/customer-filter-panel/customer-filter-panel.component.stories';
 import * as CustomerList from '../../../../modules/customers/src/components/customer-list/customer-list.component.stories';
+import * as CustomerSummaryDrawer from '../../../../modules/customers/src/components/customer-summary-drawer/customer-summary-drawer.component.stories';
 
 <Meta title="Gallery/Overview" />
 
@@ -13,21 +14,21 @@ import * as CustomerList from '../../../../modules/customers/src/components/cust
 Organized, responsive preview of every presentational component in the `Customers` module. Wide tables, panels, headers, and forms span the full row for readability, while compact primitives adapt to a multi-column grid.
 
 <div className="sb-gallery-stats">
-  <span className="sb-gallery-count">4 components</span>
+  <span className="sb-gallery-count">5 components</span>
   <span className="sb-gallery-count">3 categories</span>
   <span className="sb-gallery-count">1 module</span>
 </div>
 
 <ul className="sb-gallery-toc">
   <li><a href="#customers-lists-tables">Lists & Tables <span className="sb-gallery-count">1</span></a></li>
-  <li><a href="#customers-panels-cards">Panels & Cards <span className="sb-gallery-count">2</span></a></li>
+  <li><a href="#customers-panels-cards">Panels & Cards <span className="sb-gallery-count">3</span></a></li>
   <li><a href="#customers-forms-filters">Forms & Filters <span className="sb-gallery-count">1</span></a></li>
 </ul>
 
 <section className="sb-gallery-module" id="customers">
   <div className="sb-gallery-module-header">
     <h2>Customers</h2>
-    <span className="sb-gallery-count">4 components</span>
+    <span className="sb-gallery-count">5 components</span>
   </div>
 
 <div className="sb-gallery-category" id="customers-lists-tables">
@@ -57,12 +58,13 @@ Organized, responsive preview of every presentational component in the `Customer
 <div className="sb-gallery-category" id="customers-panels-cards">
   <div className="sb-gallery-category-header">
     <h3 className="sb-gallery-category-title">Panels & Cards</h3>
-    <span className="sb-gallery-count">2</span>
+    <span className="sb-gallery-count">3</span>
   </div>
   <div className="sb-gallery-category-body">
   <div className="sb-gallery-group">
-    <div className="sb-gallery-stack">
-  <div className="sb-gallery-card sb-gallery-card--full" id="card-customers-customerdetailsprofile">
+    <div className="sb-gallery-group-label">Standard cards</div>
+    <div className="sb-gallery-grid">
+  <div className="sb-gallery-card" id="card-customers-customerdetailsprofile">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Customer Details Profile</div>
       <div className="sb-gallery-card-meta">
@@ -73,6 +75,22 @@ Organized, responsive preview of every presentational component in the `Customer
       <Story of={CustomerDetailsProfile.Default} meta={CustomerDetailsProfile} />
     </div>
   </div>
+  <div className="sb-gallery-card" id="card-customers-customersummarydrawer">
+    <div className="sb-gallery-card-header">
+      <div className="sb-gallery-title">Customer Summary Drawer</div>
+      <div className="sb-gallery-card-meta">
+        <span className="sb-gallery-badge">Default</span>
+      </div>
+    </div>
+    <div className="sb-gallery-story">
+      <Story of={CustomerSummaryDrawer.Default} meta={CustomerSummaryDrawer} />
+    </div>
+  </div>
+    </div>
+  </div>
+  <div className="sb-gallery-group">
+    <div className="sb-gallery-group-label">Full-width views</div>
+    <div className="sb-gallery-stack">
   <div className="sb-gallery-card sb-gallery-card--full" id="card-customers-customerdetailsorderstab">
     <div className="sb-gallery-card-header">
       <div className="sb-gallery-title">Customer Details Orders Tab</div>
@@ -114,6 +132,6 @@ Organized, responsive preview of every presentational component in the `Customer
 </div>
 </section>
 
-<p className="sb-hint">Total components rendered: 4.</p>
+<p className="sb-hint">Total components rendered: 5.</p>
 
 </div>
