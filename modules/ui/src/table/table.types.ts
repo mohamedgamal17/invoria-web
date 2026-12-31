@@ -6,6 +6,8 @@ export type IvTableSortOrder = 'asc' | 'desc';
 
 export type IvTableSelectionMode = 'none' | 'single' | 'multiple';
 
+export type IvTableFilterVariant = 'embedded' | 'surface';
+
 export interface IvTableColumn<TRow = unknown> {
   readonly key: string;
   readonly header: string;

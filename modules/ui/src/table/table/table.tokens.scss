@@ -23,4 +23,8 @@ iv-table {
   --iv-table-shimmer-bg: color-mix(in srgb, var(--iv-color-border) 55%, transparent);
   --iv-table-shadow: var(--iv-shadow-surface-sm);
   --iv-table-transition: var(--iv-duration-fast) var(--iv-ease-standard);
+  --iv-table-filter-bg: color-mix(in srgb, var(--iv-color-foreground) 2.5%, var(--iv-color-surface));
+  --iv-table-filter-border: var(--iv-color-border-subtle);
+  --iv-table-filter-padding-x: var(--iv-space-4);
+  --iv-table-filter-padding-y: var(--iv-space-3);
 }

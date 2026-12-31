@@ -5,7 +5,7 @@ Shared standalone Angular 21 UI component library for Invoria Web.
 It provides two complementary layers:
 
 1. **Design-System Primitives (`<iv-*>`)** — Token-driven, zero-external-UI-dependency building blocks (`iv-button`, `iv-card`, `iv-dialog`, `iv-text-input`, `iv-number-input`, `iv-select`, `iv-label`, `iv-float-label`, `iv-list`, `iv-tree`, `iv-menu`, `iv-navigation-menu`, `iv-sidebar`, `iv-overlay`, etc.).
-2. **Molecules & Organisms (`<iv-*>`)** — Composable, app-ready components built on the primitives (`iv-table`, `iv-paginator`, `iv-autocomplete`, `iv-chart-card`, `iv-stat-card`, `iv-page-header`, `iv-empty-state`, `iv-filter-panel`, `iv-toolbar`, `iv-confirm-dialog`, etc.).
+2. **Molecules & Organisms (`<iv-*>`)** — Composable, app-ready components built on the primitives (`iv-table`, `iv-table-filter`, `iv-paginator`, `iv-autocomplete`, `iv-chart-card`, `iv-stat-card`, `iv-page-header`, `iv-empty-state`, `iv-toolbar`, `iv-confirm-dialog`, etc.).
 
 ---
 

@@ -1,0 +1,170 @@
+iv-table-filter {
+  display: block;
+  --iv-table-filter-bg: color-mix(in srgb, var(--iv-color-foreground) 2.5%, var(--iv-color-surface));
+  --iv-table-filter-border: var(--iv-color-border-subtle);
+  --iv-table-filter-outer-border: var(--iv-color-border-outer);
+  --iv-table-filter-padding-x: var(--iv-space-4);
+  --iv-table-filter-padding-y: var(--iv-space-3);
+  --iv-table-filter-radius: var(--iv-radius-xl);
+  --iv-table-filter-transition: var(--iv-duration-fast) var(--iv-ease-standard);
+}
+
+.iv-table-filter {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--iv-table-filter-bg);
+  padding: var(--iv-table-filter-padding-y) var(--iv-table-filter-padding-x);
+  gap: var(--iv-space-3);
+}
+
+.iv-table-filter--surface {
+  background-color: var(--iv-color-surface);
+  border: var(--iv-border-width-thin) solid var(--iv-table-filter-outer-border);
+  border-radius: var(--iv-table-filter-radius);
+  box-shadow: var(--iv-shadow-surface-sm);
+}
+
+.iv-table-filter--embedded,
+.iv-table-shell iv-table-filter .iv-table-filter {
+  background-color: var(--iv-table-filter-bg);
+  border: 0;
+  border-bottom: var(--iv-border-width-thin) solid var(--iv-table-filter-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.iv-table-filter__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--iv-space-3);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.iv-table-filter__header {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iv-space-2);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.iv-table-filter__bar-end {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--iv-space-2);
+  flex-shrink: 0;
+}
+
+.iv-table-filter__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iv-space-2);
+  flex-wrap: wrap;
+}
+
+.iv-table-filter__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 var(--iv-space-1);
+  border-radius: var(--iv-radius-full);
+  background-color: var(--iv-color-primary-subtle);
+  color: var(--iv-color-primary);
+  font-size: var(--iv-font-size-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.iv-table-filter__toggle {
+  display: none;
+  align-items: center;
+  gap: var(--iv-space-1-5);
+  min-height: 2.25rem;
+  padding: var(--iv-space-1) var(--iv-space-3);
+  border: var(--iv-border-width-thin) solid var(--iv-table-filter-outer-border);
+  border-radius: var(--iv-radius-md);
+  background-color: var(--iv-color-surface);
+  color: var(--iv-color-foreground);
+  font-size: var(--iv-font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--iv-table-filter-transition),
+    border-color var(--iv-table-filter-transition);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--iv-color-foreground) 4%, var(--iv-color-surface));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iv-color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.iv-table-filter__chevron {
+  transition: transform var(--iv-table-filter-transition);
+}
+
+.iv-table-filter__chevron--open {
+  transform: rotate(180deg);
+}
+
+.iv-table-filter__content {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--iv-table-filter-transition);
+}
+
+.iv-table-filter__content-inner {
+  min-height: 0;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: var(--iv-space-3);
+}
+
+.iv-table-filter__content--collapsed {
+  grid-template-rows: 0fr;
+
+  > .iv-table-filter__content-inner {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 767px) {
+  .iv-table-filter--collapsible .iv-table-filter__toggle {
+    display: inline-flex;
+  }
+
+  .iv-table-filter--collapsible .iv-table-filter__header .iv-table-filter__badge {
+    display: none;
+  }
+
+  .iv-table-filter--collapsible:not(.iv-table-filter--expanded) {
+    gap: 0;
+  }
+
+  .iv-table-filter__bar {
+    gap: var(--iv-space-2);
+  }
+
+  .iv-table-filter__content--collapsed {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iv-table-filter__toggle,
+  .iv-table-filter__chevron,
+  .iv-table-filter__content {
+    transition: none;
+  }
+}

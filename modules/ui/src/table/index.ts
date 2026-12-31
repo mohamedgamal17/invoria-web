@@ -17,9 +17,17 @@ export { IvTableHeadComponent } from './table-head/table-head.component';
 export { IvTableCellComponent } from './table-cell/table-cell.component';
 export { IvTableEmptyComponent } from './table-empty/table-empty.component';
 export { IvTableFooterComponent } from './table-footer/table-footer.component';
+export {
+  IV_TABLE_FILTER_COMPONENTS,
+  IvTableFilterActionsComponent,
+  IvTableFilterComponent,
+  IvTableFilterFieldsComponent,
+  IvTableFilterHeaderComponent,
+} from './table-filter';
 export type {
   IvTableAlign,
   IvTableDensity,
+  IvTableFilterVariant,
   IvTableSortOrder,
 } from './table.types';
 

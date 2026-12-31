@@ -4,6 +4,7 @@
   [class.iv-table-shell--bordered]="bordered()"
   [attr.aria-busy]="loading() ? 'true' : null"
 >
+  <ng-content select="iv-table-filter" />
   <ng-content select="iv-table-caption" />
 
   <div class="iv-table-shell__scroll">

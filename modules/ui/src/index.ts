@@ -123,13 +123,6 @@ export {
   type IvEmptyStateVariant,
 } from './empty-state';
 export {
-  IV_FILTER_PANEL_COMPONENTS,
-  IvFilterActionsComponent,
-  IvFilterFieldsComponent,
-  IvFilterHeaderComponent,
-  IvFilterPanelComponent,
-} from './filter-panel';
-export {
   IV_AUTOCOMPLETE_COMPONENTS,
   IV_CHECKBOX_COMPONENTS,
   IV_CHECKBOX_CONTEXT,
@@ -337,17 +330,23 @@ export {
 } from './stepper';
 export {
   IV_TABLE_COMPONENTS,
+  IV_TABLE_FILTER_COMPONENTS,
   IvTableBodyComponent,
   IvTableCaptionComponent,
   IvTableCellComponent,
   IvTableComponent,
   IvTableEmptyComponent,
+  IvTableFilterActionsComponent,
+  IvTableFilterComponent,
+  IvTableFilterFieldsComponent,
+  IvTableFilterHeaderComponent,
   IvTableFooterComponent,
   IvTableHeadComponent,
   IvTableHeaderComponent,
   IvTableRowComponent,
   type IvTableAlign,
   type IvTableDensity,
+  type IvTableFilterVariant,
   type IvTableSortOrder,
 } from './table';
 export {

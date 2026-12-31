@@ -74,11 +74,11 @@ Navigation entry point for humans and AI tools using or maintaining `@invoria/ui
 | `<iv-timeline>`       | `IV_TIMELINE_COMPONENTS` (`iv-timeline-item`)                                                 | Navigation & Flows  | [components/timeline.md](components/timeline.md)             |
 | `<iv-paginator>`      | `IvPaginatorComponent`                                                                        | Data & Pagination   | [components/paginator.md](components/paginator.md)           |
 | `<iv-table>`          | `IV_TABLE_COMPONENTS` (`caption`, `header`, `body`, `row`, `head`, `cell`, `empty`, `footer`) | Data & Pagination   | [components/table.md](components/table.md)                   |
+| `<iv-table-filter>`   | `IV_TABLE_FILTER_COMPONENTS` (`header`, `fields`, `actions`)                                  | Data & Pagination   | [components/table.md](components/table.md)                   |
 | `<iv-empty-state>`    | `IV_EMPTY_STATE_COMPONENTS` (`media`, `title`, `description`, `actions`)                      | Composites          | [shared-api.md](shared-api.md)                               |
 | `<iv-page-header>`    | `IV_PAGE_HEADER_COMPONENTS` (`breadcrumb`, `eyebrow`, `title`, `description`, `actions`)      | Composites          | [shared-api.md](shared-api.md)                               |
 | `<iv-stat-card>`      | `IV_STAT_CARD_COMPONENTS` (`label`, `value`, `trend`, `media`, `footer`)                      | Composites          | [shared-api.md](shared-api.md)                               |
 | `<iv-chart-card>`     | `IV_CHART_CARD_COMPONENTS` (`header`, `title`, `description`, `actions`, `empty`)             | Composites          | [shared-api.md](shared-api.md)                               |
-| `<iv-filter-panel>`   | `IV_FILTER_PANEL_COMPONENTS` (`header`, `fields`, `actions`)                                  | Composites          | [shared-api.md](shared-api.md)                               |
 | `<iv-toolbar>`        | `IV_TOOLBAR_COMPONENTS` (`start`, `center`, `end`)                                            | Composites          | [shared-api.md](shared-api.md)                               |
 | `<iv-confirm-dialog>` | `IvConfirmDialogComponent`, `IvConfirmDialogService`                                          | Feedback & Overlays | [components/confirm-dialog.md](components/confirm-dialog.md) |
 

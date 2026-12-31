@@ -1,0 +1,58 @@
+<section
+  [attr.id]="domId() || null"
+  role="region"
+  [attr.aria-label]="ariaLabel() || 'Table filters'"
+  [attr.aria-busy]="loading() ? 'true' : null"
+  [class]="containerClasses()"
+>
+  <div class="iv-table-filter__bar">
+    <div class="iv-table-filter__header">
+      <ng-content select="iv-table-filter-header" />
+      @if (hasActiveFilters()) {
+        <span class="iv-table-filter__badge" [attr.aria-label]="activeCountLabel()">
+          {{ activeCount() }}
+        </span>
+      }
+    </div>
+
+    <div class="iv-table-filter__bar-end">
+      <div class="iv-table-filter__actions iv-table-filter__actions--desktop">
+        <ng-content select="iv-table-filter-actions" />
+      </div>
+
+      @if (collapsible()) {
+        <button
+          type="button"
+          class="iv-table-filter__toggle"
+          [attr.aria-expanded]="expanded()"
+          [attr.aria-controls]="panelId"
+          (click)="toggleExpanded()"
+        >
+          <lucide-icon [img]="filterIcon" [size]="14" aria-hidden="true" />
+          <span class="iv-table-filter__toggle-label">{{ toggleLabel() }}</span>
+          @if (hasActiveFilters()) {
+            <span class="iv-table-filter__badge">{{ activeCount() }}</span>
+          }
+          <lucide-icon
+            [img]="chevronIcon"
+            [size]="15"
+            class="iv-table-filter__chevron"
+            [class.iv-table-filter__chevron--open]="expanded()"
+            aria-hidden="true"
+          />
+        </button>
+      }
+    </div>
+  </div>
+
+  <div
+    [id]="panelId"
+    class="iv-table-filter__content"
+    [class.iv-table-filter__content--collapsed]="collapsible() && !expanded()"
+  >
+    <div class="iv-table-filter__content-inner">
+      <ng-content select="iv-table-filter-fields" />
+      <ng-content />
+    </div>
+  </div>
+</section>
