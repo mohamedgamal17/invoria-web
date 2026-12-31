@@ -29,14 +29,9 @@
                 {{ rowIndex + 1 }}
               </iv-table-cell>
               <iv-table-cell align="left">
-                <div class="flex flex-col min-w-0">
-                  <span class="truncate text-sm font-semibold text-foreground">
-                    {{ row.product?.name || row.productId }}
-                  </span>
-                  <span class="text-xs text-muted-foreground font-mono">
-                    {{ row.productId | slice: -8 }}
-                  </span>
-                </div>
+                <span class="truncate text-sm font-semibold text-foreground">
+                  {{ row.product?.name || '—' }}
+                </span>
               </iv-table-cell>
               <iv-table-cell align="right" styleClass="tabular-nums">
                 {{ row.quantity }}

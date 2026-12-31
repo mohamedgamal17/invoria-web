@@ -1,4 +1,4 @@
-import { DecimalPipe, SlicePipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { ArrowRight, LucideAngularModule } from 'lucide-angular';
 
@@ -11,7 +11,6 @@ import type { UiOrder } from '@invoria/sales/orders/models/order-ui.model';
   standalone: true,
   imports: [
     DecimalPipe,
-    SlicePipe,
     LucideAngularModule,
     IV_BUTTON_COMPONENTS,
     IV_CARD_COMPONENTS,

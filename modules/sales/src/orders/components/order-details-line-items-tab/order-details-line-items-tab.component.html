@@ -20,7 +20,6 @@
               <iv-table-head align="right">Qty</iv-table-head>
               <iv-table-head align="right">Unit price</iv-table-head>
               <iv-table-head align="right">Line total</iv-table-head>
-              <iv-table-head align="left">Reference</iv-table-head>
             </iv-table-row>
           </iv-table-header>
 
@@ -31,7 +30,7 @@
                   {{ rowIndex + 1 }}
                 </iv-table-cell>
                 <iv-table-cell align="left" styleClass="font-medium text-foreground break-all">
-                  {{ row.product.name || row.productId }}
+                  {{ row.product.name || '—' }}
                 </iv-table-cell>
                 <iv-table-cell align="right" styleClass="tabular-nums">
                   {{ row.quantity }}
@@ -41,12 +40,6 @@
                 </iv-table-cell>
                 <iv-table-cell align="right" styleClass="tabular-nums font-medium text-foreground">
                   {{ currencyCode() }} {{ lineTotal(row) | number: '1.2-2' }}
-                </iv-table-cell>
-                <iv-table-cell
-                  align="left"
-                  styleClass="text-xs text-muted-foreground font-mono break-all max-w-[10rem]"
-                >
-                  <span [title]="row.productId">{{ row.productId }}</span>
                 </iv-table-cell>
               </iv-table-row>
             }
