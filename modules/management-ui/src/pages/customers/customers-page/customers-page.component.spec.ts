@@ -96,6 +96,13 @@ describe('CustomersPageComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith([mockCustomer.id], { relativeTo: route });
   });
 
+  it('goToEdit should navigate to customer id edit route', () => {
+    const router = TestBed.inject(Router);
+    const route = TestBed.inject(ActivatedRoute);
+    component.goToEdit(mockCustomer);
+    expect(router.navigate).toHaveBeenCalledWith([mockCustomer.id, 'edit'], { relativeTo: route });
+  });
+
   it('onPageChange should sync page/pageSize to route and scroll on manual page change', () => {
     const router = TestBed.inject(Router);
     const route = TestBed.inject(ActivatedRoute);

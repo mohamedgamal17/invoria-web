@@ -65,6 +65,10 @@ export class CustomersPageComponent {
     void this.router.navigate([customer.id], { relativeTo: this.route });
   }
 
+  goToEdit(customer: Customer): void {
+    void this.router.navigate([customer.id, 'edit'], { relativeTo: this.route });
+  }
+
   onPageChange(event: PaginatorPageEvent): void {
     const { pageIndex, pageSize } = this.pagination.pageIndexFromEvent(
       event,
