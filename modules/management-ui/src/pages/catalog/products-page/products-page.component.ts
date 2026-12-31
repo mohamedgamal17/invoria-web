@@ -65,6 +65,10 @@ export class ProductsPageComponent {
     void this.router.navigate([product.id], { relativeTo: this.route.parent });
   }
 
+  goToEdit(product: Product): void {
+    void this.router.navigate([product.id, 'edit'], { relativeTo: this.route.parent });
+  }
+
   onPageChange(event: PaginatorPageEvent): void {
     const { pageIndex, pageSize } = this.pagination.pageIndexFromEvent(
       event,

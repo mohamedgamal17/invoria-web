@@ -96,6 +96,14 @@ describe('ProductsPageComponent', () => {
     });
   });
 
+  it('goToEdit should navigate to product edit route', () => {
+    const route = TestBed.inject(ActivatedRoute);
+    component.goToEdit(mockProduct);
+    expect(router.navigate).toHaveBeenCalledWith([mockProduct.id, 'edit'], {
+      relativeTo: route.parent,
+    });
+  });
+
   it('onPageChange should sync page/pageSize to route and scroll on manual page change', () => {
     const route = TestBed.inject(ActivatedRoute);
 

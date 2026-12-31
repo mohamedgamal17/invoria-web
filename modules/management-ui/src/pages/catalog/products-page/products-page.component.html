@@ -32,6 +32,7 @@
     [isListLoading]="listLoading()"
     [pageSizeOptions]="pageSizeOptions"
     (viewProduct)="goToDetails($event)"
+    (editProduct)="goToEdit($event)"
     (pageChange)="onPageChange($event)"
     (clearFilters)="onClearFilters()"
   />
