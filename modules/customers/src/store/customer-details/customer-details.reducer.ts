@@ -7,6 +7,7 @@ import {
   type AsyncRequestState,
 } from '@invoria/utils';
 import type { Customer } from '@invoria/customers/models/customer.entity';
+import { CUSTOMER_MUTATIONS_ACTIONS } from '../customer-mutations/customer-mutations.actions';
 import { CUSTOMER_DETAILS_ACTIONS } from './customer-details.actions';
 
 export const CUSTOMER_DETAILS_FEATURE_KEY = 'customerDetails';
@@ -55,6 +56,12 @@ export const customerDetailsReducer = createReducer(
 
   on(CUSTOMER_DETAILS_ACTIONS.setActiveTab, (state, { activeTab }) =>
     activeTab === state.activeTab ? state : { ...state, activeTab },
+  ),
+
+  on(CUSTOMER_MUTATIONS_ACTIONS.updateCustomerSuccess, (state, { customer }) =>
+    state.customer !== null && state.customer.id === customer.id
+      ? { ...state, customer }
+      : state,
   ),
 );
 
