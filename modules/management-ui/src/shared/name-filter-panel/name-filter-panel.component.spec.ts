@@ -19,9 +19,9 @@ describe('NameFilterPanelComponent', () => {
     vi.useRealTimers();
   });
 
-  it('renders iv-filter-panel, iv-label, iv-text-input, and clear iv-button', () => {
+  it('renders iv-table-filter, iv-label, iv-text-input, and clear iv-button', () => {
     const element = fixture.nativeElement as HTMLElement;
-    expect(element.querySelector('iv-filter-panel')).not.toBeNull();
+    expect(element.querySelector('iv-table-filter')).not.toBeNull();
     expect(element.querySelector('iv-label')).not.toBeNull();
     expect(element.querySelector('iv-text-input')).not.toBeNull();
     expect(element.querySelector('iv-button')).not.toBeNull();
@@ -47,6 +47,9 @@ describe('NameFilterPanelComponent', () => {
   });
 
   it('emits clearFilters when the clear button is clicked', () => {
+    fixture.componentRef.setInput('name', 'widget');
+    fixture.detectChanges();
+
     let clearCount = 0;
     fixture.componentInstance.clearFilters.subscribe(() => {
       clearCount += 1;

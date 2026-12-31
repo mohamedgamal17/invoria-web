@@ -16,9 +16,9 @@ describe('ReportPeriodFilterPanelComponent', () => {
     fixture.detectChanges();
   });
 
-  it('renders iv-filter-panel, iv-label, iv-select, and clear iv-button', () => {
+  it('renders iv-table-filter, iv-label, iv-select, and clear iv-button', () => {
     const element = fixture.nativeElement as HTMLElement;
-    expect(element.querySelector('iv-filter-panel')).not.toBeNull();
+    expect(element.querySelector('iv-table-filter')).not.toBeNull();
     expect(element.querySelector('iv-label')).not.toBeNull();
     expect(element.querySelector('iv-select')).not.toBeNull();
     expect(element.querySelector('iv-button')).not.toBeNull();

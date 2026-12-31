@@ -2,10 +2,10 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 import { LucideAngularModule, SlidersHorizontal, X } from 'lucide-angular';
 import {
   IV_BUTTON_COMPONENTS,
-  IV_FILTER_PANEL_COMPONENTS,
   IV_LABEL_COMPONENTS,
   IV_LISTBOX_COMPONENTS,
   IV_SELECT_COMPONENTS,
+  IV_TABLE_FILTER_COMPONENTS,
   type IvSelectOption,
 } from '@invoria/ui';
 import {
@@ -23,10 +23,10 @@ import {
   imports: [
     LucideAngularModule,
     IV_BUTTON_COMPONENTS,
-    IV_FILTER_PANEL_COMPONENTS,
     IV_LABEL_COMPONENTS,
     IV_LISTBOX_COMPONENTS,
     IV_SELECT_COMPONENTS,
+    IV_TABLE_FILTER_COMPONENTS,
   ],
   templateUrl: './report-period-filter-panel.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

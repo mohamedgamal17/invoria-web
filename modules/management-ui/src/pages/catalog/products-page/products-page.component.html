@@ -15,15 +15,6 @@
     </iv-page-header-actions>
   </iv-page-header>
 
-  <app-name-filter-panel
-    [name]="nameFilter()"
-    [loading]="listLoading()"
-    label="Product name"
-    inputId="products-filter-name"
-    (filtersChange)="onFiltersChange($event)"
-    (clearFilters)="onClearFilters()"
-  />
-
   <app-product-list
     [products]="products()"
     [totalRecords]="paging().totalCount"
@@ -31,9 +22,11 @@
     [pageSize]="pageSize()"
     [isListLoading]="listLoading()"
     [pageSizeOptions]="pageSizeOptions"
+    [nameFilter]="nameFilter()"
     (viewProduct)="goToDetails($event)"
     (editProduct)="goToEdit($event)"
     (pageChange)="onPageChange($event)"
+    (filtersChange)="onFiltersChange($event)"
     (clearFilters)="onClearFilters()"
   />
 </section>

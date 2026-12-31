@@ -10,10 +10,7 @@ import { PaginationService } from '@invoria/utils';
 import { DEFAULT_PAGE_SIZE_OPTIONS, type PaginatorPageEvent } from '@invoria/utils';
 import { productsListSelectors } from '@invoria/catalog/store/products-list/products-list.selectors';
 import type { Product } from '@invoria/catalog/models/product.entity';
-import {
-  NameFilterPanelComponent,
-  type NameListFilters,
-} from '../../../shared/name-filter-panel/name-filter-panel.component';
+import type { NameListFilters } from '../../../shared/name-filter-panel/name-filter-panel.component';
 import { ProductListComponent } from '@invoria/catalog/components/product-list/product-list.component';
 
 /**
@@ -34,7 +31,6 @@ import { ProductListComponent } from '@invoria/catalog/components/product-list/p
     ...IV_BUTTON_COMPONENTS,
     LucideAngularModule,
     ProductListComponent,
-    NameFilterPanelComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './products-page.component.html',
