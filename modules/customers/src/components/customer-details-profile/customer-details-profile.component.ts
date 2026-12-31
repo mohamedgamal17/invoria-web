@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { LucideAngularModule, Pencil } from 'lucide-angular';
+import { IdCard, LucideAngularModule, Pencil, User } from 'lucide-angular';
 import { IV_BUTTON_COMPONENTS, IV_CARD_COMPONENTS, IvDividerComponent } from '@invoria/ui';
 
 import type { Customer } from '@invoria/customers/models/customer.entity';
@@ -9,8 +9,8 @@ import type { Customer } from '@invoria/customers/models/customer.entity';
   standalone: true,
   imports: [
     LucideAngularModule,
-    IV_BUTTON_COMPONENTS,
-    IV_CARD_COMPONENTS,
+    ...IV_BUTTON_COMPONENTS,
+    ...IV_CARD_COMPONENTS,
     IvDividerComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,5 +20,7 @@ export class CustomerDetailsProfileComponent {
   readonly customer = input.required<Customer>();
   readonly edit = output<void>();
 
+  protected readonly customerIcon = User;
+  protected readonly identityIcon = IdCard;
   protected readonly editIcon = Pencil;
 }

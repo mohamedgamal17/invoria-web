@@ -4,11 +4,14 @@
     @for (rowIndex of skeletonRows(); track rowIndex) {
       <iv-card variant="default" padding="md">
         <div class="flex items-center justify-between gap-4">
-          <div class="flex flex-col gap-2 flex-1 min-w-0">
-            <iv-skeleton variant="text" width="60%" height="1rem" />
-            <iv-skeleton variant="text" width="38%" height="0.75rem" />
+          <div class="flex items-center gap-3 flex-1 min-w-0">
+            <iv-skeleton variant="rect" width="2.25rem" height="2.25rem" />
+            <div class="flex flex-col gap-2 flex-1 min-w-0">
+              <iv-skeleton variant="text" width="60%" height="1rem" />
+              <iv-skeleton variant="text" width="38%" height="0.75rem" />
+            </div>
           </div>
-          <iv-skeleton variant="rect" width="6.5rem" height="2.25rem" />
+          <iv-skeleton variant="rect" width="2rem" height="2rem" />
         </div>
       </iv-card>
     }
@@ -17,24 +20,43 @@
       <iv-card
         variant="default"
         padding="md"
-        styleClass="hover:border-primary/40 transition-colors"
+        styleClass="cursor-pointer transition-colors hover:border-border focus-visible:outline-2 focus-visible:outline-focus-ring"
+        role="button"
+        tabindex="0"
+        [attr.aria-label]="'Open summary for ' + customer.name"
+        (click)="openCustomerSummary(customer)"
+        (keydown.enter)="openCustomerSummary(customer)"
+        (keydown.space)="$event.preventDefault(); openCustomerSummary(customer)"
       >
         <div class="flex justify-between items-center gap-4">
-          <div class="flex flex-col min-w-0">
-            <span class="truncate text-base font-bold text-foreground">{{ customer.name }}</span>
-            <span class="text-xs text-muted-foreground mt-0.5">
-              Joined {{ customer.createdAt | date: 'shortDate' }}
-            </span>
+          <div class="flex min-w-0 flex-1 items-center gap-3">
+            <div
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-secondary/10 text-secondary"
+              aria-hidden="true"
+            >
+              <lucide-icon [img]="customerIcon" [size]="16" />
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="truncate text-base font-bold text-foreground">{{ customer.name }}</span>
+              <span class="text-xs text-muted-foreground mt-0.5">
+                Joined {{ customer.createdAt | date: 'shortDate' }}
+              </span>
+            </div>
           </div>
           <iv-button
-            variant="primary"
-            appearance="solid"
+            variant="secondary"
+            appearance="ghost"
             size="sm"
-            (click)="viewCustomer.emit(customer)"
+            styleClass="h-8 w-8 px-0"
+            [ariaLabel]="'Actions for ' + customer.name"
+            [attr.aria-haspopup]="'menu'"
+            [attr.aria-expanded]="isCustomerMenuOpen(customer)"
+            (click)="onActionsTriggerClick($event, customer)"
+            (keydown.enter)="$event.stopPropagation()"
+            (keydown.space)="$event.stopPropagation()"
           >
-            <iv-button-label>View</iv-button-label>
             <iv-button-icon>
-              <lucide-icon [img]="arrowRightIcon" [size]="14" aria-hidden="true" />
+              <lucide-icon [img]="moreActionsIcon" [size]="16" aria-hidden="true" />
             </iv-button-icon>
           </iv-button>
         </div>
@@ -100,23 +122,44 @@
         @for (rowIndex of skeletonRows(); track rowIndex) {
           <iv-table-row>
             <iv-table-cell align="left">
-              <iv-skeleton variant="text" width="55%" height="1rem" />
+              <div class="flex items-center gap-3">
+                <iv-skeleton variant="rect" width="2rem" height="2rem" />
+                <iv-skeleton variant="text" width="55%" height="1rem" />
+              </div>
             </iv-table-cell>
             <iv-table-cell align="left">
               <iv-skeleton variant="text" width="40%" height="1rem" />
             </iv-table-cell>
             <iv-table-cell align="right">
               <div class="flex justify-end">
-                <iv-skeleton variant="rect" width="4.75rem" height="2rem" />
+                <iv-skeleton variant="rect" width="2rem" height="2rem" />
               </div>
             </iv-table-cell>
           </iv-table-row>
         }
       } @else {
         @for (customer of customers(); track customer.id) {
-          <iv-table-row>
+          <iv-table-row
+            [clickable]="true"
+            [selected]="isCustomerSelected(customer)"
+            tabindex="0"
+            [attr.aria-label]="'Open summary for ' + customer.name"
+            (click)="openCustomerSummary(customer)"
+            (keydown.enter)="openCustomerSummary(customer)"
+            (keydown.space)="$event.preventDefault(); openCustomerSummary(customer)"
+          >
             <iv-table-cell align="left">
-              <span class="text-sm font-semibold text-foreground">{{ customer.name }}</span>
+              <div class="flex min-w-0 items-center gap-3">
+                <div
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary/10 text-secondary"
+                  aria-hidden="true"
+                >
+                  <lucide-icon [img]="customerIcon" [size]="16" />
+                </div>
+                <span class="truncate text-sm font-semibold text-foreground">
+                  {{ customer.name }}
+                </span>
+              </div>
             </iv-table-cell>
             <iv-table-cell align="left">
               <span class="text-sm text-muted-foreground">
@@ -124,16 +167,21 @@
               </span>
             </iv-table-cell>
             <iv-table-cell align="right">
-              <div class="flex justify-end">
+              <div class="flex items-center justify-end">
                 <iv-button
-                  variant="primary"
-                  appearance="solid"
+                  variant="secondary"
+                  appearance="ghost"
                   size="sm"
-                  (click)="viewCustomer.emit(customer)"
+                  styleClass="h-8 w-8 px-0"
+                  [ariaLabel]="'Actions for ' + customer.name"
+                  [attr.aria-haspopup]="'menu'"
+                  [attr.aria-expanded]="isCustomerMenuOpen(customer)"
+                  (click)="onActionsTriggerClick($event, customer)"
+                  (keydown.enter)="$event.stopPropagation()"
+                  (keydown.space)="$event.stopPropagation()"
                 >
-                  <iv-button-label>View</iv-button-label>
                   <iv-button-icon>
-                    <lucide-icon [img]="arrowRightIcon" [size]="14" aria-hidden="true" />
+                    <lucide-icon [img]="moreActionsIcon" [size]="16" aria-hidden="true" />
                   </iv-button-icon>
                 </iv-button>
               </div>
@@ -173,3 +221,37 @@
     </iv-table-footer>
   </iv-table>
 </div>
+
+<app-customer-summary-drawer
+  [(visible)]="isSummaryDrawerOpen"
+  [customer]="selectedCustomer()"
+  (viewFullDetails)="onSummaryViewFullDetails($event)"
+  (editCustomer)="onSummaryEditCustomer($event)"
+/>
+
+<iv-menu
+  #actionsMenu
+  [(open)]="isActionsMenuOpen"
+  placement="bottom-end"
+  [offset]="4"
+  [ariaLabel]="
+    activeMenuCustomer() ? 'Actions for ' + activeMenuCustomer()!.name : 'Customer actions'
+  "
+  (closed)="onActionsMenuClosed()"
+>
+  <iv-menu-group>
+    <iv-menu-label>Actions</iv-menu-label>
+    <iv-menu-item (selected)="onMenuViewDetails()">
+      <iv-item-media>
+        <lucide-icon [img]="viewIcon" [size]="16" aria-hidden="true" />
+      </iv-item-media>
+      <iv-item-title>View details</iv-item-title>
+    </iv-menu-item>
+    <iv-menu-item (selected)="onMenuEditCustomer()">
+      <iv-item-media>
+        <lucide-icon [img]="editIcon" [size]="16" aria-hidden="true" />
+      </iv-item-media>
+      <iv-item-title>Edit customer</iv-item-title>
+    </iv-menu-item>
+  </iv-menu-group>
+</iv-menu>

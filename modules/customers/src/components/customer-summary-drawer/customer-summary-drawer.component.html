@@ -1,0 +1,129 @@
+<iv-drawer [(visible)]="visible" position="right" size="md" ariaLabel="Customer summary">
+  @if (customer(); as currentCustomer) {
+    <iv-drawer-header>
+      <div class="flex min-w-0 items-start gap-3">
+        <div
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary/10 text-secondary"
+          aria-hidden="true"
+        >
+          <lucide-icon [img]="customerIcon" [size]="18" />
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1">
+          <iv-drawer-title class="break-words">{{ currentCustomer.name }}</iv-drawer-title>
+          <iv-drawer-description class="break-all">
+            ID: {{ currentCustomer.id }}
+          </iv-drawer-description>
+        </div>
+      </div>
+    </iv-drawer-header>
+  }
+
+  @if (customer(); as currentCustomer) {
+    <iv-drawer-body>
+      <div class="flex flex-col gap-6">
+        <!-- Identity Group -->
+        <section aria-labelledby="customer-summary-identity-heading" class="flex flex-col gap-3">
+          <div class="flex items-center gap-2">
+            <lucide-icon
+              [img]="identityIcon"
+              [size]="16"
+              class="text-muted-foreground"
+              aria-hidden="true"
+            />
+            <h3
+              id="customer-summary-identity-heading"
+              class="text-sm font-semibold text-foreground"
+            >
+              Identity
+            </h3>
+          </div>
+
+          <dl
+            class="flex flex-col divide-y divide-border-subtle rounded-lg border border-border-subtle bg-surface-2/60"
+            data-testid="customer-summary-identity"
+          >
+            <div class="flex items-start justify-between gap-4 px-4 py-3">
+              <dt class="text-xs font-medium text-muted-foreground">Customer Name</dt>
+              <dd class="text-right text-sm font-semibold text-foreground break-words">
+                {{ currentCustomer.name }}
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Activity / Metadata Group -->
+        <section aria-labelledby="customer-summary-activity-heading" class="flex flex-col gap-3">
+          <div class="flex items-center gap-2">
+            <lucide-icon
+              [img]="activityIcon"
+              [size]="16"
+              class="text-muted-foreground"
+              aria-hidden="true"
+            />
+            <h3
+              id="customer-summary-activity-heading"
+              class="text-sm font-semibold text-foreground"
+            >
+              Activity
+            </h3>
+          </div>
+
+          <dl
+            class="flex flex-col divide-y divide-border-subtle rounded-lg border border-border-subtle bg-surface-2/60"
+            data-testid="customer-summary-activity"
+          >
+            <div class="flex items-start justify-between gap-4 px-4 py-3">
+              <dt class="text-xs font-medium text-muted-foreground">Created</dt>
+              <dd class="flex flex-col items-end gap-0.5 text-right">
+                <span class="text-xs font-medium text-foreground tabular-nums">
+                  {{ currentCustomer.createdAt | date: 'medium' }}
+                </span>
+                @if (currentCustomer.createdBy) {
+                  <span class="text-xs text-muted-foreground">
+                    by {{ currentCustomer.createdBy }}
+                  </span>
+                }
+              </dd>
+            </div>
+
+            @if (currentCustomer.lastModifiedAt) {
+              <div class="flex items-start justify-between gap-4 px-4 py-3">
+                <dt class="text-xs font-medium text-muted-foreground">Last Updated</dt>
+                <dd class="flex flex-col items-end gap-0.5 text-right">
+                  <span class="text-xs font-medium text-foreground tabular-nums">
+                    {{ currentCustomer.lastModifiedAt | date: 'medium' }}
+                  </span>
+                  @if (currentCustomer.lastModifiedBy) {
+                    <span class="text-xs text-muted-foreground">
+                      by {{ currentCustomer.lastModifiedBy }}
+                    </span>
+                  }
+                </dd>
+              </div>
+            }
+          </dl>
+        </section>
+      </div>
+    </iv-drawer-body>
+  }
+
+  @if (customer(); as currentCustomer) {
+    <iv-drawer-footer>
+      <iv-button variant="secondary" appearance="ghost" size="sm" (click)="closeDrawer()">
+        <iv-button-label>Close</iv-button-label>
+      </iv-button>
+      <iv-button variant="secondary" appearance="outline" size="sm" (click)="onEditCustomer()">
+        <iv-button-icon>
+          <lucide-icon [img]="editIcon" [size]="14" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>Edit</iv-button-label>
+      </iv-button>
+      <iv-button variant="primary" appearance="solid" size="sm" (click)="onViewFullDetails()">
+        <iv-button-label>View Full Details</iv-button-label>
+        <iv-button-icon>
+          <lucide-icon [img]="arrowRightIcon" [size]="14" aria-hidden="true" />
+        </iv-button-icon>
+      </iv-button>
+    </iv-drawer-footer>
+  }
+</iv-drawer>

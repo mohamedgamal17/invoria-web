@@ -1,41 +1,61 @@
 <div class="grid gap-5">
   <iv-card variant="default" padding="lg">
     <iv-card-header>
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between w-full">
-        <div class="space-y-1">
-          <iv-card-description>Profile</iv-card-description>
-          <iv-card-title>{{ customer().name }}</iv-card-title>
+      <div class="flex min-w-0 items-start gap-3">
+        <div
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary/10 text-secondary"
+          aria-hidden="true"
+        >
+          <lucide-icon [img]="customerIcon" [size]="18" />
         </div>
-        <iv-card-actions>
-          <iv-button variant="primary" appearance="solid" (click)="edit.emit()">
-            <iv-button-icon>
-              <lucide-icon [img]="editIcon" [size]="15" aria-hidden="true" />
-            </iv-button-icon>
-            <iv-button-label>Edit</iv-button-label>
-          </iv-button>
-        </iv-card-actions>
+        <div class="flex min-w-0 flex-1 flex-col gap-1">
+          <iv-card-title class="break-words">{{ customer().name }}</iv-card-title>
+          <iv-card-description class="break-all">ID: {{ customer().id }}</iv-card-description>
+        </div>
       </div>
+      <iv-card-actions>
+        <iv-button variant="primary" appearance="solid" size="sm" (click)="edit.emit()">
+          <iv-button-icon>
+            <lucide-icon [img]="editIcon" [size]="14" aria-hidden="true" />
+          </iv-button-icon>
+          <iv-button-label>Edit</iv-button-label>
+        </iv-button>
+      </iv-card-actions>
     </iv-card-header>
 
     <iv-card-body>
       <iv-divider />
-      <div class="grid gap-4 sm:grid-cols-2 pt-5">
-        <div class="rounded-xl border border-border-subtle bg-surface-2/50 p-4">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-            Customer Name
+
+      <div class="flex flex-col gap-6 pt-5">
+        <!-- Identity Category -->
+        <section aria-labelledby="customer-profile-identity-heading" class="flex flex-col gap-3">
+          <div class="flex items-center gap-2">
+            <lucide-icon
+              [img]="identityIcon"
+              [size]="16"
+              class="text-muted-foreground"
+              aria-hidden="true"
+            />
+            <h3
+              id="customer-profile-identity-heading"
+              class="text-sm font-semibold text-foreground"
+            >
+              Identity
+            </h3>
           </div>
-          <div class="mt-1.5 text-sm font-semibold text-foreground break-words">
-            {{ customer().name }}
+
+          <div
+            class="flex flex-col rounded-lg border border-border-subtle bg-surface-2/60 p-4"
+            data-testid="customer-profile-identity"
+          >
+            <div class="flex min-w-0 flex-col gap-1" data-testid="customer-profile-name">
+              <span class="text-xs font-medium text-muted-foreground">Customer Name</span>
+              <span class="text-base font-semibold leading-snug text-foreground break-words">
+                {{ customer().name }}
+              </span>
+            </div>
           </div>
-        </div>
-        <div class="rounded-xl border border-border-subtle bg-surface-2/50 p-4">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-            Customer Id
-          </div>
-          <div class="mt-1.5 text-sm font-semibold text-foreground break-all">
-            {{ customer().id }}
-          </div>
-        </div>
+        </section>
       </div>
     </iv-card-body>
   </iv-card>

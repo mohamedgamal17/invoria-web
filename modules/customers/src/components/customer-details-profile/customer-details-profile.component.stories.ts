@@ -11,6 +11,12 @@ const sampleCustomer: Customer = {
   lastModifiedBy: 'admin',
 };
 
+const minimalCustomer: Customer = {
+  id: 'cust_102',
+  name: 'Minimal Customer Co.',
+  createdAt: '2026-05-01T08:00:00Z',
+};
+
 const meta: Meta<CustomerDetailsProfileComponent> = {
   title: 'Customers/CustomerDetailsProfile',
   component: CustomerDetailsProfileComponent,
@@ -23,5 +29,11 @@ type Story = StoryObj<CustomerDetailsProfileComponent>;
 export const Default: Story = {
   args: {
     customer: sampleCustomer,
+  },
+};
+
+export const MinimalInfo: Story = {
+  args: {
+    customer: minimalCustomer,
   },
 };
