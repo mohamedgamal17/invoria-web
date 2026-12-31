@@ -46,3 +46,33 @@ export const Default: Story = {
     currencyCode: 'EGP',
   },
 };
+
+export const PendingUnallocated: Story = {
+  args: {
+    order: {
+      ...sampleOrder,
+      status: OrderStatus.Pending,
+      orderAllocated: false,
+      paymentStatus: PaymentStatus.Unpaid,
+      amountPaid: 0,
+      amountOutstanding: 42000,
+    },
+    currencyCode: 'EGP',
+  },
+};
+
+export const WithReturns: Story = {
+  args: {
+    order: {
+      ...sampleOrder,
+      status: OrderStatus.Completed,
+      orderAllocated: true,
+      returnsTotal: 5000,
+      netOfTotalOrderAmount: 37000,
+      paymentStatus: PaymentStatus.Paid,
+      amountPaid: 37000,
+      amountOutstanding: 0,
+    },
+    currencyCode: 'EGP',
+  },
+};
