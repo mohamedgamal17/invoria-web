@@ -109,4 +109,37 @@ describe('CustomerListComponent', () => {
       page: 1,
     });
   });
+
+  it('should render embedded iv-table-filter inside the desktop iv-table card', () => {
+    const embeddedFilter = (fixture.nativeElement as HTMLElement).querySelector(
+      'iv-table iv-table-filter section',
+    );
+    expect(embeddedFilter).not.toBeNull();
+    expect(embeddedFilter?.classList.contains('iv-table-filter--embedded')).toBe(true);
+  });
+
+  it('should debounce filtersChange and track activeFilterCount', async () => {
+    vi.useFakeTimers();
+    try {
+      const filtersSpy = vi.spyOn(component.filtersChange, 'emit');
+
+      component.onNameInput('cairo');
+      fixture.detectChanges();
+      expect(component.activeFilterCount()).toBe(1);
+      expect(filtersSpy).not.toHaveBeenCalled();
+
+      await vi.advanceTimersByTimeAsync(700);
+      expect(filtersSpy).toHaveBeenCalledWith({ name: 'cairo' });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('should emit clearFilters when onClearFilters is called', () => {
+    const clearSpy = vi.spyOn(component.clearFilters, 'emit');
+
+    component.onClearFilters();
+
+    expect(clearSpy).toHaveBeenCalledTimes(1);
+  });
 });

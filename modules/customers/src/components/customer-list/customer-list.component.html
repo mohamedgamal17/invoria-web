@@ -1,5 +1,66 @@
+<ng-template #filterContentTpl let-inputId="inputId">
+  <div class="flex flex-col gap-1.5">
+    <iv-label [htmlFor]="inputId" size="sm" [disabled]="isListLoading()">
+      <iv-label-text>Customer name</iv-label-text>
+    </iv-label>
+    <iv-text-input
+      [domId]="inputId"
+      [value]="localName()"
+      (valueChange)="onNameInput($event)"
+      [clearable]="true"
+      [disabled]="isListLoading()"
+      placeholder="Search by customer name…"
+    >
+      <iv-input-prefix>
+        <lucide-icon [img]="searchIcon" [size]="16" aria-hidden="true" />
+      </iv-input-prefix>
+    </iv-text-input>
+  </div>
+</ng-template>
+
 <!-- Mobile View (Cards) -->
 <div class="block md:hidden space-y-4">
+  <iv-table-filter
+    variant="surface"
+    [activeCount]="activeFilterCount()"
+    [collapsible]="true"
+    [loading]="isListLoading()"
+  >
+    <iv-table-filter-header>
+      <div class="flex items-center gap-2 text-foreground">
+        <lucide-icon
+          [img]="filterIcon"
+          [size]="15"
+          class="text-muted-foreground"
+          aria-hidden="true"
+        />
+        <span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          Filters
+        </span>
+      </div>
+    </iv-table-filter-header>
+
+    <iv-table-filter-fields>
+      <ng-container
+        *ngTemplateOutlet="filterContentTpl; context: { inputId: 'customers-filter-name-mobile' }"
+      />
+    </iv-table-filter-fields>
+
+    <iv-table-filter-actions>
+      <iv-button
+        variant="secondary"
+        appearance="ghost"
+        size="sm"
+        [disabled]="isListLoading() || activeFilterCount() === 0"
+        (click)="onClearFilters()"
+      >
+        <iv-button-icon>
+          <lucide-icon [img]="clearIcon" [size]="14" aria-hidden="true" />
+        </iv-button-icon>
+        <iv-button-label>Clear filters</iv-button-label>
+      </iv-button>
+    </iv-table-filter-actions>
+  </iv-table-filter>
   @if (isListLoading()) {
     @for (rowIndex of skeletonRows(); track rowIndex) {
       <iv-card variant="default" padding="md">
@@ -101,6 +162,47 @@
     [loading]="isListLoading()"
     ariaLabel="Customers"
   >
+    <iv-table-filter
+      variant="embedded"
+      [activeCount]="activeFilterCount()"
+      [loading]="isListLoading()"
+    >
+      <iv-table-filter-header>
+        <div class="flex items-center gap-2 text-foreground">
+          <lucide-icon
+            [img]="filterIcon"
+            [size]="15"
+            class="text-muted-foreground"
+            aria-hidden="true"
+          />
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Filters
+          </span>
+        </div>
+      </iv-table-filter-header>
+
+      <iv-table-filter-fields>
+        <ng-container
+          *ngTemplateOutlet="filterContentTpl; context: { inputId: 'customers-filter-name' }"
+        />
+      </iv-table-filter-fields>
+
+      <iv-table-filter-actions>
+        <iv-button
+          variant="secondary"
+          appearance="ghost"
+          size="sm"
+          [disabled]="isListLoading() || activeFilterCount() === 0"
+          (click)="onClearFilters()"
+        >
+          <iv-button-icon>
+            <lucide-icon [img]="clearIcon" [size]="14" aria-hidden="true" />
+          </iv-button-icon>
+          <iv-button-label>Clear filters</iv-button-label>
+        </iv-button>
+      </iv-table-filter-actions>
+    </iv-table-filter>
+
     <iv-table-caption>
       <div class="flex items-center justify-between gap-4">
         <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider">

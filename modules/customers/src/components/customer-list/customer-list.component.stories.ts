@@ -45,6 +45,18 @@ export const WithCustomers: Story = {
     first: 0,
     pageSize: 10,
     isListLoading: false,
+    nameFilter: '',
+  },
+};
+
+export const Filtered: Story = {
+  args: {
+    customers: [sampleCustomers[0]],
+    totalRecords: 1,
+    first: 0,
+    pageSize: 10,
+    isListLoading: false,
+    nameFilter: 'Cairo',
   },
 };
 
@@ -55,6 +67,7 @@ export const LoadingState: Story = {
     first: 0,
     pageSize: 5,
     isListLoading: true,
+    nameFilter: '',
   },
 };
 
@@ -65,5 +78,6 @@ export const EmptyState: Story = {
     first: 0,
     pageSize: 10,
     isListLoading: false,
+    nameFilter: '',
   },
 };

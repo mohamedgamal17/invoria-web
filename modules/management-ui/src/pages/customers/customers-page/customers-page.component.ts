@@ -10,11 +10,10 @@ import { PaginationService } from '@invoria/utils';
 import { DEFAULT_PAGE_SIZE_OPTIONS, type PaginatorPageEvent } from '@invoria/utils';
 import { customersListSelectors } from '@invoria/customers/store/customers-list/customers-list.selectors';
 import type { Customer } from '@invoria/customers/models/customer.entity';
-import { CustomerListComponent } from '@invoria/customers/components/customer-list/customer-list.component';
 import {
-  CustomerFilterPanelComponent,
+  CustomerListComponent,
   type CustomerListFilters,
-} from '@invoria/customers/components/customer-filter-panel/customer-filter-panel.component';
+} from '@invoria/customers/components/customer-list/customer-list.component';
 
 /**
  * Smart page (container) for the customers list. It owns only:
@@ -34,7 +33,6 @@ import {
     ...IV_BUTTON_COMPONENTS,
     LucideAngularModule,
     CustomerListComponent,
-    CustomerFilterPanelComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './customers-page.component.html',

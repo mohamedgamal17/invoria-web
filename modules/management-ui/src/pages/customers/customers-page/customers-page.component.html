@@ -15,15 +15,6 @@
     </iv-page-header-actions>
   </iv-page-header>
 
-  <app-customer-filter-panel
-    [name]="nameFilter()"
-    [loading]="listLoading()"
-    label="Customer name"
-    inputId="customers-filter-name"
-    (filtersChange)="onFiltersChange($event)"
-    (clearFilters)="onClearFilters()"
-  />
-
   <app-customer-list
     [customers]="customers()"
     [isListLoading]="listLoading()"
@@ -31,7 +22,9 @@
     [first]="first()"
     [pageSize]="pageSize()"
     [pageSizeOptions]="pageSizeOptions"
+    [nameFilter]="nameFilter()"
     (pageChange)="onPageChange($event)"
+    (filtersChange)="onFiltersChange($event)"
     (clearFilters)="onClearFilters()"
     (viewCustomer)="goToDetails($event)"
     (editCustomer)="goToEdit($event)"

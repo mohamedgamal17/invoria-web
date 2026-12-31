@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -8,36 +8,61 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { Eye, LucideAngularModule, MoreVertical, Pencil, User, Users } from 'lucide-angular';
+import {
+  Eye,
+  LucideAngularModule,
+  MoreVertical,
+  Pencil,
+  Search,
+  SlidersHorizontal,
+  User,
+  Users,
+  X,
+} from 'lucide-angular';
 
 import {
   IV_BUTTON_COMPONENTS,
   IV_CARD_COMPONENTS,
   IV_EMPTY_STATE_COMPONENTS,
+  IV_INPUT_COMPONENTS,
   IV_ITEM_COMPONENTS,
+  IV_LABEL_COMPONENTS,
   IV_MENU_COMPONENTS,
   IV_TABLE_COMPONENTS,
+  IV_TABLE_FILTER_COMPONENTS,
   IvMenuComponent,
   IvPaginatorComponent,
   IvSkeletonComponent,
   type IvPaginatorPageEvent,
 } from '@invoria/ui';
 import type { Customer } from '@invoria/customers/models/customer.entity';
-import { DEFAULT_PAGE_SIZE_OPTIONS, type PaginatorPageEvent } from '@invoria/utils';
+import {
+  createDebouncedInput,
+  DEFAULT_PAGE_SIZE_OPTIONS,
+  type PaginatorPageEvent,
+} from '@invoria/utils';
 import { CustomerSummaryDrawerComponent } from '../customer-summary-drawer/customer-summary-drawer.component';
+
+export interface CustomerListFilters {
+  name: string;
+}
 
 @Component({
   selector: 'app-customer-list',
   standalone: true,
   imports: [
     DatePipe,
+    NgTemplateOutlet,
     LucideAngularModule,
     ...IV_BUTTON_COMPONENTS,
     ...IV_CARD_COMPONENTS,
     ...IV_EMPTY_STATE_COMPONENTS,
+    ...IV_INPUT_COMPONENTS,
     ...IV_ITEM_COMPONENTS,
+    ...IV_LABEL_COMPONENTS,
     ...IV_MENU_COMPONENTS,
     ...IV_TABLE_COMPONENTS,
+    ...IV_TABLE_FILTER_COMPONENTS,
     IvPaginatorComponent,
     IvSkeletonComponent,
     CustomerSummaryDrawerComponent,
@@ -53,10 +78,12 @@ export class CustomerListComponent {
   readonly pageSize = input.required<number>();
   readonly isListLoading = input.required<boolean>();
   readonly pageSizeOptions = input<number[]>(DEFAULT_PAGE_SIZE_OPTIONS);
+  readonly nameFilter = input<string>('');
 
   readonly viewCustomer = output<Customer>();
   readonly editCustomer = output<Customer>();
   readonly pageChange = output<PaginatorPageEvent>();
+  readonly filtersChange = output<CustomerListFilters>();
   readonly clearFilters = output<void>();
 
   protected readonly viewIcon = Eye;
@@ -64,6 +91,16 @@ export class CustomerListComponent {
   protected readonly editIcon = Pencil;
   protected readonly customerIcon = User;
   protected readonly usersIcon = Users;
+  protected readonly filterIcon = SlidersHorizontal;
+  protected readonly searchIcon = Search;
+  protected readonly clearIcon = X;
+
+  private readonly debouncedName = createDebouncedInput(this.nameFilter, (nameValue: string) =>
+    this.filtersChange.emit({ name: nameValue }),
+  );
+
+  readonly localName = this.debouncedName.value;
+  readonly activeFilterCount = computed(() => (this.localName().trim() ? 1 : 0));
 
   private readonly actionsMenu = viewChild<IvMenuComponent>('actionsMenu');
 
@@ -137,5 +174,13 @@ export class CustomerListComponent {
       rows: event.rows,
       page: event.page,
     });
+  }
+
+  onNameInput(value: string): void {
+    this.debouncedName.set(value);
+  }
+
+  onClearFilters(): void {
+    this.clearFilters.emit();
   }
 }
