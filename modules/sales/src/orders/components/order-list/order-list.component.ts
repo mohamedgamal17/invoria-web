@@ -34,6 +34,8 @@ import {
   getOrderStatusLabel,
   getOrderStatusUserLabel,
 } from '@invoria/sales/orders/models/order-actions';
+import { OrdersFilterPanelComponent } from '../orders-filter-panel/orders-filter-panel.component';
+import type { OrdersListFilters } from '@invoria/sales/orders/models/orders-list.filters';
 import {
   PaymentStatus,
   PaymentType,
@@ -57,6 +59,7 @@ import {
     IvPaginatorComponent,
     IvSkeletonComponent,
     IvTooltipDirective,
+    OrdersFilterPanelComponent,
   ],
   templateUrl: './order-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -72,10 +75,16 @@ export class OrderListComponent {
   readonly pageSizeOptions = input([5, 10, 20]);
   readonly loading = input(false);
   readonly showDelete = input(false);
+  readonly showFilters = input(true);
+  readonly orderNumber = input<string>('');
+  readonly status = input<number | null>(null);
+  readonly paymentStatus = input<number | null>(null);
+  readonly paymentType = input<number | null>(null);
 
   readonly pageChange = output<PaginatorPageEvent>();
   readonly view = output<UiOrder>();
   readonly delete = output<UiOrder>();
+  readonly filtersChange = output<OrdersListFilters>();
   readonly clearFilters = output<void>();
 
   protected readonly arrowRightIcon = ArrowRight;

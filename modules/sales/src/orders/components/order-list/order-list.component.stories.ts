@@ -84,6 +84,32 @@ export const WithOrders: Story = {
   },
 };
 
+export const WithActiveFilters: Story = {
+  args: {
+    orders: sampleOrders,
+    totalRecords: 3,
+    first: 0,
+    pageSize: 10,
+    loading: false,
+    showFilters: true,
+    orderNumber: 'ORD-2026',
+    status: OrderStatus.Processing,
+    paymentStatus: PaymentStatus.Partial,
+    paymentType: PaymentType.Debt,
+  },
+};
+
+export const WithoutFilters: Story = {
+  args: {
+    orders: sampleOrders,
+    totalRecords: 3,
+    first: 0,
+    pageSize: 10,
+    loading: false,
+    showFilters: false,
+  },
+};
+
 export const LoadingState: Story = {
   args: {
     orders: [],

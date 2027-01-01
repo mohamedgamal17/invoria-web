@@ -1,5 +1,19 @@
 <!-- Mobile View (Cards) -->
 <div class="block md:hidden space-y-4">
+  @if (showFilters()) {
+    <app-orders-filter-panel
+      variant="surface"
+      idPrefix="orders-filter-mobile"
+      [collapsible]="true"
+      [orderNumber]="orderNumber()"
+      [status]="status()"
+      [paymentStatus]="paymentStatus()"
+      [paymentType]="paymentType()"
+      [loading]="loading()"
+      (filtersChange)="filtersChange.emit($event)"
+      (clearFilters)="clearFilters.emit()"
+    />
+  }
   @if (loading()) {
     @for (rowIndex of skeletonRows(); track rowIndex) {
       <iv-card variant="default" padding="md">
@@ -184,6 +198,21 @@
     [loading]="loading()"
     ariaLabel="Orders"
   >
+    @if (showFilters()) {
+      <app-orders-filter-panel
+        ngProjectAs="iv-table-filter"
+        variant="embedded"
+        idPrefix="orders-filter-desktop"
+        [collapsible]="false"
+        [orderNumber]="orderNumber()"
+        [status]="status()"
+        [paymentStatus]="paymentStatus()"
+        [paymentType]="paymentType()"
+        [loading]="loading()"
+        (filtersChange)="filtersChange.emit($event)"
+        (clearFilters)="clearFilters.emit()"
+      />
+    }
     <iv-table-caption>
       <div class="flex justify-end items-center">
         <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider">

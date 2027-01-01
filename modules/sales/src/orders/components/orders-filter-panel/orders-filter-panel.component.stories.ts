@@ -41,3 +41,33 @@ export const LoadingState: Story = {
     loading: true,
   },
 };
+
+export const EmbeddedVariant: Story = {
+  args: {
+    orderNumber: '',
+    status: OrderStatus.Completed,
+    paymentStatus: null,
+    paymentType: PaymentType.Immediate,
+    variant: 'embedded',
+    collapsible: false,
+    loading: false,
+  },
+};
+
+export const CompactViewport: Story = {
+  args: {
+    orderNumber: 'ORD-2026',
+    status: OrderStatus.Revision,
+    paymentStatus: PaymentStatus.Partial,
+    paymentType: PaymentType.Debt,
+    variant: 'surface',
+    collapsible: false,
+    loading: false,
+  },
+  decorators: [
+    (story) => ({
+      ...story(),
+      template: `<div class="max-w-sm">${story().template}</div>`,
+    }),
+  ],
+};

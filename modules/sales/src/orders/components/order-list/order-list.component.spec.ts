@@ -89,4 +89,33 @@ describe('OrderListComponent', () => {
     component.pageChange.emit(pageEvent as any);
     expect(emitSpy).toHaveBeenCalledWith(pageEvent);
   });
+
+  it('should render embedded orders filter panel and re-emit filtersChange', () => {
+    const emitSpy = vi.spyOn(component.filtersChange, 'emit');
+    const desktopFilter = fixture.nativeElement.querySelector(
+      '[aria-label="Order status"]',
+    ) as HTMLElement | null;
+    expect(desktopFilter).toBeTruthy();
+
+    const completedButton = Array.from(
+      desktopFilter?.querySelectorAll('button') ?? [],
+    ).find((button) => button.textContent?.trim() === 'Completed');
+    completedButton?.click();
+    fixture.detectChanges();
+
+    expect(emitSpy).toHaveBeenCalledWith({
+      orderNumber: '',
+      status: OrderStatus.Completed,
+      paymentStatus: null,
+      paymentType: null,
+    });
+  });
+
+  it('should hide filter panels when showFilters is false', () => {
+    fixture.componentRef.setInput('showFilters', false);
+    fixture.detectChanges();
+
+    const filterPanel = fixture.nativeElement.querySelector('app-orders-filter-panel');
+    expect(filterPanel).toBeNull();
+  });
 });

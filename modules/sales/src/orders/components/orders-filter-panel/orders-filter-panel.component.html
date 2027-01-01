@@ -1,7 +1,7 @@
 <iv-table-filter
-  variant="surface"
+  [variant]="variant()"
   [activeCount]="activeCount()"
-  [collapsible]="true"
+  [collapsible]="collapsible()"
   [loading]="loading()"
 >
   <iv-table-filter-header>
@@ -34,81 +34,120 @@
   </iv-table-filter-actions>
 
   <iv-table-filter-fields>
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-      <div class="flex flex-col gap-1.5 xl:col-span-1 md:col-span-2">
-        <iv-label htmlFor="orders-filter-order-number" size="sm" [disabled]="loading()">
-          <iv-label-text>Order number</iv-label-text>
-        </iv-label>
-        <iv-text-input
-          domId="orders-filter-order-number"
-          [value]="localOrderNumber()"
-          (valueChange)="onOrderNumberInput($event)"
-          [clearable]="true"
-          [disabled]="loading()"
-          placeholder="Search by order number…"
-        >
-          <iv-input-prefix>
-            <lucide-icon [img]="searchIcon" [size]="16" aria-hidden="true" />
-          </iv-input-prefix>
-        </iv-text-input>
-      </div>
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start lg:gap-6">
+      <!-- Order filters group -->
+      <section
+        role="group"
+        [attr.aria-labelledby]="orderGroupHeadingId()"
+        class="flex min-w-0 flex-col gap-3"
+      >
+        <h3 [id]="orderGroupHeadingId()" class="text-sm font-semibold text-foreground">Order</h3>
 
-      <div class="flex flex-col gap-1.5">
-        <iv-label htmlFor="orders-filter-status" size="sm" [disabled]="loading()">
-          <iv-label-text>Order status</iv-label-text>
-        </iv-label>
-        <iv-select
-          domId="orders-filter-status"
-          [value]="status()"
-          (valueChange)="onStatusChange($event)"
-          placeholder="All statuses"
-          [disabled]="loading()"
-          [clearable]="true"
-        >
-          <iv-select-placeholder>All statuses</iv-select-placeholder>
-          @for (option of statusOptions; track option.label) {
-            <iv-option [value]="option.value">{{ option.label }}</iv-option>
-          }
-        </iv-select>
-      </div>
+        <div class="flex min-w-0 flex-col gap-3">
+          <div class="flex min-w-0 flex-col gap-1.5">
+            <iv-label [htmlFor]="orderNumberInputId()" size="md" [disabled]="loading()">
+              <iv-label-text>Order number</iv-label-text>
+            </iv-label>
+            <iv-text-input
+              [domId]="orderNumberInputId()"
+              [value]="localOrderNumber()"
+              (valueChange)="onOrderNumberInput($event)"
+              [clearable]="true"
+              [disabled]="loading()"
+              placeholder="Search by order number…"
+            >
+              <iv-input-prefix>
+                <lucide-icon [img]="searchIcon" [size]="16" aria-hidden="true" />
+              </iv-input-prefix>
+            </iv-text-input>
+          </div>
 
-      <div class="flex flex-col gap-1.5">
-        <iv-label htmlFor="orders-filter-payment-status" size="sm" [disabled]="loading()">
-          <iv-label-text>Payment status</iv-label-text>
-        </iv-label>
-        <iv-select
-          domId="orders-filter-payment-status"
-          [value]="paymentStatus()"
-          (valueChange)="onPaymentStatusChange($event)"
-          placeholder="All payment statuses"
-          [disabled]="loading()"
-          [clearable]="true"
-        >
-          <iv-select-placeholder>All payment statuses</iv-select-placeholder>
-          @for (option of paymentStatusOptions; track option.label) {
-            <iv-option [value]="option.value">{{ option.label }}</iv-option>
-          }
-        </iv-select>
-      </div>
+          <div class="flex min-w-0 flex-col gap-1.5">
+            <span class="text-sm font-medium text-foreground">Order status</span>
+            <div class="w-full min-w-0 overflow-x-auto">
+              <iv-select-button
+                variant="segmented"
+                size="sm"
+                [allowEmpty]="false"
+                [wrap]="false"
+                [fullWidth]="true"
+                [disabled]="loading()"
+                [value]="status()"
+                (valueChange)="onStatusChange($event)"
+                ariaLabel="Order status"
+                styleClass="min-w-max max-w-none"
+              >
+                @for (option of statusOptions; track option.value ?? 'all') {
+                  <iv-select-button-item [value]="option.value">
+                    <iv-select-button-label>{{ option.label }}</iv-select-button-label>
+                  </iv-select-button-item>
+                }
+              </iv-select-button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <div class="flex flex-col gap-1.5">
-        <iv-label htmlFor="orders-filter-payment-type" size="sm" [disabled]="loading()">
-          <iv-label-text>Payment type</iv-label-text>
-        </iv-label>
-        <iv-select
-          domId="orders-filter-payment-type"
-          [value]="paymentType()"
-          (valueChange)="onPaymentTypeChange($event)"
-          placeholder="All payment types"
-          [disabled]="loading()"
-          [clearable]="true"
-        >
-          <iv-select-placeholder>All payment types</iv-select-placeholder>
-          @for (option of paymentTypeOptions; track option.label) {
-            <iv-option [value]="option.value">{{ option.label }}</iv-option>
-          }
-        </iv-select>
-      </div>
+      <!-- Payment filters group -->
+      <section
+        role="group"
+        [attr.aria-labelledby]="paymentGroupHeadingId()"
+        class="flex min-w-0 flex-col gap-3"
+      >
+        <h3 [id]="paymentGroupHeadingId()" class="text-sm font-semibold text-foreground">
+          Payment
+        </h3>
+
+        <div class="flex min-w-0 flex-col gap-3">
+          <div class="flex min-w-0 flex-col gap-1.5">
+            <span class="text-sm font-medium text-foreground">Payment type</span>
+            <div class="w-full min-w-0 overflow-x-auto">
+              <iv-select-button
+                variant="segmented"
+                size="sm"
+                [allowEmpty]="false"
+                [wrap]="false"
+                [fullWidth]="true"
+                [disabled]="loading()"
+                [value]="paymentType()"
+                (valueChange)="onPaymentTypeChange($event)"
+                ariaLabel="Payment type"
+                styleClass="min-w-max max-w-none"
+              >
+                @for (option of paymentTypeOptions; track option.value ?? 'all') {
+                  <iv-select-button-item [value]="option.value">
+                    <iv-select-button-label>{{ option.label }}</iv-select-button-label>
+                  </iv-select-button-item>
+                }
+              </iv-select-button>
+            </div>
+          </div>
+
+          <div class="flex min-w-0 flex-col gap-1.5">
+            <span class="text-sm font-medium text-foreground">Payment status</span>
+            <div class="w-full min-w-0 overflow-x-auto">
+              <iv-select-button
+                variant="segmented"
+                size="sm"
+                [allowEmpty]="false"
+                [wrap]="false"
+                [fullWidth]="true"
+                [disabled]="loading()"
+                [value]="paymentStatus()"
+                (valueChange)="onPaymentStatusChange($event)"
+                ariaLabel="Payment status"
+                styleClass="min-w-max max-w-none"
+              >
+                @for (option of paymentStatusOptions; track option.value ?? 'all') {
+                  <iv-select-button-item [value]="option.value">
+                    <iv-select-button-label>{{ option.label }}</iv-select-button-label>
+                  </iv-select-button-item>
+                }
+              </iv-select-button>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </iv-table-filter-fields>
 </iv-table-filter>
