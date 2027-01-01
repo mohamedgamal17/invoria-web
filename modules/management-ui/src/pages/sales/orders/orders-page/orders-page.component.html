@@ -15,16 +15,6 @@
     </iv-page-header-actions>
   </iv-page-header>
 
-  <app-orders-filter-panel
-    [orderNumber]="orderNumberFilter()"
-    [status]="statusFilter()"
-    [paymentStatus]="paymentStatusFilter()"
-    [paymentType]="paymentTypeFilter()"
-    [loading]="listLoading()"
-    (filtersChange)="onFiltersChange($event)"
-    (clearFilters)="onClearFilters()"
-  />
-
   <app-order-list
     [orders]="orders()"
     [totalRecords]="paging().totalCount"
@@ -33,6 +23,11 @@
     [pageSizeOptions]="pageSizeOptions"
     [loading]="listLoading()"
     [showDelete]="false"
+    [orderNumber]="orderNumberFilter()"
+    [status]="statusFilter()"
+    [paymentStatus]="paymentStatusFilter()"
+    [paymentType]="paymentTypeFilter()"
+    (filtersChange)="onFiltersChange($event)"
     (pageChange)="onPageChange($event)"
     (clearFilters)="onClearFilters()"
     (view)="goToDetails($event)"

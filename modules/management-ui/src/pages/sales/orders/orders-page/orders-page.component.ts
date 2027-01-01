@@ -12,7 +12,6 @@ import {
 } from '@invoria/utils';
 import { ordersListSelectors } from '@invoria/sales/orders/store/orders-list/orders-list.selectors';
 import type { UiOrder } from '@invoria/sales/orders/models/order-ui.model';
-import { OrdersFilterPanelComponent } from '@invoria/sales/orders/components/orders-filter-panel/orders-filter-panel.component';
 import type { OrdersListFilters } from '@invoria/sales/orders/models/orders-list.filters';
 import { OrderListComponent } from '@invoria/sales/orders/components/order-list/order-list.component';
 
@@ -23,7 +22,6 @@ import { OrderListComponent } from '@invoria/sales/orders/components/order-list/
     ...IV_PAGE_HEADER_COMPONENTS,
     ...IV_BUTTON_COMPONENTS,
     LucideAngularModule,
-    OrdersFilterPanelComponent,
     OrderListComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
