@@ -60,6 +60,19 @@ export {
   type IvRadioOrientation,
 } from './radio-group';
 export {
+  IV_SELECT_BUTTON_COMPONENTS,
+  IV_SELECT_BUTTON_CONTEXT,
+  IvSelectButtonBadgeComponent,
+  IvSelectButtonComponent,
+  IvSelectButtonIconComponent,
+  IvSelectButtonItemComponent,
+  IvSelectButtonLabelComponent,
+  type IvSelectButtonContext,
+  type IvSelectButtonItemRef,
+  type IvSelectButtonOrientation,
+  type IvSelectButtonVariant,
+} from './select-button';
+export {
   IV_SELECT_COMPONENTS,
   IvSelectComponent,
   IvSelectDropdownIconComponent,

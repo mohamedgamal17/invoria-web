@@ -1,0 +1,69 @@
+:host {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+}
+
+:host([data-iv-full-width='true']) {
+  display: flex;
+  width: 100%;
+}
+
+.iv-select-button {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.iv-select-button--horizontal {
+  flex-direction: row;
+}
+
+.iv-select-button--vertical {
+  flex-direction: column;
+}
+
+.iv-select-button--wrap {
+  flex-wrap: wrap;
+  align-content: flex-start;
+}
+
+.iv-select-button--full-width {
+  display: flex;
+  width: 100%;
+}
+
+/* Segmented track variant */
+.iv-select-button--segmented {
+  padding: var(--iv-select-button-track-padding);
+  gap: var(--iv-select-button-gap-segmented);
+  border-radius: var(--iv-select-button-radius-segmented);
+  background-color: var(--iv-select-button-track-bg);
+  border: var(--iv-border-width-thin) solid var(--iv-select-button-track-border);
+}
+
+/* Pills variant */
+.iv-select-button--pills {
+  gap: var(--iv-select-button-gap-pills);
+  background-color: transparent;
+}
+
+/* Outline connected group variant */
+.iv-select-button--outline:not(.iv-select-button--wrap) {
+  border-radius: var(--iv-select-button-radius-outline);
+  overflow: hidden;
+  border: var(--iv-border-width-thin) solid var(--iv-select-button-outline-border);
+  background-color: var(--iv-select-button-outline-bg);
+}
+
+.iv-select-button--outline.iv-select-button--wrap {
+  gap: var(--iv-select-button-gap-pills);
+  background-color: transparent;
+  border: 0;
+}
+
+.iv-select-button--disabled {
+  opacity: var(--iv-select-button-disabled-opacity);
+  pointer-events: none;
+}

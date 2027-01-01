@@ -1,0 +1,20 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 0.3125rem;
+  border-radius: var(--iv-radius-pill);
+  background-color: var(--iv-select-button-badge-bg);
+  color: var(--iv-select-button-badge-color);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+:host-context([data-iv-selected='true']) {
+  background-color: var(--iv-select-button-badge-active-bg);
+  color: var(--iv-select-button-badge-active-color);
+}

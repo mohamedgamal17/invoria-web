@@ -1,0 +1,75 @@
+/* Select button tokens — derived exclusively from global @invoria/ui design tokens.
+   Scoped to :host so every iv-select-button instance inherits and adapts to light/dark themes. */
+
+:host {
+  --iv-select-button-radius-segmented: var(--iv-radius-lg);
+  --iv-select-button-radius-item-segmented: calc(var(--iv-radius-lg) - 0.125rem);
+  --iv-select-button-radius-outline: var(--iv-radius-md);
+  --iv-select-button-radius-pill: var(--iv-radius-pill);
+
+  --iv-select-button-track-bg: var(--iv-color-surface-subtle);
+  --iv-select-button-track-border: var(--iv-color-border-subtle);
+  --iv-select-button-track-padding: 0.1875rem;
+  --iv-select-button-gap-segmented: 0.125rem;
+  --iv-select-button-gap-pills: var(--iv-space-1-5);
+
+  --iv-select-button-item-bg: transparent;
+  --iv-select-button-item-color: var(--iv-color-muted-foreground);
+  --iv-select-button-item-hover-bg: color-mix(
+    in srgb,
+    var(--iv-color-foreground) 5%,
+    transparent
+  );
+  --iv-select-button-item-hover-color: var(--iv-color-foreground);
+
+  --iv-select-button-active-bg-segmented: var(--iv-color-surface);
+  --iv-select-button-active-border-segmented: var(--iv-color-border-subtle);
+  --iv-select-button-active-color-segmented: var(--iv-color-foreground);
+  --iv-select-button-active-shadow-segmented: var(--iv-shadow-surface-sm);
+
+  --iv-select-button-pill-bg: var(--iv-color-surface);
+  --iv-select-button-pill-border: var(--iv-color-border-outer);
+  --iv-select-button-pill-hover-bg: color-mix(
+    in srgb,
+    var(--iv-color-foreground) 4%,
+    var(--iv-color-surface)
+  );
+  --iv-select-button-pill-active-bg: var(--iv-color-primary-subtle);
+  --iv-select-button-pill-active-border: var(--iv-color-primary);
+  --iv-select-button-pill-active-color: var(--iv-color-primary);
+
+  --iv-select-button-outline-border: var(--iv-color-border-outer);
+  --iv-select-button-outline-bg: var(--iv-color-surface);
+  --iv-select-button-outline-active-bg: var(--iv-color-primary-subtle);
+  --iv-select-button-outline-active-color: var(--iv-color-primary);
+  --iv-select-button-outline-active-border: var(--iv-color-primary);
+
+  --iv-select-button-focus-ring: var(--iv-color-focus-ring);
+  --iv-select-button-focus-ring-width: var(--iv-focus-ring-width);
+  --iv-select-button-disabled-opacity: var(--iv-opacity-disabled);
+  --iv-select-button-transition-duration: var(--iv-duration-fast);
+  --iv-select-button-transition-ease: var(--iv-ease-standard);
+
+  --iv-select-button-height-xs: 1.625rem;
+  --iv-select-button-height-sm: 1.875rem;
+  --iv-select-button-height-md: 2.125rem;
+  --iv-select-button-height-lg: 2.375rem;
+  --iv-select-button-height-xl: 2.625rem;
+
+  --iv-select-button-padding-x-xs: var(--iv-space-2);
+  --iv-select-button-padding-x-sm: var(--iv-space-2-5);
+  --iv-select-button-padding-x-md: var(--iv-space-3);
+  --iv-select-button-padding-x-lg: var(--iv-space-4);
+  --iv-select-button-padding-x-xl: var(--iv-space-5);
+
+  --iv-select-button-font-xs: var(--iv-font-size-xs);
+  --iv-select-button-font-sm: var(--iv-font-size-xs);
+  --iv-select-button-font-md: var(--iv-font-size-sm);
+  --iv-select-button-font-lg: var(--iv-font-size-md);
+  --iv-select-button-font-xl: var(--iv-font-size-lg);
+
+  --iv-select-button-badge-bg: color-mix(in srgb, var(--iv-color-foreground) 8%, transparent);
+  --iv-select-button-badge-color: var(--iv-color-muted-foreground);
+  --iv-select-button-badge-active-bg: var(--iv-color-primary-subtle);
+  --iv-select-button-badge-active-color: var(--iv-color-primary);
+}

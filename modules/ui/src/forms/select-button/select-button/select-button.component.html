@@ -1,0 +1,10 @@
+<div
+  [attr.id]="domId() || null"
+  [attr.role]="role()"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-orientation]="orientation()"
+  [attr.aria-disabled]="isDisabled() ? 'true' : null"
+  [class]="containerClasses()"
+>
+  <ng-content />
+</div>

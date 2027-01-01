@@ -1,0 +1,24 @@
+<button
+  #buttonRef
+  type="button"
+  [attr.id]="domId() || null"
+  [attr.role]="isMultiple() ? null : 'radio'"
+  [attr.aria-checked]="isMultiple() ? null : isSelected()"
+  [attr.aria-pressed]="isMultiple() ? isSelected() : null"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.tabindex]="tabIndexValue()"
+  [disabled]="effectiveDisabled()"
+  [class]="itemClasses()"
+  (click)="onButtonClick($event)"
+  (focus)="handleFocus($event)"
+  (blur)="handleBlur($event)"
+  (keydown)="onButtonKeydown($event)"
+  (keyup)="handleKeyup($event)"
+  (mouseenter)="handleMouseenter($event)"
+  (mouseleave)="handleMouseleave($event)"
+>
+  <ng-content select="iv-select-button-icon" />
+  <ng-content select="iv-select-button-label" />
+  <ng-content />
+  <ng-content select="iv-select-button-badge" />
+</button>
