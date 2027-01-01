@@ -1,14 +1,4 @@
 <section class="flex flex-col gap-8">
-  <app-orders-filter-panel
-    [orderNumber]="orderNumber()"
-    [status]="orderStatusFilter()"
-    [paymentStatus]="paymentStatusFilter()"
-    [paymentType]="paymentTypeFilter()"
-    [loading]="loading()"
-    (filtersChange)="onFiltersChange($event)"
-    (clearFilters)="onClearFilters()"
-  />
-
   <app-order-list
     [orders]="orders()"
     [totalRecords]="paging().totalCount"
@@ -17,6 +7,11 @@
     [pageSizeOptions]="pageSizeOptions"
     [loading]="loading()"
     [showDelete]="false"
+    [orderNumber]="orderNumber()"
+    [status]="orderStatusFilter()"
+    [paymentStatus]="paymentStatusFilter()"
+    [paymentType]="paymentTypeFilter()"
+    (filtersChange)="onFiltersChange($event)"
     (pageChange)="onPageChange($event)"
     (clearFilters)="onClearFilters()"
     (view)="goToDetails($event)"

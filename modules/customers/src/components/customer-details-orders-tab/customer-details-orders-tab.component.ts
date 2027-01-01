@@ -2,15 +2,13 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 
 import type { PagingInfo } from '@invoria/core';
 import { DEFAULT_PAGE_SIZE_OPTIONS, type PaginatorPageEvent } from '@invoria/utils';
-import { OrdersFilterPanelComponent } from '@invoria/sales';
-import type { OrdersListFilters } from '@invoria/sales';
+import type { OrdersListFilters, UiOrder } from '@invoria/sales';
 import { OrderListComponent } from '@invoria/sales';
-import type { UiOrder } from '@invoria/sales';
 
 @Component({
   selector: 'app-customer-details-orders-tab',
   standalone: true,
-  imports: [OrdersFilterPanelComponent, OrderListComponent],
+  imports: [OrderListComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './customer-details-orders-tab.component.html',
 })
