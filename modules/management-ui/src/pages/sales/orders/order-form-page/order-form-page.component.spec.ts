@@ -3,7 +3,7 @@ import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { CommonModule } from '@angular/common';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { provideStore, provideState } from '@ngrx/store';
 
 import {
@@ -217,6 +217,110 @@ describe('OrderFormPageComponent', () => {
     await vi.advanceTimersByTimeAsync(700);
     expect(searchProducts).toHaveBeenCalledTimes(1);
     expect(component.products()).toEqual([widget]);
+  });
+
+  it('loadInitialCustomers loads immediately on first open and caches the list', () => {
+    const alice = { id: 'c1', name: 'Alice', createdAt: '2026-01-01T00:00:00.000Z' };
+    searchCustomers.mockReturnValue(of([alice]));
+
+    component.loadInitialCustomers();
+    expect(searchCustomers).toHaveBeenCalledTimes(1);
+    expect(searchCustomers).toHaveBeenCalledWith(expect.anything(), '');
+    expect(component.customers()).toEqual([alice]);
+
+    // Subsequent opens reuse the cache without calling the API again
+    component.loadInitialCustomers();
+    expect(searchCustomers).toHaveBeenCalledTimes(1);
+    expect(component.customers()).toEqual([alice]);
+  });
+
+  it('loadInitialProducts loads immediately on first open and caches the list', () => {
+    searchProducts.mockReturnValue(of([product]));
+
+    component.loadInitialProducts();
+    expect(searchProducts).toHaveBeenCalledTimes(1);
+    expect(searchProducts).toHaveBeenCalledWith(expect.anything(), '');
+    expect(component.products()).toEqual([product]);
+
+    component.loadInitialProducts();
+    expect(searchProducts).toHaveBeenCalledTimes(1);
+    expect(component.products()).toEqual([product]);
+  });
+
+  it('retries initial customer load when the previous request errored', () => {
+    const alice = { id: 'c1', name: 'Alice', createdAt: '2026-01-01T00:00:00.000Z' };
+    searchCustomers
+      .mockReturnValueOnce(throwError(() => new Error('Network error')))
+      .mockReturnValueOnce(of([alice]));
+
+    component.loadInitialCustomers();
+    expect(searchCustomers).toHaveBeenCalledTimes(1);
+    expect(component.customers()).toEqual([]);
+
+    component.loadInitialCustomers();
+    expect(searchCustomers).toHaveBeenCalledTimes(2);
+    expect(component.customers()).toEqual([alice]);
+  });
+
+  it('reuses cached customers when searching the same query or restoring initial list on clear', async () => {
+    vi.useFakeTimers();
+    const alice = { id: 'c1', name: 'Alice', createdAt: '2026-01-01T00:00:00.000Z' };
+    const bob = { id: 'c2', name: 'Bob', createdAt: '2026-01-01T00:00:00.000Z' };
+    searchCustomers.mockImplementation((_: unknown, query: string) =>
+      of(query === 'bo' ? [bob] : [alice, bob])
+    );
+
+    component.loadInitialCustomers();
+    expect(searchCustomers).toHaveBeenCalledTimes(1);
+    expect(component.customers()).toEqual([alice, bob]);
+
+    component.searchCustomers({ query: 'bo' });
+    await vi.advanceTimersByTimeAsync(700);
+    expect(searchCustomers).toHaveBeenCalledTimes(2);
+    expect(component.customers()).toEqual([bob]);
+
+    // Repeat query hits cache
+    component.searchCustomers({ query: 'bo' });
+    await vi.advanceTimersByTimeAsync(700);
+    expect(searchCustomers).toHaveBeenCalledTimes(2);
+    expect(component.customers()).toEqual([bob]);
+
+    // Clearing selection restores initial list from cache with no API call
+    component.searchCustomers({ query: '' });
+    expect(searchCustomers).toHaveBeenCalledTimes(2);
+    expect(component.customers()).toEqual([alice, bob]);
+  });
+
+  it('cancels pending debounced search when restoring cached initial list', async () => {
+    vi.useFakeTimers();
+    const alice = { id: 'c1', name: 'Alice', createdAt: '2026-01-01T00:00:00.000Z' };
+    const bob = { id: 'c2', name: 'Bob', createdAt: '2026-01-01T00:00:00.000Z' };
+    searchCustomers.mockImplementation((_: unknown, query: string) =>
+      of(query === 'bo' ? [bob] : [alice])
+    );
+
+    component.loadInitialCustomers();
+    expect(searchCustomers).toHaveBeenCalledTimes(1);
+
+    component.searchCustomers({ query: 'bo' });
+    component.searchCustomers({ query: '' });
+    await vi.advanceTimersByTimeAsync(700);
+
+    expect(searchCustomers).toHaveBeenCalledTimes(1);
+    expect(component.customers()).toEqual([alice]);
+
+    searchProducts.mockImplementation((_: unknown, query: string) =>
+      of(query === 'wi' ? [product] : [product])
+    );
+    component.loadInitialProducts();
+    expect(searchProducts).toHaveBeenCalledTimes(1);
+
+    component.searchProducts({ query: 'wi' });
+    component.searchProducts({ query: '' });
+    await vi.advanceTimersByTimeAsync(700);
+
+    expect(searchProducts).toHaveBeenCalledTimes(1);
+    expect(component.products()).toEqual([product]);
   });
 
   it('create mode does not load order by id', () => {

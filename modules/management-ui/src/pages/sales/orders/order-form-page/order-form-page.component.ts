@@ -7,9 +7,9 @@ import {
   Subject,
   catchError,
   debounceTime,
-  distinctUntilChanged,
   finalize,
   map,
+  merge,
   of,
   switchMap,
   take,
@@ -68,9 +68,12 @@ export class OrderFormPageComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
-  private readonly productQuery$ = new Subject<string>();
+  private readonly productQuery$ = new Subject<string | null>();
+  private readonly productImmediate$ = new Subject<string | null>();
   private readonly productSearchCache = new Map<string, Product[]>();
-  private readonly customerQuery$ = new Subject<string>();
+  private readonly customerQuery$ = new Subject<string | null>();
+  private readonly customerImmediate$ = new Subject<string | null>();
+  private readonly customerSearchCache = new Map<string, Customer[]>();
 
   readonly mode = computed<'create' | 'edit'>(() =>
     this.route.snapshot.data['mode'] === 'edit' ? 'edit' : 'create'
@@ -94,10 +97,15 @@ export class OrderFormPageComponent {
   initialItems = signal<OrderItem[]>([]);
 
   constructor() {
-    this.productQuery$
+    merge(
+      this.productQuery$.pipe(debounceTime(SEARCH_DEBOUNCE_MS)),
+      this.productImmediate$
+    )
       .pipe(
-        debounceTime(SEARCH_DEBOUNCE_MS),
         switchMap((query) => {
+          if (query === null) {
+            return EMPTY;
+          }
           const cached = this.productSearchCache.get(query);
           if (cached !== undefined) {
             return of(cached);
@@ -113,13 +121,22 @@ export class OrderFormPageComponent {
       )
       .subscribe((products) => this.products.set(products));
 
-    this.customerQuery$
+    merge(
+      this.customerQuery$.pipe(debounceTime(SEARCH_DEBOUNCE_MS)),
+      this.customerImmediate$
+    )
       .pipe(
-        debounceTime(SEARCH_DEBOUNCE_MS),
-        distinctUntilChanged(),
         switchMap((query) => {
+          if (query === null) {
+            return EMPTY;
+          }
+          const cached = this.customerSearchCache.get(query);
+          if (cached !== undefined) {
+            return of(cached);
+          }
           this.isCustomerLoading.set(true);
           return this.customersApi.searchCustomers(customerSearchListRequest, query).pipe(
+            tap((rows) => this.customerSearchCache.set(query, rows)),
             catchError(() => of([] as Customer[])),
             finalize(() => this.isCustomerLoading.set(false))
           );
@@ -225,10 +242,28 @@ export class OrderFormPageComponent {
       });
   }
 
+  loadInitialProducts(): void {
+    if (this.productSearchCache.has('') || this.isProductLoading()) {
+      return;
+    }
+    this.productQuery$.next(null);
+    this.productImmediate$.next('');
+  }
+
+  loadInitialCustomers(): void {
+    if (this.customerSearchCache.has('') || this.isCustomerLoading()) {
+      return;
+    }
+    this.customerQuery$.next(null);
+    this.customerImmediate$.next('');
+  }
+
   searchProducts(event: { query: string }): void {
     const query = (event.query ?? '').trim();
     const cached = this.productSearchCache.get(query);
     if (cached !== undefined) {
+      this.productQuery$.next(null);
+      this.productImmediate$.next(null);
       this.products.set([...cached]);
       this.isProductLoading.set(false);
       return;
@@ -237,7 +272,16 @@ export class OrderFormPageComponent {
   }
 
   searchCustomers(event: { query: string }): void {
-    this.customerQuery$.next((event.query ?? '').trim());
+    const query = (event.query ?? '').trim();
+    const cached = this.customerSearchCache.get(query);
+    if (cached !== undefined) {
+      this.customerQuery$.next(null);
+      this.customerImmediate$.next(null);
+      this.customers.set([...cached]);
+      this.isCustomerLoading.set(false);
+      return;
+    }
+    this.customerQuery$.next(query);
   }
 
   private loadOrder(id: string): void {

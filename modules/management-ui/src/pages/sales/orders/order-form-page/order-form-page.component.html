@@ -34,6 +34,8 @@
         (cancel)="goBack()"
         (searchCustomers)="searchCustomers($event)"
         (searchProducts)="searchProducts($event)"
+        (customerDropdownOpen)="loadInitialCustomers()"
+        (productDropdownOpen)="loadInitialProducts()"
       />
     }
   </iv-card>
