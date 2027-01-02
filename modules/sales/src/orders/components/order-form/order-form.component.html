@@ -1,70 +1,233 @@
 <form [formGroup]="orderForm" (ngSubmit)="formSubmit($event)" class="space-y-6">
-  @if (stepError()) {
+  @if (formError()) {
     <iv-alert severity="danger" variant="subtle">
-      <iv-alert-description>{{ stepError() }}</iv-alert-description>
+      <iv-alert-description>{{ formError() }}</iv-alert-description>
     </iv-alert>
   }
 
-  <ng-template #detailsBody>
-    <iv-card variant="default" padding="md">
-      <div class="space-y-6">
-        <div class="flex flex-col gap-1.5 min-w-0">
-          <iv-label htmlFor="order-form-customer" size="sm" [required]="mode() === 'create'">
-            <iv-label-text>Customer</iv-label-text>
-          </iv-label>
-          <iv-autocomplete
-            domId="order-form-customer"
-            formControlName="customer"
-            [loading]="isCustomerLoading()"
-            [compareWith]="compareById"
-            [clearable]="true"
-            placeholder="Search and select customer..."
-            (search)="searchCustomers.emit($event)"
-          >
-            @if (orderForm.controls.customer.value; as selectedCustomer) {
-              <iv-autocomplete-selected>
-                <span class="truncate text-sm">{{ selectedCustomer.name }}</span>
-              </iv-autocomplete-selected>
-            }
-            @for (customer of customers(); track customer.id) {
-              <iv-option [value]="customer">{{ customer.name }}</iv-option>
-            }
-            <iv-autocomplete-empty>No customers found</iv-autocomplete-empty>
-          </iv-autocomplete>
-        </div>
+  <iv-tabs [value]="activeTab()" (valueChange)="onTabChange($event)">
+    <iv-tab-list>
+      <iv-tab value="info">
+        <iv-tab-icon>
+          <lucide-icon [img]="infoTabIcon" [size]="15" aria-hidden="true" />
+        </iv-tab-icon>
+        <iv-tab-label>Info</iv-tab-label>
+        @if (hasCustomerError()) {
+          <iv-tab-badge ariaLabel="Missing required customer">!</iv-tab-badge>
+        }
+      </iv-tab>
+      <iv-tab value="items">
+        <iv-tab-icon>
+          <lucide-icon [img]="itemsTabIcon" [size]="15" aria-hidden="true" />
+        </iv-tab-icon>
+        <iv-tab-label>Items</iv-tab-label>
+        <iv-tab-badge>{{ totalItemsCount() }}</iv-tab-badge>
+      </iv-tab>
+    </iv-tab-list>
 
-        <div class="flex flex-col gap-1.5 min-w-0 border-t border-border-subtle pt-6">
-          <iv-label htmlFor="order-form-payment-type" size="sm">
-            <iv-label-text>Payment type</iv-label-text>
-          </iv-label>
-          @if (mode() === 'create') {
-            <iv-select domId="order-form-payment-type" formControlName="paymentType">
-              @for (option of paymentTypeOptions; track option.value) {
-                <iv-option [value]="option.value">{{ option.label }}</iv-option>
-              }
-            </iv-select>
-          } @else {
+    <iv-tab-panel value="info">
+      <iv-card variant="default" padding="md">
+        <div class="space-y-6">
+          <div class="flex items-start gap-3">
             <div
-              class="text-sm font-medium text-foreground py-2 min-h-[2.5rem] flex items-center"
-              id="order-form-payment-type"
-              aria-readonly="true"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-muted-foreground border border-border-subtle"
+              aria-hidden="true"
             >
-              {{ paymentTypeLabel(orderForm.controls.paymentType.value) }}
+              <lucide-icon [img]="infoTabIcon" [size]="18" />
             </div>
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold text-foreground m-0">Order information</h3>
+              <p class="text-xs text-muted-foreground m-0 mt-0.5">
+                @if (mode() === 'create') {
+                  Assign a customer and choose how this order will be paid.
+                } @else {
+                  Customer and payment type are locked once an order is created.
+                }
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5 min-w-0 border-t border-border-subtle pt-6">
+            <iv-label htmlFor="order-form-customer" size="sm" [required]="mode() === 'create'">
+              <span class="inline-flex items-center gap-1.5">
+                <lucide-icon
+                  [img]="userIcon"
+                  [size]="14"
+                  class="text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <iv-label-text>Customer</iv-label-text>
+              </span>
+            </iv-label>
+
+            @if (mode() === 'create') {
+              <iv-autocomplete
+                domId="order-form-customer"
+                formControlName="customer"
+                [loading]="isCustomerLoading()"
+                [compareWith]="compareById"
+                [clearable]="true"
+                placeholder="Search and select customer..."
+                (search)="searchCustomers.emit($event)"
+                (openChange)="onCustomerOpenChange($event)"
+                (cleared)="onCustomerCleared()"
+              >
+                @if (orderForm.controls.customer.value; as selectedCustomer) {
+                  <iv-autocomplete-selected>
+                    <span class="inline-flex items-center gap-2 min-w-0 text-sm">
+                      <lucide-icon
+                        [img]="userIcon"
+                        [size]="14"
+                        class="shrink-0 text-muted-foreground"
+                        aria-hidden="true"
+                      />
+                      <span class="truncate">{{ selectedCustomer.name }}</span>
+                    </span>
+                  </iv-autocomplete-selected>
+                }
+                @for (customer of customers(); track customer.id) {
+                  <iv-option [value]="customer">
+                    <span class="inline-flex items-center gap-2 min-w-0">
+                      <lucide-icon
+                        [img]="userIcon"
+                        [size]="14"
+                        class="shrink-0 text-muted-foreground"
+                        aria-hidden="true"
+                      />
+                      <span class="truncate">{{ customer.name }}</span>
+                    </span>
+                  </iv-option>
+                }
+                <iv-autocomplete-empty>No customers found</iv-autocomplete-empty>
+              </iv-autocomplete>
+
+              @if (hasCustomerError()) {
+                <iv-input-error domId="order-form-customer-error" [showIcon]="true">
+                  Please select a customer for this order.
+                </iv-input-error>
+              } @else {
+                <p class="text-xs text-muted-foreground m-0">
+                  Start typing to search existing customers by name.
+                </p>
+              }
+            } @else {
+              <div
+                id="order-form-customer"
+                aria-readonly="true"
+                class="flex items-center justify-between gap-3 rounded-lg border border-border-subtle bg-surface-2 px-3 py-2.5 min-h-[2.75rem]"
+              >
+                <span
+                  class="inline-flex items-center gap-2 min-w-0 text-sm font-medium text-foreground"
+                >
+                  <lucide-icon
+                    [img]="userIcon"
+                    [size]="15"
+                    class="shrink-0 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <span class="truncate">
+                    {{ orderForm.controls.customer.value?.name || 'No customer assigned' }}
+                  </span>
+                </span>
+                <lucide-icon
+                  [img]="lockIcon"
+                  [size]="14"
+                  class="shrink-0 text-muted-foreground"
+                  aria-hidden="true"
+                />
+              </div>
+            }
+          </div>
+
+          <div class="flex flex-col gap-2 min-w-0 border-t border-border-subtle pt-6">
+            <iv-label htmlFor="order-form-payment-type" size="sm">
+              <span class="inline-flex items-center gap-1.5">
+                <lucide-icon
+                  [img]="creditCardIcon"
+                  [size]="14"
+                  class="text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <iv-label-text>Payment type</iv-label-text>
+              </span>
+            </iv-label>
+
+            @if (mode() === 'create') {
+              <iv-radio-group
+                domId="order-form-payment-type"
+                formControlName="paymentType"
+                orientation="horizontal"
+                ariaLabel="Payment type"
+                styleClass="pt-1"
+              >
+                @for (option of paymentTypeOptions; track option.value) {
+                  <iv-radio-option [value]="option.value">
+                    <iv-radio-option-label>{{ option.label }}</iv-radio-option-label>
+                    <iv-radio-option-description>
+                      {{ option.description }}
+                    </iv-radio-option-description>
+                  </iv-radio-option>
+                }
+              </iv-radio-group>
+            } @else {
+              <div
+                id="order-form-payment-type"
+                aria-readonly="true"
+                class="flex items-center justify-between gap-3 rounded-lg border border-border-subtle bg-surface-2 px-3 py-2.5 min-h-[2.75rem]"
+              >
+                <iv-tag tone="neutral" variant="subtle" size="sm">
+                  {{ paymentTypeLabel(orderForm.controls.paymentType.value) }}
+                </iv-tag>
+                <lucide-icon
+                  [img]="lockIcon"
+                  [size]="14"
+                  class="shrink-0 text-muted-foreground"
+                  aria-hidden="true"
+                />
+              </div>
+            }
+          </div>
+        </div>
+      </iv-card>
+    </iv-tab-panel>
+
+    <iv-tab-panel value="items">
+      <div class="space-y-5 pt-2">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-muted-foreground border border-border-subtle"
+              aria-hidden="true"
+            >
+              <lucide-icon [img]="itemsTabIcon" [size]="18" />
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold text-foreground m-0">Order items</h3>
+              <p class="text-xs text-muted-foreground m-0 mt-0.5">
+                Search for products to add them, or adjust quantities and unit prices directly in
+                the table.
+              </p>
+            </div>
+          </div>
+          @if (lineItemsCount() > 0) {
+            <iv-tag tone="primary" variant="subtle" size="sm">
+              {{ lineItemsCount() }} {{ lineItemsCount() === 1 ? 'line' : 'lines' }}
+            </iv-tag>
           }
         </div>
-      </div>
-    </iv-card>
-  </ng-template>
 
-  <ng-template #itemsBody>
-    <iv-card variant="default" padding="md">
-      <div class="space-y-4">
-        <h3 class="text-sm font-bold text-foreground uppercase tracking-wider m-0">Order items</h3>
         <div class="space-y-4 bg-surface-2 p-4 rounded-xl border border-border-subtle">
           <div class="flex flex-col gap-1.5">
             <iv-label htmlFor="order-form-product" size="sm">
-              <iv-label-text>Search product</iv-label-text>
+              <span class="inline-flex items-center gap-1.5">
+                <lucide-icon
+                  [img]="searchIcon"
+                  [size]="14"
+                  class="text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <iv-label-text>Add product</iv-label-text>
+              </span>
             </iv-label>
             <iv-autocomplete
               domId="order-form-product"
@@ -72,18 +235,46 @@
               [loading]="isProductLoading()"
               [compareWith]="compareById"
               [clearable]="true"
-              placeholder="Start typing product name..."
+              [clearQueryOnSelect]="true"
+              placeholder="Search product by name..."
               (search)="searchProducts.emit($event)"
+              (openChange)="onProductOpenChange($event)"
               (valueChange)="onProductSelect($event)"
               (cleared)="clearProductSelection()"
             >
               @if (orderForm.controls.product.value; as selectedProduct) {
                 <iv-autocomplete-selected>
-                  <span class="truncate text-sm">{{ selectedProduct.name }}</span>
+                  <span class="inline-flex items-center gap-2 min-w-0 text-sm">
+                    <lucide-icon
+                      [img]="itemsTabIcon"
+                      [size]="14"
+                      class="shrink-0 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                    <span class="truncate">{{ selectedProduct.name }}</span>
+                  </span>
                 </iv-autocomplete-selected>
               }
               @for (product of products(); track product.id) {
-                <iv-option [value]="product">{{ product.name }}</iv-option>
+                <iv-option [value]="product">
+                  <div class="flex items-center justify-between gap-3 w-full min-w-0">
+                    <span class="inline-flex items-center gap-2 min-w-0">
+                      <lucide-icon
+                        [img]="itemsTabIcon"
+                        [size]="14"
+                        class="shrink-0 text-muted-foreground"
+                        aria-hidden="true"
+                      />
+                      <span class="truncate font-medium">{{ product.name }}</span>
+                    </span>
+                    <span class="shrink-0 text-xs text-muted-foreground tabular-nums">
+                      {{ currencyCode() }} {{ product.price | number: '1.2-2' }}
+                      @if (product.stock) {
+                        · Stock {{ product.stock.actualQuantity }}
+                      }
+                    </span>
+                  </div>
+                </iv-option>
               }
               <iv-autocomplete-empty>No products found</iv-autocomplete-empty>
             </iv-autocomplete>
@@ -92,8 +283,9 @@
           @if (orderForm.controls.product.value) {
             <div
               class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end p-4 bg-surface rounded-lg border border-border"
+              (keydown)="onQuickAddKeydown($event)"
             >
-              <div class="md:col-span-4 flex flex-col gap-1.5">
+              <div class="md:col-span-3 flex flex-col gap-1.5">
                 <iv-label htmlFor="order-form-qty" size="sm">
                   <iv-label-text>Quantity</iv-label-text>
                 </iv-label>
@@ -105,7 +297,7 @@
                   [step]="1"
                 />
               </div>
-              <div class="md:col-span-4 flex flex-col gap-1.5">
+              <div class="md:col-span-3 flex flex-col gap-1.5">
                 <iv-label htmlFor="order-form-price" size="sm">
                   <iv-label-text>Unit price</iv-label-text>
                 </iv-label>
@@ -116,12 +308,19 @@
                   [min]="0"
                 />
               </div>
-              <div class="md:col-span-4">
+              <div class="md:col-span-3 flex flex-col gap-1">
+                <span class="text-xs font-medium text-muted-foreground">Line subtotal</span>
+                <span class="text-sm font-semibold text-foreground tabular-nums py-2">
+                  {{ currencyCode() }} {{ draftLineSubtotal() | number: '1.2-2' }}
+                </span>
+              </div>
+              <div class="md:col-span-3">
                 <iv-button
                   variant="primary"
                   appearance="solid"
                   type="button"
                   [fullWidth]="true"
+                  [disabled]="saving()"
                   (click)="addItem()"
                 >
                   <iv-button-icon>
@@ -130,6 +329,12 @@
                   <iv-button-label>Add item</iv-button-label>
                 </iv-button>
               </div>
+
+              @if (quickAddError()) {
+                <div class="md:col-span-12">
+                  <iv-input-error [showIcon]="true">{{ quickAddError() }}</iv-input-error>
+                </div>
+              }
             </div>
           }
         </div>
@@ -158,18 +363,31 @@
             ) {
               <iv-table-row>
                 <iv-table-cell align="left">
-                  <span class="text-sm font-medium text-foreground">
-                    {{
-                      lineItemGroup.controls.product.value.name ||
-                        lineItemGroup.controls.productId.value
-                    }}
-                  </span>
+                  <div class="inline-flex items-center gap-2.5 min-w-0">
+                    <span
+                      class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-2 border border-border-subtle text-muted-foreground"
+                      aria-hidden="true"
+                    >
+                      <lucide-icon [img]="itemsTabIcon" [size]="15" />
+                    </span>
+                    <span class="text-sm font-medium text-foreground truncate">
+                      {{
+                        lineItemGroup.controls.product.value.name ||
+                          lineItemGroup.controls.productId.value
+                      }}
+                    </span>
+                  </div>
                 </iv-table-cell>
                 <iv-table-cell align="center">
                   <div class="w-24 mx-auto">
                     <iv-number-input
                       mode="integer"
                       size="sm"
+                      [ariaLabel]="
+                        'Quantity for ' +
+                        (lineItemGroup.controls.product.value.name ||
+                          lineItemGroup.controls.productId.value)
+                      "
                       [formControl]="lineItemGroup.controls.quantity"
                       [min]="1"
                       [step]="1"
@@ -181,6 +399,11 @@
                     <iv-number-input
                       mode="decimal"
                       size="sm"
+                      [ariaLabel]="
+                        'Unit price for ' +
+                        (lineItemGroup.controls.product.value.name ||
+                          lineItemGroup.controls.productId.value)
+                      "
                       [formControl]="lineItemGroup.controls.price"
                       [min]="0"
                     />
@@ -197,7 +420,12 @@
                     shape="pill"
                     styleClass="text-danger hover:bg-danger/10"
                     type="button"
-                    ariaLabel="Remove item"
+                    [disabled]="saving()"
+                    [ariaLabel]="
+                      'Remove ' +
+                      (lineItemGroup.controls.product.value.name ||
+                        lineItemGroup.controls.productId.value)
+                    "
                     (click)="removeItem(rowIndex)"
                   >
                     <iv-button-icon>
@@ -210,126 +438,93 @@
           </iv-table-body>
           @if (orderForm.controls.items.controls.length === 0) {
             <iv-table-empty>
-              <div class="py-6 text-center text-sm text-muted-foreground">No items added yet.</div>
+              <iv-empty-state variant="default" size="sm">
+                <iv-empty-media>
+                  <lucide-icon [img]="emptyItemsIcon" [size]="24" aria-hidden="true" />
+                </iv-empty-media>
+                <iv-empty-title>No items added yet</iv-empty-title>
+                <iv-empty-description>
+                  Search for a product above to add line items to this order.
+                </iv-empty-description>
+              </iv-empty-state>
             </iv-table-empty>
           }
           <iv-table-footer>
             <div class="flex items-center justify-end gap-4 py-1">
               <span class="text-sm text-muted-foreground">
-                Total <span class="text-xs">({{ totalItemsCount() }} items)</span>
+                Total
+                <span class="text-xs">
+                  ({{ totalItemsCount() }} {{ totalItemsCount() === 1 ? 'item' : 'items' }})
+                </span>
               </span>
               <span class="text-base font-bold tabular-nums text-foreground">
-                {{ currencyCode() }} {{ totalAmount() | number: '1.2-2' }}
+                {{ currencyCode() }} {{ liveTotalAmount() | number: '1.2-2' }}
               </span>
             </div>
           </iv-table-footer>
         </iv-table>
       </div>
-    </iv-card>
-  </ng-template>
+    </iv-tab-panel>
+  </iv-tabs>
 
-  @if (mode() === 'edit') {
-    <iv-tabs [value]="activeTab()" (valueChange)="onEditTabChange($event)">
-      <iv-tab-list>
-        <iv-tab [value]="0">Details</iv-tab>
-        <iv-tab [value]="1">Line items</iv-tab>
-      </iv-tab-list>
-      <iv-tab-panel [value]="0">
-        <ng-container *ngTemplateOutlet="detailsBody" />
-      </iv-tab-panel>
-      <iv-tab-panel [value]="1">
-        <ng-container *ngTemplateOutlet="itemsBody" />
-      </iv-tab-panel>
-    </iv-tabs>
-    <div class="flex flex-wrap items-center justify-end gap-3 pt-6 border-t border-border mt-6">
-      <iv-button
-        variant="secondary"
-        appearance="ghost"
-        type="button"
-        [disabled]="saving()"
-        (click)="cancel.emit()"
-      >
-        <iv-button-label>Cancel</iv-button-label>
-      </iv-button>
-      <iv-button
-        variant="primary"
-        appearance="solid"
-        type="submit"
-        [disabled]="saving()"
-        [loading]="saving()"
-      >
-        <iv-button-label>Save Changes</iv-button-label>
-      </iv-button>
-    </div>
-  } @else {
-    <iv-stepper
-      [activeStep]="activeStep()"
-      (activeStepChange)="onStepperValueChange($event)"
-      [linear]="true"
+  <div class="flex justify-end">
+    <section aria-label="Order summary" class="w-full sm:max-w-sm space-y-3">
+      <div class="flex items-center gap-2">
+        <lucide-icon
+          [img]="summaryIcon"
+          [size]="16"
+          class="shrink-0 text-muted-foreground"
+          aria-hidden="true"
+        />
+        <h3 class="text-sm font-semibold text-foreground m-0">Order summary</h3>
+      </div>
+
+      <div class="divide-y divide-border-subtle border-t border-border-subtle text-sm">
+        <div class="flex items-center justify-between gap-4 py-2">
+          <span class="text-muted-foreground">Total products</span>
+          <span class="font-medium tabular-nums text-foreground">{{ lineItemsCount() }}</span>
+        </div>
+        <div class="flex items-center justify-between gap-4 py-2">
+          <span class="text-muted-foreground">Total quantities</span>
+          <span class="font-medium tabular-nums text-foreground">{{ totalItemsCount() }}</span>
+        </div>
+        <div class="flex items-center justify-between gap-4 py-2">
+          <span class="text-muted-foreground">Subtotal</span>
+          <span class="font-medium tabular-nums text-foreground">
+            {{ currencyCode() }} {{ liveSubtotal() | number: '1.2-2' }}
+          </span>
+        </div>
+        <div class="flex items-center justify-between gap-4 pt-2.5">
+          <span class="font-semibold text-foreground">Total</span>
+          <span class="text-base font-bold tabular-nums text-primary">
+            {{ currencyCode() }} {{ liveTotalAmount() | number: '1.2-2' }}
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-end gap-3 pt-6 border-t border-border">
+    <iv-button
+      variant="secondary"
+      appearance="ghost"
+      type="button"
+      [disabled]="saving()"
+      (click)="cancel.emit()"
     >
-      <iv-step [value]="1" label="Customer & Payment" />
-      <iv-step [value]="2" label="Items" />
-
-      <iv-step-panel [value]="1">
-        <ng-template #content let-activateStep="activateStep">
-          <ng-container *ngTemplateOutlet="detailsBody" />
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-6">
-            <iv-button
-              variant="secondary"
-              appearance="ghost"
-              type="button"
-              [disabled]="saving()"
-              (click)="cancel.emit()"
-            >
-              <iv-button-label>Cancel</iv-button-label>
-            </iv-button>
-            <iv-button
-              variant="primary"
-              appearance="solid"
-              type="button"
-              [disabled]="saving()"
-              (click)="goToDetailsNext(activateStep)"
-            >
-              <iv-button-label>Next</iv-button-label>
-              <iv-button-icon>
-                <lucide-icon [img]="arrowRightIcon" [size]="15" aria-hidden="true" />
-              </iv-button-icon>
-            </iv-button>
-          </div>
-        </ng-template>
-      </iv-step-panel>
-
-      <iv-step-panel [value]="2">
-        <ng-template #content let-activateStep="activateStep">
-          <ng-container *ngTemplateOutlet="itemsBody" />
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-6">
-            <iv-button
-              variant="secondary"
-              appearance="ghost"
-              type="button"
-              [disabled]="saving()"
-              (click)="stepBack(activateStep, 1)"
-            >
-              <iv-button-icon>
-                <lucide-icon [img]="arrowLeftIcon" [size]="15" aria-hidden="true" />
-              </iv-button-icon>
-              <iv-button-label>Back</iv-button-label>
-            </iv-button>
-            <iv-button
-              variant="primary"
-              appearance="solid"
-              type="submit"
-              [disabled]="saving()"
-              [loading]="saving()"
-            >
-              <iv-button-icon>
-                <lucide-icon [img]="checkIcon" [size]="15" aria-hidden="true" />
-              </iv-button-icon>
-              <iv-button-label>Create Order</iv-button-label>
-            </iv-button>
-          </div>
-        </ng-template>
-      </iv-step-panel>
-    </iv-stepper>
-  }
+      <iv-button-label>Cancel</iv-button-label>
+    </iv-button>
+    <iv-button
+      variant="primary"
+      appearance="solid"
+      type="submit"
+      [disabled]="saving() || !isFormValid()"
+      [loading]="saving()"
+    >
+      <iv-button-icon>
+        <lucide-icon [img]="checkIcon" [size]="15" aria-hidden="true" />
+      </iv-button-icon>
+      <iv-button-label>{{ mode() === 'create' ? 'Create Order' : 'Save Changes' }}</iv-button-label>
+    </iv-button>
+  </div>
 </form>

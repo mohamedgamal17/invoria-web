@@ -1,8 +1,9 @@
-﻿import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
+﻿import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  computed,
   effect,
   inject,
   input,
@@ -18,22 +19,38 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { map, startWith } from 'rxjs';
-import { ArrowLeft, ArrowRight, Check, LucideAngularModule, Plus, Trash2 } from 'lucide-angular';
+import { startWith } from 'rxjs';
+import {
+  Check,
+  CreditCard,
+  FileText,
+  Lock,
+  LucideAngularModule,
+  Package,
+  PackageOpen,
+  Plus,
+  ReceiptText,
+  Search,
+  Trash2,
+  User,
+} from 'lucide-angular';
 
 import {
   IV_ALERT_COMPONENTS,
   IV_AUTOCOMPLETE_COMPONENTS,
   IV_BUTTON_COMPONENTS,
   IV_CARD_COMPONENTS,
+  IV_EMPTY_STATE_COMPONENTS,
   IV_INPUT_COMPONENTS,
   IV_LABEL_COMPONENTS,
   IV_LISTBOX_COMPONENTS,
-  IV_SELECT_COMPONENTS,
-  IV_STEPPER_COMPONENTS,
+  IV_RADIO_GROUP_COMPONENTS,
   IV_TABLE_COMPONENTS,
   IV_TABS_COMPONENTS,
+  IV_TAG_COMPONENTS,
+  IvInputErrorComponent,
   type IvSelectOption,
+  type IvTabValue,
 } from '@invoria/ui';
 import type { Customer } from '@invoria/customers';
 import type { Product } from '@invoria/catalog';
@@ -41,8 +58,7 @@ import type { OrderItem } from '@invoria/sales/orders/models/order.entity';
 import { PaymentType, paymentTypeLabel } from '@invoria/sales/orders/models/order-payment.enums';
 import { DEFAULT_CURRENCY_CODE } from '@invoria/utils';
 
-type OrderFormStepperStep = 1 | 2;
-type OrderFormEditTab = 0 | 1;
+export type OrderFormTab = 'info' | 'items';
 
 type OrderLineItemFormGroup = FormGroup<{
   id: FormControl<string>;
@@ -59,25 +75,30 @@ export interface OrderFormSubmitEvent {
   items: OrderItem[];
 }
 
+interface PaymentTypeChoice extends IvSelectOption<PaymentType> {
+  description: string;
+}
+
 @Component({
   selector: 'app-order-form',
   standalone: true,
   imports: [
     DecimalPipe,
-    NgTemplateOutlet,
     ReactiveFormsModule,
     LucideAngularModule,
     IV_ALERT_COMPONENTS,
     IV_AUTOCOMPLETE_COMPONENTS,
     IV_BUTTON_COMPONENTS,
     IV_CARD_COMPONENTS,
+    IV_EMPTY_STATE_COMPONENTS,
     IV_INPUT_COMPONENTS,
     IV_LABEL_COMPONENTS,
     IV_LISTBOX_COMPONENTS,
-    IV_SELECT_COMPONENTS,
-    IV_STEPPER_COMPONENTS,
+    IV_RADIO_GROUP_COMPONENTS,
     IV_TABLE_COMPONENTS,
     IV_TABS_COMPONENTS,
+    IV_TAG_COMPONENTS,
+    IvInputErrorComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './order-form.component.html',
@@ -87,11 +108,17 @@ export class OrderFormComponent {
   private readonly formBuilder = inject(FormBuilder);
   private readonly destroyRef = inject(DestroyRef);
 
+  protected readonly infoTabIcon = FileText;
+  protected readonly itemsTabIcon = Package;
+  protected readonly emptyItemsIcon = PackageOpen;
+  protected readonly userIcon = User;
+  protected readonly creditCardIcon = CreditCard;
+  protected readonly lockIcon = Lock;
+  protected readonly searchIcon = Search;
   protected readonly plusIcon = Plus;
   protected readonly trashIcon = Trash2;
-  protected readonly arrowRightIcon = ArrowRight;
-  protected readonly arrowLeftIcon = ArrowLeft;
   protected readonly checkIcon = Check;
+  protected readonly summaryIcon = ReceiptText;
 
   readonly mode = input<'create' | 'edit'>('create');
   readonly orderNumber = input('');
@@ -108,16 +135,24 @@ export class OrderFormComponent {
   readonly initialPaymentType = input<PaymentType>(PaymentType.Immediate);
   readonly initialItems = input<OrderItem[]>([]);
 
-  readonly paymentTypeOptions: IvSelectOption<PaymentType>[] = [
-    { label: paymentTypeLabel(PaymentType.Immediate), value: PaymentType.Immediate },
-    { label: paymentTypeLabel(PaymentType.Debt), value: PaymentType.Debt },
+  readonly paymentTypeOptions: PaymentTypeChoice[] = [
+    {
+      label: paymentTypeLabel(PaymentType.Immediate),
+      value: PaymentType.Immediate,
+      description: 'Paid in full when the order is placed.',
+    },
+    {
+      label: paymentTypeLabel(PaymentType.Debt),
+      value: PaymentType.Debt,
+      description: 'Recorded as an outstanding balance due.',
+    },
   ];
 
   readonly paymentTypeLabel = paymentTypeLabel;
 
-  readonly activeStep = signal<OrderFormStepperStep>(1);
-  readonly activeTab = signal<OrderFormEditTab>(0);
-  readonly stepError = signal<string | null>(null);
+  readonly activeTab = signal<OrderFormTab>('info');
+  readonly formError = signal<string | null>(null);
+  readonly quickAddError = signal<string | null>(null);
 
   readonly orderForm = this.formBuilder.group({
     customer: this.formBuilder.control<Customer | null>(null),
@@ -128,31 +163,97 @@ export class OrderFormComponent {
     items: this.formBuilder.array<OrderLineItemFormGroup>([]),
   });
 
-  private readonly itemsValue = toSignal(
-    this.orderForm.controls.items.valueChanges.pipe(
-      startWith(this.orderForm.controls.items.getRawValue()),
-    ),
-    { initialValue: this.orderForm.controls.items.getRawValue() },
-  );
+  private readonly itemsRevision = signal(0);
+
+  private readonly itemsValue = computed(() => {
+    this.itemsRevision();
+    return this.orderForm.controls.items.getRawValue();
+  });
 
   private readonly customerValue = toSignal(this.orderForm.controls.customer.valueChanges, {
     initialValue: this.orderForm.controls.customer.value,
   });
 
-  readonly totalItemsCount = toSignal(
-    this.orderForm.controls.items.valueChanges.pipe(
-      startWith(this.orderForm.controls.items.getRawValue()),
-      map((lineItems) =>
-        lineItems.reduce((total, lineItem) => total + (lineItem.quantity ?? 0), 0),
-      ),
+  private readonly paymentTypeValue = toSignal(
+    this.orderForm.controls.paymentType.valueChanges.pipe(
+      startWith(this.orderForm.controls.paymentType.value),
     ),
-    { initialValue: 0 },
+    { initialValue: this.orderForm.controls.paymentType.value },
   );
+
+  private readonly customerTouched = signal(false);
+
+  private readonly draftQuantity = toSignal(
+    this.orderForm.controls.quantity.valueChanges.pipe(
+      startWith(this.orderForm.controls.quantity.value),
+    ),
+    { initialValue: this.orderForm.controls.quantity.value },
+  );
+
+  private readonly draftPrice = toSignal(
+    this.orderForm.controls.price.valueChanges.pipe(startWith(this.orderForm.controls.price.value)),
+    { initialValue: this.orderForm.controls.price.value },
+  );
+
+  readonly totalItemsCount = computed(() =>
+    this.itemsValue().reduce((total, lineItem) => total + (lineItem.quantity ?? 0), 0),
+  );
+
+  readonly lineItemsCount = computed(() => this.itemsValue().length);
+
+  readonly draftLineSubtotal = computed(() => {
+    const quantity = this.draftQuantity() ?? 0;
+    const price = this.draftPrice() ?? 0;
+    if (quantity < 1 || price < 0) {
+      return 0;
+    }
+    return quantity * price;
+  });
+
+  readonly liveSubtotal = computed(() =>
+    this.itemsValue().reduce(
+      (total, lineItem) => total + (lineItem.price ?? 0) * (lineItem.quantity ?? 0),
+      0,
+    ),
+  );
+
+  readonly liveTotalAmount = computed(() => {
+    const items = this.itemsValue();
+    if (items.length === 0) {
+      return this.totalAmount();
+    }
+    return this.liveSubtotal();
+  });
+
+  readonly hasCustomerError = computed(
+    () => this.mode() === 'create' && this.customerTouched() && !this.customerValue()?.id?.trim(),
+  );
+
+  readonly isFormValid = computed(() => {
+    const hasCustomer = this.mode() === 'edit' || Boolean(this.customerValue()?.id?.trim());
+    const paymentType = this.paymentTypeValue();
+    const hasPaymentType =
+      paymentType === PaymentType.Immediate || paymentType === PaymentType.Debt;
+    const items = this.itemsValue();
+    const hasValidItems =
+      items.length > 0 &&
+      items.every(
+        (lineItem) =>
+          Number.isFinite(lineItem.quantity) &&
+          lineItem.quantity >= 1 &&
+          Number.isFinite(lineItem.price) &&
+          lineItem.price >= 0,
+      );
+
+    return hasCustomer && hasPaymentType && hasValidItems;
+  });
 
   readonly submit = output<OrderFormSubmitEvent>();
   readonly cancel = output<void>();
   readonly searchCustomers = output<{ query: string }>();
   readonly searchProducts = output<{ query: string }>();
+  readonly customerDropdownOpen = output<void>();
+  readonly productDropdownOpen = output<void>();
   readonly itemsChange = output<OrderItem[]>();
 
   constructor() {
@@ -162,7 +263,10 @@ export class OrderFormComponent {
 
     this.orderForm.controls.items.valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => this.itemsChange.emit(this.currentItems()));
+      .subscribe(() => {
+        this.itemsRevision.update((current) => current + 1);
+        this.itemsChange.emit(this.currentItems());
+      });
 
     effect(() => {
       const customerControl = this.orderForm.controls.customer;
@@ -188,16 +292,16 @@ export class OrderFormComponent {
     });
 
     effect(() => {
-      this.customerValue();
-      if (this.activeStep() === 1) {
-        untracked(() => this.stepError.set(null));
+      const selectedCustomer = this.customerValue();
+      if (selectedCustomer?.id?.trim() && this.activeTab() === 'info') {
+        untracked(() => this.formError.set(null));
       }
     });
 
     effect(() => {
-      this.itemsValue();
-      if (this.activeStep() === 2) {
-        untracked(() => this.stepError.set(null));
+      const currentItems = this.itemsValue();
+      if (currentItems.length > 0 && this.activeTab() === 'items') {
+        untracked(() => this.formError.set(null));
       }
     });
   }
@@ -209,6 +313,22 @@ export class OrderFormComponent {
   compareById = <TItem extends { id: string }>(left: TItem | null, right: TItem | null): boolean =>
     left?.id === right?.id;
 
+  onCustomerOpenChange(isOpen: boolean): void {
+    if (isOpen) {
+      this.customerDropdownOpen.emit();
+    }
+  }
+
+  onProductOpenChange(isOpen: boolean): void {
+    if (isOpen) {
+      this.productDropdownOpen.emit();
+    }
+  }
+
+  onCustomerCleared(): void {
+    this.searchCustomers.emit({ query: '' });
+  }
+
   onProductSelect(product: Product | readonly Product[] | null): void {
     const selectedProduct = Array.isArray(product) ? null : (product as Product | null);
     if (!selectedProduct?.id) {
@@ -216,12 +336,22 @@ export class OrderFormComponent {
     }
     this.orderForm.controls.quantity.setValue(1);
     this.orderForm.controls.price.setValue(selectedProduct.price);
+    this.quickAddError.set(null);
   }
 
   clearProductSelection(): void {
     this.orderForm.controls.product.setValue(null);
     this.orderForm.controls.quantity.setValue(1);
     this.orderForm.controls.price.setValue(0);
+    this.quickAddError.set(null);
+    this.searchProducts.emit({ query: '' });
+  }
+
+  onQuickAddKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      this.addItem();
+    }
   }
 
   addItem(): void {
@@ -229,8 +359,21 @@ export class OrderFormComponent {
     if (!product) {
       return;
     }
-    const quantity =
-      this.orderForm.controls.quantity.value > 0 ? this.orderForm.controls.quantity.value : 1;
+
+    const quantity = this.orderForm.controls.quantity.value;
+    const price = this.orderForm.controls.price.value;
+
+    if (quantity < 1 || !Number.isFinite(quantity)) {
+      this.quickAddError.set('Quantity must be at least 1.');
+      return;
+    }
+
+    if (price < 0 || !Number.isFinite(price)) {
+      this.quickAddError.set('Unit price cannot be negative.');
+      return;
+    }
+
+    this.quickAddError.set(null);
 
     const items = this.orderForm.controls.items;
     const existingIndex = items
@@ -246,9 +389,7 @@ export class OrderFormComponent {
           productId: this.formBuilder.nonNullable.control(product.id),
           product: this.formBuilder.nonNullable.control(product),
           quantity: this.formBuilder.nonNullable.control(quantity, [Validators.min(1)]),
-          price: this.formBuilder.nonNullable.control(this.orderForm.controls.price.value, [
-            Validators.min(0),
-          ]),
+          price: this.formBuilder.nonNullable.control(price, [Validators.min(0)]),
         }),
       );
     }
@@ -260,68 +401,32 @@ export class OrderFormComponent {
     this.orderForm.controls.items.removeAt(index);
   }
 
-  onStepperValueChange(value: string | number | undefined): void {
-    if (value === 1 || value === 2) {
-      this.activeStep.set(value);
-    }
-  }
-
-  goToDetailsNext(activateStep: (step: string | number) => void): void {
-    this.orderForm.controls.customer.markAsTouched();
-    const error = this.validateDetailsStep();
-    if (error) {
-      this.stepError.set(error);
-      return;
-    }
-    this.stepError.set(null);
-    this.activeStep.set(2);
-    activateStep(2);
-  }
-
-  goToItemsNext(activateStep: (step: string | number) => void): void {
-    void activateStep;
-    this.orderForm.controls.items.markAsTouched();
-    const error = this.validateItemsStep();
-    if (error) {
-      this.stepError.set(error);
-      return;
-    }
-    this.stepError.set(null);
-    if (this.mode() === 'create') {
-      this.submit.emit(this.buildSubmitPayload());
-    }
-  }
-
-  stepBack(activateStep: (step: string | number) => void, target: OrderFormStepperStep): void {
-    this.stepError.set(null);
-    this.activeStep.set(target);
-    activateStep(target);
-  }
-
-  onEditTabChange(value: string | number | null | undefined): void {
-    if (value === 0 || value === 1) {
+  onTabChange(value: IvTabValue | null | undefined): void {
+    if (value === 'info' || value === 'items') {
       this.activeTab.set(value);
-      this.stepError.set(null);
     }
   }
 
   formSubmit(event: Event): void {
     event.preventDefault();
     this.orderForm.markAllAsTouched();
-    const detailsError = this.validateDetailsStep();
-    if (detailsError) {
-      this.stepError.set(detailsError);
+    this.customerTouched.set(true);
+
+    const infoError = this.validateInfoTab();
+    if (infoError) {
+      this.formError.set(infoError);
+      this.activeTab.set('info');
       return;
     }
-    const itemsError = this.validateItemsStep();
+
+    const itemsError = this.validateItemsTab();
     if (itemsError) {
-      this.stepError.set(itemsError);
+      this.formError.set(itemsError);
+      this.activeTab.set('items');
       return;
     }
-    this.stepError.set(null);
-    if (this.mode() === 'create' && this.activeStep() !== 2) {
-      return;
-    }
+
+    this.formError.set(null);
     this.submit.emit(this.buildSubmitPayload());
   }
 
@@ -337,21 +442,21 @@ export class OrderFormComponent {
     return this.orderForm.controls.items.getRawValue();
   }
 
-  private validateDetailsStep(): string | null {
+  private validateInfoTab(): string | null {
     if (this.mode() === 'create' && !this.orderForm.controls.customer.value?.id?.trim()) {
-      return 'Please select a customer before continuing.';
+      return 'Please select a customer before saving the order.';
     }
     return null;
   }
 
-  private validateItemsStep(): string | null {
+  private validateItemsTab(): string | null {
     const items = this.currentItems();
     if (!items.length) {
-      return 'Add at least one product before continuing.';
+      return 'Add at least one product before saving the order.';
     }
     const hasInvalidItem = items.some((item) => item.quantity < 1 || item.price < 0);
     if (hasInvalidItem) {
-      return 'Each line must have quantity and unit price greater than zero.';
+      return 'Each line item must have a quantity of at least 1 and a non-negative unit price.';
     }
     return null;
   }
@@ -396,6 +501,7 @@ export class OrderFormComponent {
     const itemsArray = this.orderForm.controls.items;
     itemsArray.clear({ emitEvent: false });
     items.forEach((item) => itemsArray.push(this.buildLineItemGroup(item), { emitEvent: false }));
+    this.itemsRevision.update((current) => current + 1);
   }
 
   private buildLineItemGroup(item: OrderItem): OrderLineItemFormGroup {
