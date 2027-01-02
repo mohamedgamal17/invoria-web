@@ -1,6 +1,6 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { Inbox, LucideAngularModule } from 'lucide-angular';
+import { Inbox, LucideAngularModule, Package } from 'lucide-angular';
 
 import {
   IV_CARD_COMPONENTS,
@@ -31,6 +31,7 @@ export class OrderDetailsLineItemsTabComponent {
   readonly currencyCode = input<string>(DEFAULT_CURRENCY_CODE);
 
   protected readonly inboxIcon = Inbox;
+  protected readonly productIcon = Package;
 
   lineTotal(item: OrderItem): number {
     return item.price * item.quantity;
