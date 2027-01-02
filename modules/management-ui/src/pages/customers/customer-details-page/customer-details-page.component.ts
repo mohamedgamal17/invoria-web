@@ -172,6 +172,10 @@ export class CustomerDetailsPageComponent {
     void this.router.navigate(['/orders', order.id]);
   }
 
+  goToOrderEdit(order: UiOrder): void {
+    void this.router.navigate(['/orders', order.id, 'edit']);
+  }
+
   private replaceUrlQuery(
     tabValue: CustomerDetailsTab,
     pageIndex = untracked(this.pageIndex),

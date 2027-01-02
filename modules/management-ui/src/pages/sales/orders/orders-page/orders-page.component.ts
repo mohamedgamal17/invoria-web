@@ -6,10 +6,7 @@ import { LucideAngularModule, Plus } from 'lucide-angular';
 
 import { IV_BUTTON_COMPONENTS, IV_PAGE_HEADER_COMPONENTS } from '@invoria/ui';
 import { PaginationService } from '@invoria/utils';
-import {
-  DEFAULT_PAGE_SIZE_OPTIONS,
-  type PaginatorPageEvent,
-} from '@invoria/utils';
+import { DEFAULT_PAGE_SIZE_OPTIONS, type PaginatorPageEvent } from '@invoria/utils';
 import { ordersListSelectors } from '@invoria/sales/orders/store/orders-list/orders-list.selectors';
 import type { UiOrder } from '@invoria/sales/orders/models/order-ui.model';
 import type { OrdersListFilters } from '@invoria/sales/orders/models/orders-list.filters';
@@ -56,6 +53,10 @@ export class OrdersPageComponent {
 
   goToDetails(order: UiOrder): void {
     void this.router.navigate([order.id], { relativeTo: this.route });
+  }
+
+  goToEdit(order: UiOrder): void {
+    void this.router.navigate([order.id, 'edit'], { relativeTo: this.route });
   }
 
   onPageChange(event: PaginatorPageEvent): void {

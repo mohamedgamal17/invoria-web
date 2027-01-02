@@ -32,6 +32,7 @@ export class CustomerDetailsOrdersTabComponent {
   readonly filtersChange = output<OrdersListFilters>();
   readonly clearFilters = output<void>();
   readonly view = output<UiOrder>();
+  readonly edit = output<UiOrder>();
 
   onPageChange(event: PaginatorPageEvent): void {
     this.pageChange.emit(event);
@@ -47,5 +48,9 @@ export class CustomerDetailsOrdersTabComponent {
 
   goToDetails(order: UiOrder): void {
     this.view.emit(order);
+  }
+
+  goToEdit(order: UiOrder): void {
+    this.edit.emit(order);
   }
 }
